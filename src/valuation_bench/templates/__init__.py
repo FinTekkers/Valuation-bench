@@ -1,0 +1,13 @@
+"""Template modules register themselves on import (core.register)."""
+from importlib import import_module
+
+MODULES = ("bonds", "equities", "rates_fx", "options")
+
+
+def load_all() -> None:
+    for m in MODULES:
+        try:
+            import_module(f"{__name__}.{m}")
+        except ModuleNotFoundError as exc:  # an area not built yet
+            if exc.name != f"{__name__}.{m}":
+                raise

@@ -1,0 +1,64 @@
+import random
+
+import pytest
+
+from valuation_bench.core import (
+    Disagreement,
+    Instance,
+    Output,
+    Template,
+    Tolerance,
+    agree,
+    generate,
+)
+from valuation_bench.grade import extract_answers, grade
+
+
+TOL = Tolerance("absolute", 0.01)
+
+
+def _inst(a, b, tol=TOL):
+    return Instance("t-1", "bonds", 1, "x", {}, {}, "q", [Output("v", "USD", tol)], {"v": a}, {"v": b},
+                    variants={"wrong-daycount": {"v": a + 1.0}})
+
+
+def test_tolerances():
+    assert Tolerance("absolute", 0.01).ok(1.005, 1.0)
+    assert not Tolerance("absolute", 0.01).ok(1.02, 1.0)
+    assert Tolerance("relative", 0.001).ok(1000.9, 1000)
+    assert Tolerance("bp", 0.5).ok(5.004, 5.0, "%") and not Tolerance("bp", 0.5).ok(5.006, 5.0, "%")
+    assert Tolerance("bp", 0.5).ok(0.05004, 0.05, "")
+
+
+def test_agree_needs_a_tenth_of_tolerance():
+    agree(_inst(1.0, 1.0009))
+    with pytest.raises(Disagreement):
+        agree(_inst(1.0, 1.002))
+
+
+def test_generate_rejects_disagreeing_draws_then_succeeds():
+    calls = []
+
+    def build(rng: random.Random, iid: str):
+        calls.append(iid)
+        return _inst(1.0, 5.0 if len(calls) < 3 else 1.0)
+
+    inst = generate(Template("bonds.demo", "bonds", 1, build), seed=1, idx=0)
+    assert inst.answers["v"] == 1.0 and len(calls) == 3
+
+
+def test_extract_takes_the_last_valid_block():
+    reply = 'x ```json\n{"answers": {"v": 1}}\n``` then ```json\n{"answers": {"v": 2}}\n```'
+    assert extract_answers(reply) == {"v": 2}
+    assert extract_answers("no block") is None
+
+
+def test_grade_scores_and_diagnoses():
+    rec = _inst(10.0, 10.0).answer_json()
+    assert grade(rec, '```json\n{"answers": {"v": 10.004}}\n```').score == 1.0
+    r = grade(rec, '```json\n{"answers": {"v": 11.0}}\n```')
+    assert r.score == 0.0 and r.outputs[0].diagnosis == "wrong-daycount"
+    r = grade(rec, '```json\n{"answers": {"v": 1000}}\n```')
+    assert r.outputs[0].diagnosis == "scale-x100"
+    r = grade(rec, "I think it's ten")
+    assert not r.parsed and r.score == 0.0

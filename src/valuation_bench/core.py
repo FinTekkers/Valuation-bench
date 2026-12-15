@@ -1,0 +1,152 @@
+"""Core contract: tasks, templates, two-way answers and tolerances.
+
+A *template* turns a seeded RNG into one task instance. It computes every
+answer twice, by two independent methods (e.g. our closed form and QuantLib,
+or two different algorithms). An instance is kept only when both agree within
+a tenth of the output's tolerance; otherwise the generator rejects it and
+draws again. A template may also list *convention variants*: what the answer
+would be under a common wrong convention, used by the grader to explain a miss.
+"""
+from __future__ import annotations
+
+import json
+import random
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+
+AREAS = ("bonds", "equities", "rates-fx", "options")
+
+
+@dataclass(frozen=True)
+class Tolerance:
+    kind: str  # "absolute" | "relative" | "bp" (value in basis points of a % or decimal rate)
+    value: float
+
+    def ok(self, got: float, want: float, unit: str = "") -> bool:
+        return abs(got - want) <= self.allowance(want, unit)
+
+    def allowance(self, want: float, unit: str = "") -> float:
+        if self.kind == "absolute":
+            return self.value
+        if self.kind == "relative":
+            return abs(want) * self.value
+        if self.kind == "bp":
+            # a bp tolerance on a value quoted in percent is value/100; on a decimal rate value/10000
+            return self.value / 100 if unit == "%" else self.value / 10000
+        raise ValueError(f"unknown tolerance kind {self.kind!r}")
+
+    def to_json(self) -> dict:
+        return {"kind": self.kind, "value": self.value}
+
+
+@dataclass(frozen=True)
+class Output:
+    name: str  # snake_case key the model must return
+    unit: str  # e.g. "%", "USD", "per 100 face", "date", "years"
+    tolerance: Tolerance
+    description: str = ""
+
+
+@dataclass
+class Instance:
+    """One generated task with its answers (never shipped together in the test set)."""
+
+    id: str
+    area: str
+    level: int
+    template: str
+    instrument: dict
+    market: dict
+    question: str
+    outputs: list[Output]
+    answers: dict[str, float | str]
+    check: dict[str, float | str]  # the second, independent computation
+    variants: dict[str, dict[str, float | str]] = field(default_factory=dict)
+    sources: list[str] = field(default_factory=list)  # how the answers were computed
+
+    def task_json(self, with_answers: bool) -> dict:
+        outs = []
+        for o in self.outputs:
+            d = {"name": o.name, "unit": o.unit, "tolerance": o.tolerance.to_json()}
+            if o.description:
+                d["description"] = o.description
+            if with_answers:
+                d["answer"] = self.answers[o.name]
+            outs.append(d)
+        return {
+            "id": self.id,
+            "area": self.area,
+            "level": self.level,
+            "template": self.template,
+            "instrument": self.instrument,
+            "market": self.market,
+            "question": self.question,
+            "outputs": outs,
+        }
+
+    def answer_json(self) -> dict:
+        return {
+            "id": self.id,
+            "answers": self.answers,
+            "check": self.check,
+            "variants": self.variants,
+            "sources": self.sources,
+            "tolerances": {o.name: o.tolerance.to_json() for o in self.outputs},
+            "units": {o.name: o.unit for o in self.outputs},
+        }
+
+
+class Disagreement(Exception):
+    """The two computations disagree: reject this draw."""
+
+
+def agree(inst: Instance) -> None:
+    """Raise Disagreement unless every answer matches its check within tolerance/10."""
+    for o in inst.outputs:
+        a, b = inst.answers[o.name], inst.check[o.name]
+        if isinstance(a, str) or isinstance(b, str):
+            if a != b:
+                raise Disagreement(f"{inst.id} {o.name}: {a!r} vs {b!r}")
+            continue
+        if abs(a - b) > o.tolerance.allowance(a, o.unit) / 10:
+            raise Disagreement(f"{inst.id} {o.name}: {a} vs {b}")
+
+
+@dataclass(frozen=True)
+class Template:
+    name: str  # e.g. "bonds.accrued-interest"
+    area: str
+    level: int
+    build: Callable[[random.Random, str], Instance]  # (rng, instance id) -> Instance
+    description: str = ""
+
+
+REGISTRY: dict[str, Template] = {}
+
+
+def register(t: Template) -> Template:
+    if t.area not in AREAS:
+        raise ValueError(f"{t.name}: unknown area {t.area}")
+    if t.name in REGISTRY:
+        raise ValueError(f"duplicate template {t.name}")
+    REGISTRY[t.name] = t
+    return t
+
+
+def generate(template: Template, seed: int, idx: int, max_tries: int = 50) -> Instance:
+    """A checked instance of `template`, deterministic in (seed, idx)."""
+    for attempt in range(max_tries):
+        rng = random.Random(f"{template.name}|{seed}|{idx}|{attempt}")
+        inst = template.build(rng, f"{template.name.replace('.', '-')}-{seed}-{idx:03d}")
+        try:
+            agree(inst)
+            return inst
+        except Disagreement:
+            continue
+    raise RuntimeError(f"{template.name}: no agreeing instance after {max_tries} tries")
+
+
+def write_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, sort_keys=False) + "\n")
