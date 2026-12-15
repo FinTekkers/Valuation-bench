@@ -7,7 +7,8 @@ dependencies = ["jsonschema>=4.21", "numpy>=1.26"]
 
 [project.optional-dependencies]
 reference = ["QuantLib>=1.34"]
-dev = ["pytest>=8", "ruff>=0.6", "QuantLib>=1.34"]
+fintekkers = ["fintekkers-ledger-models>=1.1.77"]
+dev = ["pytest>=8", "ruff>=0.6", "QuantLib>=1.34", "fintekkers-ledger-models>=1.1.77"]
 
 [project.scripts]
 valuation-bench = "valuation_bench.cli:main"
