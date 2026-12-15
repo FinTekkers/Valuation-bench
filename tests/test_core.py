@@ -67,3 +67,27 @@ def test_grade_scores_and_diagnoses():
     assert r.outputs[0].diagnosis == "scale-x100"
     r = grade(rec, "I think it's ten")
     assert not r.parsed and r.score == 0.0
+
+
+def test_cli_limit_and_errors_are_never_scored(monkeypatch, tmp_path):
+    import json as _json
+
+    from valuation_bench import adapters, cli
+
+    tdir = tmp_path / "tasks" / "dev"
+    tdir.mkdir(parents=True)
+    for i in range(3):
+        (tdir / f"t{i}.json").write_text(_json.dumps({
+            "id": f"t{i}", "area": "bonds", "level": 1, "template": "bonds.x", "instrument": {}, "market": {},
+            "question": "q", "outputs": [{"name": "v", "unit": "USD",
+                                          "tolerance": {"kind": "absolute", "value": 0.01}, "answer": 1.0}]}))
+
+    def fake(adapter, prompt, track):
+        raise adapters.LimitHit("You've hit your session limit")
+
+    monkeypatch.setattr(adapters, "run", fake)
+    out = tmp_path / "run"
+    with pytest.raises(SystemExit) as e:
+        cli.main(["run", "--tasks", str(tdir), "--adapter", "x:y", "--track", "closed-book", "--out", str(out)])
+    assert e.value.code == 3
+    assert not (out / "replies.jsonl").exists() and not (out / "summary.json").exists()

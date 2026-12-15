@@ -24,6 +24,15 @@ SYSTEM = ("You are being evaluated on financial valuation. Answer precisely. "
 TOOL_DESC = "Run Python 3 code (numpy available, no internet, no finance libraries). Returns stdout/stderr."
 VBPY = Path(__file__).resolve().parents[2] / "scripts" / "vbpy"
 MAX_TOOL_TURNS = 12
+LIMIT_MARKERS = ("hit your session limit", "usage limit", "rate limit", "limit reached")
+
+
+class InfraError(RuntimeError):
+    """The call failed for a reason that is not the model's answer: never score it."""
+
+
+class LimitHit(InfraError):
+    """The account's usage limit: stop the run and resume later."""
 
 
 def run(adapter: str, prompt: str, track: str, timeout: int = 900) -> tuple[str, dict]:
@@ -52,8 +61,13 @@ def _claude_cli(model: str, prompt: str, track: str, timeout: int) -> tuple[str,
     meta = {"seconds": round(time.time() - t0, 1), "returncode": p.returncode}
     try:
         out = json.loads(p.stdout)
-    except json.JSONDecodeError:
-        return p.stdout + p.stderr, {**meta, "error": "unparseable CLI output"}
+    except json.JSONDecodeError as exc:
+        raise InfraError(f"unparseable CLI output (rc {p.returncode}): {(p.stdout + p.stderr)[:200]}") from exc
+    text = out.get("result") or ""
+    if p.returncode != 0 or out.get("is_error"):
+        if any(m in text.lower() for m in LIMIT_MARKERS):
+            raise LimitHit(text[:200])
+        raise InfraError(f"CLI error (rc {p.returncode}): {text[:200]}")
     usage = out.get("usage") or {}
     meta.update(cost_usd=out.get("total_cost_usd"), turns=out.get("num_turns"),
                 input_tokens=usage.get("input_tokens"), output_tokens=usage.get("output_tokens"),

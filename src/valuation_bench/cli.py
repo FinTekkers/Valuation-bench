@@ -89,21 +89,37 @@ def cmd_run(a) -> None:
             r = json.loads(line)
             done[r["id"]] = r
 
+    stop = {"why": None}
+
     def one(tid):
         if tid in done:
             return done[tid]
+        if stop["why"]:
+            return None
         prompt = render(_public(tasks[tid]), a.track)
         try:
             reply, meta = adapters.run(a.adapter, prompt, a.track)
-        except Exception as exc:  # noqa: BLE001 — one failed call is a scored miss, not a crash
-            reply, meta = "", {"error": f"{type(exc).__name__}: {exc}"}
+        except adapters.LimitHit as exc:
+            stop["why"] = f"usage limit: {exc}"
+            return None
+        except adapters.InfraError as exc:  # not the model's answer: leave it for a rerun
+            print(f"{tid}: {exc}", flush=True)
+            return None
+        except Exception as exc:  # noqa: BLE001 — an API error (e.g. HTTP) is also infrastructure
+            print(f"{tid}: {type(exc).__name__}: {exc}", flush=True)
+            return None
         rec = {"id": tid, "track": a.track, "adapter": a.adapter, "reply": reply, "meta": meta}
         with replies_path.open("a") as f:
             f.write(json.dumps(rec) + "\n")
         return rec
 
     with ThreadPoolExecutor(a.jobs) as pool:
-        recs = list(pool.map(one, tasks))
+        recs = [r for r in pool.map(one, tasks) if r is not None]
+    missing = len(tasks) - len(recs)
+    if missing:
+        print(f"INCOMPLETE: {missing} of {len(tasks)} tasks have no reply"
+              + (f" ({stop['why']})" if stop["why"] else "") + "; rerun the same command to resume.")
+        raise SystemExit(3)
     rows = []
     for rec in recs:
         g = grade(answers[rec["id"]], rec["reply"])
