@@ -1,0 +1,38 @@
+{
+  "id": "rates-fx-sofr-averages-2026-000",
+  "answers": {
+    "sofr_30d_average": 1.2135750677289892,
+    "sofr_90d_average": 1.2248311756077435
+  },
+  "check": {
+    "sofr_30d_average": 1.2135750677291055,
+    "sofr_90d_average": 1.2248311756074752
+  },
+  "variants": {
+    "simple-not-compounded": {
+      "sofr_30d_average": 1.213,
+      "sofr_90d_average": 1.2229999999999999
+    },
+    "unweighted-weekends": {
+      "sofr_90d_average": 1.2227195710011831
+    }
+  },
+  "sources": [
+    "answers: business-day loop in rates_fx.sofr_average",
+    "check: calendar-day runs grouped by applicable fixing, exact fractions"
+  ],
+  "tolerances": {
+    "sofr_30d_average": {
+      "kind": "bp",
+      "value": 0.05
+    },
+    "sofr_90d_average": {
+      "kind": "bp",
+      "value": 0.05
+    }
+  },
+  "units": {
+    "sofr_30d_average": "%",
+    "sofr_90d_average": "%"
+  }
+}

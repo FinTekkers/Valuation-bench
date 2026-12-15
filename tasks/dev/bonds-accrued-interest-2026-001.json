@@ -1,0 +1,53 @@
+{
+  "id": "bonds-accrued-interest-2026-001",
+  "area": "bonds",
+  "level": 1,
+  "template": "bonds.accrued-interest",
+  "instrument": {
+    "type": "US corporate bond",
+    "coupon_rate_pct": 2.35,
+    "coupon_frequency": "semiannual",
+    "maturity_date": "2046-11-15",
+    "issue_date": "2026-05-15",
+    "day_count": "30/360 US (bond basis)",
+    "coupon_dates": "unadjusted, on the maturity day-of-month",
+    "ex_coupon": "none"
+  },
+  "market": {
+    "settlement_date": "2026-09-09",
+    "face_amount_usd": 2500000
+  },
+  "question": "Compute the accrued interest at settlement: the number of days accrued under the bond's day count (accrued_days), the accrued interest per 100 face (accrued_interest) and the accrued interest in dollars on the face amount held (accrued_amount).",
+  "outputs": [
+    {
+      "name": "accrued_days",
+      "unit": "days",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "days of interest accrued, last coupon date to settlement",
+      "answer": 114
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "accrued interest per 100 face",
+      "answer": 0.7441666666666666
+    },
+    {
+      "name": "accrued_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest in dollars for the face amount held",
+      "answer": 18604.166666666668
+    }
+  ]
+}

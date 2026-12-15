@@ -1,0 +1,69 @@
+{
+  "id": "bonds-yield-and-risk-2026-002",
+  "answers": {
+    "yield_to_maturity": 3.7996096536744033,
+    "macaulay_duration": 12.967612128099459,
+    "modified_duration": 12.725845893557784,
+    "convexity": 194.24329188999639,
+    "dv01": 1115.6448930908316
+  },
+  "check": {
+    "yield_to_maturity": 3.799609653674373,
+    "macaulay_duration": 12.96761212809948,
+    "modified_duration": 12.725845893557807,
+    "convexity": 194.24329188999687,
+    "dv01": 1115.6453575356552
+  },
+  "variants": {
+    "annual-not-semiannual": {
+      "yield_to_maturity": 3.835702237475136,
+      "modified_duration": 12.488587112785327,
+      "convexity": 193.08155203483713,
+      "dv01": 1094.8449754017656
+    },
+    "clean-vs-dirty": {
+      "yield_to_maturity": 3.833186598897447,
+      "macaulay_duration": 12.958690093329649,
+      "modified_duration": 12.714995344531147,
+      "convexity": 194.00590760216807,
+      "dv01": 1109.9428036054996
+    },
+    "daycount-30-360-us": {
+      "macaulay_duration": 12.970181525866796,
+      "modified_duration": 12.728375190662154
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation YIELD_TO_MATURITY, MACAULAY_DURATION, MODIFIED_DURATION, CONVEXITY, DV01 (position of 1,000,000 face)",
+    "check: QuantLib BondFunctions.bondYield, duration (Macaulay, Modified), convexity; DV01 by a central 1bp bump of the QuantLib dirty price"
+  ],
+  "tolerances": {
+    "yield_to_maturity": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "macaulay_duration": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "modified_duration": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "convexity": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "dv01": {
+      "kind": "relative",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "yield_to_maturity": "%",
+    "macaulay_duration": "years",
+    "modified_duration": "years",
+    "convexity": "years^2",
+    "dv01": "USD per 1mm face"
+  }
+}

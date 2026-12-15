@@ -1,0 +1,193 @@
+{
+  "id": "equities-price-vs-total-return-2026-002",
+  "area": "equities",
+  "level": 1,
+  "template": "equities.price-vs-total-return",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "closes": [
+      {
+        "date": "2031-06-12",
+        "close": 279.5
+      },
+      {
+        "date": "2031-06-13",
+        "close": 274.82
+      },
+      {
+        "date": "2031-06-16",
+        "close": 274.98
+      },
+      {
+        "date": "2031-06-17",
+        "close": 274.48
+      },
+      {
+        "date": "2031-06-18",
+        "close": 273.16
+      },
+      {
+        "date": "2031-06-19",
+        "close": 271.27
+      },
+      {
+        "date": "2031-06-20",
+        "close": 269.26
+      },
+      {
+        "date": "2031-06-23",
+        "close": 268.25
+      },
+      {
+        "date": "2031-06-24",
+        "close": 270.0
+      },
+      {
+        "date": "2031-06-25",
+        "close": 268.25
+      },
+      {
+        "date": "2031-06-26",
+        "close": 265.68
+      },
+      {
+        "date": "2031-06-27",
+        "close": 260.9
+      },
+      {
+        "date": "2031-06-30",
+        "close": 261.77
+      },
+      {
+        "date": "2031-07-01",
+        "close": 264.74
+      },
+      {
+        "date": "2031-07-02",
+        "close": 258.75
+      },
+      {
+        "date": "2031-07-03",
+        "close": 258.67
+      },
+      {
+        "date": "2031-07-04",
+        "close": 257.05
+      },
+      {
+        "date": "2031-07-07",
+        "close": 260.59
+      },
+      {
+        "date": "2031-07-08",
+        "close": 263.15
+      },
+      {
+        "date": "2031-07-09",
+        "close": 263.49
+      },
+      {
+        "date": "2031-07-10",
+        "close": 263.66
+      },
+      {
+        "date": "2031-07-11",
+        "close": 259.08
+      },
+      {
+        "date": "2031-07-14",
+        "close": 255.67
+      },
+      {
+        "date": "2031-07-15",
+        "close": 255.05
+      },
+      {
+        "date": "2031-07-16",
+        "close": 260.5
+      },
+      {
+        "date": "2031-07-17",
+        "close": 263.79
+      },
+      {
+        "date": "2031-07-18",
+        "close": 264.16
+      },
+      {
+        "date": "2031-07-21",
+        "close": 261.81
+      },
+      {
+        "date": "2031-07-22",
+        "close": 262.64
+      },
+      {
+        "date": "2031-07-23",
+        "close": 261.7
+      },
+      {
+        "date": "2031-07-24",
+        "close": 262.14
+      },
+      {
+        "date": "2031-07-25",
+        "close": 253.08
+      },
+      {
+        "date": "2031-07-28",
+        "close": 252.6
+      },
+      {
+        "date": "2031-07-29",
+        "close": 251.08
+      },
+      {
+        "date": "2031-07-30",
+        "close": 257.25
+      },
+      {
+        "date": "2031-07-31",
+        "close": 256.8
+      },
+      {
+        "date": "2031-08-01",
+        "close": 256.11
+      }
+    ],
+    "cash_dividends": [
+      {
+        "ex_date": "2031-06-19",
+        "pay_date": "2031-07-03",
+        "amount_per_share": 2.54
+      }
+    ]
+  },
+  "question": "An investor holds XYZ from the close on 2031-06-12 to the close on 2031-08-01. Compute the price return and the total return over the period. For the total return, each cash dividend is reinvested in XYZ shares at the closing price on its ex-date (no taxes or costs; fractional shares allowed).",
+  "outputs": [
+    {
+      "name": "price_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "close-to-close price return from the first to the last date",
+      "answer": -8.368515205724503
+    },
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return with each cash dividend reinvested at the close on its ex-date",
+      "answer": -7.510536176058635
+    }
+  ]
+}

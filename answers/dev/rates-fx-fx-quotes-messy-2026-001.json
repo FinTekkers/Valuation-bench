@@ -1,0 +1,43 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2026-001",
+  "answers": {
+    "cross_mid": 0.6273924396,
+    "quote_amount": 627392.4396
+  },
+  "check": {
+    "cross_mid": 0.6273924396,
+    "quote_amount": 627392.4396
+  },
+  "variants": {
+    "indicative-quote-used": {
+      "cross_mid": 0.6229304766,
+      "quote_amount": 622930.4766
+    },
+    "future-quote-used": {
+      "cross_mid": 0.6317220626000001,
+      "quote_amount": 631722.0626000001
+    },
+    "first-valid-not-latest": {
+      "cross_mid": 0.6271606436,
+      "quote_amount": 627160.6436000001
+    }
+  },
+  "sources": [
+    "answers: filter + sort + latest per pair, then rates_fx.cross_mid",
+    "check: single pass with exact fractions, USD-value ratio"
+  ],
+  "tolerances": {
+    "cross_mid": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "quote_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "cross_mid": "CHF per AUD",
+    "quote_amount": "CHF"
+  }
+}

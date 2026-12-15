@@ -1,0 +1,74 @@
+{
+  "id": "bonds-treasury-32nds-2026-001",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.treasury-32nds",
+  "instrument": {
+    "type": "US Treasury bond",
+    "coupon_rate_pct": 3.625,
+    "maturity_date": "2053-02-15",
+    "issue_date": "2025-08-15"
+  },
+  "market": {
+    "trade_date": "2028-01-14",
+    "side": "you buy at the offer",
+    "face_amount_usd": 5000000,
+    "dealer_run": "UST RUN  14-JAN-28  14:05 ET   px in 32nds  (bid / ask)\nT 2 7/8  01/15/31    95-10 1/4 / 95-10+    \nT 4 7/8  07/15/35   102-09 1/4 / 102-09+   \nT 3 5/8  02/15/53       92-19+ / 92-20     \nT 0 3/4  09/15/51    47-13 1/2 / 47-13 3/4 ",
+    "holidays": [
+      "2028-01-17"
+    ]
+  },
+  "question": "From the dealer run, find the quote for the T 3 5/8 of 02/15/53 and trade 5,000,000 face on the ask (offer) side for regular settlement. Give the price as a decimal (clean_price), the settlement date (settlement_date), the accrued interest per 100 face (accrued_interest), the yield to maturity (yield_to_maturity) and the invoice amount in dollars (invoice_amount).",
+  "outputs": [
+    {
+      "name": "clean_price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-06
+      },
+      "description": "the quoted price as a decimal per 100 face",
+      "answer": 92.625
+    },
+    {
+      "name": "settlement_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "regular settlement date",
+      "answer": "2028-01-18"
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "accrued interest per 100 face",
+      "answer": 1.5366847826086958
+    },
+    {
+      "name": "yield_to_maturity",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to maturity (street convention)",
+      "answer": 4.098270798093998
+    },
+    {
+      "name": "invoice_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "total amount paid (clean plus accrued) for the face bought",
+      "answer": 4708084.24
+    }
+  ]
+}

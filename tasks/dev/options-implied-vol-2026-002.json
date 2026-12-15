@@ -1,0 +1,41 @@
+{
+  "id": "options-implied-vol-2026-002",
+  "area": "options",
+  "level": 2,
+  "template": "options.implied-vol",
+  "instrument": {
+    "type": "European call option",
+    "underlying": "XYZ common stock",
+    "strike": 230.0,
+    "expiry": "2031-07-03",
+    "exercise": "European",
+    "value_unit": "per one share of underlying"
+  },
+  "market": {
+    "valuation_date": "2031-05-19",
+    "spot": 228.31,
+    "dividend_yield": {
+      "value_pct": 1.67,
+      "compounding": "continuous"
+    },
+    "time_to_expiry": "ACT/365F: calendar days from valuation date to expiry / 365 (45 days)",
+    "risk_free_rate": {
+      "value_pct": 5.86,
+      "compounding": "continuous"
+    },
+    "option_price": 16.9
+  },
+  "question": "The European call trades at 16.90. Find the Black-Scholes-Merton implied volatility (continuous dividend yield).",
+  "outputs": [
+    {
+      "name": "implied_vol",
+      "unit": "%",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "Black-Scholes-Merton implied volatility, annualised, in percent",
+      "answer": 53.75855532975413
+    }
+  ]
+}

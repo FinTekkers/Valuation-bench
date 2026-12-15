@@ -1,0 +1,45 @@
+{
+  "id": "rates-fx-fx-cross-2026-001",
+  "area": "rates-fx",
+  "level": 1,
+  "template": "rates-fx.fx-cross",
+  "instrument": {
+    "type": "FX cross rate",
+    "pair": "GBP/AUD",
+    "quote_convention": "GBP/AUD = units of AUD per 1 GBP",
+    "notional": {
+      "currency": "GBP",
+      "amount": 5000000
+    }
+  },
+  "market": {
+    "mid_quotes": {
+      "GBP/USD": 1.36475,
+      "AUD/USD": 0.6416
+    },
+    "quote_convention": "A/B is the number of B per 1 A"
+  },
+  "question": "From the two USD mid quotes, compute the GBP/AUD cross mid rate (cross_rate, AUD per GBP, unrounded) and the AUD amount equivalent to 5000000 GBP at that rate (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_rate",
+      "unit": "AUD per GBP",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "GBP/AUD mid rate",
+      "answer": 2.127104114713217
+    },
+    {
+      "name": "quote_amount",
+      "unit": "AUD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "AUD equivalent of the GBP notional at the cross mid",
+      "answer": 10635520.573566085
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "options-bsm-price-2026-000",
+  "answers": {
+    "price": 27.25229504248064
+  },
+  "check": {
+    "price": 27.252295042480647
+  },
+  "variants": {
+    "no-dividend-adjustment": {
+      "price": 31.195057376210116
+    },
+    "call-put-swap": {
+      "price": 25.872646597771364
+    }
+  },
+  "sources": [
+    "answers: closed-form BSM",
+    "check: QuantLib AnalyticEuropeanEngine"
+  ],
+  "tolerances": {
+    "price": {
+      "kind": "absolute",
+      "value": 0.005
+    }
+  },
+  "units": {
+    "price": "USD"
+  }
+}

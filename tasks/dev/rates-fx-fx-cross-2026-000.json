@@ -1,0 +1,45 @@
+{
+  "id": "rates-fx-fx-cross-2026-000",
+  "area": "rates-fx",
+  "level": 1,
+  "template": "rates-fx.fx-cross",
+  "instrument": {
+    "type": "FX cross rate",
+    "pair": "AUD/NZD",
+    "quote_convention": "AUD/NZD = units of NZD per 1 AUD",
+    "notional": {
+      "currency": "AUD",
+      "amount": 2000000
+    }
+  },
+  "market": {
+    "mid_quotes": {
+      "AUD/USD": 0.65257,
+      "NZD/USD": 0.57134
+    },
+    "quote_convention": "A/B is the number of B per 1 A"
+  },
+  "question": "From the two USD mid quotes, compute the AUD/NZD cross mid rate (cross_rate, NZD per AUD, unrounded) and the NZD amount equivalent to 2000000 AUD at that rate (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_rate",
+      "unit": "NZD per AUD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "AUD/NZD mid rate",
+      "answer": 1.1421745370532432
+    },
+    {
+      "name": "quote_amount",
+      "unit": "NZD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "NZD equivalent of the AUD notional at the cross mid",
+      "answer": 2284349.0741064865
+    }
+  ]
+}

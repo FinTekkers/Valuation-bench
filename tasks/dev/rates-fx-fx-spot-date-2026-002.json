@@ -1,0 +1,37 @@
+{
+  "id": "rates-fx-fx-spot-date-2026-002",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.fx-spot-date",
+  "instrument": {
+    "type": "FX spot trade",
+    "pair": "USD/CAD",
+    "trade_date": "2030-05-23",
+    "trade_date_weekday": "Thursday"
+  },
+  "market": {
+    "holidays": {
+      "CAD": [
+        "2030-05-20"
+      ],
+      "USD": [
+        "2030-05-27"
+      ]
+    },
+    "holidays_cover": "2030-05-13 to 2030-06-17",
+    "note": "Saturdays and Sundays are non-business days in every centre."
+  },
+  "question": "A USD/CAD spot trade is done on 2030-05-23. Using the settlement holiday calendars given and market-standard FX spot conventions, what is the spot value date (spot_value_date)?",
+  "outputs": [
+    {
+      "name": "spot_value_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "spot value date, YYYY-MM-DD",
+      "answer": "2030-05-24"
+    }
+  ]
+}

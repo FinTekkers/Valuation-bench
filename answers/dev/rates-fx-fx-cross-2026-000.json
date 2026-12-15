@@ -1,0 +1,39 @@
+{
+  "id": "rates-fx-fx-cross-2026-000",
+  "answers": {
+    "cross_rate": 1.1421745370532432,
+    "quote_amount": 2284349.0741064865
+  },
+  "check": {
+    "cross_rate": 1.1421745370532432,
+    "quote_amount": 2284349.0741064865
+  },
+  "variants": {
+    "inverted-cross": {
+      "cross_rate": 0.875522932405719,
+      "quote_amount": 1751045.864811438
+    },
+    "wrong-combination": {
+      "cross_rate": 0.37283934379999994,
+      "quote_amount": 745678.6876
+    }
+  },
+  "sources": [
+    "answers: case analysis multiply/divide in rates_fx.cross_mid",
+    "check: USD value of each currency as exact fractions, then their ratio"
+  ],
+  "tolerances": {
+    "cross_rate": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "quote_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "cross_rate": "NZD per AUD",
+    "quote_amount": "NZD"
+  }
+}

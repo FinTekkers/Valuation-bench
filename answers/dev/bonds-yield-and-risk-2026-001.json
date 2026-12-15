@@ -1,0 +1,65 @@
+{
+  "id": "bonds-yield-and-risk-2026-001",
+  "answers": {
+    "yield_to_maturity": 3.0611323202115592,
+    "macaulay_duration": 6.254934343366778,
+    "modified_duration": 6.160641647071321,
+    "convexity": 43.27490768862846,
+    "dv01": 606.8833610705323
+  },
+  "check": {
+    "yield_to_maturity": 3.0611323202115504,
+    "macaulay_duration": 6.25493434336678,
+    "modified_duration": 6.160641647071323,
+    "convexity": 43.274907688628474,
+    "dv01": 606.8834151719926
+  },
+  "variants": {
+    "annual-not-semiannual": {
+      "yield_to_maturity": 3.0845586479161624,
+      "modified_duration": 6.067770406555667,
+      "convexity": 44.923113121212765,
+      "dv01": 597.7346369895392
+    },
+    "clean-vs-dirty": {
+      "yield_to_maturity": 3.1306337849156,
+      "macaulay_duration": 6.253318216579888,
+      "modified_duration": 6.1569425547120575,
+      "convexity": 43.231186245076486,
+      "dv01": 603.9283382491516
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation YIELD_TO_MATURITY, MACAULAY_DURATION, MODIFIED_DURATION, CONVEXITY, DV01 (position of 1,000,000 face)",
+    "check: QuantLib BondFunctions.bondYield, duration (Macaulay, Modified), convexity; DV01 by a central 1bp bump of the QuantLib dirty price"
+  ],
+  "tolerances": {
+    "yield_to_maturity": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "macaulay_duration": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "modified_duration": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "convexity": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "dv01": {
+      "kind": "relative",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "yield_to_maturity": "%",
+    "macaulay_duration": "years",
+    "modified_duration": "years",
+    "convexity": "years^2",
+    "dv01": "USD per 1mm face"
+  }
+}

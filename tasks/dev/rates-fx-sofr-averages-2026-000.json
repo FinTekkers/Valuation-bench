@@ -1,0 +1,109 @@
+{
+  "id": "rates-fx-sofr-averages-2026-000",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.sofr-averages",
+  "instrument": {
+    "type": "SOFR Averages (Federal Reserve Bank of New York)",
+    "publication_date": "2032-02-09",
+    "definition": "The n-day SOFR Average published on date P compounds SOFR over the n calendar days from P - n (inclusive) to P (exclusive): average = [prod(1 + SOFR_i * n_i / 360) - 1] * 360 / n, where SOFR_i is the SOFR for business day i in the period, n_i the calendar days it applies for (until the next business day or P). If P - n is not a business day, the SOFR of the business day before P - n applies from P - n until the first business day in the period."
+  },
+  "market": {
+    "sofr_fixings_pct": {
+      "2031-11-06": 1.21,
+      "2031-11-07": 1.22,
+      "2031-11-10": 1.22,
+      "2031-11-12": 1.23,
+      "2031-11-13": 1.23,
+      "2031-11-14": 1.23,
+      "2031-11-17": 1.24,
+      "2031-11-18": 1.23,
+      "2031-11-19": 1.23,
+      "2031-11-20": 1.23,
+      "2031-11-21": 1.24,
+      "2031-11-24": 1.23,
+      "2031-11-25": 1.23,
+      "2031-11-26": 1.23,
+      "2031-11-28": 1.31,
+      "2031-12-01": 1.22,
+      "2031-12-02": 1.21,
+      "2031-12-03": 1.19,
+      "2031-12-04": 1.21,
+      "2031-12-05": 1.21,
+      "2031-12-08": 1.22,
+      "2031-12-09": 1.22,
+      "2031-12-10": 1.22,
+      "2031-12-11": 1.22,
+      "2031-12-12": 1.22,
+      "2031-12-15": 1.23,
+      "2031-12-16": 1.24,
+      "2031-12-17": 1.24,
+      "2031-12-18": 1.24,
+      "2031-12-19": 1.24,
+      "2031-12-22": 1.24,
+      "2031-12-23": 1.24,
+      "2031-12-24": 1.23,
+      "2031-12-26": 1.21,
+      "2031-12-29": 1.21,
+      "2031-12-30": 1.21,
+      "2031-12-31": 1.24,
+      "2032-01-02": 1.21,
+      "2032-01-05": 1.22,
+      "2032-01-06": 1.22,
+      "2032-01-07": 1.2,
+      "2032-01-08": 1.2,
+      "2032-01-09": 1.2,
+      "2032-01-12": 1.2,
+      "2032-01-13": 1.2,
+      "2032-01-14": 1.2,
+      "2032-01-15": 1.2,
+      "2032-01-16": 1.21,
+      "2032-01-19": 1.21,
+      "2032-01-20": 1.21,
+      "2032-01-21": 1.21,
+      "2032-01-22": 1.21,
+      "2032-01-23": 1.21,
+      "2032-01-26": 1.22,
+      "2032-01-27": 1.22,
+      "2032-01-28": 1.22,
+      "2032-01-29": 1.22,
+      "2032-01-30": 1.22,
+      "2032-02-02": 1.22,
+      "2032-02-03": 1.22,
+      "2032-02-04": 1.23,
+      "2032-02-05": 1.22,
+      "2032-02-06": 1.22
+    },
+    "fixings_note": "SOFR in percent, keyed by the business day it applies to (its value date; it is published the next business day).",
+    "us_government_securities_holidays": [
+      "2031-11-11",
+      "2031-11-27",
+      "2031-12-25",
+      "2032-01-01"
+    ],
+    "business_days": "weekdays that are not in us_government_securities_holidays"
+  },
+  "question": "Compute the 30-day and 90-day SOFR Averages published on 2032-02-09 (sofr_30d_average and sofr_90d_average, in percent, to at least 5 decimal places).",
+  "outputs": [
+    {
+      "name": "sofr_30d_average",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "30-day SOFR Average published on the date",
+      "answer": 1.2135750677289892
+    },
+    {
+      "name": "sofr_90d_average",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "90-day SOFR Average published on the date",
+      "answer": 1.2248311756077435
+    }
+  ]
+}

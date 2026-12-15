@@ -1,0 +1,33 @@
+{
+  "id": "equities-parametric-var-2026-001",
+  "answers": {
+    "var": 807618.2712978374
+  },
+  "check": {
+    "var": 807618.2712978375
+  },
+  "variants": {
+    "ignore-correlation": {
+      "var": 973917.8325179666
+    },
+    "zero-correlation": {
+      "var": 609307.383576353
+    },
+    "other-confidence-z": {
+      "var": 1142229.9332204913
+    }
+  },
+  "sources": [
+    "answers: explicit double sum w_i w_j s_i s_j rho_ij",
+    "check: Cholesky factor of the correlation matrix, norm of L^T (w*s)"
+  ],
+  "tolerances": {
+    "var": {
+      "kind": "relative",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "var": "USD"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "rates-fx-fx-forward-2026-001",
+  "answers": {
+    "forward_outright": 0.9480813825206204,
+    "forward_points": 51.41382520620352
+  },
+  "check": {
+    "forward_outright": 0.9480813825206202,
+    "forward_points": 51.41382520620241
+  },
+  "variants": {
+    "daycount-act-365-both": {
+      "forward_outright": 0.948011160771884,
+      "forward_points": 50.711607718839645
+    },
+    "rates-swapped": {
+      "forward_outright": 0.9378264988561377,
+      "forward_points": -51.13501143862331
+    },
+    "continuous-not-simple": {
+      "forward_outright": 0.948110960906138,
+      "forward_points": 51.70960906138
+    }
+  },
+  "sources": [
+    "answers: covered interest parity closed form in rates_fx.fx_forward",
+    "check: ratio of QuantLib InterestRate simple discount factors"
+  ],
+  "tolerances": {
+    "forward_outright": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "forward_points": {
+      "kind": "absolute",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "forward_outright": "CHF per EUR",
+    "forward_points": "pips"
+  }
+}

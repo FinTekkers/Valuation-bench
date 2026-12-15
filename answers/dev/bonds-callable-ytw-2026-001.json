@@ -1,0 +1,81 @@
+{
+  "id": "bonds-callable-ytw-2026-001",
+  "answers": {
+    "yield_to_call_1": 0.8061598186120388,
+    "yield_to_call_2": 1.9939111387809132,
+    "yield_to_call_3": 2.6560199538041402,
+    "yield_to_maturity": 3.5748811314962445,
+    "yield_to_worst": 0.8061598186120388,
+    "worst_date": "2030-08-06"
+  },
+  "check": {
+    "yield_to_call_1": 0.8061598186120881,
+    "yield_to_call_2": 1.9939111387809676,
+    "yield_to_call_3": 2.6560199538041416,
+    "yield_to_maturity": 3.574881131496272,
+    "yield_to_worst": 0.8061598186120881,
+    "worst_date": "2030-08-06"
+  },
+  "variants": {
+    "daycount-act-act-icma": {
+      "yield_to_call_1": 0.8074683033942142,
+      "yield_to_worst": 0.8074683033942142
+    },
+    "annual-not-semiannual": {
+      "yield_to_call_1": 0.8077845527449128,
+      "yield_to_call_2": 2.003850342854307,
+      "yield_to_call_3": 2.6736560587916522,
+      "yield_to_maturity": 3.6068305692570752,
+      "yield_to_worst": 0.8077845527449128
+    },
+    "clean-vs-dirty": {
+      "yield_to_call_1": 0.9469384958807916,
+      "yield_to_call_2": 2.097051710427845,
+      "yield_to_call_3": 2.738334528642986,
+      "yield_to_maturity": 3.6349032871759794,
+      "yield_to_worst": 0.9469384958807916
+    },
+    "ignore-calls": {
+      "yield_to_worst": 3.574881131496272,
+      "worst_date": "2034-08-06"
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation YIELD_TO_MATURITY, YIELD_TO_WORST, call_yields, yield_to_worst_date (ONE_TIME calls)",
+    "check: QuantLib BondFunctions.bondYield on FixedRateBond truncated at each call date with redemption = call price, Thirty360(USA), semiannual"
+  ],
+  "tolerances": {
+    "yield_to_call_1": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_to_call_2": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_to_call_3": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_to_maturity": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_to_worst": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "worst_date": {
+      "kind": "absolute",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "yield_to_call_1": "%",
+    "yield_to_call_2": "%",
+    "yield_to_call_3": "%",
+    "yield_to_maturity": "%",
+    "yield_to_worst": "%",
+    "worst_date": "date"
+  }
+}

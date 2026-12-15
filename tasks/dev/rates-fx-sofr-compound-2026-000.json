@@ -1,0 +1,68 @@
+{
+  "id": "rates-fx-sofr-compound-2026-000",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.sofr-compound",
+  "instrument": {
+    "type": "floating-rate loan interest period",
+    "index": "SOFR compounded in arrears (no lookback, no lockout, no observation shift)",
+    "notional_usd": 250000000,
+    "accrual_start": "2034-06-16",
+    "accrual_end": "2034-07-17",
+    "day_count": "ACT/360",
+    "spread_bp": 0,
+    "compounding": "daily: each business day's SOFR applies for the calendar days until the next business day"
+  },
+  "market": {
+    "sofr_fixings_pct": {
+      "2034-06-16": 3.35,
+      "2034-06-20": 3.35,
+      "2034-06-21": 3.35,
+      "2034-06-22": 3.35,
+      "2034-06-23": 3.35,
+      "2034-06-26": 3.35,
+      "2034-06-27": 3.34,
+      "2034-06-28": 3.34,
+      "2034-06-29": 3.34,
+      "2034-06-30": 3.34,
+      "2034-07-03": 3.35,
+      "2034-07-05": 3.33,
+      "2034-07-06": 3.33,
+      "2034-07-07": 3.33,
+      "2034-07-10": 3.33,
+      "2034-07-11": 3.32,
+      "2034-07-12": 3.32,
+      "2034-07-13": 3.32,
+      "2034-07-14": 3.32
+    },
+    "fixings_note": "SOFR in percent, keyed by the business day it applies to (its value date; it is published the next business day).",
+    "us_government_securities_holidays": [
+      "2034-06-19",
+      "2034-07-04"
+    ],
+    "business_days": "weekdays that are not in us_government_securities_holidays"
+  },
+  "question": "Compute SOFR compounded in arrears for the interest period 2034-06-16 to 2034-07-17 (start inclusive, end exclusive) as an annualised ACT/360 rate (compounded_rate, in percent, unrounded), and the interest on the notional for the period (interest_amount, USD).",
+  "outputs": [
+    {
+      "name": "compounded_rate",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "SOFR compounded in arrears over the interest period, % p.a. (ACT/360)",
+      "answer": 3.342844454938133
+    },
+    {
+      "name": "interest_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "interest on the notional for the period",
+      "answer": 719640.1257158481
+    }
+  ]
+}

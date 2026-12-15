@@ -1,0 +1,39 @@
+{
+  "id": "equities-etf-look-through-2026-000",
+  "answers": {
+    "exposure_usd": 2648931.0498,
+    "exposure_pct": 8.27273906870706
+  },
+  "check": {
+    "exposure_usd": 2648931.0498,
+    "exposure_pct": 8.27273906870706
+  },
+  "variants": {
+    "direct-only": {
+      "exposure_usd": 1450000.0,
+      "exposure_pct": 4.52841973766396
+    },
+    "ignore-nested-etf": {
+      "exposure_usd": 2612854.0,
+      "exposure_pct": 8.16006870705809
+    }
+  },
+  "sources": [
+    "answers: explicit path sum",
+    "check: (I - W)^-1 holdings-matrix solve"
+  ],
+  "tolerances": {
+    "exposure_usd": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "exposure_pct": {
+      "kind": "bp",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "exposure_usd": "USD",
+    "exposure_pct": "%"
+  }
+}

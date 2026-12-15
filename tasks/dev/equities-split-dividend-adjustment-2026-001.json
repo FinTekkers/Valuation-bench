@@ -1,0 +1,194 @@
+{
+  "id": "equities-split-dividend-adjustment-2026-001",
+  "area": "equities",
+  "level": 2,
+  "template": "equities.split-dividend-adjustment",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "raw_closes": [
+      {
+        "date": "2032-03-05",
+        "close": 8.12
+      },
+      {
+        "date": "2032-03-08",
+        "close": 7.77
+      },
+      {
+        "date": "2032-03-09",
+        "close": 7.7
+      },
+      {
+        "date": "2032-03-10",
+        "close": 7.58
+      },
+      {
+        "date": "2032-03-11",
+        "close": 7.58
+      },
+      {
+        "date": "2032-03-12",
+        "close": 7.75
+      },
+      {
+        "date": "2032-03-15",
+        "close": 7.76
+      },
+      {
+        "date": "2032-03-16",
+        "close": 7.86
+      },
+      {
+        "date": "2032-03-17",
+        "close": 7.8
+      },
+      {
+        "date": "2032-03-18",
+        "close": 7.85
+      },
+      {
+        "date": "2032-03-19",
+        "close": 7.96
+      },
+      {
+        "date": "2032-03-22",
+        "close": 8.2
+      },
+      {
+        "date": "2032-03-23",
+        "close": 8.37
+      },
+      {
+        "date": "2032-03-24",
+        "close": 8.3
+      },
+      {
+        "date": "2032-03-25",
+        "close": 8.26
+      },
+      {
+        "date": "2032-03-26",
+        "close": 7.93
+      },
+      {
+        "date": "2032-03-29",
+        "close": 7.76
+      },
+      {
+        "date": "2032-03-30",
+        "close": 7.65
+      },
+      {
+        "date": "2032-03-31",
+        "close": 7.76
+      },
+      {
+        "date": "2032-04-01",
+        "close": 7.67
+      },
+      {
+        "date": "2032-04-02",
+        "close": 7.75
+      },
+      {
+        "date": "2032-04-05",
+        "close": 7.7
+      },
+      {
+        "date": "2032-04-06",
+        "close": 7.84
+      },
+      {
+        "date": "2032-04-07",
+        "close": 8.19
+      },
+      {
+        "date": "2032-04-08",
+        "close": 7.98
+      },
+      {
+        "date": "2032-04-09",
+        "close": 8.41
+      },
+      {
+        "date": "2032-04-12",
+        "close": 8.43
+      },
+      {
+        "date": "2032-04-13",
+        "close": 8.39
+      },
+      {
+        "date": "2032-04-14",
+        "close": 42.67
+      },
+      {
+        "date": "2032-04-15",
+        "close": 42.0
+      },
+      {
+        "date": "2032-04-16",
+        "close": 42.65
+      },
+      {
+        "date": "2032-04-19",
+        "close": 43.84
+      },
+      {
+        "date": "2032-04-20",
+        "close": 43.98
+      },
+      {
+        "date": "2032-04-21",
+        "close": 43.42
+      }
+    ],
+    "corporate_actions": [
+      {
+        "ex_date": "2032-03-24",
+        "type": "special cash dividend",
+        "amount_per_share": 0.33
+      },
+      {
+        "ex_date": "2032-04-14",
+        "type": "split",
+        "description": "1-for-5 reverse split",
+        "new_shares": 1,
+        "old_shares": 5
+      },
+      {
+        "ex_date": "2032-04-15",
+        "type": "regular cash dividend",
+        "amount_per_share": 0.33
+      }
+    ],
+    "dividend_units": "each dividend amount is per share as the shares existed on its ex-date"
+  },
+  "question": "Back-adjust XYZ's price history to the last date (2032-04-21) using the CRSP/Yahoo multiplicative convention: for a split of N new shares for M old shares, multiply every close before the ex-date by M/N; for a cash dividend D (regular or special), multiply every close before the ex-date by (1 - D / C), where C is the raw close on the trading day immediately before the ex-date. Factors compound. Give the cumulative adjustment factor for 2032-03-16 and that day's adjusted close.",
+  "outputs": [
+    {
+      "name": "adjustment_factor",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "cumulative backward factor applied to the raw close on the target date",
+      "answer": 4.765723107989715
+    },
+    {
+      "name": "adjusted_close",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "adjusted close on the target date",
+      "answer": 37.45858362879916
+    }
+  ]
+}

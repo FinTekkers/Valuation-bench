@@ -1,0 +1,43 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2026-000",
+  "answers": {
+    "cross_mid": 80.98197222000002,
+    "quote_amount": 80981972.22000001
+  },
+  "check": {
+    "cross_mid": 80.98197222,
+    "quote_amount": 80981972.22
+  },
+  "variants": {
+    "indicative-quote-used": {
+      "cross_mid": 80.97370092,
+      "quote_amount": 80973700.92
+    },
+    "future-quote-used": {
+      "cross_mid": 81.62164261999999,
+      "quote_amount": 81621642.61999999
+    },
+    "first-valid-not-latest": {
+      "cross_mid": 80.92208872,
+      "quote_amount": 80922088.72
+    }
+  },
+  "sources": [
+    "answers: filter + sort + latest per pair, then rates_fx.cross_mid",
+    "check: single pass with exact fractions, USD-value ratio"
+  ],
+  "tolerances": {
+    "cross_mid": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "quote_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "cross_mid": "JPY per NZD",
+    "quote_amount": "JPY"
+  }
+}

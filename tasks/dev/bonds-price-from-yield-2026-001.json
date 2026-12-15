@@ -1,0 +1,54 @@
+{
+  "id": "bonds-price-from-yield-2026-001",
+  "area": "bonds",
+  "level": 2,
+  "template": "bonds.price-from-yield",
+  "instrument": {
+    "type": "US Treasury bond",
+    "coupon_rate_pct": 1.5,
+    "coupon_frequency": "semiannual",
+    "maturity_date": "2043-07-15",
+    "issue_date": "2026-01-15",
+    "day_count": "Actual/Actual (ICMA)",
+    "coupon_dates": "unadjusted",
+    "redemption": 100
+  },
+  "market": {
+    "settlement_date": "2026-12-31",
+    "yield_to_maturity_pct": 3.368,
+    "yield_convention": "street convention, semiannual compounding; the first period is the fraction of a coupon period from settlement to the next coupon under the bond's day count"
+  },
+  "question": "Price the bond at the given yield to maturity for the given settlement date: the clean price (clean_price), the accrued interest (accrued_interest) and the dirty price (dirty_price), all per 100 face.",
+  "outputs": [
+    {
+      "name": "clean_price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "clean price per 100 face",
+      "answer": 76.45738603769112
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "accrued interest per 100 face",
+      "answer": 0.6888586956521738
+    },
+    {
+      "name": "dirty_price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "dirty (full) price per 100 face",
+      "answer": 77.14624473335218
+    }
+  ]
+}

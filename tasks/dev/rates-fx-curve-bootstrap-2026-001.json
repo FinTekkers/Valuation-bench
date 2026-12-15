@@ -1,0 +1,127 @@
+{
+  "id": "rates-fx-curve-bootstrap-2026-001",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.curve-bootstrap",
+  "instrument": {
+    "type": "USD discount curve",
+    "curve_date": "2032-02-10",
+    "deposits": [
+      {
+        "tenor": "1M",
+        "maturity": "2032-03-10",
+        "rate_pct": 3.4626,
+        "day_count": "ACT/360",
+        "compounding": "simple"
+      },
+      {
+        "tenor": "3M",
+        "maturity": "2032-05-10",
+        "rate_pct": 3.5163,
+        "day_count": "ACT/360",
+        "compounding": "simple"
+      },
+      {
+        "tenor": "6M",
+        "maturity": "2032-08-10",
+        "rate_pct": 3.5811,
+        "day_count": "ACT/360",
+        "compounding": "simple"
+      }
+    ],
+    "par_swaps": [
+      {
+        "tenor": "1Y",
+        "maturity": "2033-02-10",
+        "fixed_rate_pct": 3.7324,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2033-02-10"
+        ]
+      },
+      {
+        "tenor": "2Y",
+        "maturity": "2034-02-10",
+        "fixed_rate_pct": 4.077,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2033-02-10",
+          "2034-02-10"
+        ]
+      },
+      {
+        "tenor": "3Y",
+        "maturity": "2035-02-10",
+        "fixed_rate_pct": 4.4235,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2033-02-10",
+          "2034-02-10",
+          "2035-02-10"
+        ]
+      },
+      {
+        "tenor": "4Y",
+        "maturity": "2036-02-10",
+        "fixed_rate_pct": 4.7768,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2033-02-10",
+          "2034-02-10",
+          "2035-02-10",
+          "2036-02-10"
+        ]
+      },
+      {
+        "tenor": "5Y",
+        "maturity": "2037-02-10",
+        "fixed_rate_pct": 5.1213,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2033-02-10",
+          "2034-02-10",
+          "2035-02-10",
+          "2036-02-10",
+          "2037-02-10"
+        ]
+      }
+    ],
+    "rules": "All instruments start on the curve date (no spot lag); dates are unadjusted. Each par swap prices at par: sum(rate * accrual_i * DF_i) + DF_n = 1 (equivalently a par bond). Interpolate discount factors log-linearly in time t = days/365 from the curve date."
+  },
+  "market": {
+    "quotes_as_of": "2032-02-10"
+  },
+  "question": "Bootstrap discount factors from the deposits and par swaps, then give the discount factor to 2035-05-02 (discount_factor), the continuously compounded zero rate to that date on ACT/365F (zero_rate, %), and the simple ACT/360 forward rate from 2035-05-02 to 2035-08-02 (forward_rate, %).",
+  "outputs": [
+    {
+      "name": "discount_factor",
+      "unit": "per 1",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 2e-06
+      },
+      "description": "discount factor from 2032-02-10 to 2035-05-02",
+      "answer": 0.8647028432730752
+    },
+    {
+      "name": "zero_rate",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "continuously compounded ACT/365F zero rate to 2035-05-02",
+      "answer": 4.508055919613315
+    },
+    {
+      "name": "forward_rate",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "simple ACT/360 forward rate from 2035-05-02 to 2035-08-02",
+      "answer": 5.828799992148442
+    }
+  ]
+}

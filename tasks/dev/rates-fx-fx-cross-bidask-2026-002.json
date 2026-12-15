@@ -1,0 +1,58 @@
+{
+  "id": "rates-fx-fx-cross-bidask-2026-002",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.fx-cross-bidask",
+  "instrument": {
+    "type": "FX cross rate, two-way",
+    "pair": "NZD/JPY",
+    "quote_convention": "NZD/JPY = units of JPY per 1 NZD",
+    "pip_size": 0.01
+  },
+  "market": {
+    "two_way_quotes": {
+      "NZD/USD": {
+        "bid": 0.65785,
+        "ask": 0.65805
+      },
+      "USD/JPY": {
+        "bid": 139.209,
+        "ask": 139.219
+      }
+    },
+    "quote_convention": "A/B bid/ask: the dealer buys/sells 1 A for B at bid/ask"
+  },
+  "question": "A dealer quotes only the two USD pairs shown. Compute the NZD/JPY cross bid and ask a client would get by dealing through USD on those quotes (cross_bid, cross_ask, unrounded) and the spread in NZD/JPY pips (spread_pips).",
+  "outputs": [
+    {
+      "name": "cross_bid",
+      "unit": "JPY per NZD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "NZD/JPY bid",
+      "answer": 91.57864065000001
+    },
+    {
+      "name": "cross_ask",
+      "unit": "JPY per NZD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "NZD/JPY ask",
+      "answer": 91.61306295
+    },
+    {
+      "name": "spread_pips",
+      "unit": "pips",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "ask minus bid in NZD/JPY pips (0.01 per pip)",
+      "answer": 3.442229999998858
+    }
+  ]
+}

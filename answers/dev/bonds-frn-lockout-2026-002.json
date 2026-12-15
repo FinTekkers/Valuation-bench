@@ -1,0 +1,53 @@
+{
+  "id": "bonds-frn-lockout-2026-002",
+  "answers": {
+    "index_rate_at_settlement": 2.896046616557132,
+    "accrued_interest": 0.664403385957673,
+    "interest_payment": 0.7122769846636662
+  },
+  "check": {
+    "index_rate_at_settlement": 2.896046616557132,
+    "accrued_interest": 0.6644033859576728,
+    "interest_payment": 0.7122769846636658
+  },
+  "variants": {
+    "rate-effective-on-auction-date": {
+      "index_rate_at_settlement": 2.926489783520068,
+      "accrued_interest": 0.6647415142129957,
+      "interest_payment": 0.7126996772716637
+    },
+    "discount-rate-not-mmy": {
+      "index_rate_at_settlement": 2.875,
+      "accrued_interest": 0.6596000000000003,
+      "interest_payment": 0.7071166666666671
+    },
+    "act-365": {
+      "accrued_interest": 0.6553019697116775,
+      "interest_payment": 0.7025197656956708
+    }
+  },
+  "sources": [
+    "answers: own day-by-day accrual (Treasury rule: rate effective the day after the auction, two-business-day lockout)",
+    "check: exact-fraction piecewise intervals per auction, lockout start from numpy.busday_offset",
+    "not used: FinTekkers valuation-service RunValuation ACCRUED_INTEREST = 0.6647415142129955 (per 100; applies each fixing from its auction date, see variant rate-effective-on-auction-date)"
+  ],
+  "tolerances": {
+    "index_rate_at_settlement": {
+      "kind": "bp",
+      "value": 0.01
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 5e-05
+    },
+    "interest_payment": {
+      "kind": "absolute",
+      "value": 5e-05
+    }
+  },
+  "units": {
+    "index_rate_at_settlement": "%",
+    "accrued_interest": "per 100 face",
+    "interest_payment": "per 100 face"
+  }
+}

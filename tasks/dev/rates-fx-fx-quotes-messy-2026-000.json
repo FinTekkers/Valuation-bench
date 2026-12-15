@@ -1,0 +1,49 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2026-000",
+  "area": "rates-fx",
+  "level": 4,
+  "template": "rates-fx.fx-quotes-messy",
+  "instrument": {
+    "type": "FX cross conversion",
+    "pair": "NZD/JPY",
+    "notional": {
+      "currency": "NZD",
+      "amount": 1000000
+    }
+  },
+  "market": {
+    "as_of_time_utc": "12:39:42.830",
+    "quotes_csv": "time_utc,pair,bid,ask,status\n12:39:57.039, USD/JPY ,137.904,137.924,FIRM\n12:30:53.581,NZDUSD,0.58563,0.58583,FIRM\n12:39:34.388,nzdusd,0.58728,0.58758,INDIC\n12:39:16.004,nzdusd,0.58643,0.58683,FIRM\n12:39:27.138, USD/JPY ,137.679,137.709,FIRM\n12:33:11.376, USD/JPY ,138.054,138.074,FIRM\n12:39:11.313,USDCAD,1.29278,1.29288,FIRM\n12:39:50.907,NZDUSD,0.59163,0.59203,FIRM\n12:39:21.516,USD/JPY,137.929,137.959,FIRM\n12:39:29.659,AUDUSD,0.68718,0.68748,FIRM\n12:39:35.158,USD-JPY,137.839,137.849,INDIC\n12:39:23.337,NZD/USD,0.58803,0.58823,FIRM",
+    "cleaning_rules": [
+      "pair names are written inconsistently; normalise them",
+      "use only rows with status FIRM (INDIC rows are indicative)",
+      "ignore rows timestamped after the as-of time",
+      "ignore stale rows: older than 60 seconds before the as-of time",
+      "for each pair use the most recent remaining row; mid = (bid + ask) / 2",
+      "rows for other pairs are irrelevant"
+    ]
+  },
+  "question": "Clean the dealer quote log as the rules say, then compute the NZD/JPY cross mid from the two USD pairs (cross_mid, JPY per NZD, unrounded) and the JPY equivalent of 1000000 NZD (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_mid",
+      "unit": "JPY per NZD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "NZD/JPY mid from the cleaned quotes",
+      "answer": 80.98197222000002
+    },
+    {
+      "name": "quote_amount",
+      "unit": "JPY",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "JPY equivalent of 1000000 NZD at cross_mid",
+      "answer": 80981972.22000001
+    }
+  ]
+}

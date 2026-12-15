@@ -1,0 +1,58 @@
+{
+  "id": "equities-messy-total-return-2026-001",
+  "area": "equities",
+  "level": 4,
+  "template": "equities.messy-total-return",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "vendor_extract": {
+      "format": "date|close|dividend (dividend column holds a cash dividend whose ex-date is that row's date, blank if none)",
+      "rows": [
+        "2032-04-22|289.32|",
+        "2032-04-15|288.59|",
+        "2032-05-11|309.75|",
+        "2032-04-13|285.87|2.01",
+        "2032-05-06|305.56|",
+        "2032-05-04|302.21|",
+        "2032-05-13|$309.99|",
+        "2032-05-12|307.75|",
+        "2032-05-03|304.24|",
+        "2032-04-30|302.73|",
+        "2032-05-10|310.10|",
+        "2032-04-09|284.18|",
+        "2032-04-16|287.32|",
+        "2032-04-27|$297.25|",
+        "2032-04-14|287.31|",
+        "2032-04-21|$286.57|",
+        "2032-05-05|301.33|",
+        "2032-04-28|301.20|",
+        "2032-04-08|282.32|",
+        "2032-04-26|$293.26|",
+        "2032-04-23|$293.65|",
+        "2032-04-13|285.87|2.01",
+        "2032-04-12|287.42|",
+        "2032-04-20|287.83|",
+        "2032-05-07|308.22|",
+        "2032-04-19|288.45|"
+      ]
+    },
+    "note": "raw vendor file: rows are not sorted, may contain an exact duplicate, may use thousands separators or a $ sign, and the vendor omits days it has no data for"
+  },
+  "question": "Clean the vendor extract, then compute XYZ's total return from the close on the earliest date in the file to the close on the latest date, reinvesting the cash dividend in XYZ at the close on its ex-date. Each dividend is paid once per share; use only the data provided.",
+  "outputs": [
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return from the earliest to the latest date in the table, dividend reinvested at its ex-date close",
+      "answer": 10.572963931880142
+    }
+  ]
+}

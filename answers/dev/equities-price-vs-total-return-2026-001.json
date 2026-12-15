@@ -1,0 +1,34 @@
+{
+  "id": "equities-price-vs-total-return-2026-001",
+  "answers": {
+    "price_return": -1.6471838469713118,
+    "total_return": -1.1867944509706518
+  },
+  "check": {
+    "price_return": -1.647183846971307,
+    "total_return": -1.1867944509706527
+  },
+  "variants": {
+    "price-return-only": {
+      "total_return": -1.6471838469713118
+    }
+  },
+  "sources": [
+    "answers: share-count reinvestment at ex-date close",
+    "check: total-return index chained daily as (P_t + D_t)/P_{t-1} in exact fractions"
+  ],
+  "tolerances": {
+    "price_return": {
+      "kind": "bp",
+      "value": 0.5
+    },
+    "total_return": {
+      "kind": "bp",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "price_return": "%",
+    "total_return": "%"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "equities-total-return-implied-ex-date-2026-002",
+  "area": "equities",
+  "level": 3,
+  "template": "equities.total-return-implied-ex-date",
+  "instrument": {
+    "type": "common stock",
+    "listing": "NYSE (US regular-way settlement)",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "closes": [
+      {
+        "date": "2031-07-07",
+        "close": 64.48
+      },
+      {
+        "date": "2031-07-08",
+        "close": 63.58
+      },
+      {
+        "date": "2031-07-09",
+        "close": 63.71
+      },
+      {
+        "date": "2031-07-10",
+        "close": 64.19
+      },
+      {
+        "date": "2031-07-11",
+        "close": 63.86
+      },
+      {
+        "date": "2031-07-14",
+        "close": 66.7
+      },
+      {
+        "date": "2031-07-15",
+        "close": 69.47
+      },
+      {
+        "date": "2031-07-16",
+        "close": 66.57
+      },
+      {
+        "date": "2031-07-17",
+        "close": 65.7
+      },
+      {
+        "date": "2031-07-18",
+        "close": 65.71
+      },
+      {
+        "date": "2031-07-21",
+        "close": 66.84
+      },
+      {
+        "date": "2031-07-22",
+        "close": 64.65
+      },
+      {
+        "date": "2031-07-23",
+        "close": 64.8
+      },
+      {
+        "date": "2031-07-24",
+        "close": 63.37
+      },
+      {
+        "date": "2031-07-25",
+        "close": 63.35
+      },
+      {
+        "date": "2031-07-28",
+        "close": 63.09
+      },
+      {
+        "date": "2031-07-29",
+        "close": 63.5
+      },
+      {
+        "date": "2031-07-30",
+        "close": 64.46
+      },
+      {
+        "date": "2031-07-31",
+        "close": 64.4
+      },
+      {
+        "date": "2031-08-01",
+        "close": 65.09
+      },
+      {
+        "date": "2031-08-04",
+        "close": 65.51
+      },
+      {
+        "date": "2031-08-05",
+        "close": 65.34
+      },
+      {
+        "date": "2031-08-06",
+        "close": 63.86
+      },
+      {
+        "date": "2031-08-07",
+        "close": 64.39
+      },
+      {
+        "date": "2031-08-08",
+        "close": 66.17
+      },
+      {
+        "date": "2031-08-11",
+        "close": 65.93
+      },
+      {
+        "date": "2031-08-12",
+        "close": 64.32
+      },
+      {
+        "date": "2031-08-13",
+        "close": 65.69
+      },
+      {
+        "date": "2031-08-14",
+        "close": 64.4
+      },
+      {
+        "date": "2031-08-15",
+        "close": 63.91
+      },
+      {
+        "date": "2031-08-18",
+        "close": 64.31
+      },
+      {
+        "date": "2031-08-19",
+        "close": 63.05
+      },
+      {
+        "date": "2031-08-20",
+        "close": 63.12
+      },
+      {
+        "date": "2031-08-21",
+        "close": 63.72
+      },
+      {
+        "date": "2031-08-22",
+        "close": 63.62
+      },
+      {
+        "date": "2031-08-25",
+        "close": 64.29
+      },
+      {
+        "date": "2031-08-26",
+        "close": 64.3
+      },
+      {
+        "date": "2031-08-27",
+        "close": 65.7
+      },
+      {
+        "date": "2031-08-28",
+        "close": 65.52
+      },
+      {
+        "date": "2031-08-29",
+        "close": 63.5
+      },
+      {
+        "date": "2031-09-01",
+        "close": 63.78
+      },
+      {
+        "date": "2031-09-02",
+        "close": 63.77
+      },
+      {
+        "date": "2031-09-03",
+        "close": 64.73
+      }
+    ],
+    "cash_dividends": [
+      {
+        "declared": "2031-06-17",
+        "record_date": "2031-07-15",
+        "pay_date": "2031-08-01",
+        "amount_per_share": 0.72
+      },
+      {
+        "declared": "2031-06-25",
+        "record_date": "2031-07-29",
+        "pay_date": "2031-08-08",
+        "amount_per_share": 0.38
+      }
+    ],
+    "note": "every date in the window is a trading day; there are no holidays in it"
+  },
+  "question": "An investor holds XYZ from the close on 2031-07-07 to the close on 2031-09-03. Compute the total return, reinvesting each cash dividend in XYZ at the closing price on the dividend's ex-date (work out the ex-date from the US market rules in force on those dates). No taxes or costs; fractional shares allowed.",
+  "outputs": [
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return with dividends reinvested at the ex-date close",
+      "answer": 2.0351257226858044
+    }
+  ]
+}

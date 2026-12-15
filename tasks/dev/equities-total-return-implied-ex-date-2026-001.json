@@ -1,0 +1,244 @@
+{
+  "id": "equities-total-return-implied-ex-date-2026-001",
+  "area": "equities",
+  "level": 3,
+  "template": "equities.total-return-implied-ex-date",
+  "instrument": {
+    "type": "common stock",
+    "listing": "NYSE (US regular-way settlement)",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "closes": [
+      {
+        "date": "2029-06-27",
+        "close": 205.01
+      },
+      {
+        "date": "2029-06-28",
+        "close": 204.08
+      },
+      {
+        "date": "2029-06-29",
+        "close": 201.88
+      },
+      {
+        "date": "2029-07-02",
+        "close": 200.11
+      },
+      {
+        "date": "2029-07-03",
+        "close": 202.94
+      },
+      {
+        "date": "2029-07-04",
+        "close": 204.3
+      },
+      {
+        "date": "2029-07-05",
+        "close": 200.34
+      },
+      {
+        "date": "2029-07-06",
+        "close": 197.79
+      },
+      {
+        "date": "2029-07-09",
+        "close": 199.41
+      },
+      {
+        "date": "2029-07-10",
+        "close": 203.14
+      },
+      {
+        "date": "2029-07-11",
+        "close": 201.93
+      },
+      {
+        "date": "2029-07-12",
+        "close": 206.15
+      },
+      {
+        "date": "2029-07-13",
+        "close": 202.68
+      },
+      {
+        "date": "2029-07-16",
+        "close": 204.05
+      },
+      {
+        "date": "2029-07-17",
+        "close": 200.24
+      },
+      {
+        "date": "2029-07-18",
+        "close": 194.17
+      },
+      {
+        "date": "2029-07-19",
+        "close": 199.7
+      },
+      {
+        "date": "2029-07-20",
+        "close": 191.54
+      },
+      {
+        "date": "2029-07-23",
+        "close": 194.43
+      },
+      {
+        "date": "2029-07-24",
+        "close": 196.12
+      },
+      {
+        "date": "2029-07-25",
+        "close": 193.21
+      },
+      {
+        "date": "2029-07-26",
+        "close": 188.53
+      },
+      {
+        "date": "2029-07-27",
+        "close": 189.01
+      },
+      {
+        "date": "2029-07-30",
+        "close": 186.18
+      },
+      {
+        "date": "2029-07-31",
+        "close": 180.98
+      },
+      {
+        "date": "2029-08-01",
+        "close": 172.19
+      },
+      {
+        "date": "2029-08-02",
+        "close": 176.64
+      },
+      {
+        "date": "2029-08-03",
+        "close": 176.65
+      },
+      {
+        "date": "2029-08-06",
+        "close": 176.97
+      },
+      {
+        "date": "2029-08-07",
+        "close": 181.95
+      },
+      {
+        "date": "2029-08-08",
+        "close": 182.54
+      },
+      {
+        "date": "2029-08-09",
+        "close": 185.19
+      },
+      {
+        "date": "2029-08-10",
+        "close": 186.99
+      },
+      {
+        "date": "2029-08-13",
+        "close": 191.31
+      },
+      {
+        "date": "2029-08-14",
+        "close": 187.3
+      },
+      {
+        "date": "2029-08-15",
+        "close": 187.39
+      },
+      {
+        "date": "2029-08-16",
+        "close": 194.95
+      },
+      {
+        "date": "2029-08-17",
+        "close": 198.19
+      },
+      {
+        "date": "2029-08-20",
+        "close": 194.8
+      },
+      {
+        "date": "2029-08-21",
+        "close": 196.88
+      },
+      {
+        "date": "2029-08-22",
+        "close": 194.53
+      },
+      {
+        "date": "2029-08-23",
+        "close": 195.49
+      },
+      {
+        "date": "2029-08-24",
+        "close": 192.24
+      },
+      {
+        "date": "2029-08-27",
+        "close": 188.11
+      },
+      {
+        "date": "2029-08-28",
+        "close": 186.49
+      },
+      {
+        "date": "2029-08-29",
+        "close": 185.2
+      },
+      {
+        "date": "2029-08-30",
+        "close": 193.91
+      },
+      {
+        "date": "2029-08-31",
+        "close": 195.59
+      },
+      {
+        "date": "2029-09-03",
+        "close": 198.63
+      },
+      {
+        "date": "2029-09-04",
+        "close": 206.45
+      }
+    ],
+    "cash_dividends": [
+      {
+        "declared": "2029-06-13",
+        "record_date": "2029-07-17",
+        "pay_date": "2029-08-03",
+        "amount_per_share": 1.17
+      },
+      {
+        "declared": "2029-06-22",
+        "record_date": "2029-07-26",
+        "pay_date": "2029-08-15",
+        "amount_per_share": 1.4
+      }
+    ],
+    "note": "every date in the window is a trading day; there are no holidays in it"
+  },
+  "question": "An investor holds XYZ from the close on 2029-06-27 to the close on 2029-09-04. Compute the total return, reinvesting each cash dividend in XYZ at the closing price on the dividend's ex-date (work out the ex-date from the US market rules in force on those dates). No taxes or costs; fractional shares allowed.",
+  "outputs": [
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return with dividends reinvested at the ex-date close",
+      "answer": 2.042980507135428
+    }
+  ]
+}

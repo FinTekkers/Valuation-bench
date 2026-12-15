@@ -1,0 +1,77 @@
+{
+  "id": "rates-fx-sofr-lookback-2026-001",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.sofr-lookback",
+  "instrument": {
+    "type": "SOFR floating-rate loan interest period",
+    "index": "SOFR compounded in arrears",
+    "method": "lookback without observation shift, 5 US government securities business days",
+    "lockout_days": 0,
+    "notional_usd": 100000000,
+    "accrual_start": "2022-11-04",
+    "accrual_end": "2022-12-05",
+    "day_count": "ACT/360",
+    "spread_bp": 0
+  },
+  "market": {
+    "sofr_fixings_pct": {
+      "2022-10-25": 1.72,
+      "2022-10-26": 1.7,
+      "2022-10-27": 1.7,
+      "2022-10-28": 1.7,
+      "2022-10-31": 1.71,
+      "2022-11-01": 1.7,
+      "2022-11-02": 1.69,
+      "2022-11-03": 1.7,
+      "2022-11-04": 1.72,
+      "2022-11-07": 1.74,
+      "2022-11-08": 1.74,
+      "2022-11-09": 1.76,
+      "2022-11-10": 1.76,
+      "2022-11-14": 1.77,
+      "2022-11-15": 1.77,
+      "2022-11-16": 1.77,
+      "2022-11-17": 1.76,
+      "2022-11-18": 1.76,
+      "2022-11-21": 1.78,
+      "2022-11-22": 1.78,
+      "2022-11-23": 1.77,
+      "2022-11-25": 1.77,
+      "2022-11-28": 1.77,
+      "2022-11-29": 1.77,
+      "2022-11-30": 1.79,
+      "2022-12-01": 1.78,
+      "2022-12-02": 1.78
+    },
+    "fixings_note": "SOFR in percent, keyed by the business day it applies to (its value date; it is published the next business day).",
+    "us_government_securities_holidays": [
+      "2022-11-11",
+      "2022-11-24"
+    ],
+    "business_days": "weekdays that are not in us_government_securities_holidays"
+  },
+  "question": "The loan pays SOFR compounded in arrears with a 5-day lookback without observation shift. For the interest period 2022-11-04 to 2022-12-05, compute the compounded rate (compounded_rate, % p.a., unrounded) and the interest payable (interest_amount, USD) under market-standard conventions.",
+  "outputs": [
+    {
+      "name": "compounded_rate",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "the compounded SOFR rate for the period, % p.a.",
+      "answer": 1.7431491108560064
+    },
+    {
+      "name": "interest_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "interest payable for the interest period",
+      "answer": 150104.5067681561
+    }
+  ]
+}

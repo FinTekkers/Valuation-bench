@@ -1,0 +1,58 @@
+{
+  "id": "rates-fx-fx-cross-bidask-2026-001",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.fx-cross-bidask",
+  "instrument": {
+    "type": "FX cross rate, two-way",
+    "pair": "GBP/CHF",
+    "quote_convention": "GBP/CHF = units of CHF per 1 GBP",
+    "pip_size": 0.0001
+  },
+  "market": {
+    "two_way_quotes": {
+      "GBP/USD": {
+        "bid": 1.39223,
+        "ask": 1.39253
+      },
+      "USD/CHF": {
+        "bid": 0.8782,
+        "ask": 0.8785
+      }
+    },
+    "quote_convention": "A/B bid/ask: the dealer buys/sells 1 A for B at bid/ask"
+  },
+  "question": "A dealer quotes only the two USD pairs shown. Compute the GBP/CHF cross bid and ask a client would get by dealing through USD on those quotes (cross_bid, cross_ask, unrounded) and the spread in GBP/CHF pips (spread_pips).",
+  "outputs": [
+    {
+      "name": "cross_bid",
+      "unit": "CHF per GBP",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "GBP/CHF bid",
+      "answer": 1.2226563860000002
+    },
+    {
+      "name": "cross_ask",
+      "unit": "CHF per GBP",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "GBP/CHF ask",
+      "answer": 1.223337605
+    },
+    {
+      "name": "spread_pips",
+      "unit": "pips",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "ask minus bid in GBP/CHF pips (0.0001 per pip)",
+      "answer": 6.812189999998441
+    }
+  ]
+}

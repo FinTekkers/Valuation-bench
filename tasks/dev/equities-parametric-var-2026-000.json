@@ -1,0 +1,47 @@
+{
+  "id": "equities-parametric-var-2026-000",
+  "area": "equities",
+  "level": 2,
+  "template": "equities.parametric-var",
+  "instrument": {
+    "type": "equity portfolio",
+    "currency": "USD",
+    "positions": [
+      {
+        "name": "AAA",
+        "value": 10100000.0
+      },
+      {
+        "name": "BBB",
+        "value": 15500000.0
+      }
+    ]
+  },
+  "market": {
+    "daily_volatility": {
+      "AAA": 0.0242,
+      "BBB": 0.0188
+    },
+    "correlation": {
+      "AAA/BBB": 0.7
+    },
+    "assumptions": "daily returns jointly normal with zero mean; volatilities are standard deviations of simple daily returns; scale to h days by sqrt(h)",
+    "z": {
+      "95%": 1.644854,
+      "99%": 2.326348
+    }
+  },
+  "question": "Compute the 10-day 95% parametric (variance-covariance) VaR of the portfolio, as a positive dollar loss.",
+  "outputs": [
+    {
+      "name": "var",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "10-day 95% VaR",
+      "answer": 2571283.8845170704
+    }
+  ]
+}

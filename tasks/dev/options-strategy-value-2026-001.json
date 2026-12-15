@@ -1,0 +1,64 @@
+{
+  "id": "options-strategy-value-2026-001",
+  "area": "options",
+  "level": 2,
+  "template": "options.strategy-value",
+  "instrument": {
+    "type": "bull call spread",
+    "underlying": "XYZ common stock",
+    "expiry": "2027-12-30",
+    "exercise": "European",
+    "legs": [
+      {
+        "option": "call",
+        "strike": 335.0,
+        "position": "long",
+        "quantity": 1
+      },
+      {
+        "option": "call",
+        "strike": 365.0,
+        "position": "short",
+        "quantity": 1
+      }
+    ],
+    "unit": "values per one share of underlying"
+  },
+  "market": {
+    "valuation_date": "2027-07-24",
+    "spot": 357.95,
+    "dividend_yield": {
+      "value_pct": 3.15,
+      "compounding": "continuous"
+    },
+    "time_to_expiry": "ACT/365F: calendar days from valuation date to expiry / 365 (159 days)",
+    "risk_free_rate": {
+      "value_pct": 3.21,
+      "compounding": "continuous"
+    },
+    "volatility_pct": 37.17
+  },
+  "question": "Value the bull call spread with the Black-Scholes-Merton model (continuous dividend yield): give the net value and the net delta per share.",
+  "outputs": [
+    {
+      "name": "value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.005
+      },
+      "description": "net value of the strategy per share (long = +)",
+      "answer": 14.45355066722962
+    },
+    {
+      "name": "delta",
+      "unit": "per 1 USD spot move",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "net delta of the strategy per share",
+      "answer": 0.13366158113128745
+    }
+  ]
+}

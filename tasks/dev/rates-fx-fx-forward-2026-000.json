@@ -1,0 +1,52 @@
+{
+  "id": "rates-fx-fx-forward-2026-000",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.fx-forward",
+  "instrument": {
+    "type": "FX outright forward",
+    "pair": "USD/JPY",
+    "spot_value_date": "2025-04-03",
+    "forward_value_date": "2026-01-05",
+    "tenor": "9M"
+  },
+  "market": {
+    "spot_mid": 113.525,
+    "deposit_rates_pct": {
+      "USD": {
+        "rate": 3.295,
+        "period": "2025-04-03 to 2026-01-05",
+        "compounding": "simple"
+      },
+      "JPY": {
+        "rate": -0.076,
+        "period": "2025-04-03 to 2026-01-05",
+        "compounding": "simple"
+      }
+    },
+    "note": "money-market deposit rates in each currency's standard day count"
+  },
+  "question": "Using covered interest parity with the deposit rates given, compute the USD/JPY outright forward for value 2026-01-05 (forward_outright, unrounded) and the forward points in pips (forward_points, signed).",
+  "outputs": [
+    {
+      "name": "forward_outright",
+      "unit": "JPY per USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "USD/JPY outright forward for the forward value date",
+      "answer": 110.65320098237153
+    },
+    {
+      "name": "forward_points",
+      "unit": "pips",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "forward minus spot in pips (0.01 per pip), signed",
+      "answer": -287.1799017628476
+    }
+  ]
+}

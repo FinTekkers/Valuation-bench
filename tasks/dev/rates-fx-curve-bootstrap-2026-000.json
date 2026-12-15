@@ -1,0 +1,114 @@
+{
+  "id": "rates-fx-curve-bootstrap-2026-000",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.curve-bootstrap",
+  "instrument": {
+    "type": "USD discount curve",
+    "curve_date": "2022-06-27",
+    "deposits": [
+      {
+        "tenor": "1M",
+        "maturity": "2022-07-27",
+        "rate_pct": 2.7425,
+        "day_count": "ACT/360",
+        "compounding": "simple"
+      },
+      {
+        "tenor": "3M",
+        "maturity": "2022-09-27",
+        "rate_pct": 2.706,
+        "day_count": "ACT/360",
+        "compounding": "simple"
+      },
+      {
+        "tenor": "6M",
+        "maturity": "2022-12-27",
+        "rate_pct": 2.6566,
+        "day_count": "ACT/360",
+        "compounding": "simple"
+      }
+    ],
+    "par_swaps": [
+      {
+        "tenor": "1Y",
+        "maturity": "2023-06-27",
+        "fixed_rate_pct": 2.5443,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2023-06-27"
+        ]
+      },
+      {
+        "tenor": "2Y",
+        "maturity": "2024-06-27",
+        "fixed_rate_pct": 2.2817,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2023-06-27",
+          "2024-06-27"
+        ]
+      },
+      {
+        "tenor": "3Y",
+        "maturity": "2025-06-27",
+        "fixed_rate_pct": 2.0802,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2023-06-27",
+          "2024-06-27",
+          "2025-06-27"
+        ]
+      },
+      {
+        "tenor": "4Y",
+        "maturity": "2026-06-27",
+        "fixed_rate_pct": 1.7967,
+        "fixed_leg": "annual, ACT/360",
+        "fixed_payment_dates": [
+          "2023-06-27",
+          "2024-06-27",
+          "2025-06-27",
+          "2026-06-27"
+        ]
+      }
+    ],
+    "rules": "All instruments start on the curve date (no spot lag); dates are unadjusted. Each par swap prices at par: sum(rate * accrual_i * DF_i) + DF_n = 1 (equivalently a par bond). Interpolate discount factors log-linearly in time t = days/365 from the curve date."
+  },
+  "market": {
+    "quotes_as_of": "2022-06-27"
+  },
+  "question": "Bootstrap discount factors from the deposits and par swaps, then give the discount factor to 2025-06-19 (discount_factor), the continuously compounded zero rate to that date on ACT/365F (zero_rate, %), and the simple ACT/360 forward rate from 2025-06-19 to 2025-09-19 (forward_rate, %).",
+  "outputs": [
+    {
+      "name": "discount_factor",
+      "unit": "per 1",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 2e-06
+      },
+      "description": "discount factor from 2022-06-27 to 2025-06-19",
+      "answer": 0.9397679611088746
+    },
+    {
+      "name": "zero_rate",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "continuously compounded ACT/365F zero rate to 2025-06-19",
+      "answer": 2.0840655962563863
+    },
+    {
+      "name": "forward_rate",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "simple ACT/360 forward rate from 2025-06-19 to 2025-09-19",
+      "answer": 0.9826217519306747
+    }
+  ]
+}

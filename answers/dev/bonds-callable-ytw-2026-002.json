@@ -1,0 +1,73 @@
+{
+  "id": "bonds-callable-ytw-2026-002",
+  "answers": {
+    "yield_to_call_1": 10.82626529978548,
+    "yield_to_call_2": 8.921705573374886,
+    "yield_to_call_3": 8.076816783782524,
+    "yield_to_maturity": 7.840445245465773,
+    "yield_to_worst": 7.840445245465773,
+    "worst_date": "2034-08-27"
+  },
+  "check": {
+    "yield_to_call_1": 10.826265299785659,
+    "yield_to_call_2": 8.921705573374938,
+    "yield_to_call_3": 8.076816783782562,
+    "yield_to_maturity": 7.840445245465802,
+    "yield_to_worst": 7.840445245465802,
+    "worst_date": "2034-08-27"
+  },
+  "variants": {
+    "annual-not-semiannual": {
+      "yield_to_call_1": 11.119285350639082,
+      "yield_to_call_2": 9.120697649219938,
+      "yield_to_call_3": 8.239904207179563,
+      "yield_to_maturity": 7.994126699583686,
+      "yield_to_worst": 7.994126699583686
+    },
+    "clean-vs-dirty": {
+      "yield_to_call_1": 12.26621082564122,
+      "yield_to_call_2": 9.854398726554384,
+      "yield_to_call_3": 8.780058279829676,
+      "yield_to_maturity": 8.298158763857632,
+      "yield_to_worst": 8.298158763857632
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation YIELD_TO_MATURITY, YIELD_TO_WORST, call_yields, yield_to_worst_date (ONE_TIME calls)",
+    "check: QuantLib BondFunctions.bondYield on FixedRateBond truncated at each call date with redemption = call price, Thirty360(USA), semiannual"
+  ],
+  "tolerances": {
+    "yield_to_call_1": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_to_call_2": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_to_call_3": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_to_maturity": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_to_worst": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "worst_date": {
+      "kind": "absolute",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "yield_to_call_1": "%",
+    "yield_to_call_2": "%",
+    "yield_to_call_3": "%",
+    "yield_to_maturity": "%",
+    "yield_to_worst": "%",
+    "worst_date": "date"
+  }
+}

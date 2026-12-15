@@ -1,0 +1,44 @@
+{
+  "id": "options-put-call-parity-2026-001",
+  "area": "options",
+  "level": 1,
+  "template": "options.put-call-parity",
+  "instrument": {
+    "type": "European call and European put, same strike and expiry",
+    "underlying": "XYZ common stock",
+    "strike": 335.0,
+    "expiry": "2028-10-05",
+    "exercise": "European",
+    "value_unit": "per one share of underlying"
+  },
+  "market": {
+    "valuation_date": "2027-12-11",
+    "spot": 392.78,
+    "dividend_yield": {
+      "value_pct": 2.71,
+      "compounding": "continuous"
+    },
+    "time_to_expiry": "ACT/365F: calendar days from valuation date to expiry / 365 (299 days)",
+    "risk_free_rate": {
+      "value_pct": 5.89,
+      "compounding": "continuous"
+    },
+    "quotes": {
+      "call": 96.66,
+      "put": 31.72
+    }
+  },
+  "question": "Using put-call parity for European options on a stock with a continuous dividend yield, compute the parity residual C - P - (S e^{-qT} - K e^{-rT}) from the quoted call and put prices.",
+  "outputs": [
+    {
+      "name": "parity_residual",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.005
+      },
+      "description": "C - P - (S e^{-qT} - K e^{-rT}); zero when parity holds",
+      "answer": 0.0036690639204266517
+    }
+  ]
+}

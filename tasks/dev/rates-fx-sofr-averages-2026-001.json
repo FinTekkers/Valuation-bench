@@ -1,0 +1,110 @@
+{
+  "id": "rates-fx-sofr-averages-2026-001",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.sofr-averages",
+  "instrument": {
+    "type": "SOFR Averages (Federal Reserve Bank of New York)",
+    "publication_date": "2035-01-17",
+    "definition": "The n-day SOFR Average published on date P compounds SOFR over the n calendar days from P - n (inclusive) to P (exclusive): average = [prod(1 + SOFR_i * n_i / 360) - 1] * 360 / n, where SOFR_i is the SOFR for business day i in the period, n_i the calendar days it applies for (until the next business day or P). If P - n is not a business day, the SOFR of the business day before P - n applies from P - n until the first business day in the period."
+  },
+  "market": {
+    "sofr_fixings_pct": {
+      "2034-10-16": 0.62,
+      "2034-10-17": 0.64,
+      "2034-10-18": 0.66,
+      "2034-10-19": 0.66,
+      "2034-10-20": 0.66,
+      "2034-10-23": 0.66,
+      "2034-10-24": 0.66,
+      "2034-10-25": 0.66,
+      "2034-10-26": 0.66,
+      "2034-10-27": 0.64,
+      "2034-10-30": 0.64,
+      "2034-10-31": 0.64,
+      "2034-11-01": 0.63,
+      "2034-11-02": 0.63,
+      "2034-11-03": 0.62,
+      "2034-11-06": 0.62,
+      "2034-11-07": 0.63,
+      "2034-11-08": 0.63,
+      "2034-11-09": 0.63,
+      "2034-11-10": 0.65,
+      "2034-11-13": 0.64,
+      "2034-11-14": 0.64,
+      "2034-11-15": 0.64,
+      "2034-11-16": 0.64,
+      "2034-11-17": 0.64,
+      "2034-11-20": 0.65,
+      "2034-11-21": 0.65,
+      "2034-11-22": 0.66,
+      "2034-11-24": 0.66,
+      "2034-11-27": 0.67,
+      "2034-11-28": 0.67,
+      "2034-11-29": 0.66,
+      "2034-11-30": 0.66,
+      "2034-12-01": 0.66,
+      "2034-12-04": 0.68,
+      "2034-12-05": 0.68,
+      "2034-12-06": 0.68,
+      "2034-12-07": 0.68,
+      "2034-12-08": 0.68,
+      "2034-12-11": 0.68,
+      "2034-12-12": 0.68,
+      "2034-12-13": 0.67,
+      "2034-12-14": 0.68,
+      "2034-12-15": 0.69,
+      "2034-12-18": 0.69,
+      "2034-12-19": 0.69,
+      "2034-12-20": 0.69,
+      "2034-12-21": 0.69,
+      "2034-12-22": 0.69,
+      "2034-12-26": 0.69,
+      "2034-12-27": 0.7,
+      "2034-12-28": 0.69,
+      "2034-12-29": 0.71,
+      "2035-01-02": 0.69,
+      "2035-01-03": 0.69,
+      "2035-01-04": 0.69,
+      "2035-01-05": 0.68,
+      "2035-01-08": 0.68,
+      "2035-01-09": 0.66,
+      "2035-01-10": 0.64,
+      "2035-01-11": 0.63,
+      "2035-01-12": 0.63,
+      "2035-01-16": 0.63
+    },
+    "fixings_note": "SOFR in percent, keyed by the business day it applies to (its value date; it is published the next business day).",
+    "us_government_securities_holidays": [
+      "2034-10-09",
+      "2034-11-23",
+      "2034-12-25",
+      "2035-01-01",
+      "2035-01-15"
+    ],
+    "business_days": "weekdays that are not in us_government_securities_holidays"
+  },
+  "question": "Compute the 30-day and 90-day SOFR Averages published on 2035-01-17 (sofr_30d_average and sofr_90d_average, in percent, to at least 5 decimal places).",
+  "outputs": [
+    {
+      "name": "sofr_30d_average",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "30-day SOFR Average published on the date",
+      "answer": 0.6771756874414336
+    },
+    {
+      "name": "sofr_90d_average",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "90-day SOFR Average published on the date",
+      "answer": 0.6630917601142983
+    }
+  ]
+}

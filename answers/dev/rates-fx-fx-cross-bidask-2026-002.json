@@ -1,0 +1,55 @@
+{
+  "id": "rates-fx-fx-cross-bidask-2026-002",
+  "answers": {
+    "cross_bid": 91.57864065000001,
+    "cross_ask": 91.61306295,
+    "spread_pips": 3.442229999998858
+  },
+  "check": {
+    "cross_bid": 91.57864065,
+    "cross_ask": 91.61306295,
+    "spread_pips": 3.44223
+  },
+  "variants": {
+    "wrong-side": {
+      "cross_bid": 91.61306295,
+      "cross_ask": 91.57864065000001,
+      "spread_pips": -3.442229999998858
+    },
+    "inverted-cross": {
+      "cross_bid": 0.0109154739269636,
+      "cross_ask": 0.010919576801995257
+    },
+    "mid-for-both-sides": {
+      "cross_bid": 91.5958513,
+      "cross_ask": 91.5958513,
+      "spread_pips": 0.0
+    },
+    "wrong-pip-size": {
+      "spread_pips": 344.2229999998858
+    }
+  },
+  "sources": [
+    "answers: textbook case rules in rates_fx.cross_bid_ask",
+    "check: sell-base-for-USD then buy-quote-with-USD legs in exact fractions"
+  ],
+  "tolerances": {
+    "cross_bid": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "cross_ask": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "spread_pips": {
+      "kind": "absolute",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "cross_bid": "JPY per NZD",
+    "cross_ask": "JPY per NZD",
+    "spread_pips": "pips"
+  }
+}

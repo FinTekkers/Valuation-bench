@@ -1,0 +1,27 @@
+{
+  "id": "rates-fx-fx-spot-date-2026-001",
+  "answers": {
+    "spot_value_date": "2026-07-22"
+  },
+  "check": {
+    "spot_value_date": "2026-07-22"
+  },
+  "variants": {
+    "no-holiday-roll": {
+      "spot_value_date": "2026-07-21"
+    }
+  },
+  "sources": [
+    "answers: count-then-roll rule in rates_fx.spot_date",
+    "check: candidate scan with QuantLib BespokeCalendar + JointCalendar"
+  ],
+  "tolerances": {
+    "spot_value_date": {
+      "kind": "absolute",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "spot_value_date": "date"
+  }
+}

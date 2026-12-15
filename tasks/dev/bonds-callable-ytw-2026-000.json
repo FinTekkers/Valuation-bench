@@ -1,0 +1,96 @@
+{
+  "id": "bonds-callable-ytw-2026-000",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.callable-ytw",
+  "instrument": {
+    "type": "US corporate bond, fixed coupon, callable",
+    "coupon_rate_pct": 4.85,
+    "maturity_date": "2038-03-19",
+    "issue_date": "2026-03-19",
+    "call_schedule": [
+      {
+        "call_date": "2031-09-19",
+        "call_price": 101.212,
+        "type": "discrete (on this date only), not make-whole"
+      },
+      {
+        "call_date": "2033-09-19",
+        "call_price": 100.606,
+        "type": "discrete (on this date only), not make-whole"
+      },
+      {
+        "call_date": "2035-09-19",
+        "call_price": 100.0,
+        "type": "discrete (on this date only), not make-whole"
+      }
+    ]
+  },
+  "market": {
+    "settlement_date": "2027-12-21",
+    "clean_price": 104.671
+  },
+  "question": "Using US corporate bond market conventions, compute the yield to each call date (yield_to_call_1, _2, _3, in call-schedule order), the yield to maturity (yield_to_maturity), the yield to worst (yield_to_worst) and the redemption date that produces it (worst_date).",
+  "outputs": [
+    {
+      "name": "yield_to_call_1",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to the call on 2031-09-19 at 101.212",
+      "answer": 3.802434123322994
+    },
+    {
+      "name": "yield_to_call_2",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to the call on 2033-09-19 at 100.606",
+      "answer": 4.024764096164363
+    },
+    {
+      "name": "yield_to_call_3",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to the call on 2035-09-19 at 100.0",
+      "answer": 4.137952861459468
+    },
+    {
+      "name": "yield_to_maturity",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to maturity",
+      "answer": 4.281205611643096
+    },
+    {
+      "name": "yield_to_worst",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "lowest of the yields to each call and to maturity",
+      "answer": 3.802434123322994
+    },
+    {
+      "name": "worst_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "redemption date that gives the yield to worst",
+      "answer": "2031-09-19"
+    }
+  ]
+}

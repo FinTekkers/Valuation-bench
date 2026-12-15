@@ -1,0 +1,33 @@
+{
+  "id": "equities-messy-total-return-2026-000",
+  "answers": {
+    "total_return": -2.261591594848422
+  },
+  "check": {
+    "total_return": -2.261591594848423
+  },
+  "variants": {
+    "price-return-only": {
+      "total_return": -2.81920460491889
+    },
+    "duplicate-dividend-counted": {
+      "total_return": -1.7007790609652629
+    },
+    "unsorted-endpoints": {
+      "total_return": -1.683327687838232
+    }
+  },
+  "sources": [
+    "answers: de-duplicated, sorted, share-count reinvestment",
+    "check: exact-fraction total-return index over the cleaned rows"
+  ],
+  "tolerances": {
+    "total_return": {
+      "kind": "bp",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "total_return": "%"
+  }
+}

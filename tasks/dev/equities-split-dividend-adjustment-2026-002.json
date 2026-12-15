@@ -1,0 +1,202 @@
+{
+  "id": "equities-split-dividend-adjustment-2026-002",
+  "area": "equities",
+  "level": 2,
+  "template": "equities.split-dividend-adjustment",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "raw_closes": [
+      {
+        "date": "2021-01-26",
+        "close": 316.34
+      },
+      {
+        "date": "2021-01-27",
+        "close": 319.65
+      },
+      {
+        "date": "2021-01-28",
+        "close": 316.59
+      },
+      {
+        "date": "2021-01-29",
+        "close": 325.81
+      },
+      {
+        "date": "2021-02-01",
+        "close": 322.54
+      },
+      {
+        "date": "2021-02-02",
+        "close": 302.53
+      },
+      {
+        "date": "2021-02-03",
+        "close": 153.36
+      },
+      {
+        "date": "2021-02-04",
+        "close": 157.33
+      },
+      {
+        "date": "2021-02-05",
+        "close": 156.56
+      },
+      {
+        "date": "2021-02-08",
+        "close": 158.09
+      },
+      {
+        "date": "2021-02-09",
+        "close": 163.06
+      },
+      {
+        "date": "2021-02-10",
+        "close": 164.85
+      },
+      {
+        "date": "2021-02-11",
+        "close": 166.65
+      },
+      {
+        "date": "2021-02-12",
+        "close": 168.3
+      },
+      {
+        "date": "2021-02-15",
+        "close": 163.98
+      },
+      {
+        "date": "2021-02-16",
+        "close": 168.7
+      },
+      {
+        "date": "2021-02-17",
+        "close": 169.63
+      },
+      {
+        "date": "2021-02-18",
+        "close": 172.63
+      },
+      {
+        "date": "2021-02-19",
+        "close": 169.07
+      },
+      {
+        "date": "2021-02-22",
+        "close": 167.51
+      },
+      {
+        "date": "2021-02-23",
+        "close": 164.06
+      },
+      {
+        "date": "2021-02-24",
+        "close": 165.06
+      },
+      {
+        "date": "2021-02-25",
+        "close": 165.2
+      },
+      {
+        "date": "2021-02-26",
+        "close": 171.63
+      },
+      {
+        "date": "2021-03-01",
+        "close": 166.83
+      },
+      {
+        "date": "2021-03-02",
+        "close": 167.56
+      },
+      {
+        "date": "2021-03-03",
+        "close": 171.91
+      },
+      {
+        "date": "2021-03-04",
+        "close": 173.86
+      },
+      {
+        "date": "2021-03-05",
+        "close": 173.99
+      },
+      {
+        "date": "2021-03-08",
+        "close": 178.77
+      },
+      {
+        "date": "2021-03-09",
+        "close": 182.62
+      },
+      {
+        "date": "2021-03-10",
+        "close": 179.92
+      },
+      {
+        "date": "2021-03-11",
+        "close": 183.5
+      },
+      {
+        "date": "2021-03-12",
+        "close": 183.49
+      },
+      {
+        "date": "2021-03-15",
+        "close": 182.7
+      },
+      {
+        "date": "2021-03-16",
+        "close": 180.49
+      }
+    ],
+    "corporate_actions": [
+      {
+        "ex_date": "2021-02-02",
+        "type": "special cash dividend",
+        "amount_per_share": 18.11
+      },
+      {
+        "ex_date": "2021-02-03",
+        "type": "split",
+        "description": "2-for-1 split",
+        "new_shares": 2,
+        "old_shares": 1
+      },
+      {
+        "ex_date": "2021-03-10",
+        "type": "regular cash dividend",
+        "amount_per_share": 1.14
+      }
+    ],
+    "dividend_units": "each dividend amount is per share as the shares existed on its ex-date"
+  },
+  "question": "Back-adjust XYZ's price history to the last date (2021-03-16) using the CRSP/Yahoo multiplicative convention: for a split of N new shares for M old shares, multiply every close before the ex-date by M/N; for a cash dividend D (regular or special), multiply every close before the ex-date by (1 - D / C), where C is the raw close on the trading day immediately before the ex-date. Factors compound. Give the cumulative adjustment factor for 2021-01-28 and that day's adjusted close.",
+  "outputs": [
+    {
+      "name": "adjustment_factor",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "cumulative backward factor applied to the raw close on the target date",
+      "answer": 0.46897997867477226
+    },
+    {
+      "name": "adjusted_close",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "adjusted close on the target date",
+      "answer": 148.47437144864614
+    }
+  ]
+}

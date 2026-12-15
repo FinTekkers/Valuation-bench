@@ -1,0 +1,45 @@
+{
+  "id": "options-money-market-rate-2026-001",
+  "answers": {
+    "r_continuous": 7.653459850258681,
+    "price": 20.652118835452143
+  },
+  "check": {
+    "r_continuous": 7.653459850258681,
+    "price": 20.652118835452164
+  },
+  "variants": {
+    "rate-not-converted": {
+      "r_continuous": 7.84,
+      "price": 20.457972167938536
+    },
+    "act365-simple-conversion": {
+      "r_continuous": 7.5524166279600315,
+      "price": 20.757874018031757
+    },
+    "no-dividend-adjustment": {
+      "price": 17.523875295581263
+    },
+    "call-put-swap": {
+      "price": 58.3652999533094
+    }
+  },
+  "sources": [
+    "answers: ln(1 + r\u00b7d/360)/(d/365), then closed-form BSM",
+    "check: QuantLib FlatForward(Simple, Actual360) curve in AnalyticEuropeanEngine; InterestRate.equivalentRate"
+  ],
+  "tolerances": {
+    "r_continuous": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "price": {
+      "kind": "absolute",
+      "value": 0.005
+    }
+  },
+  "units": {
+    "r_continuous": "%",
+    "price": "USD"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "bonds-frn-lockout-2026-002",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.frn-lockout",
+  "instrument": {
+    "type": "US Treasury floating rate note",
+    "spread_pct": -0.049,
+    "accrual_period_start": "2027-07-31",
+    "interest_payment_date": "2027-10-31",
+    "index": "13-week Treasury bill auction high rate (bank-discount basis), converted to a money-market yield 360*d/(360 - d*t), t = the bill's days from issue to maturity",
+    "rate_reset": "a new index rate takes effect on the calendar day after its auction and stays in effect through the day of the next auction",
+    "accrual": "daily: each calendar day accrues (index rate + spread)/360 per unit of face, simple (not compounded), floored at zero",
+    "lockout": "for each day from the second business day before the interest payment date up to the payment date, the index rate is the one in effect on the day before that second business day"
+  },
+  "market": {
+    "settlement_date": "2027-10-25",
+    "bill_auctions": [
+      {
+        "auction_date": "2027-07-12",
+        "high_rate_pct": 2.755,
+        "issue_date": "2027-07-15",
+        "maturity_date": "2027-10-14"
+      },
+      {
+        "auction_date": "2027-07-19",
+        "high_rate_pct": 2.72,
+        "issue_date": "2027-07-22",
+        "maturity_date": "2027-10-21"
+      },
+      {
+        "auction_date": "2027-07-26",
+        "high_rate_pct": 2.755,
+        "issue_date": "2027-07-29",
+        "maturity_date": "2027-10-28"
+      },
+      {
+        "auction_date": "2027-08-02",
+        "high_rate_pct": 2.755,
+        "issue_date": "2027-08-05",
+        "maturity_date": "2027-11-04"
+      },
+      {
+        "auction_date": "2027-08-09",
+        "high_rate_pct": 2.77,
+        "issue_date": "2027-08-12",
+        "maturity_date": "2027-11-11"
+      },
+      {
+        "auction_date": "2027-08-16",
+        "high_rate_pct": 2.82,
+        "issue_date": "2027-08-19",
+        "maturity_date": "2027-11-18"
+      },
+      {
+        "auction_date": "2027-08-23",
+        "high_rate_pct": 2.795,
+        "issue_date": "2027-08-26",
+        "maturity_date": "2027-11-25"
+      },
+      {
+        "auction_date": "2027-08-30",
+        "high_rate_pct": 2.805,
+        "issue_date": "2027-09-02",
+        "maturity_date": "2027-12-02"
+      },
+      {
+        "auction_date": "2027-09-07",
+        "high_rate_pct": 2.84,
+        "issue_date": "2027-09-09",
+        "maturity_date": "2027-12-09"
+      },
+      {
+        "auction_date": "2027-09-13",
+        "high_rate_pct": 2.845,
+        "issue_date": "2027-09-16",
+        "maturity_date": "2027-12-16"
+      },
+      {
+        "auction_date": "2027-09-20",
+        "high_rate_pct": 2.795,
+        "issue_date": "2027-09-23",
+        "maturity_date": "2027-12-23"
+      },
+      {
+        "auction_date": "2027-09-27",
+        "high_rate_pct": 2.785,
+        "issue_date": "2027-09-30",
+        "maturity_date": "2027-12-30"
+      },
+      {
+        "auction_date": "2027-10-04",
+        "high_rate_pct": 2.82,
+        "issue_date": "2027-10-07",
+        "maturity_date": "2028-01-06"
+      },
+      {
+        "auction_date": "2027-10-12",
+        "high_rate_pct": 2.86,
+        "issue_date": "2027-10-14",
+        "maturity_date": "2028-01-13"
+      },
+      {
+        "auction_date": "2027-10-18",
+        "high_rate_pct": 2.875,
+        "issue_date": "2027-10-21",
+        "maturity_date": "2028-01-20"
+      },
+      {
+        "auction_date": "2027-10-25",
+        "high_rate_pct": 2.905,
+        "issue_date": "2027-10-28",
+        "maturity_date": "2028-01-27"
+      }
+    ],
+    "holidays": [
+      "2027-07-05",
+      "2027-09-06",
+      "2027-10-11"
+    ],
+    "business_days": "Monday-Friday except the listed holidays"
+  },
+  "question": "Compute the index rate (money-market yield) in effect on the settlement date (index_rate_at_settlement), the accrued interest per 100 face from the accrual period start up to (not including) the settlement date (accrued_interest), and the interest paid per 100 face on the interest payment date for the whole period (interest_payment).",
+  "outputs": [
+    {
+      "name": "index_rate_at_settlement",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.01
+      },
+      "description": "money-market yield of the 13-week bill index in effect on the settlement date",
+      "answer": 2.896046616557132
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-05
+      },
+      "description": "accrued interest at settlement per 100 face",
+      "answer": 0.664403385957673
+    },
+    {
+      "name": "interest_payment",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-05
+      },
+      "description": "interest paid for the whole accrual period per 100 face",
+      "answer": 0.7122769846636662
+    }
+  ]
+}

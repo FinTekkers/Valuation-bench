@@ -1,0 +1,30 @@
+{
+  "id": "options-implied-vol-2026-002",
+  "answers": {
+    "implied_vol": 53.75855532975413
+  },
+  "check": {
+    "implied_vol": 53.75855532975508
+  },
+  "variants": {
+    "no-dividend-adjustment": {
+      "implied_vol": 52.96944315527764
+    },
+    "call-put-swap": {
+      "implied_vol": 52.17448719789544
+    }
+  },
+  "sources": [
+    "answers: Newton on closed-form BSM",
+    "check: QuantLib VanillaOption.impliedVolatility (Brent)"
+  ],
+  "tolerances": {
+    "implied_vol": {
+      "kind": "absolute",
+      "value": 0.01
+    }
+  },
+  "units": {
+    "implied_vol": "%"
+  }
+}

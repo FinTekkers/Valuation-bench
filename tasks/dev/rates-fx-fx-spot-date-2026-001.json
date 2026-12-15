@@ -1,0 +1,40 @@
+{
+  "id": "rates-fx-fx-spot-date-2026-001",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.fx-spot-date",
+  "instrument": {
+    "type": "FX spot trade",
+    "pair": "AUD/JPY",
+    "trade_date": "2026-07-17",
+    "trade_date_weekday": "Friday",
+    "settlement_note": "a cross: the value date must also be a USD (New York) business day"
+  },
+  "market": {
+    "holidays": {
+      "AUD": [
+        "2026-08-03"
+      ],
+      "JPY": [
+        "2026-07-20",
+        "2026-08-11"
+      ],
+      "USD": []
+    },
+    "holidays_cover": "2026-07-07 to 2026-08-11",
+    "note": "Saturdays and Sundays are non-business days in every centre."
+  },
+  "question": "A AUD/JPY spot trade is done on 2026-07-17. Using the settlement holiday calendars given and market-standard FX spot conventions, what is the spot value date (spot_value_date)?",
+  "outputs": [
+    {
+      "name": "spot_value_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "spot value date, YYYY-MM-DD",
+      "answer": "2026-07-22"
+    }
+  ]
+}

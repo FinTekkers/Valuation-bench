@@ -1,0 +1,39 @@
+{
+  "id": "rates-fx-fx-cross-2026-001",
+  "answers": {
+    "cross_rate": 2.127104114713217,
+    "quote_amount": 10635520.573566085
+  },
+  "check": {
+    "cross_rate": 2.127104114713217,
+    "quote_amount": 10635520.573566085
+  },
+  "variants": {
+    "inverted-cross": {
+      "cross_rate": 0.47012273310130065,
+      "quote_amount": 2350613.665506503
+    },
+    "wrong-combination": {
+      "cross_rate": 0.8756235999999998,
+      "quote_amount": 4378117.999999999
+    }
+  },
+  "sources": [
+    "answers: case analysis multiply/divide in rates_fx.cross_mid",
+    "check: USD value of each currency as exact fractions, then their ratio"
+  ],
+  "tolerances": {
+    "cross_rate": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "quote_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "cross_rate": "AUD per GBP",
+    "quote_amount": "AUD"
+  }
+}

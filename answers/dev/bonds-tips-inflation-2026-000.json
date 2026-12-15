@@ -1,0 +1,64 @@
+{
+  "id": "bonds-tips-inflation-2026-000",
+  "answers": {
+    "reference_cpi": 346.89994,
+    "index_ratio": 1.15,
+    "inflation_adjusted_principal": 1150000.0,
+    "accrued_interest": 7386.049723756906
+  },
+  "check": {
+    "reference_cpi": 346.89994,
+    "index_ratio": 1.15,
+    "inflation_adjusted_principal": 1150000.0,
+    "accrued_interest": 7386.0497237569
+  },
+  "variants": {
+    "no-interpolation": {
+      "reference_cpi": 346.328,
+      "index_ratio": 1.1481,
+      "inflation_adjusted_principal": 1148100.0,
+      "accrued_interest": 7373.846685082872
+    },
+    "lag-2-months": {
+      "reference_cpi": 348.08932,
+      "index_ratio": 1.15394,
+      "inflation_adjusted_principal": 1153940.0,
+      "accrued_interest": 7411.35497237569
+    },
+    "accrued-not-inflation-adjusted": {
+      "accrued_interest": 6422.651933701658
+    },
+    "unrounded-index-ratio": {
+      "inflation_adjusted_principal": 1149995.1500093234,
+      "accrued_interest": 7386.018573954908
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation REFERENCE_CPI, INDEX_RATIO, INFLATION_ADJUSTED_PRINCIPAL (per 100, scaled to the face), ACCRUED_INTEREST",
+    "check: QuantLib CPI.laggedFixing (USCPI, 3-month lag, linear) with exact-fraction Appendix B rounding; FixedRateBond.accruedAmount x index ratio"
+  ],
+  "tolerances": {
+    "reference_cpi": {
+      "kind": "absolute",
+      "value": 2e-05
+    },
+    "index_ratio": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "inflation_adjusted_principal": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 0.01
+    }
+  },
+  "units": {
+    "reference_cpi": "index points",
+    "index_ratio": "ratio",
+    "inflation_adjusted_principal": "USD",
+    "accrued_interest": "USD"
+  }
+}

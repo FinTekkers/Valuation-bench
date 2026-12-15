@@ -1,0 +1,40 @@
+{
+  "id": "equities-twr-vs-mwr-2026-000",
+  "answers": {
+    "twr": -6.868854868101215,
+    "mwr": -2.6398850493688917
+  },
+  "check": {
+    "twr": -6.868854868101204,
+    "mwr": -2.6398850493688784
+  },
+  "variants": {
+    "linking-error": {
+      "twr": -6.965229808019869
+    },
+    "ignore-flows": {
+      "twr": -2.409720571428575
+    },
+    "modified-dietz-not-xirr": {
+      "mwr": -5.240080730302697
+    }
+  },
+  "sources": [
+    "twr answers: product of sub-period growth; check: exp of summed log returns",
+    "mwr answers: Newton XIRR; check: bisection XIRR"
+  ],
+  "tolerances": {
+    "twr": {
+      "kind": "bp",
+      "value": 0.5
+    },
+    "mwr": {
+      "kind": "bp",
+      "value": 1.0
+    }
+  },
+  "units": {
+    "twr": "%",
+    "mwr": "%"
+  }
+}

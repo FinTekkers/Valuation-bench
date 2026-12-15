@@ -1,0 +1,49 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2026-001",
+  "area": "rates-fx",
+  "level": 4,
+  "template": "rates-fx.fx-quotes-messy",
+  "instrument": {
+    "type": "FX cross conversion",
+    "pair": "AUD/CHF",
+    "notional": {
+      "currency": "AUD",
+      "amount": 1000000
+    }
+  },
+  "market": {
+    "as_of_time_utc": "16:12:08.557",
+    "quotes_csv": "time_utc,pair,bid,ask,status\n16:11:18.492,AUDUSD,0.69396,0.69436,FIRM\n16:11:41.436,GBP/USD,1.31280,1.31320,FIRM\n16:12:07.674,usd chf,0.89566,0.89576,INDIC\n16:12:00.318,AUD/USD,0.69736,0.69776,FIRM\n16:11:39.043,usd jpy,155.710,155.750,FIRM\n16:12:07.521, USD/CHF ,0.89921,0.89961,FIRM\n16:05:03.157,USDCHF,0.90246,0.90276,FIRM\n16:12:38.428,usdchf,0.90156,0.90166,FIRM\n16:12:04.911,audusd,0.69541,0.69551,INDIC\n16:12:00.612,USD-CHF,0.89996,0.90026,FIRM\n16:11:54.580,audusd,0.69671,0.69681,FIRM\n16:12:36.503,AUDUSD,0.70061,0.70071,FIRM",
+    "cleaning_rules": [
+      "pair names are written inconsistently; normalise them",
+      "use only rows with status FIRM (INDIC rows are indicative)",
+      "ignore rows timestamped after the as-of time",
+      "ignore stale rows: older than 30 seconds before the as-of time",
+      "for each pair use the most recent remaining row; mid = (bid + ask) / 2",
+      "rows for other pairs are irrelevant"
+    ]
+  },
+  "question": "Clean the dealer quote log as the rules say, then compute the AUD/CHF cross mid from the two USD pairs (cross_mid, CHF per AUD, unrounded) and the CHF equivalent of 1000000 AUD (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_mid",
+      "unit": "CHF per AUD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "AUD/CHF mid from the cleaned quotes",
+      "answer": 0.6273924396
+    },
+    {
+      "name": "quote_amount",
+      "unit": "CHF",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "CHF equivalent of 1000000 AUD at cross_mid",
+      "answer": 627392.4396
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "equities-split-dividend-adjustment-2026-002",
+  "answers": {
+    "adjustment_factor": 0.46897997867477226,
+    "adjusted_close": 148.47437144864614
+  },
+  "check": {
+    "adjustment_factor": 0.4689799786747722,
+    "adjusted_close": 148.47437144864614
+  },
+  "variants": {
+    "forgot-split": {
+      "adjustment_factor": 0.9379599573495445,
+      "adjusted_close": 296.9487428972923
+    },
+    "ignore-dividends": {
+      "adjustment_factor": 0.5,
+      "adjusted_close": 158.295
+    },
+    "dividend-factor-on-ex-date-close": {
+      "adjustment_factor": 0.4670906561129935,
+      "adjusted_close": 147.8762308188126
+    },
+    "split-ratio-inverted": {
+      "adjustment_factor": 1.875919914699089,
+      "adjusted_close": 593.8974857945846
+    },
+    "ignore-special-dividend": {
+      "adjustment_factor": 0.49687876464790276,
+      "adjusted_close": 157.30684809987952
+    }
+  },
+  "sources": [
+    "answers: product of per-event factors",
+    "check: day-by-day backward recursion in exact fractions"
+  ],
+  "tolerances": {
+    "adjustment_factor": {
+      "kind": "relative",
+      "value": 1e-05
+    },
+    "adjusted_close": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "adjustment_factor": "ratio",
+    "adjusted_close": "USD"
+  }
+}

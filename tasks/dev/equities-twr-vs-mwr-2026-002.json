@@ -1,0 +1,70 @@
+{
+  "id": "equities-twr-vs-mwr-2026-002",
+  "area": "equities",
+  "level": 2,
+  "template": "equities.twr-vs-mwr",
+  "instrument": {
+    "type": "equity portfolio",
+    "currency": "USD"
+  },
+  "market": {
+    "start": {
+      "date": "2028-04-28",
+      "value": 4099999.9999999995
+    },
+    "external_flows": [
+      {
+        "date": "2028-09-07",
+        "value_before_flow": 4682145.96,
+        "flow": 1070000.0
+      },
+      {
+        "date": "2029-01-01",
+        "value_before_flow": 5646603.66,
+        "flow": 924000.0
+      },
+      {
+        "date": "2029-01-20",
+        "value_before_flow": 7039937.64,
+        "flow": 2140000.0
+      },
+      {
+        "date": "2029-03-11",
+        "value_before_flow": 9025032.79,
+        "flow": 1367000.0
+      }
+    ],
+    "end": {
+      "date": "2029-04-01",
+      "value": 10307587.18
+    },
+    "conventions": {
+      "flow_sign": "positive = client contribution into the portfolio, negative = withdrawal",
+      "valuation": "value_before_flow is the portfolio value on that date just before the flow",
+      "xirr": "solve sum CF_i / (1 + r)^((d_i - d_0)/365) = 0 from the client's side (initial value and contributions negative, withdrawals and final value positive)"
+    }
+  },
+  "question": "Compute the portfolio's time-weighted return over the whole period (cumulative, by geometrically linking the sub-period returns between external flows) and its money-weighted return as an annualised XIRR.",
+  "outputs": [
+    {
+      "name": "twr",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "cumulative (not annualised) time-weighted return over the whole period",
+      "answer": 17.124461107333076
+    },
+    {
+      "name": "mwr",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 1.0
+      },
+      "description": "money-weighted return: annualised XIRR",
+      "answer": 13.992288356484227
+    }
+  ]
+}

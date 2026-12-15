@@ -1,0 +1,39 @@
+{
+  "id": "rates-fx-fx-spot-date-2026-000",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.fx-spot-date",
+  "instrument": {
+    "type": "FX spot trade",
+    "pair": "AUD/NZD",
+    "trade_date": "2024-04-22",
+    "trade_date_weekday": "Monday",
+    "settlement_note": "a cross: the value date must also be a USD (New York) business day"
+  },
+  "market": {
+    "holidays": {
+      "AUD": [
+        "2024-04-25"
+      ],
+      "NZD": [
+        "2024-04-25"
+      ],
+      "USD": []
+    },
+    "holidays_cover": "2024-04-12 to 2024-05-17",
+    "note": "Saturdays and Sundays are non-business days in every centre."
+  },
+  "question": "A AUD/NZD spot trade is done on 2024-04-22. Using the settlement holiday calendars given and market-standard FX spot conventions, what is the spot value date (spot_value_date)?",
+  "outputs": [
+    {
+      "name": "spot_value_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "spot value date, YYYY-MM-DD",
+      "answer": "2024-04-24"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "bonds-price-from-yield-2026-002",
+  "answers": {
+    "clean_price": 97.54066759051072,
+    "accrued_interest": 2.6255555555555556,
+    "dirty_price": 100.16622314605556
+  },
+  "check": {
+    "clean_price": 97.54066759051075,
+    "accrued_interest": 2.6255555555555476,
+    "dirty_price": 100.1662231460663
+  },
+  "variants": {
+    "annual-not-semiannual": {
+      "clean_price": 98.73320194145239,
+      "dirty_price": 101.35875749700794
+    },
+    "daycount-act-act-icma": {
+      "accrued_interest": 2.611049723756906,
+      "dirty_price": 100.15142616038106
+    },
+    "clean-vs-dirty": {
+      "clean_price": 100.16622314606627,
+      "dirty_price": 102.79177870162182
+    }
+  },
+  "sources": [
+    "answers: own street-convention price (clean_price); FinTekkers valuation-service RunValuation ACCRUED_INTEREST and DIRTY_PRICE at that clean price, whose YIELD_TO_MATURITY must give back the yield",
+    "check: QuantLib BondFunctions.cleanPrice (+ FixedRateBond.accruedAmount for dirty)"
+  ],
+  "tolerances": {
+    "clean_price": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "dirty_price": {
+      "kind": "absolute",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "clean_price": "per 100 face",
+    "accrued_interest": "per 100 face",
+    "dirty_price": "per 100 face"
+  }
+}

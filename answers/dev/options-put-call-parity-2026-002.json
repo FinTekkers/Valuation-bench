@@ -1,0 +1,30 @@
+{
+  "id": "options-put-call-parity-2026-002",
+  "answers": {
+    "parity_residual": -0.00022646285790450804
+  },
+  "check": {
+    "parity_residual": -0.00022646285791694254
+  },
+  "variants": {
+    "no-dividend-adjustment": {
+      "parity_residual": -0.43822919791848314
+    },
+    "simple-discounting": {
+      "parity_residual": 0.007008545260701382
+    }
+  },
+  "sources": [
+    "answers: closed form with math.exp",
+    "check: QuantLib FlatForward discount factors, rearranged C + K\u00b7DF_r \u2212 P \u2212 S\u00b7DF_q"
+  ],
+  "tolerances": {
+    "parity_residual": {
+      "kind": "absolute",
+      "value": 0.005
+    }
+  },
+  "units": {
+    "parity_residual": "USD"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "bonds-tbill-yields-2026-002",
+  "area": "bonds",
+  "level": 1,
+  "template": "bonds.tbill-yields",
+  "instrument": {
+    "type": "US Treasury bill",
+    "issue_date": "2026-02-19",
+    "maturity_date": "2026-06-18",
+    "original_term_weeks": 17,
+    "face_value": 100
+  },
+  "market": {
+    "settlement_date": "2026-05-19",
+    "discount_rate_pct": 4.305,
+    "quote_basis": "bank discount, actual/360"
+  },
+  "question": "The bill is quoted at the given discount rate for the given settlement date. Compute its dollar price per 100 face (price), its bond-equivalent yield as Treasury publishes it (the investment rate, bond_equivalent_yield) and its money-market yield on an actual/360 basis (money_market_yield).",
+  "outputs": [
+    {
+      "name": "price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "dollar price per 100 face",
+      "answer": 99.64125
+    },
+    {
+      "name": "bond_equivalent_yield",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "bond-equivalent (investment) yield",
+      "answer": 4.3805067345769615
+    },
+    {
+      "name": "money_market_yield",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "money-market (CD-equivalent, actual/360) yield",
+      "answer": 4.320499793007413
+    }
+  ]
+}
