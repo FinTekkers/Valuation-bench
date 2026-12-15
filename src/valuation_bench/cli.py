@@ -26,7 +26,12 @@ def load_dir(d: Path) -> dict[str, dict]:
     return {json.loads(p.read_text())["id"]: json.loads(p.read_text()) for p in sorted(d.glob("*.json"))}
 
 
-def answers_for(tasks: dict, answers_dir: Path | None) -> dict[str, dict]:
+def answers_for(tasks: dict, answers_dir: Path | None, tasks_dir: Path | None = None) -> dict[str, dict]:
+    if answers_dir is None and tasks_dir is not None:
+        # tasks/dev -> answers/dev, which also carries the convention variants
+        sibling = tasks_dir.resolve().parent.parent / "answers" / tasks_dir.name
+        if sibling.is_dir():
+            answers_dir = sibling
     if answers_dir:
         return load_dir(answers_dir)
     # dev set: answers are embedded in the tasks; tolerances/units come from the outputs
@@ -74,7 +79,7 @@ def cmd_run(a) -> None:
     tasks = load_dir(a.tasks)
     if a.limit:
         tasks = dict(list(tasks.items())[: a.limit])
-    answers = answers_for(tasks, a.answers)
+    answers = answers_for(tasks, a.answers, a.tasks)
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
     replies_path = out / "replies.jsonl"
@@ -123,7 +128,7 @@ def cmd_prompts(a) -> None:
 
 def cmd_grade(a) -> None:
     tasks = load_dir(a.tasks)
-    answers = answers_for(tasks, a.answers)
+    answers = answers_for(tasks, a.answers, a.tasks)
     rows, track, model = [], None, a.model
     for line in a.replies.read_text().splitlines():
         rec = json.loads(line)
