@@ -79,6 +79,10 @@
               "value": {
                 "type": "number",
                 "exclusiveMinimum": 0
+              },
+              "floor": {
+                "type": "number",
+                "minimum": 0
               }
             }
           },

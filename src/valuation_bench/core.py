@@ -22,11 +22,15 @@ AREAS = ("bonds", "equities", "rates-fx", "options")
 class Tolerance:
     kind: str  # "absolute" | "relative" | "bp" (value in basis points of a % or decimal rate)
     value: float
+    floor: float = 0.0  # an absolute minimum allowance, e.g. for a relative tolerance near zero
 
     def ok(self, got: float, want: float, unit: str = "") -> bool:
         return abs(got - want) <= self.allowance(want, unit)
 
     def allowance(self, want: float, unit: str = "") -> float:
+        return max(self._allowance(want, unit), self.floor)
+
+    def _allowance(self, want: float, unit: str) -> float:
         if self.kind == "absolute":
             return self.value
         if self.kind == "relative":
@@ -37,7 +41,10 @@ class Tolerance:
         raise ValueError(f"unknown tolerance kind {self.kind!r}")
 
     def to_json(self) -> dict:
-        return {"kind": self.kind, "value": self.value}
+        d = {"kind": self.kind, "value": self.value}
+        if self.floor:
+            d["floor"] = self.floor
+        return d
 
 
 @dataclass(frozen=True)

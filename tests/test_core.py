@@ -29,6 +29,12 @@ def test_tolerances():
     assert Tolerance("bp", 0.5).ok(0.05004, 0.05, "")
 
 
+def test_relative_tolerance_with_an_absolute_floor():
+    t = Tolerance("relative", 1e-3, floor=1e-4)
+    assert t.ok(0.00005, 0.0) and not t.ok(0.0002, 0.0)
+    assert t.ok(100.09, 100.0) and t.to_json() == {"kind": "relative", "value": 1e-3, "floor": 1e-4}
+
+
 def test_agree_needs_a_tenth_of_tolerance():
     agree(_inst(1.0, 1.0009))
     with pytest.raises(Disagreement):
