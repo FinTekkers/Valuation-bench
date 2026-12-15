@@ -2,39 +2,98 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/FinTekkers/valuation-bench/schema/task.schema.json",
   "title": "Valuation Bench task",
-  "description": "Draft v0: the Plan's schema item finalises it.",
+  "description": "A Valuation Bench task. Dev-set outputs carry `answer`; test-set outputs never do.",
   "type": "object",
-  "required": ["id", "area", "level", "instrument", "market", "question", "outputs"],
+  "required": [
+    "id",
+    "area",
+    "level",
+    "template",
+    "instrument",
+    "market",
+    "question",
+    "outputs"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-    "area": { "enum": ["bonds", "equities", "rates-fx", "options"] },
-    "level": { "type": "integer", "minimum": 1, "maximum": 4 },
-    "instrument": { "type": "object" },
-    "market": { "type": "object" },
-    "question": { "type": "string", "minLength": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "area": {
+      "enum": [
+        "bonds",
+        "equities",
+        "rates-fx",
+        "options"
+      ]
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "instrument": {
+      "type": "object"
+    },
+    "market": {
+      "type": "object"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
     "outputs": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["name", "unit", "tolerance"],
+        "required": [
+          "name",
+          "unit",
+          "tolerance"
+        ],
         "additionalProperties": false,
         "properties": {
-          "name": { "type": "string" },
-          "unit": { "type": "string" },
+          "name": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
           "tolerance": {
             "type": "object",
-            "required": ["kind", "value"],
+            "required": [
+              "kind",
+              "value"
+            ],
             "additionalProperties": false,
             "properties": {
-              "kind": { "enum": ["absolute", "relative", "bp"] },
-              "value": { "type": "number", "exclusiveMinimum": 0 }
+              "kind": {
+                "enum": [
+                  "absolute",
+                  "relative",
+                  "bp"
+                ]
+              },
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
             }
           },
-          "answer": { "description": "Present only in the public dev set." }
+          "answer": {
+            "description": "Present only in the public dev set."
+          },
+          "description": {
+            "type": "string"
+          }
         }
       }
+    },
+    "template": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
     }
   }
 }

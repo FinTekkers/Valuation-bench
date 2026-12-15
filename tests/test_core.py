@@ -13,7 +13,6 @@ from valuation_bench.core import (
 )
 from valuation_bench.grade import extract_answers, grade
 
-
 TOL = Tolerance("absolute", 0.01)
 
 
