@@ -4,6 +4,9 @@
                        Closed-book: no tools. Tool-use: only the `vbpy` sandbox command.
 - anthropic:<model>    Anthropic Messages API (ANTHROPIC_API_KEY), own tool loop.
 - openai:<model>       any OpenAI-compatible chat API (OPENAI_BASE_URL, OPENAI_API_KEY), own tool loop.
+- muse:<model>         Meta's Muse Code CLI (`muse exec --preset empty`), e.g. muse:muse-spark-1.3.
+                       Closed-book only: Muse's own shell sandbox can't run on hosts that block
+                       unprivileged user namespaces, and disabling it would allow network access.
 
 Every adapter sees the same prompt (prompt.render) and, for tool-use, the same
 single tool: run Python in the sandbox.
@@ -43,6 +46,8 @@ def run(adapter: str, prompt: str, track: str, timeout: int = 900) -> tuple[str,
         return _anthropic(model, prompt, track)
     if kind == "openai":
         return _openai(model, prompt, track)
+    if kind == "muse":
+        return _muse(model, prompt, track, timeout)
     raise ValueError(f"unknown adapter {adapter!r}")
 
 
@@ -129,3 +134,48 @@ def _openai(model: str, prompt: str, track: str) -> tuple[str, dict]:
             code = json.loads(c["function"].get("arguments") or "{}").get("code", "")
             msgs.append({"role": "tool", "tool_call_id": c["id"], "content": sandbox.run(code)})
     return "", {"model": model, "error": "tool turn limit", **usage}
+
+
+MUSE_WORKSPACE = Path(os.environ.get("VB_MUSE_WORKSPACE", "/tmp/valuation-bench-muse"))
+
+
+def _muse(model: str, prompt: str, track: str, timeout: int) -> tuple[str, dict]:
+    if track != "closed-book":
+        raise InfraError("muse: tool-use needs a working Muse sandbox; run closed-book only")
+    MUSE_WORKSPACE.mkdir(parents=True, exist_ok=True)
+    pf = MUSE_WORKSPACE / f"prompt-{os.getpid()}-{time.time_ns()}.txt"
+    pf.write_text(f"{SYSTEM}\n\n{prompt}")
+    t0 = time.time()
+    try:
+        p = subprocess.run(["muse", "exec", "--json", "--preset", "empty", "--model", model,
+                            "--max-model-steps", "4", "--prompt-file", str(pf)],
+                           capture_output=True, text=True, timeout=timeout, cwd=MUSE_WORKSPACE, check=False)
+    finally:
+        pf.unlink(missing_ok=True)
+    events = []
+    for line in p.stdout.splitlines():
+        if line.startswith("{"):
+            try:
+                events.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    by_type = {e.get("payload_type"): e.get("payload") or {} for e in events}
+    usage = by_type.get("run.usage", {})
+    allowance = usage.get("allowance") or {}
+    window = (allowance.get("window") or {}).get("used_percent")
+    weekly = (allowance.get("weekly") or {}).get("used_percent")
+    tokens = (usage.get("models") or [{}])[0]
+    meta = {"seconds": round(time.time() - t0, 1), "returncode": p.returncode, "model": model,
+            "input_tokens": tokens.get("input_tokens"), "output_tokens": tokens.get("output_tokens"),
+            "reasoning_tokens": tokens.get("reasoning_tokens"), "window_used_pct": window,
+            "weekly_used_pct": weekly}
+    term = by_type.get("run.terminal.completed")
+    text = (term or {}).get("text") or ""
+    if p.returncode != 0 or term is None or term.get("terminal") != "completed":
+        detail = (text or p.stderr or p.stdout)[-300:]
+        if any(m in detail.lower() for m in LIMIT_MARKERS) or (window or 0) >= 100 or (weekly or 0) >= 100:
+            raise LimitHit(f"muse: {detail[:200]}")
+        raise InfraError(f"muse error (rc {p.returncode}): {detail[:200]}")
+    if (window or 0) >= 95 or (weekly or 0) >= 95:
+        meta["near_limit"] = True
+    return text, meta

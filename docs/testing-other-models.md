@@ -73,7 +73,7 @@ Export the prompts, run them however you like, then grade:
 
 The leaderboard at https://www.fintekkers.org/benchmark scores the **private
 test set**, which isn't published. Use the dev set to check your setup, then
-use "Submit your results" on that page, including:
+get in touch through https://www.fintekkers.org/contactus with:
 
 - the model name and version, and both tracks' dev-set `summary.json`;
 - either an endpoint we can call (OpenAI-compatible or Anthropic, with a
