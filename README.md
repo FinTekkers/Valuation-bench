@@ -15,6 +15,12 @@ Status: being built. See [docs/design.md](docs/design.md).
 The scored test set and its answers live in a private repository and are
 refreshed every quarter, so results can't be tuned to it.
 
+## Testing a model
+
+See [docs/testing-other-models.md](docs/testing-other-models.md): built-in adapters for
+Anthropic, OpenAI and any OpenAI-compatible API (Gemini, Mistral, DeepSeek, local servers), or
+export the prompts and grade replies from anything else.
+
 ## Running the checks
 
 ```sh

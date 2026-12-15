@@ -1,0 +1,187 @@
+"""valuation-bench command line.
+
+  run          run a model over a task directory and grade it
+  prompts      export rendered prompts (JSON Lines) so anyone can run any model
+  grade        grade a replies file produced elsewhere
+  leaderboard  combine run summaries into results/leaderboard.json
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from pathlib import Path
+
+from . import __version__, adapters
+from .grade import grade
+from .prompt import render
+
+TRACKS = ("closed-book", "tool-use")
+
+
+def load_dir(d: Path) -> dict[str, dict]:
+    return {json.loads(p.read_text())["id"]: json.loads(p.read_text()) for p in sorted(d.glob("*.json"))}
+
+
+def answers_for(tasks: dict, answers_dir: Path | None) -> dict[str, dict]:
+    if answers_dir:
+        return load_dir(answers_dir)
+    # dev set: answers are embedded in the tasks; tolerances/units come from the outputs
+    out = {}
+    for tid, t in tasks.items():
+        out[tid] = {"id": tid, "answers": {o["name"]: o["answer"] for o in t["outputs"]},
+                    "tolerances": {o["name"]: o["tolerance"] for o in t["outputs"]},
+                    "units": {o["name"]: o["unit"] for o in t["outputs"]}, "variants": {}}
+    return out
+
+
+def summarise(results: list[dict], tasks: dict, meta: dict) -> dict:
+    def mean(xs):
+        return round(100 * sum(xs) / len(xs), 2) if xs else None
+
+    by_area, by_level, diag = defaultdict(list), defaultdict(list), defaultdict(int)
+    for r in results:
+        t = tasks[r["id"]]
+        by_area[t["area"]].append(r["score"])
+        by_level[str(t["level"])].append(r["score"])
+        for o in r["outputs"]:
+            if not o["correct"]:
+                diag[o["diagnosis"] or "unexplained"] += 1
+    costs = [r.get("meta", {}).get("cost_usd") or 0 for r in results]
+    return {**meta, "benchmark_version": __version__, "tasks": len(results),
+            "score": mean([r["score"] for r in results]),
+            "by_area": {k: mean(v) for k, v in sorted(by_area.items())},
+            "by_level": {k: mean(v) for k, v in sorted(by_level.items())},
+            "unparsed": sum(not r["parsed"] for r in results),
+            "misses_by_diagnosis": dict(sorted(diag.items(), key=lambda kv: -kv[1])),
+            "cost_usd": round(sum(costs), 4)}
+
+
+def write_results(out: Path, rows: list[dict], tasks: dict, meta: dict) -> dict:
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "results.jsonl").open("w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    summary = summarise(rows, tasks, meta)
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
+def cmd_run(a) -> None:
+    tasks = load_dir(a.tasks)
+    if a.limit:
+        tasks = dict(list(tasks.items())[: a.limit])
+    answers = answers_for(tasks, a.answers)
+    out = a.out
+    out.mkdir(parents=True, exist_ok=True)
+    replies_path = out / "replies.jsonl"
+    done = {}
+    if replies_path.exists():  # resume
+        for line in replies_path.read_text().splitlines():
+            r = json.loads(line)
+            done[r["id"]] = r
+
+    def one(tid):
+        if tid in done:
+            return done[tid]
+        prompt = render(_public(tasks[tid]), a.track)
+        try:
+            reply, meta = adapters.run(a.adapter, prompt, a.track)
+        except Exception as exc:  # noqa: BLE001 — one failed call is a scored miss, not a crash
+            reply, meta = "", {"error": f"{type(exc).__name__}: {exc}"}
+        rec = {"id": tid, "track": a.track, "adapter": a.adapter, "reply": reply, "meta": meta}
+        with replies_path.open("a") as f:
+            f.write(json.dumps(rec) + "\n")
+        return rec
+
+    with ThreadPoolExecutor(a.jobs) as pool:
+        recs = list(pool.map(one, tasks))
+    rows = []
+    for rec in recs:
+        g = grade(answers[rec["id"]], rec["reply"])
+        rows.append({**asdict(g), "meta": rec["meta"]})
+    s = write_results(out, rows, tasks, {"model": a.adapter, "track": a.track, "set": a.set,
+                                         "run_date": dt.date.today().isoformat()})
+    print(json.dumps(s, indent=2))
+
+
+def _public(task: dict) -> dict:
+    """A task as a model may see it: never any answers."""
+    t = dict(task)
+    t["outputs"] = [{k: v for k, v in o.items() if k != "answer"} for o in task["outputs"]]
+    return t
+
+
+def cmd_prompts(a) -> None:
+    for tid, t in load_dir(a.tasks).items():
+        for track in a.track or TRACKS:
+            print(json.dumps({"id": tid, "track": track, "prompt": render(_public(t), track)}))
+
+
+def cmd_grade(a) -> None:
+    tasks = load_dir(a.tasks)
+    answers = answers_for(tasks, a.answers)
+    rows, track, model = [], None, a.model
+    for line in a.replies.read_text().splitlines():
+        rec = json.loads(line)
+        track = rec.get("track", track)
+        g = grade(answers[rec["id"]], rec.get("reply", ""))
+        rows.append({**asdict(g), "meta": rec.get("meta", {})})
+    missing = set(tasks) - {r["id"] for r in rows}
+    for tid in missing:  # an unanswered task scores zero
+        rows.append({**asdict(grade(answers[tid], "")), "meta": {"error": "no reply"}})
+    s = write_results(a.out, rows, tasks, {"model": model, "track": track, "set": a.set,
+                                           "run_date": dt.date.today().isoformat(), "submitted": True})
+    print(json.dumps(s, indent=2))
+
+
+def cmd_leaderboard(a) -> None:
+    rows = [json.loads(p.read_text()) for p in sorted(a.runs) if p.name == "summary.json"]
+    rows = [r for r in rows if r.get("set") == "test" or a.include_dev]
+    rows.sort(key=lambda r: -(r["score"] or 0))
+    board = {"benchmark": "FinTekkers Valuation Bench", "version": __version__,
+             "generated": dt.date.today().isoformat(), "rows": rows}
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(board, indent=2) + "\n")
+    print(f"{len(rows)} rows -> {a.out}")
+
+
+def main(argv=None) -> None:
+    p = argparse.ArgumentParser(prog="valuation-bench", description=__doc__.splitlines()[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--tasks", type=Path, required=True)
+    r.add_argument("--answers", type=Path, help="answer records (test set); omit for the dev set")
+    r.add_argument("--adapter", required=True, help="claude-cli:sonnet | anthropic:<model> | openai:<model>")
+    r.add_argument("--track", choices=TRACKS, required=True)
+    r.add_argument("--set", choices=["dev", "test"], default="dev")
+    r.add_argument("--jobs", type=int, default=2)
+    r.add_argument("--limit", type=int)
+    r.add_argument("--out", type=Path, required=True)
+    r.set_defaults(fn=cmd_run)
+    x = sub.add_parser("prompts")
+    x.add_argument("--tasks", type=Path, required=True)
+    x.add_argument("--track", action="append", choices=TRACKS)
+    x.set_defaults(fn=cmd_prompts)
+    g = sub.add_parser("grade")
+    g.add_argument("--tasks", type=Path, required=True)
+    g.add_argument("--answers", type=Path)
+    g.add_argument("--replies", type=Path, required=True)
+    g.add_argument("--model", required=True)
+    g.add_argument("--set", choices=["dev", "test"], default="dev")
+    g.add_argument("--out", type=Path, required=True)
+    g.set_defaults(fn=cmd_grade)
+    lb = sub.add_parser("leaderboard")
+    lb.add_argument("runs", type=Path, nargs="+", help="summary.json files")
+    lb.add_argument("--include-dev", action="store_true")
+    lb.add_argument("--out", type=Path, default=Path("results/leaderboard.json"))
+    lb.set_defaults(fn=cmd_leaderboard)
+    a = p.parse_args(argv)
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

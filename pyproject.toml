@@ -1,6 +1,6 @@
 [project]
 name = "valuation-bench"
-version = "0.0.1"
+version = "0.1.0"
 description = "FinTekkers Valuation Bench: an AI benchmark for valuing financial products"
 requires-python = ">=3.11"
 dependencies = ["jsonschema>=4.21", "numpy>=1.26"]
@@ -9,6 +9,8 @@ dependencies = ["jsonschema>=4.21", "numpy>=1.26"]
 reference = ["QuantLib>=1.34"]
 dev = ["pytest>=8", "ruff>=0.6", "QuantLib>=1.34"]
 
+[project.scripts]
+valuation-bench = "valuation_bench.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
