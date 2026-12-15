@@ -38,22 +38,30 @@ class LimitHit(InfraError):
     """The account's usage limit: stop the run and resume later."""
 
 
-def run(adapter: str, prompt: str, track: str, timeout: int = 900) -> tuple[str, dict]:
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+
+def run(adapter: str, prompt: str, track: str, timeout: int = 900, effort: str | None = None) -> tuple[str, dict]:
+    """`effort` is the reasoning level (None = the provider's default); it is recorded per run."""
     kind, _, model = adapter.partition(":")
+    if effort and kind not in ("claude-cli", "muse"):
+        raise ValueError(f"--effort is supported for claude-cli and muse adapters, not {kind}")
     if kind == "claude-cli":
-        return _claude_cli(model, prompt, track, timeout)
+        return _claude_cli(model, prompt, track, timeout, effort)
     if kind == "anthropic":
         return _anthropic(model, prompt, track)
     if kind == "openai":
         return _openai(model, prompt, track)
     if kind == "muse":
-        return _muse(model, prompt, track, timeout)
+        return _muse(model, prompt, track, timeout, effort)
     raise ValueError(f"unknown adapter {adapter!r}")
 
 
-def _claude_cli(model: str, prompt: str, track: str, timeout: int) -> tuple[str, dict]:
+def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str | None = None) -> tuple[str, dict]:
     cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--no-session-persistence",
            "--system-prompt", SYSTEM]
+    if effort:
+        cmd += ["--effort", effort]
     if track == "closed-book":
         cmd += ["--tools", ""]
     else:
@@ -139,7 +147,7 @@ def _openai(model: str, prompt: str, track: str) -> tuple[str, dict]:
 MUSE_WORKSPACE = Path(os.environ.get("VB_MUSE_WORKSPACE", "/tmp/valuation-bench-muse"))
 
 
-def _muse(model: str, prompt: str, track: str, timeout: int) -> tuple[str, dict]:
+def _muse(model: str, prompt: str, track: str, timeout: int, effort: str | None = None) -> tuple[str, dict]:
     if track != "closed-book":
         raise InfraError("muse: tool-use needs a working Muse sandbox; run closed-book only")
     MUSE_WORKSPACE.mkdir(parents=True, exist_ok=True)
@@ -148,7 +156,8 @@ def _muse(model: str, prompt: str, track: str, timeout: int) -> tuple[str, dict]
     t0 = time.time()
     try:
         p = subprocess.run(["muse", "exec", "--json", "--preset", "empty", "--model", model,
-                            "--max-model-steps", "4", "--prompt-file", str(pf)],
+                            "--max-model-steps", "4", "--prompt-file", str(pf),
+                            *(["--reasoning-effort", effort] if effort else [])],
                            capture_output=True, text=True, timeout=timeout, cwd=MUSE_WORKSPACE, check=False)
     finally:
         pf.unlink(missing_ok=True)

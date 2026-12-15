@@ -48,6 +48,7 @@ def summarise(results: list[dict], tasks: dict, meta: dict) -> dict:
         return round(100 * sum(xs) / len(xs), 2) if xs else None
 
     by_area, by_level, diag = defaultdict(list), defaultdict(list), defaultdict(int)
+    diag_area = defaultdict(int)
     for r in results:
         t = tasks[r["id"]]
         by_area[t["area"]].append(r["score"])
@@ -55,6 +56,8 @@ def summarise(results: list[dict], tasks: dict, meta: dict) -> dict:
         for o in r["outputs"]:
             if not o["correct"]:
                 diag[o["diagnosis"] or "unexplained"] += 1
+                if o["diagnosis"]:
+                    diag_area[(t["area"], o["diagnosis"])] += 1
     costs = [r.get("meta", {}).get("cost_usd") or 0 for r in results]
     return {**meta, "benchmark_version": __version__, "tasks": len(results),
             "score": mean([r["score"] for r in results]),
@@ -62,6 +65,8 @@ def summarise(results: list[dict], tasks: dict, meta: dict) -> dict:
             "by_level": {k: mean(v) for k, v in sorted(by_level.items())},
             "unparsed": sum(not r["parsed"] for r in results),
             "misses_by_diagnosis": dict(sorted(diag.items(), key=lambda kv: -kv[1])),
+            "convention_misses": [{"area": a, "diagnosis": d, "count": n}
+                                  for (a, d), n in sorted(diag_area.items(), key=lambda kv: -kv[1])],
             "cost_usd": round(sum(costs), 4)}
 
 
@@ -98,7 +103,7 @@ def cmd_run(a) -> None:
             return None
         prompt = render(_public(tasks[tid]), a.track)
         try:
-            reply, meta = adapters.run(a.adapter, prompt, a.track)
+            reply, meta = adapters.run(a.adapter, prompt, a.track, effort=a.effort)
         except adapters.LimitHit as exc:
             stop["why"] = f"usage limit: {exc}"
             return None
@@ -125,6 +130,7 @@ def cmd_run(a) -> None:
         g = grade(answers[rec["id"]], rec["reply"])
         rows.append({**asdict(g), "meta": rec["meta"]})
     s = write_results(out, rows, tasks, {"model": a.adapter, "track": a.track, "set": a.set,
+                                         "reasoning": a.effort or "default",
                                          "run_date": dt.date.today().isoformat()})
     print(json.dumps(s, indent=2))
 
@@ -155,12 +161,17 @@ def cmd_grade(a) -> None:
     for tid in missing:  # an unanswered task scores zero
         rows.append({**asdict(grade(answers[tid], "")), "meta": {"error": "no reply"}})
     s = write_results(a.out, rows, tasks, {"model": model, "track": track, "set": a.set,
+                                           "reasoning": a.reasoning,
                                            "run_date": dt.date.today().isoformat(), "submitted": True})
     print(json.dumps(s, indent=2))
 
 
 def cmd_leaderboard(a) -> None:
     rows = [json.loads(p.read_text()) for p in sorted(a.runs) if p.name == "summary.json"]
+    names = json.loads(a.names.read_text()) if a.names else {}
+    for r in rows:  # display name and maker for the page, keyed by adapter (e.g. "claude-cli:opus")
+        r.setdefault("reasoning", "default")
+        r.update({k: v for k, v in names.get(r["model"], {}).items() if k in ("name", "maker")})
     rows = [r for r in rows if r.get("set") == "test" or a.include_dev]
     rows.sort(key=lambda r: -(r["score"] or 0))
     board = {"benchmark": "FinTekkers Valuation Bench", "version": __version__,
@@ -178,6 +189,7 @@ def main(argv=None) -> None:
     r.add_argument("--answers", type=Path, help="answer records (test set); omit for the dev set")
     r.add_argument("--adapter", required=True, help="claude-cli:sonnet | anthropic:<model> | openai:<model>")
     r.add_argument("--track", choices=TRACKS, required=True)
+    r.add_argument("--effort", choices=adapters.EFFORTS, help="reasoning level; omit for the provider default")
     r.add_argument("--set", choices=["dev", "test"], default="dev")
     r.add_argument("--jobs", type=int, default=2)
     r.add_argument("--limit", type=int)
@@ -192,12 +204,14 @@ def main(argv=None) -> None:
     g.add_argument("--answers", type=Path)
     g.add_argument("--replies", type=Path, required=True)
     g.add_argument("--model", required=True)
+    g.add_argument("--reasoning", default="default", help="the reasoning level the replies were produced with")
     g.add_argument("--set", choices=["dev", "test"], default="dev")
     g.add_argument("--out", type=Path, required=True)
     g.set_defaults(fn=cmd_grade)
     lb = sub.add_parser("leaderboard")
     lb.add_argument("runs", type=Path, nargs="+", help="summary.json files")
     lb.add_argument("--include-dev", action="store_true")
+    lb.add_argument("--names", type=Path, help='JSON {"<adapter>": {"name": ..., "maker": ...}}')
     lb.add_argument("--out", type=Path, default=Path("results/leaderboard.json"))
     lb.set_defaults(fn=cmd_leaderboard)
     a = p.parse_args(argv)
