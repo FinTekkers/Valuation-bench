@@ -1,0 +1,154 @@
+{
+  "benchmark": "FinTekkers Valuation Bench",
+  "version": "0.1.0",
+  "generated": "2026-12-16",
+  "rows": [
+    {
+      "model": "claude-cli:opus",
+      "track": "closed-book",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-16",
+      "benchmark_version": "0.1.0",
+      "tasks": 403,
+      "score": 97.39,
+      "by_area": {
+        "bonds": 94.21,
+        "equities": 98.56,
+        "options": 100.0,
+        "rates-fx": 97.44
+      },
+      "by_level": {
+        "1": 99.27,
+        "2": 98.72,
+        "3": 93.19,
+        "4": 98.46
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 35,
+        "fraction-of-32nd-ignored": 1
+      },
+      "convention_misses": [
+        {
+          "area": "bonds",
+          "diagnosis": "fraction-of-32nd-ignored",
+          "count": 1
+        }
+      ],
+      "cost_usd": 32.174,
+      "name": "Claude Opus 5.5",
+      "maker": "Anthropic"
+    },
+    {
+      "model": "claude-cli:sonnet",
+      "track": "tool-use",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-16",
+      "benchmark_version": "0.1.0",
+      "tasks": 403,
+      "score": 97.03,
+      "by_area": {
+        "bonds": 94.26,
+        "equities": 98.56,
+        "options": 100.0,
+        "rates-fx": 96.15
+      },
+      "by_level": {
+        "1": 97.62,
+        "2": 98.46,
+        "3": 93.27,
+        "4": 99.49
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 31,
+        "lookback-without-shift": 4,
+        "scale-x100": 3,
+        "daycount-30-360-us": 1
+      },
+      "convention_misses": [
+        {
+          "area": "rates-fx",
+          "diagnosis": "lookback-without-shift",
+          "count": 4
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "scale-x100",
+          "count": 3
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "daycount-30-360-us",
+          "count": 1
+        }
+      ],
+      "cost_usd": 18.3171,
+      "name": "Claude Sonnet 5.5",
+      "maker": "Anthropic"
+    },
+    {
+      "model": "claude-cli:sonnet",
+      "track": "closed-book",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-16",
+      "benchmark_version": "0.1.0",
+      "tasks": 403,
+      "score": 87.6,
+      "by_area": {
+        "bonds": 80.48,
+        "equities": 92.79,
+        "options": 88.46,
+        "rates-fx": 88.75
+      },
+      "by_level": {
+        "1": 91.39,
+        "2": 88.07,
+        "3": 83.49,
+        "4": 87.69
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 133,
+        "lookback-without-shift": 5,
+        "ignore-holiday": 3,
+        "rates-swapped": 2,
+        "annual-not-semiannual": 1,
+        "rate-not-converted": 1
+      },
+      "convention_misses": [
+        {
+          "area": "rates-fx",
+          "diagnosis": "lookback-without-shift",
+          "count": 5
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "ignore-holiday",
+          "count": 3
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "rates-swapped",
+          "count": 2
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "annual-not-semiannual",
+          "count": 1
+        },
+        {
+          "area": "options",
+          "diagnosis": "rate-not-converted",
+          "count": 1
+        }
+      ],
+      "cost_usd": 16.8757,
+      "name": "Claude Sonnet 5.5",
+      "maker": "Anthropic"
+    }
+  ]
+}
