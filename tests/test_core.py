@@ -117,3 +117,27 @@ def test_cli_scores_a_task_that_times_out_twice_as_no_answer(monkeypatch, tmp_pa
     cli.main(args)  # second timeout: scored as no answer
     summary = _json.loads((out / "summary.json").read_text())
     assert summary["tasks"] == 1 and summary["score"] == 0.0
+
+
+def test_cli_scores_output_cap_twice_as_no_answer(monkeypatch, tmp_path):
+    import json as _json
+
+    from valuation_bench import adapters, cli
+
+    tdir = tmp_path / "tasks" / "dev"
+    tdir.mkdir(parents=True)
+    (tdir / "t0.json").write_text(_json.dumps({
+        "id": "t0", "area": "rates-fx", "level": 2, "template": "rates-fx.x", "instrument": {}, "market": {},
+        "question": "q", "outputs": [{"name": "v", "unit": "%",
+                                      "tolerance": {"kind": "bp", "value": 0.1}, "answer": 1.0}]}))
+
+    def capped(adapter, prompt, track, effort=None):
+        raise adapters.NoAnswer("response exceeded the 32000 output token maximum")
+
+    monkeypatch.setattr(adapters, "run", capped)
+    out = tmp_path / "run"
+    args = ["run", "--tasks", str(tdir), "--adapter", "x:y", "--track", "closed-book", "--out", str(out)]
+    with pytest.raises(SystemExit):
+        cli.main(args)
+    cli.main(args)
+    assert _json.loads((out / "summary.json").read_text())["score"] == 0.0

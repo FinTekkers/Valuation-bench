@@ -34,6 +34,13 @@ class InfraError(RuntimeError):
     """The call failed for a reason that is not the model's answer: never score it."""
 
 
+class NoAnswer(RuntimeError):
+    """The model failed to produce an answer (e.g. ran past its output-token cap): a model result."""
+
+
+NO_ANSWER_MARKERS = ("output token maximum",)
+
+
 class LimitHit(InfraError):
     """The account's usage limit: stop the run and resume later."""
 
@@ -80,6 +87,8 @@ def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str |
     if p.returncode != 0 or out.get("is_error"):
         if any(m in text.lower() for m in LIMIT_MARKERS):
             raise LimitHit(text[:200])
+        if any(m in text.lower() for m in NO_ANSWER_MARKERS):
+            raise NoAnswer(text[:200])
         raise InfraError(f"CLI error (rc {p.returncode}): {text[:200]}")
     usage = out.get("usage") or {}
     meta.update(cost_usd=out.get("total_cost_usd"), turns=out.get("num_turns"),

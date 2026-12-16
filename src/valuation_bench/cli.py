@@ -97,7 +97,7 @@ def cmd_run(a) -> None:
             done[r["id"]] = r
 
     stop = {"why": None}
-    # A task that times out twice is the model's result (no answer in time), not infrastructure.
+    # A task with no answer twice (timed out, or past the output-token cap) is the model's result, not infrastructure.
     timeouts_path = out / "timeouts.json"
     timeouts = json.loads(timeouts_path.read_text()) if timeouts_path.exists() else {}
 
@@ -112,13 +112,14 @@ def cmd_run(a) -> None:
         except adapters.LimitHit as exc:
             stop["why"] = f"usage limit: {exc}"
             return None
-        except subprocess.TimeoutExpired:
+        except (subprocess.TimeoutExpired, adapters.NoAnswer) as exc:
+            why = "timed out" if isinstance(exc, subprocess.TimeoutExpired) else str(exc)[:120]
             timeouts[tid] = timeouts.get(tid, 0) + 1
             timeouts_path.write_text(json.dumps(timeouts, indent=2) + "\n")
             if timeouts[tid] < MAX_TIMEOUTS:
-                print(f"{tid}: timed out ({timeouts[tid]}/{MAX_TIMEOUTS}); retried on the next run", flush=True)
+                print(f"{tid}: {why} ({timeouts[tid]}/{MAX_TIMEOUTS}); retried on the next run", flush=True)
                 return None
-            reply, meta = "", {"error": f"no answer: timed out {timeouts[tid]} times"}
+            reply, meta = "", {"error": f"no answer after {timeouts[tid]} attempts: {why}"}
             rec = {"id": tid, "track": a.track, "adapter": a.adapter, "reply": reply, "meta": meta}
             with replies_path.open("a") as f:
                 f.write(json.dumps(rec) + "\n")
