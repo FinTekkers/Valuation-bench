@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import subprocess
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
@@ -20,6 +21,7 @@ from .grade import grade
 from .prompt import render
 
 TRACKS = ("closed-book", "tool-use")
+MAX_TIMEOUTS = 2
 
 
 def load_dir(d: Path) -> dict[str, dict]:
@@ -95,6 +97,9 @@ def cmd_run(a) -> None:
             done[r["id"]] = r
 
     stop = {"why": None}
+    # A task that times out twice is the model's result (no answer in time), not infrastructure.
+    timeouts_path = out / "timeouts.json"
+    timeouts = json.loads(timeouts_path.read_text()) if timeouts_path.exists() else {}
 
     def one(tid):
         if tid in done:
@@ -107,6 +112,17 @@ def cmd_run(a) -> None:
         except adapters.LimitHit as exc:
             stop["why"] = f"usage limit: {exc}"
             return None
+        except subprocess.TimeoutExpired:
+            timeouts[tid] = timeouts.get(tid, 0) + 1
+            timeouts_path.write_text(json.dumps(timeouts, indent=2) + "\n")
+            if timeouts[tid] < MAX_TIMEOUTS:
+                print(f"{tid}: timed out ({timeouts[tid]}/{MAX_TIMEOUTS}); retried on the next run", flush=True)
+                return None
+            reply, meta = "", {"error": f"no answer: timed out {timeouts[tid]} times"}
+            rec = {"id": tid, "track": a.track, "adapter": a.adapter, "reply": reply, "meta": meta}
+            with replies_path.open("a") as f:
+                f.write(json.dumps(rec) + "\n")
+            return rec
         except adapters.InfraError as exc:  # not the model's answer: leave it for a rerun
             print(f"{tid}: {exc}", flush=True)
             return None

@@ -91,3 +91,29 @@ def test_cli_limit_and_errors_are_never_scored(monkeypatch, tmp_path):
         cli.main(["run", "--tasks", str(tdir), "--adapter", "x:y", "--track", "closed-book", "--out", str(out)])
     assert e.value.code == 3
     assert not (out / "replies.jsonl").exists() and not (out / "summary.json").exists()
+
+
+def test_cli_scores_a_task_that_times_out_twice_as_no_answer(monkeypatch, tmp_path):
+    import json as _json
+    import subprocess
+
+    from valuation_bench import adapters, cli
+
+    tdir = tmp_path / "tasks" / "dev"
+    tdir.mkdir(parents=True)
+    (tdir / "t0.json").write_text(_json.dumps({
+        "id": "t0", "area": "bonds", "level": 1, "template": "bonds.x", "instrument": {}, "market": {},
+        "question": "q", "outputs": [{"name": "v", "unit": "USD",
+                                      "tolerance": {"kind": "absolute", "value": 0.01}, "answer": 1.0}]}))
+
+    def slow(adapter, prompt, track, effort=None):
+        raise subprocess.TimeoutExpired("muse", 900)
+
+    monkeypatch.setattr(adapters, "run", slow)
+    out = tmp_path / "run"
+    args = ["run", "--tasks", str(tdir), "--adapter", "x:y", "--track", "closed-book", "--out", str(out)]
+    with pytest.raises(SystemExit):  # first timeout: retried later, not scored
+        cli.main(args)
+    cli.main(args)  # second timeout: scored as no answer
+    summary = _json.loads((out / "summary.json").read_text())
+    assert summary["tasks"] == 1 and summary["score"] == 0.0
