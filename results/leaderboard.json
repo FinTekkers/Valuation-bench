@@ -225,6 +225,139 @@
     },
     {
       "model": "claude-cli:haiku",
+      "track": "tool-use",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-17",
+      "benchmark_version": "0.1.0",
+      "tasks": 403,
+      "score": 73.37,
+      "by_area": {
+        "bonds": 61.41,
+        "equities": 81.25,
+        "options": 90.13,
+        "rates-fx": 65.81
+      },
+      "by_level": {
+        "1": 96.34,
+        "2": 77.87,
+        "3": 41.83,
+        "4": 84.36
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 223,
+        "no-interpolation": 23,
+        "clean-vs-dirty": 11,
+        "daycount-act-365-both": 8,
+        "ex-date-t+2-rule": 6,
+        "lag-2-months": 4,
+        "settle-T+0": 4,
+        "discount-rate-not-mmy": 3,
+        "cad-t-plus-2": 3,
+        "daycount-act-act-icma": 2,
+        "simple-not-compounded": 2,
+        "annual-not-semiannual": 1,
+        "discount-rate-as-yield": 1,
+        "dividend-on-pay-date": 1,
+        "rho-per-1.00": 1,
+        "linear-zero-interp": 1,
+        "usd-holiday-counted-on-t1": 1,
+        "unweighted-weekends": 1
+      },
+      "convention_misses": [
+        {
+          "area": "bonds",
+          "diagnosis": "no-interpolation",
+          "count": 23
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "clean-vs-dirty",
+          "count": 11
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "daycount-act-365-both",
+          "count": 8
+        },
+        {
+          "area": "equities",
+          "diagnosis": "ex-date-t+2-rule",
+          "count": 6
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "lag-2-months",
+          "count": 4
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "settle-T+0",
+          "count": 4
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "discount-rate-not-mmy",
+          "count": 3
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "cad-t-plus-2",
+          "count": 3
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "daycount-act-act-icma",
+          "count": 2
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "simple-not-compounded",
+          "count": 2
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "annual-not-semiannual",
+          "count": 1
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "discount-rate-as-yield",
+          "count": 1
+        },
+        {
+          "area": "equities",
+          "diagnosis": "dividend-on-pay-date",
+          "count": 1
+        },
+        {
+          "area": "options",
+          "diagnosis": "rho-per-1.00",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "linear-zero-interp",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "usd-holiday-counted-on-t1",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "unweighted-weekends",
+          "count": 1
+        }
+      ],
+      "cost_usd": 41.186,
+      "name": "Claude Haiku 4.5",
+      "maker": "Anthropic"
+    },
+    {
+      "model": "claude-cli:haiku",
       "track": "closed-book",
       "set": "test",
       "reasoning": "default",
