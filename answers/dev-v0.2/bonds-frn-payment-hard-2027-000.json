@@ -1,0 +1,58 @@
+{
+  "id": "bonds-frn-payment-hard-2027-000",
+  "answers": {
+    "accrued_interest": 0.5716563738888889,
+    "interest_payment": 1.1337404796784514,
+    "interest_payment_amount": 283435.11991961283
+  },
+  "check": {
+    "accrued_interest": 0.5716563709235712,
+    "interest_payment": 1.133740479678452,
+    "interest_payment_amount": 283435.119919613
+  },
+  "variants": {
+    "rate-effective-on-auction-date": {
+      "accrued_interest": 0.5713581407261539,
+      "interest_payment": 1.1335132421520164,
+      "interest_payment_amount": 283378.3105380041
+    },
+    "discount-rate-not-converted": {
+      "accrued_interest": 0.565283333333333,
+      "interest_payment": 1.121205555555556,
+      "interest_payment_amount": 280301.388888889
+    },
+    "mmy-on-365": {
+      "accrued_interest": 0.5795836199024479,
+      "interest_payment": 1.1494620295505293,
+      "interest_payment_amount": 287365.50738763233
+    },
+    "act-365": {
+      "accrued_interest": 0.5638254617328373,
+      "interest_payment": 1.1182097881760067,
+      "interest_payment_amount": 279552.44704400166
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation ACCRUED_INTEREST (VS-205: rate from the day after the auction, daily zero floor, payment lockout) for accrued_interest; own day-by-day accrual under 31 CFR 356 App. B C.3 for the interest payment (the service has no interest-payment measure)",
+    "check: exact-fraction piecewise intervals per auction, auctions in the two business days before payment (numpy.busday_offset) excluded"
+  ],
+  "tolerances": {
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 5e-05
+    },
+    "interest_payment": {
+      "kind": "absolute",
+      "value": 5e-05
+    },
+    "interest_payment_amount": {
+      "kind": "absolute",
+      "value": 0.01
+    }
+  },
+  "units": {
+    "accrued_interest": "per 100 face",
+    "interest_payment": "per 100 face",
+    "interest_payment_amount": "USD"
+  }
+}

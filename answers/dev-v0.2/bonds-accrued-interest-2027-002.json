@@ -1,0 +1,53 @@
+{
+  "id": "bonds-accrued-interest-2027-002",
+  "answers": {
+    "accrued_days": 61,
+    "accrued_interest": 0.5591666666666667,
+    "accrued_amount": 13979.166666666666
+  },
+  "check": {
+    "accrued_days": 61,
+    "accrued_interest": 0.5591666666666661,
+    "accrued_amount": 13979.166666666653
+  },
+  "variants": {
+    "daycount-act-act-icma": {
+      "accrued_days": 62,
+      "accrued_interest": 0.5590163934426229,
+      "accrued_amount": 13975.409836065572
+    },
+    "daycount-act-360": {
+      "accrued_days": 62,
+      "accrued_interest": 0.5683333333333332,
+      "accrued_amount": 14208.33333333333
+    },
+    "daycount-act-365": {
+      "accrued_days": 62,
+      "accrued_interest": 0.5605479452054795,
+      "accrued_amount": 14013.698630136987
+    }
+  },
+  "sources": [
+    "answers: own day count (accrued_days); FinTekkers valuation-service RunValuation ACCRUED_INTEREST (accrued_interest, accrued_amount)",
+    "check: QuantLib DayCounter.dayCount and FixedRateBond.accruedAmount"
+  ],
+  "tolerances": {
+    "accrued_days": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "accrued_amount": {
+      "kind": "absolute",
+      "value": 0.01
+    }
+  },
+  "units": {
+    "accrued_days": "days",
+    "accrued_interest": "per 100 face",
+    "accrued_amount": "USD"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "bonds-treasury-term-sheet-hard-2027-001",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.treasury-term-sheet-hard",
+  "instrument": {
+    "term_sheet": "Issued by the U.S. Treasury on November 30, 2027, the 4 1/8% two-year notes (the \"Notes\") bear interest at the rate of four and one-eighth percent per annum, payable semiannually, and mature on November 30, 2029. The Notes are not subject to call for redemption prior to maturity."
+  },
+  "market": {
+    "trade_ticket": "Mon 03-Jul-2028: sold $25 million face of the 4 1/8s of Nov-29 @ 98-27, regular settlement."
+  },
+  "question": "From the term sheet and the trade ticket (price in 32nds), compute the settlement date (settlement_date), the accrued interest per 100 face (accrued_interest), the yield to maturity at the traded price (yield_to_maturity) and the invoice amount in dollars (invoice_amount).",
+  "outputs": [
+    {
+      "name": "settlement_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date",
+      "answer": "2028-07-05"
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "accrued interest per 100 face",
+      "answer": 0.3944672131147541
+    },
+    {
+      "name": "yield_to_maturity",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.2
+      },
+      "description": "yield to maturity at the traded price (street convention)",
+      "answer": 4.984767880141727
+    },
+    {
+      "name": "invoice_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "total cash paid at settlement for the face traded",
+      "answer": 24809554.30327869
+    }
+  ]
+}

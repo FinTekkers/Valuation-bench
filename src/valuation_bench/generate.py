@@ -15,12 +15,24 @@ from pathlib import Path
 from .core import REGISTRY, generate, write_json
 from .templates import load_all
 
+# The v0.2 set (owner, 17 Dec 2026): the hard and chained bond templates, plus a small
+# floor of v0.1 bond templates FinTekkers supports. Options, FX forwards and SOFR are dropped.
+V02_FLOOR = ("bonds.accrued-interest", "bonds.tbill-yields", "bonds.price-from-yield",
+             "bonds.yield-and-risk", "bonds.tips-inflation", "bonds.treasury-32nds")
 
-def build(seed: int, per_template: int, areas: list[str] | None = None):
+
+def v02_templates() -> list[str]:
+    load_all()
+    return sorted(n for n in REGISTRY if n.endswith(("-hard", "-chained")) or n in V02_FLOOR)
+
+
+def build(seed: int, per_template: int, areas: list[str] | None = None, templates: list[str] | None = None):
     load_all()
     for name in sorted(REGISTRY):
         t = REGISTRY[name]
         if areas and t.area not in areas:
+            continue
+        if templates is not None and name not in templates:
             continue
         for i in range(per_template):
             yield generate(t, seed, i)
@@ -32,12 +44,13 @@ def main(argv=None) -> None:
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--per-template", type=int, default=4)
     p.add_argument("--area", action="append")
+    p.add_argument("--suite", choices=["all", "v0.2"], default="all", help="v0.2: the v0.2 template set")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--answers", type=Path)
     a = p.parse_args(argv)
     answers_dir = a.answers or a.out.parent / "answers" / a.out.name
     n = 0
-    for inst in build(a.seed, a.per_template, a.area):
+    for inst in build(a.seed, a.per_template, a.area, v02_templates() if a.suite == "v0.2" else None):
         write_json(a.out / f"{inst.id}.json", inst.task_json(with_answers=a.set == "dev"))
         write_json(answers_dir / f"{inst.id}.json", inst.answer_json())
         n += 1

@@ -1,0 +1,40 @@
+{
+  "id": "bonds-tbill-investment-rate-hard-2027-001",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.tbill-investment-rate-hard",
+  "instrument": {
+    "type": "52-week US Treasury bill",
+    "auction_date": "2023-08-22",
+    "issue_date": "2023-08-24",
+    "maturity_date": "2024-08-22"
+  },
+  "market": {
+    "auction_result": {
+      "high_rate_pct": 3.26
+    }
+  },
+  "question": "The bill was auctioned at the given high (discount) rate. Compute the auction price per 100 face as Treasury announces it (price) and the investment rate Treasury announces (investment_rate), for settlement on the issue date.",
+  "outputs": [
+    {
+      "name": "price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-06
+      },
+      "description": "auction price per 100 face, as Treasury announces it",
+      "answer": 96.703778
+    },
+    {
+      "name": "investment_rate",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "investment rate (coupon-equivalent yield) as Treasury announces it",
+      "answer": 3.398587350129422
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "bonds-callable-negative-ytw-hard-2027-001",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.callable-negative-ytw-hard",
+  "instrument": {
+    "type": "US corporate bond, fixed coupon, callable",
+    "coupon_rate_pct": 9.375,
+    "issue_date": "2016-09-15",
+    "maturity_date": "2042-03-15",
+    "call_schedule": [
+      {
+        "call_date": "2027-03-15",
+        "call_price": 102.344,
+        "type": "on this date only (European), not make-whole"
+      },
+      {
+        "call_date": "2028-03-15",
+        "call_price": 100.0,
+        "type": "on this date only (European), not make-whole"
+      }
+    ]
+  },
+  "market": {
+    "settlement_date": "2026-03-16",
+    "clean_price": 131.657
+  },
+  "question": "The bond trades far above its call price shortly before its first call date. Using US corporate bond market conventions, compute the yield to each call date (yield_to_call_1, yield_to_call_2, in schedule order), the yield to maturity (yield_to_maturity), the yield to worst (yield_to_worst) and the redemption date that produces it (worst_date).",
+  "outputs": [
+    {
+      "name": "yield_to_call_1",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "yield to the call on 2027-03-15 at 102.344",
+      "answer": -16.13856360970011
+    },
+    {
+      "name": "yield_to_call_2",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "yield to the call on 2028-03-15 at 100.0",
+      "answer": -5.417797364711984
+    },
+    {
+      "name": "yield_to_maturity",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "yield to maturity",
+      "answer": 6.222174230550564
+    },
+    {
+      "name": "yield_to_worst",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "yield to worst",
+      "answer": -16.13856360970011
+    },
+    {
+      "name": "worst_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "redemption date that gives the yield to worst",
+      "answer": "2027-03-15"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "bonds-portfolio-risk-chained-2027-002",
+  "answers": {
+    "total_market_value": 43946055.45,
+    "portfolio_dv01": 19807.411457796752,
+    "mv_weighted_modified_duration": 4.507210317338643
+  },
+  "check": {
+    "total_market_value": 43946055.456750974,
+    "portfolio_dv01": 19807.42227944546,
+    "mv_weighted_modified_duration": 4.507212780209299
+  },
+  "variants": {
+    "clean-not-dirty": {
+      "total_market_value": 43920157.50234375,
+      "portfolio_dv01": 19721.66196489811,
+      "mv_weighted_modified_duration": 4.490344089464088
+    },
+    "tips-not-index-ratio-adjusted": {
+      "total_market_value": 43205513.743614875,
+      "portfolio_dv01": 19663.741647768922,
+      "mv_weighted_modified_duration": 4.551211163569356
+    },
+    "short-sign-ignored": {
+      "total_market_value": 52641280.456750974,
+      "portfolio_dv01": 25508.985976716463,
+      "mv_weighted_modified_duration": 4.845814113065532
+    },
+    "bill-dv01-omitted": {
+      "portfolio_dv01": 19415.604598886835,
+      "mv_weighted_modified_duration": 4.4180539975867665
+    },
+    "duration-weighted-by-face": {
+      "mv_weighted_modified_duration": 5.6853465399475605
+    },
+    "corporate-act-act": {
+      "total_market_value": 43946212.219046056
+    },
+    "32nds-read-as-decimal": {
+      "total_market_value": 43788132.92440722,
+      "portfolio_dv01": 19619.940327989578,
+      "mv_weighted_modified_duration": 4.480652409149318
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation MARKET_VALUE, DV01 and MODIFIED_DURATION per position (signed face; TIPS with its CPI-U readings, bill at its discount price), summed and MV-weighted",
+    "check: QuantLib FixedRateBond yield, central-bump DV01 and accrued per position (TIPS x the QuantLib USCPI lagged-interpolated index ratio); bill in exact fractions; duration as sum DV01 x 10,000 / sum MV"
+  ],
+  "tolerances": {
+    "total_market_value": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "portfolio_dv01": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "mv_weighted_modified_duration": {
+      "kind": "absolute",
+      "value": 0.005
+    }
+  },
+  "units": {
+    "total_market_value": "USD",
+    "portfolio_dv01": "USD per bp",
+    "mv_weighted_modified_duration": "years"
+  }
+}

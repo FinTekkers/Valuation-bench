@@ -1,0 +1,63 @@
+{
+  "id": "bonds-portfolio-risk-chained-2027-001",
+  "answers": {
+    "total_market_value": 44695775.82,
+    "portfolio_dv01": 21503.788296650477,
+    "mv_weighted_modified_duration": 4.811145552570182
+  },
+  "check": {
+    "total_market_value": 44695775.812872715,
+    "portfolio_dv01": 21503.797467281238,
+    "mv_weighted_modified_duration": 4.81114760314508
+  },
+  "variants": {
+    "clean-not-dirty": {
+      "total_market_value": 44587683.75416667,
+      "portfolio_dv01": 21424.15733118347,
+      "mv_weighted_modified_duration": 4.80494960207064
+    },
+    "tips-not-index-ratio-adjusted": {
+      "total_market_value": 44390950.99637681,
+      "portfolio_dv01": 21391.868047884425,
+      "mv_weighted_modified_duration": 4.818970436031079
+    },
+    "short-sign-ignored": {
+      "total_market_value": 46548771.736785755,
+      "portfolio_dv01": 22721.15585888646,
+      "mv_weighted_modified_duration": 4.881150460288253
+    },
+    "bill-dv01-omitted": {
+      "portfolio_dv01": 20938.75301665741,
+      "mv_weighted_modified_duration": 4.684727501838528
+    },
+    "duration-weighted-by-face": {
+      "mv_weighted_modified_duration": 5.833046402648031
+    },
+    "corporate-act-act": {
+      "total_market_value": 44695236.86359735
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation MARKET_VALUE, DV01 and MODIFIED_DURATION per position (signed face; TIPS with its CPI-U readings, bill at its discount price), summed and MV-weighted",
+    "check: QuantLib FixedRateBond yield, central-bump DV01 and accrued per position (TIPS x the QuantLib USCPI lagged-interpolated index ratio); bill in exact fractions; duration as sum DV01 x 10,000 / sum MV"
+  ],
+  "tolerances": {
+    "total_market_value": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "portfolio_dv01": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "mv_weighted_modified_duration": {
+      "kind": "absolute",
+      "value": 0.005
+    }
+  },
+  "units": {
+    "total_market_value": "USD",
+    "portfolio_dv01": "USD per bp",
+    "mv_weighted_modified_duration": "years"
+  }
+}

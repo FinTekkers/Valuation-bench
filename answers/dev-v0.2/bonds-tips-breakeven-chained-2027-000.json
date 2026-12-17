@@ -1,0 +1,72 @@
+{
+  "id": "bonds-tips-breakeven-chained-2027-000",
+  "answers": {
+    "real_yield": 1.4991445050624488,
+    "nominal_yield": 3.700829460365869,
+    "breakeven_bp": 220.16849553034206,
+    "inflation_compensation_earned": 57860.0
+  },
+  "check": {
+    "real_yield": 1.499144505062431,
+    "nominal_yield": 3.700829460365883,
+    "breakeven_bp": 220.16849553034515,
+    "inflation_compensation_earned": 57860.0
+  },
+  "variants": {
+    "real-yield-from-adjusted-price": {
+      "real_yield": 0.8218534299063607,
+      "breakeven_bp": 287.89760304595086
+    },
+    "nominal-annual-real-semiannual": {
+      "nominal_yield": 3.735069807102631,
+      "breakeven_bp": 223.5925302040182
+    },
+    "real-annual-nominal-semiannual": {
+      "real_yield": 1.5047630906801057,
+      "breakeven_bp": 219.60663696857634
+    },
+    "fisher-not-difference": {
+      "breakeven_bp": 218.53045189956788
+    },
+    "no-interpolation": {
+      "inflation_compensation_earned": 56040.00000000031
+    },
+    "unrounded-index-ratio": {
+      "inflation_compensation_earned": 57862.5270995281
+    },
+    "latest-cpi-no-lag": {
+      "inflation_compensation_earned": 43520.0
+    },
+    "lag-2-months": {
+      "inflation_compensation_earned": 51060.0000000001
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation REAL_YIELD (TIPS) and YIELD_TO_MATURITY (note); breakeven = their difference; INFLATION_COMPENSATION at the end date minus at the settlement date (each with that date's CPI-U readings)",
+    "check: QuantLib BondFunctions.bondYield on both bonds; QuantLib USCPI 3-month-lag linear fixings with exact-fraction Appendix B rounding for the index ratios"
+  ],
+  "tolerances": {
+    "real_yield": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "nominal_yield": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "breakeven_bp": {
+      "kind": "absolute",
+      "value": 0.2
+    },
+    "inflation_compensation_earned": {
+      "kind": "absolute",
+      "value": 0.01
+    }
+  },
+  "units": {
+    "real_yield": "%",
+    "nominal_yield": "%",
+    "breakeven_bp": "bp",
+    "inflation_compensation_earned": "USD"
+  }
+}

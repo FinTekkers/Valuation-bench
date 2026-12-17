@@ -1,0 +1,151 @@
+{
+  "id": "bonds-frn-payment-hard-2027-000",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.frn-payment-hard",
+  "instrument": {
+    "type": "US Treasury floating rate note (2-year)",
+    "dated_date": "2027-10-31",
+    "maturity_date": "2029-10-31",
+    "spread_pct": 0.007,
+    "current_interest_period": {
+      "from": "2028-07-31",
+      "interest_payment_date": "2028-10-31"
+    }
+  },
+  "market": {
+    "settlement_date": "2028-09-15",
+    "face_amount_usd": 25000000,
+    "thirteen_week_bill_auctions": [
+      {
+        "auction_date": "2028-07-17",
+        "high_rate_pct": 4.395,
+        "bill_issue_date": "2028-07-20",
+        "bill_maturity_date": "2028-10-19"
+      },
+      {
+        "auction_date": "2028-07-24",
+        "high_rate_pct": 4.43,
+        "bill_issue_date": "2028-07-27",
+        "bill_maturity_date": "2028-10-26"
+      },
+      {
+        "auction_date": "2028-07-31",
+        "high_rate_pct": 4.42,
+        "bill_issue_date": "2028-08-03",
+        "bill_maturity_date": "2028-11-02"
+      },
+      {
+        "auction_date": "2028-08-07",
+        "high_rate_pct": 4.425,
+        "bill_issue_date": "2028-08-10",
+        "bill_maturity_date": "2028-11-09"
+      },
+      {
+        "auction_date": "2028-08-14",
+        "high_rate_pct": 4.465,
+        "bill_issue_date": "2028-08-17",
+        "bill_maturity_date": "2028-11-16"
+      },
+      {
+        "auction_date": "2028-08-21",
+        "high_rate_pct": 4.425,
+        "bill_issue_date": "2028-08-24",
+        "bill_maturity_date": "2028-11-23"
+      },
+      {
+        "auction_date": "2028-08-28",
+        "high_rate_pct": 4.43,
+        "bill_issue_date": "2028-08-31",
+        "bill_maturity_date": "2028-11-30"
+      },
+      {
+        "auction_date": "2028-09-05",
+        "high_rate_pct": 4.365,
+        "bill_issue_date": "2028-09-07",
+        "bill_maturity_date": "2028-12-07"
+      },
+      {
+        "auction_date": "2028-09-11",
+        "high_rate_pct": 4.325,
+        "bill_issue_date": "2028-09-14",
+        "bill_maturity_date": "2028-12-14"
+      },
+      {
+        "auction_date": "2028-09-18",
+        "high_rate_pct": 4.35,
+        "bill_issue_date": "2028-09-21",
+        "bill_maturity_date": "2028-12-21"
+      },
+      {
+        "auction_date": "2028-09-25",
+        "high_rate_pct": 4.345,
+        "bill_issue_date": "2028-09-28",
+        "bill_maturity_date": "2028-12-28"
+      },
+      {
+        "auction_date": "2028-10-02",
+        "high_rate_pct": 4.365,
+        "bill_issue_date": "2028-10-05",
+        "bill_maturity_date": "2029-01-04"
+      },
+      {
+        "auction_date": "2028-10-10",
+        "high_rate_pct": 4.345,
+        "bill_issue_date": "2028-10-12",
+        "bill_maturity_date": "2029-01-11"
+      },
+      {
+        "auction_date": "2028-10-16",
+        "high_rate_pct": 4.315,
+        "bill_issue_date": "2028-10-19",
+        "bill_maturity_date": "2029-01-18"
+      },
+      {
+        "auction_date": "2028-10-23",
+        "high_rate_pct": 4.35,
+        "bill_issue_date": "2028-10-26",
+        "bill_maturity_date": "2029-01-25"
+      },
+      {
+        "auction_date": "2028-10-30",
+        "high_rate_pct": 4.36,
+        "bill_issue_date": "2028-11-02",
+        "bill_maturity_date": "2029-02-01"
+      }
+    ]
+  },
+  "question": "Using Treasury's rules for its floating rate notes, compute the accrued interest per 100 face at the settlement date (accrued_interest), the interest Treasury pays per 100 face on the interest payment date for the current period (interest_payment), and that payment in dollars on the face amount held (interest_payment_amount).",
+  "outputs": [
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-05
+      },
+      "description": "accrued interest at settlement per 100 face",
+      "answer": 0.5716563738888889
+    },
+    {
+      "name": "interest_payment",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-05
+      },
+      "description": "interest paid on the interest payment date per 100 face",
+      "answer": 1.1337404796784514
+    },
+    {
+      "name": "interest_payment_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "interest paid on the interest payment date on the face amount held",
+      "answer": 283435.11991961283
+    }
+  ]
+}

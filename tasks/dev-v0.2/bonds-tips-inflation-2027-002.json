@@ -1,0 +1,71 @@
+{
+  "id": "bonds-tips-inflation-2027-002",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.tips-inflation",
+  "instrument": {
+    "type": "US Treasury Inflation-Protected Security (TIPS)",
+    "coupon_rate_pct": 2.25,
+    "coupon_frequency": "semiannual",
+    "maturity_date": "2056-10-15",
+    "dated_date": "2023-10-15",
+    "reference_cpi_dated_date": 308.03916,
+    "inflation_index": "CPI-U, non-seasonally adjusted",
+    "rounding": "reference CPI and index ratio each rounded to 5 decimals (31 CFR 356 Appendix B)"
+  },
+  "market": {
+    "settlement_date": "2028-04-21",
+    "face_amount_usd": 10000000,
+    "cpi_u_nsa": {
+      "2027-10": 343.553,
+      "2027-11": 344.149,
+      "2027-12": 345.545,
+      "2028-01": 346.28,
+      "2028-02": 347.438,
+      "2028-03": 348.18
+    }
+  },
+  "question": "For the given settlement date compute the reference CPI (reference_cpi), the index ratio (index_ratio), the inflation-adjusted principal of the face amount held (inflation_adjusted_principal) and the inflation-adjusted accrued interest on it (accrued_interest).",
+  "outputs": [
+    {
+      "name": "reference_cpi",
+      "unit": "index points",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 2e-05
+      },
+      "description": "reference CPI for the settlement date",
+      "answer": 347.052
+    },
+    {
+      "name": "index_ratio",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "index ratio for the settlement date",
+      "answer": 1.12665
+    },
+    {
+      "name": "inflation_adjusted_principal",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "inflation-adjusted principal of the face amount held",
+      "answer": 11266500.0
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "inflation-adjusted accrued interest on the face amount held",
+      "answer": 4155.676229508197
+    }
+  ]
+}

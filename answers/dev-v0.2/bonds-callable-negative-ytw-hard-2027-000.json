@@ -1,0 +1,71 @@
+{
+  "id": "bonds-callable-negative-ytw-hard-2027-000",
+  "answers": {
+    "yield_to_call_1": -11.573633736340302,
+    "yield_to_maturity": 6.59955937063393,
+    "yield_to_worst": -11.573633736340302,
+    "worst_date": "2028-09-15"
+  },
+  "check": {
+    "yield_to_call_1": -11.573633736340302,
+    "yield_to_maturity": 6.599559370633948,
+    "yield_to_worst": -11.573633736340302,
+    "worst_date": "2028-09-15"
+  },
+  "variants": {
+    "ignore-calls": {
+      "yield_to_worst": 6.599559370633948,
+      "worst_date": "2041-09-15"
+    },
+    "positive-yield-clamp": {
+      "yield_to_call_1": 0.0,
+      "yield_to_worst": 0.0
+    },
+    "solver-floor-minus-5pct-per-period": {
+      "yield_to_call_1": -10.0,
+      "yield_to_worst": -10.0
+    },
+    "annual-not-semiannual": {
+      "yield_to_call_1": -11.23876124168292,
+      "yield_to_maturity": 6.708444830350229,
+      "yield_to_worst": -11.23876124168292
+    },
+    "clean-vs-dirty": {
+      "yield_to_call_1": -11.430772510709783,
+      "yield_to_maturity": 6.616863019045288,
+      "yield_to_worst": -11.430772510709783
+    },
+    "ignore-negative-yields": {
+      "yield_to_worst": 6.599559370633948,
+      "worst_date": "2041-09-15"
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation call_yields, YIELD_TO_MATURITY, YIELD_TO_WORST, yield_to_worst_date (ONE_TIME calls; VS-203: no -5%-per-period solver floor)",
+    "check: QuantLib BondFunctions.bondYield (guess -10%) on FixedRateBond truncated at each call date with redemption = call price, Thirty360(USA), semiannual"
+  ],
+  "tolerances": {
+    "yield_to_call_1": {
+      "kind": "bp",
+      "value": 0.5
+    },
+    "yield_to_maturity": {
+      "kind": "bp",
+      "value": 0.5
+    },
+    "yield_to_worst": {
+      "kind": "bp",
+      "value": 0.5
+    },
+    "worst_date": {
+      "kind": "absolute",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "yield_to_call_1": "%",
+    "yield_to_maturity": "%",
+    "yield_to_worst": "%",
+    "worst_date": "date"
+  }
+}

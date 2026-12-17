@@ -1,0 +1,39 @@
+{
+  "id": "bonds-tbill-investment-rate-hard-2027-000",
+  "answers": {
+    "investment_rate": 5.555671289937144
+  },
+  "check": {
+    "investment_rate": 5.555671289937144
+  },
+  "variants": {
+    "simple-not-quadratic": {
+      "investment_rate": 5.632623010430996
+    },
+    "simple-365": {
+      "investment_rate": 5.632623010430996
+    },
+    "year-366-always": {
+      "investment_rate": 5.570894007218566
+    },
+    "discount-rate-as-yield": {
+      "investment_rate": 5.26
+    },
+    "price-on-365-basis": {
+      "investment_rate": 5.47642073632345
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation BOND_EQUIVALENT_YIELD (31 CFR 356 App. B VI.D investment rate, 366-day year from the issue date: VS-202); price: own six-decimal rounding of 100(1-dr/360)",
+    "check: bisection in exact fractions on P[1+(r-y/2)i/y](1+i/2)=100 (simple form when r <= y/2); price recomputed in exact fractions"
+  ],
+  "tolerances": {
+    "investment_rate": {
+      "kind": "bp",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "investment_rate": "%"
+  }
+}

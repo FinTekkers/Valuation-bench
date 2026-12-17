@@ -1,0 +1,60 @@
+{
+  "id": "bonds-treasury-odd-coupon-hard-2027-002",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.treasury-odd-coupon-hard",
+  "instrument": {
+    "type": "US Treasury note (original 10-year)",
+    "coupon_rate_pct": 2.375,
+    "dated_date": "2024-04-03",
+    "first_interest_payment_date": "2024-10-31",
+    "maturity_date": "2034-04-30"
+  },
+  "market": {
+    "trade_date": "2024-05-24",
+    "yield_to_maturity_pct": 2.625
+  },
+  "question": "You buy the note on the trade date for regular settlement at the given yield. Give the settlement date (settlement_date), the accrued interest per 100 face at settlement (accrued_interest), the amount of the first interest payment per 100 face (first_coupon) and the clean price per 100 face at that yield (clean_price).",
+  "outputs": [
+    {
+      "name": "settlement_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "regular settlement date",
+      "answer": "2024-05-28"
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "accrued interest at settlement per 100 face",
+      "answer": 0.3568741041567129
+    },
+    {
+      "name": "first_coupon",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "amount of the first interest payment per 100 face",
+      "answer": 1.3636675824175823
+    },
+    {
+      "name": "clean_price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.002
+      },
+      "description": "clean price per 100 face at the given yield (street convention)",
+      "answer": 97.82536330502639
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "bonds-yield-and-risk-2027-000",
+  "answers": {
+    "yield_to_maturity": 1.4412803082988046,
+    "macaulay_duration": 6.167229116449515,
+    "modified_duration": 6.123103573419298,
+    "convexity": 42.876168859747196,
+    "dv01": 679.8954737232283
+  },
+  "check": {
+    "yield_to_maturity": 1.4412803082987857,
+    "macaulay_duration": 6.167229116449516,
+    "modified_duration": 6.1231035734193,
+    "convexity": 42.87616885974722,
+    "dv01": 679.8955340119761
+  },
+  "variants": {
+    "annual-not-semiannual": {
+      "yield_to_maturity": 1.446473530616523,
+      "modified_duration": 6.079293741628433,
+      "convexity": 45.26112553010926,
+      "dv01": 675.0309297902318
+    },
+    "clean-vs-dirty": {
+      "yield_to_maturity": 1.5438282804997954,
+      "macaulay_duration": 6.164803681532946,
+      "modified_duration": 6.1175812071536555,
+      "convexity": 42.81133866408842,
+      "dv01": 675.0322631409554
+    },
+    "daycount-act-act-icma": {
+      "macaulay_duration": 6.169452127157168,
+      "modified_duration": 6.125296140191139
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation YIELD_TO_MATURITY, MACAULAY_DURATION, MODIFIED_DURATION, CONVEXITY, DV01 (position of 1,000,000 face)",
+    "check: QuantLib BondFunctions.bondYield, duration (Macaulay, Modified), convexity; DV01 by a central 1bp bump of the QuantLib dirty price"
+  ],
+  "tolerances": {
+    "yield_to_maturity": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "macaulay_duration": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "modified_duration": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "convexity": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "dv01": {
+      "kind": "relative",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "yield_to_maturity": "%",
+    "macaulay_duration": "years",
+    "modified_duration": "years",
+    "convexity": "years^2",
+    "dv01": "USD per 1mm face"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "bonds-treasury-odd-coupon-hard-2027-001",
+  "answers": {
+    "settlement_date": "2026-03-10",
+    "accrued_interest": 3.847664459857083,
+    "first_coupon": 4.100068306010929,
+    "clean_price": 98.48649316597388
+  },
+  "check": {
+    "settlement_date": "2026-03-10",
+    "accrued_interest": 3.847664459857092,
+    "first_coupon": 4.100068306010929,
+    "clean_price": 98.48649316597398
+  },
+  "variants": {
+    "settle-T+0": {
+      "settlement_date": "2026-03-09",
+      "accrued_interest": 3.835645229087852
+    },
+    "settle-T+2": {
+      "settlement_date": "2026-03-11",
+      "accrued_interest": 3.8596836906263134
+    },
+    "regular-first-period": {
+      "accrued_interest": 1.9350961538461537,
+      "first_coupon": 2.1875,
+      "clean_price": 98.49148324361043
+    },
+    "simple-interest-first-fraction": {
+      "clean_price": 98.48380021958066
+    }
+  },
+  "sources": [
+    "answers: own 31 CFR 356 App. B odd-first-coupon formulas (quasi-coupon periods, end-of-month schedule), T+1 on US federal holidays",
+    "check: QuantLib FixedRateBond on a Backward EOM Schedule (firstDate for a long first coupon), ActualActual(ISMA, schedule), BondFunctions.cleanPrice; numpy.busday_offset",
+    "not used: FinTekkers valuation-service RunValuation walks month-end schedules without the end-of-month rule (e.g. accrues from Aug 28 on an Aug 31 maturity); a VS item is needed before it can be the source"
+  ],
+  "tolerances": {
+    "settlement_date": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "first_coupon": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "clean_price": {
+      "kind": "absolute",
+      "value": 0.002
+    }
+  },
+  "units": {
+    "settlement_date": "date",
+    "accrued_interest": "per 100 face",
+    "first_coupon": "per 100 face",
+    "clean_price": "per 100 face"
+  }
+}

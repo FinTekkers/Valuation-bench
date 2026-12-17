@@ -1,0 +1,76 @@
+{
+  "id": "bonds-treasury-term-sheet-hard-2027-001",
+  "answers": {
+    "settlement_date": "2028-07-05",
+    "accrued_interest": 0.3944672131147541,
+    "yield_to_maturity": 4.984767880141727,
+    "invoice_amount": 24809554.30327869
+  },
+  "check": {
+    "settlement_date": "2028-07-05",
+    "accrued_interest": 0.3944672131147576,
+    "yield_to_maturity": 4.984767880141739,
+    "invoice_amount": 24809554.30327869
+  },
+  "variants": {
+    "settle-T+0": {
+      "settlement_date": "2028-07-03",
+      "accrued_interest": 0.37192622950819676,
+      "yield_to_maturity": 4.981655919804306,
+      "invoice_amount": 24803919.057377048
+    },
+    "settle-T+2": {
+      "settlement_date": "2028-07-06",
+      "accrued_interest": 0.4057377049180328,
+      "invoice_amount": 24812371.92622951
+    },
+    "ignore-holiday": {
+      "settlement_date": "2028-07-04",
+      "accrued_interest": 0.3831967213114754,
+      "invoice_amount": 24806736.68032787
+    },
+    "dash-read-as-decimal": {
+      "yield_to_maturity": 5.417743108955819,
+      "invoice_amount": 24666116.803278685
+    },
+    "daycount-30-360": {
+      "accrued_interest": 0.4010416666666667
+    },
+    "simple-interest-first-fraction": {
+      "yield_to_maturity": 4.981294156966798
+    },
+    "no-eom-rule": {
+      "accrued_interest": 0.4035326086956522,
+      "invoice_amount": 24811820.652173914
+    }
+  },
+  "sources": [
+    "answers: own Treasury conventions: end-of-month semiannual schedule from the maturity, act/act (31 CFR 356 App. B), T+1 on US federal holidays, 32nds parser",
+    "check: QuantLib FixedRateBond on a Backward EOM Schedule, ActualActual(ISMA, schedule), BondFunctions.bondYield; numpy.busday_offset; exact-fraction 32nds parser",
+    "not used: FinTekkers valuation-service RunValuation walks month-end schedules without the end-of-month rule; a VS item is needed before it can be the source"
+  ],
+  "tolerances": {
+    "settlement_date": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "yield_to_maturity": {
+      "kind": "bp",
+      "value": 0.2
+    },
+    "invoice_amount": {
+      "kind": "absolute",
+      "value": 0.01
+    }
+  },
+  "units": {
+    "settlement_date": "date",
+    "accrued_interest": "per 100 face",
+    "yield_to_maturity": "%",
+    "invoice_amount": "USD"
+  }
+}

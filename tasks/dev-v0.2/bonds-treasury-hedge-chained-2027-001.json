@@ -1,0 +1,73 @@
+{
+  "id": "bonds-treasury-hedge-chained-2027-001",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.treasury-hedge-chained",
+  "instrument": {
+    "position": {
+      "security": "HARB 6.65 01/19/34",
+      "type": "US corporate bond, Harbor Rail Holdings, senior unsecured, fixed coupon, non-callable",
+      "coupon_rate_pct": 6.65,
+      "issue_date": "2019-01-19",
+      "maturity_date": "2034-01-19",
+      "face_amount_usd": 15000000,
+      "side": "long"
+    },
+    "hedge_instrument": {
+      "security": "T 0 3/4 05/15/30",
+      "type": "US Treasury bond",
+      "coupon_rate_pct": 0.75,
+      "issue_date": "2010-05-15",
+      "maturity_date": "2030-05-15"
+    }
+  },
+  "market": {
+    "settlement_date": "2026-04-13",
+    "corporate_yield_to_maturity_pct": 6.492,
+    "treasury_price_32nds": "86-03+",
+    "spread_definition": "the corporate bond's yield to maturity minus the Treasury's yield to maturity, each quoted the way its market quotes it"
+  },
+  "question": "You hold the corporate bond and hedge its interest-rate risk by selling the Treasury, for settlement on the settlement date. (1) What face of the Treasury must you sell so the hedged position's DV01 is zero (treasury_face_to_sell)? (2) If Treasury yields then rise 50bp in parallel with the spread unchanged, what is the hedged position's P&L, revaluing both bonds in full at the new yields for the same settlement date (pnl_parallel_shift)? (3) If instead the spread widens 10bp with Treasury yields unchanged, what is the hedged position's P&L (pnl_spread_widening)? (4) What is the hedged position's credit spread exposure, its change in value for a 1bp widening of the spread (cs01)?",
+  "outputs": [
+    {
+      "name": "treasury_face_to_sell",
+      "unit": "USD face",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0002
+      },
+      "description": "face amount of the Treasury to sell so the hedged position has zero DV01 (unrounded)",
+      "answer": 26803273.085238665
+    },
+    {
+      "name": "pnl_parallel_shift",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 135
+      },
+      "description": "P&L of the hedged position, by full revaluation, if Treasury yields rise 50bp and the spread is unchanged",
+      "answer": 3237.7866621773574
+    },
+    {
+      "name": "pnl_spread_widening",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5.0
+      },
+      "description": "P&L of the hedged position, by full revaluation, if the spread widens 10bp and Treasury yields are unchanged",
+      "answer": -90602.362005
+    },
+    {
+      "name": "cs01",
+      "unit": "USD per bp",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "change in the hedged position's value for a 1bp widening of the spread (signed)",
+      "answer": -9093.683534947031
+    }
+  ]
+}

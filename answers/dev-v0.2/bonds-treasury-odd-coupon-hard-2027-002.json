@@ -1,0 +1,66 @@
+{
+  "id": "bonds-treasury-odd-coupon-hard-2027-002",
+  "answers": {
+    "settlement_date": "2024-05-28",
+    "accrued_interest": 0.3568741041567129,
+    "first_coupon": 1.3636675824175823,
+    "clean_price": 97.82536330502639
+  },
+  "check": {
+    "settlement_date": "2024-05-28",
+    "accrued_interest": 0.3568741041567236,
+    "first_coupon": 1.3636675824175715,
+    "clean_price": 97.82536330502654
+  },
+  "variants": {
+    "settle-T+0": {
+      "settlement_date": "2024-05-24",
+      "accrued_interest": 0.3310588867654085,
+      "clean_price": 97.82335076178825
+    },
+    "settle-T+2": {
+      "settlement_date": "2024-05-29",
+      "accrued_interest": 0.36332790850453894
+    },
+    "ignore-holiday": {
+      "settlement_date": "2024-05-27",
+      "accrued_interest": 0.3504202998088868
+    },
+    "regular-first-period": {
+      "accrued_interest": 0.18070652173913043,
+      "first_coupon": 1.1875
+    },
+    "accrued-actual-365": {
+      "accrued_interest": 0.3578767123287671
+    }
+  },
+  "sources": [
+    "answers: own 31 CFR 356 App. B odd-first-coupon formulas (quasi-coupon periods, end-of-month schedule), T+1 on US federal holidays",
+    "check: QuantLib FixedRateBond on a Backward EOM Schedule (firstDate for a long first coupon), ActualActual(ISMA, schedule), BondFunctions.cleanPrice; numpy.busday_offset",
+    "not used: FinTekkers valuation-service RunValuation walks month-end schedules without the end-of-month rule (e.g. accrues from Aug 28 on an Aug 31 maturity); a VS item is needed before it can be the source"
+  ],
+  "tolerances": {
+    "settlement_date": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "first_coupon": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "clean_price": {
+      "kind": "absolute",
+      "value": 0.002
+    }
+  },
+  "units": {
+    "settlement_date": "date",
+    "accrued_interest": "per 100 face",
+    "first_coupon": "per 100 face",
+    "clean_price": "per 100 face"
+  }
+}

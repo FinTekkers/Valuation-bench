@@ -1,0 +1,107 @@
+{
+  "id": "bonds-tips-deflation-hard-2027-000",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.tips-deflation-hard",
+  "instrument": {
+    "type": "US Treasury Inflation-Protected Security (10-year TIPS)",
+    "coupon_rate_pct": 1.375,
+    "dated_date": "2026-07-15",
+    "maturity_date": "2036-07-15"
+  },
+  "market": {
+    "settlement_date": "2027-02-19",
+    "face_amount_usd": 1000000,
+    "clean_price": 97.78125,
+    "cpi_u_nsa": {
+      "2026-04": 320.116,
+      "2026-05": 320.176,
+      "2026-06": 318.299,
+      "2026-07": 316.644,
+      "2026-08": 316.223,
+      "2026-09": 315.131,
+      "2026-10": 313.86,
+      "2026-11": 311.442,
+      "2026-12": 310.725,
+      "2027-01": 309.6,
+      "2027-02": 308.21,
+      "2027-03": 305.698,
+      "2027-04": 303.716,
+      "2027-05": 301.444
+    },
+    "assumed_index_ratio_at_maturity": 0.98476
+  },
+  "question": "CPI-U has fallen since this TIPS was dated; the table holds every CPI-U (NSA) release you need, including those for the next interest payment date. For the settlement date compute the index ratio (index_ratio), the inflation-adjusted principal of the face held (inflation_adjusted_principal) and the accrued interest the buyer pays (accrued_interest). Then compute the interest Treasury pays on the next interest payment date on that face (next_coupon_amount). If the index ratio for the maturity date turns out to be the assumed one, what principal (principal_at_maturity) and what final interest payment (final_coupon_amount) does Treasury pay on that face at maturity? Finally give the yield to maturity at the quoted price (real_yield).",
+  "outputs": [
+    {
+      "name": "index_ratio",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "index ratio for the settlement date",
+      "answer": 0.97138
+    },
+    {
+      "name": "inflation_adjusted_principal",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "inflation-adjusted principal of the face amount held, at settlement",
+      "answer": 971380.0
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest payable at settlement on the face held",
+      "answer": 1291.3718922651933
+    },
+    {
+      "name": "next_coupon_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "interest Treasury pays on the next interest payment date on the face held",
+      "answer": 6500.175
+    },
+    {
+      "name": "principal_at_maturity",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "principal Treasury repays at maturity on the face held, if the index ratio for the maturity date is the assumed one",
+      "answer": 1000000.0
+    },
+    {
+      "name": "final_coupon_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "interest paid at maturity on the face held, under the same assumed index ratio",
+      "answer": 6770.224999999999
+    },
+    {
+      "name": "real_yield",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to maturity at the quoted price",
+      "answer": 1.6304118993166399
+    }
+  ]
+}

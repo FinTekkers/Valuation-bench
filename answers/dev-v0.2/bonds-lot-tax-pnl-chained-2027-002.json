@@ -1,0 +1,59 @@
+{
+  "id": "bonds-lot-tax-pnl-chained-2027-002",
+  "answers": {
+    "lot1_adjusted_basis": 103.92166967713904,
+    "lot2_adjusted_basis": 102.4998820414795,
+    "realized_gain": -94872.25
+  },
+  "check": {
+    "lot1_adjusted_basis": 103.92166967713919,
+    "lot2_adjusted_basis": 102.49988204147961,
+    "realized_gain": -94872.25146065863
+  },
+  "variants": {
+    "straight-line-amortisation": {
+      "lot1_adjusted_basis": 103.87034061696659,
+      "lot2_adjusted_basis": 102.48417962149375,
+      "realized_gain": -92266.54240206335
+    },
+    "no-amortisation": {
+      "lot1_adjusted_basis": 104.25,
+      "lot2_adjusted_basis": 102.59375,
+      "realized_gain": -111523.4375
+    },
+    "compounded-within-period": {
+      "lot1_adjusted_basis": 103.91706058757023,
+      "lot2_adjusted_basis": 102.49482201068892,
+      "realized_gain": -94629.14690523423
+    },
+    "dirty-proceeds": {
+      "realized_gain": -39946.97972152065
+    },
+    "lifo-not-fifo": {
+      "realized_gain": -84208.84419320337
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation ADJUSTED_COST_BASIS for each lot alone (CostBasisInput lot = trade date, face, clean price; default elections, \u00a7171 premium elected; constant yield to cost, ratable by day within an accrual period) and TAX_PROFIT_LOSS on the FIFO-relieved lots at the sale's clean price, all at the sale's T+1 settlement date",
+    "check: own bisection yield to cost (simple-interest first period, seller's accrued netted from the first coupon), basis on each coupon date in annuity closed form, ratable by day between; settlement dates from numpy.busday_offset on the SIFMA closes; gain in exact fractions"
+  ],
+  "tolerances": {
+    "lot1_adjusted_basis": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "lot2_adjusted_basis": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "realized_gain": {
+      "kind": "absolute",
+      "value": 52.5
+    }
+  },
+  "units": {
+    "lot1_adjusted_basis": "per 100 face",
+    "lot2_adjusted_basis": "per 100 face",
+    "realized_gain": "USD"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "bonds-yield-and-risk-2027-001",
+  "area": "bonds",
+  "level": 2,
+  "template": "bonds.yield-and-risk",
+  "instrument": {
+    "type": "US Treasury bond",
+    "coupon_rate_pct": 1.625,
+    "coupon_frequency": "semiannual",
+    "maturity_date": "2048-12-15",
+    "issue_date": "2024-12-15",
+    "day_count": "Actual/Actual (ICMA)",
+    "coupon_dates": "unadjusted",
+    "redemption": 100
+  },
+  "market": {
+    "settlement_date": "2026-05-11",
+    "clean_price": 128.635,
+    "yield_convention": "street convention, semiannual compounding; the first period is the fraction of a coupon period from settlement to the next coupon under the bond's day count"
+  },
+  "question": "From the clean price, compute the yield to maturity (yield_to_maturity), then at that yield the Macaulay duration (macaulay_duration) and modified duration (modified_duration) in years, the convexity (convexity) and the DV01 for 1,000,000 face (dv01). Time to each cash flow is measured in coupon periods from settlement (the first one fractional) divided by 2.",
+  "outputs": [
+    {
+      "name": "yield_to_maturity",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to maturity, street convention, semiannual",
+      "answer": 0.31161833794675503
+    },
+    {
+      "name": "macaulay_duration",
+      "unit": "years",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "Macaulay duration",
+      "answer": 19.417976980515853
+    },
+    {
+      "name": "modified_duration",
+      "unit": "years",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "modified duration",
+      "answer": 19.38776905866307
+    },
+    {
+      "name": "convexity",
+      "unit": "years^2",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "convexity: (1/dirty price) x second derivative of dirty price with respect to the semiannual yield",
+      "answer": 423.8294872565837
+    },
+    {
+      "name": "dv01",
+      "unit": "USD per 1mm face",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "dollar value of a 1bp rise in yield for 1,000,000 face",
+      "answer": 2506.668896305872
+    }
+  ]
+}

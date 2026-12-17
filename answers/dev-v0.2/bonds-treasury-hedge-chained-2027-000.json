@@ -1,0 +1,69 @@
+{
+  "id": "bonds-treasury-hedge-chained-2027-000",
+  "answers": {
+    "treasury_face_to_sell": 42238516.50948876,
+    "pnl_parallel_shift": -22954.787884505466,
+    "pnl_spread_widening": -578627.4916499963,
+    "cs01": -29124.430452948392
+  },
+  "check": {
+    "treasury_face_to_sell": 42238514.67745718,
+    "pnl_parallel_shift": -22954.90909337392,
+    "pnl_spread_widening": -578627.4916482697,
+    "cs01": -29124.432817219767
+  },
+  "variants": {
+    "hedge-by-face": {
+      "treasury_face_to_sell": 50000000,
+      "pnl_parallel_shift": 490601.4818500066
+    },
+    "hedge-by-modified-duration": {
+      "treasury_face_to_sell": 38465336.96077425,
+      "pnl_parallel_shift": -272615.82452078117
+    },
+    "dv01-linear-approximation": {
+      "pnl_parallel_shift": 0.0,
+      "pnl_spread_widening": -582488.6090589678
+    },
+    "hedge-neutralises-credit": {
+      "pnl_spread_widening": 0.0,
+      "cs01": 0.0
+    },
+    "sign-flipped": {
+      "pnl_parallel_shift": 22954.787884505466,
+      "pnl_spread_widening": 578627.4916499963,
+      "cs01": 29124.430452948392
+    },
+    "corporate-act-act": {
+      "pnl_spread_widening": -578543.7979122321
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation DV01, YIELD_TO_MATURITY, MODIFIED_DURATION and DIRTY_PRICE for both bonds; shifted dirty prices from the service at our street-convention prices for the shifted yields (its YIELD_TO_MATURITY must give each shifted yield back)",
+    "check: QuantLib BondFunctions.bondYield, central-bump DV01 and cleanPrice + accruedAmount at the shifted yields (Thirty360 USA corporate, ActualActual ISMA Treasury)"
+  ],
+  "tolerances": {
+    "treasury_face_to_sell": {
+      "kind": "relative",
+      "value": 0.0002
+    },
+    "pnl_parallel_shift": {
+      "kind": "absolute",
+      "value": 838
+    },
+    "pnl_spread_widening": {
+      "kind": "absolute",
+      "value": 5.0
+    },
+    "cs01": {
+      "kind": "relative",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "treasury_face_to_sell": "USD face",
+    "pnl_parallel_shift": "USD",
+    "pnl_spread_widening": "USD",
+    "cs01": "USD per bp"
+  }
+}

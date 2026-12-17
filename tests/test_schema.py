@@ -13,6 +13,6 @@ def test_schema_is_valid():
 
 def test_every_dev_task_matches_the_schema():
     validator = Draft202012Validator(SCHEMA)
-    for path in sorted((ROOT / "tasks" / "dev").glob("*.json")):
+    for path in sorted((ROOT / "tasks").glob("dev*/*.json")):
         errors = sorted(validator.iter_errors(json.loads(path.read_text())), key=str)
         assert not errors, f"{path.name}: {errors[0].message}"

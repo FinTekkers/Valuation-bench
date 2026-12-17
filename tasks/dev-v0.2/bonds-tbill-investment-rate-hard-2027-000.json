@@ -1,0 +1,31 @@
+{
+  "id": "bonds-tbill-investment-rate-hard-2027-000",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.tbill-investment-rate-hard",
+  "instrument": {
+    "type": "52-week US Treasury bill",
+    "auction_date": "2028-05-30",
+    "issue_date": "2028-06-01",
+    "maturity_date": "2029-05-31"
+  },
+  "market": {
+    "auction_result": {
+      "high_rate_pct": 5.26,
+      "price_per_100": "94.681556"
+    }
+  },
+  "question": "From the auction result, compute the investment rate Treasury announces for this bill (investment_rate), for a purchase at the auction price settling on the issue date.",
+  "outputs": [
+    {
+      "name": "investment_rate",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "investment rate (coupon-equivalent yield) as Treasury announces it",
+      "answer": 5.555671289937144
+    }
+  ]
+}

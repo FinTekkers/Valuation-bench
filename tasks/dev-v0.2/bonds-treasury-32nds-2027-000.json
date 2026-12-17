@@ -1,0 +1,72 @@
+{
+  "id": "bonds-treasury-32nds-2027-000",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.treasury-32nds",
+  "instrument": {
+    "type": "US Treasury bond",
+    "coupon_rate_pct": 2.75,
+    "maturity_date": "2044-07-15",
+    "issue_date": "2024-01-15"
+  },
+  "market": {
+    "trade_date": "2025-04-02",
+    "side": "you sell at the bid",
+    "face_amount_usd": 1000000,
+    "dealer_run": "UST RUN  02-APR-25  14:05 ET   px in 32nds  (bid / ask)\nT 3      12/15/45       90-15+ / 90-15 3/4 \nT 5      11/15/27       103-07 / 103-07 1/4  *stale*\nT 2 3/4  07/15/44    91-05 1/4 / 91-05+    \nT 4 7/8  08/15/36   113-16 3/4 / 113-17    \nT 3 5/8  01/31/41      106-04+ / 106-05    \nT 1 5/8  03/31/47    71-23 1/4 / 71-23+    ",
+    "holidays": []
+  },
+  "question": "From the dealer run, find the quote for the T 2 3/4 of 07/15/44 and trade 1,000,000 face on the bid side for regular settlement. Give the price as a decimal (clean_price), the settlement date (settlement_date), the accrued interest per 100 face (accrued_interest), the yield to maturity (yield_to_maturity) and the invoice amount in dollars (invoice_amount).",
+  "outputs": [
+    {
+      "name": "clean_price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-06
+      },
+      "description": "the quoted price as a decimal per 100 face",
+      "answer": 91.1640625
+    },
+    {
+      "name": "settlement_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "regular settlement date",
+      "answer": "2025-04-03"
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "accrued interest per 100 face",
+      "answer": 0.5925414364640884
+    },
+    {
+      "name": "yield_to_maturity",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to maturity (street convention)",
+      "answer": 3.376986946365887
+    },
+    {
+      "name": "invoice_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "total amount paid (clean plus accrued) for the face bought",
+      "answer": 917566.04
+    }
+  ]
+}

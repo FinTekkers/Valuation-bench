@@ -1,0 +1,92 @@
+{
+  "id": "bonds-tips-deflation-hard-2027-000",
+  "answers": {
+    "index_ratio": 0.97138,
+    "inflation_adjusted_principal": 971380.0,
+    "accrued_interest": 1291.3718922651933,
+    "next_coupon_amount": 6500.175,
+    "principal_at_maturity": 1000000.0,
+    "final_coupon_amount": 6770.224999999999,
+    "real_yield": 1.6304118993166399
+  },
+  "check": {
+    "index_ratio": 0.97138,
+    "inflation_adjusted_principal": 971380.0,
+    "accrued_interest": 1291.3718922652868,
+    "next_coupon_amount": 6500.175,
+    "principal_at_maturity": 1000000.0,
+    "final_coupon_amount": 6770.225,
+    "real_yield": 1.6304118993166004
+  },
+  "variants": {
+    "floored-before-maturity": {
+      "index_ratio": 1.0,
+      "inflation_adjusted_principal": 1000000.0,
+      "accrued_interest": 1329.4198895027625,
+      "next_coupon_amount": 6875.0,
+      "real_yield": 1.962291099965497
+    },
+    "no-floor-at-maturity": {
+      "principal_at_maturity": 984760.0
+    },
+    "final-coupon-floored": {
+      "final_coupon_amount": 6875.0
+    },
+    "unrounded-index-ratio": {
+      "inflation_adjusted_principal": 971381.4683560573,
+      "next_coupon_amount": 6500.19734118896
+    },
+    "no-interpolation": {
+      "index_ratio": 0.97282,
+      "inflation_adjusted_principal": 972820.0,
+      "accrued_interest": 1293.2862569060774,
+      "next_coupon_amount": 6522.243750000001
+    },
+    "accrued-not-adjusted": {
+      "accrued_interest": 1329.4198895027625
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation ACCRUED_INTEREST and YIELD_TO_MATURITY (real yield; VS-206: no par floor before maturity), INDEX_RATIO cross-checked to 6e-6; own 31 CFR 356 App. B reference CPI and five-decimal rounding for the ratios; principal floored at par only at maturity (31 CFR 356.30)",
+    "check: QuantLib CPI.laggedFixing (USCPI, 3-month lag, linear) with exact-fraction rounding, FixedRateBond.accruedAmount x ratio, BondFunctions.bondYield on the real price"
+  ],
+  "tolerances": {
+    "index_ratio": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "inflation_adjusted_principal": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "next_coupon_amount": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "principal_at_maturity": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "final_coupon_amount": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "real_yield": {
+      "kind": "bp",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "index_ratio": "ratio",
+    "inflation_adjusted_principal": "USD",
+    "accrued_interest": "USD",
+    "next_coupon_amount": "USD",
+    "principal_at_maturity": "USD",
+    "final_coupon_amount": "USD",
+    "real_yield": "%"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "bonds-lot-tax-pnl-chained-2027-002",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.lot-tax-pnl-chained",
+  "instrument": {
+    "security": "T 4 3/8 05/15/34",
+    "type": "US Treasury note",
+    "coupon_rate_pct": 4.375,
+    "issue_date": "2024-05-15",
+    "maturity_date": "2034-05-15",
+    "issued_at": "par"
+  },
+  "market": {
+    "account": "taxable US account (calendar-year individual); the election to amortize bond premium is in effect; lots are relieved first-in, first-out",
+    "short_first_accrual_period": "for a lot's first accrual period (its settlement date to the next coupon date) use simple interest at the lot's yield over that fraction of a coupon period; the accrued interest paid to the seller is netted against the first coupon received",
+    "trade_blotter": "TRADE DATE  SIDE         FACE  SECURITY           PRICE\n2025-11-05  BUY     5,000,000  T 4 3/8 05/15/34  @ 104-08\n2025-11-15  CPN     5,000,000  T 4 3/8 05/15/34  received 109,375.00\n2026-04-07  BUY     1,000,000  T 4 3/8 05/15/34  @ 102-19\n2026-05-15  CPN     6,000,000  T 4 3/8 05/15/34  received 131,250.00\n2026-08-10  SELL    5,250,000  T 4 3/8 05/15/34  @ 102-01+"
+  },
+  "question": "All trades are for regular settlement. For US federal income tax, compute each purchase lot's adjusted basis per 100 face at the settlement date of the sale (lot1_adjusted_basis for the first purchase, lot2_adjusted_basis for the second) and the realized gain or loss on the sale (realized_gain, negative for a loss).",
+  "outputs": [
+    {
+      "name": "lot1_adjusted_basis",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "adjusted tax basis of the first lot per 100 face at the sale's settlement date",
+      "answer": 103.92166967713904
+    },
+    {
+      "name": "lot2_adjusted_basis",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "adjusted tax basis of the second lot per 100 face at the sale's settlement date",
+      "answer": 102.4998820414795
+    },
+    {
+      "name": "realized_gain",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 52.5
+      },
+      "description": "realized taxable gain (negative for a loss) on the sale",
+      "answer": -94872.25
+    }
+  ]
+}

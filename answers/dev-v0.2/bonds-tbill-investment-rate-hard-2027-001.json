@@ -1,0 +1,50 @@
+{
+  "id": "bonds-tbill-investment-rate-hard-2027-001",
+  "answers": {
+    "investment_rate": 3.398587350129422,
+    "price": 96.703778
+  },
+  "check": {
+    "investment_rate": 3.398587350129422,
+    "price": 96.703778
+  },
+  "variants": {
+    "simple-not-quadratic": {
+      "investment_rate": 3.4273046807851815
+    },
+    "simple-365": {
+      "investment_rate": 3.417940460345877
+    },
+    "year-365-always": {
+      "investment_rate": 3.389300954652751
+    },
+    "money-market-360": {
+      "investment_rate": 3.3711193581493584
+    },
+    "discount-rate-as-yield": {
+      "investment_rate": 3.26
+    },
+    "price-on-365-basis": {
+      "investment_rate": 3.350860922704011,
+      "price": 96.748932
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation BOND_EQUIVALENT_YIELD (31 CFR 356 App. B VI.D investment rate, 366-day year from the issue date: VS-202); price: own six-decimal rounding of 100(1-dr/360)",
+    "check: bisection in exact fractions on P[1+(r-y/2)i/y](1+i/2)=100 (simple form when r <= y/2); price recomputed in exact fractions"
+  ],
+  "tolerances": {
+    "price": {
+      "kind": "absolute",
+      "value": 1e-06
+    },
+    "investment_rate": {
+      "kind": "bp",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "price": "per 100 face",
+    "investment_rate": "%"
+  }
+}

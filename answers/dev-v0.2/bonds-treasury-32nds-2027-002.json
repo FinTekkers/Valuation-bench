@@ -1,0 +1,77 @@
+{
+  "id": "bonds-treasury-32nds-2027-002",
+  "answers": {
+    "clean_price": 104.265625,
+    "settlement_date": "2026-12-29",
+    "accrued_interest": 1.8719429347826086,
+    "yield_to_maturity": 3.7419272488712414,
+    "invoice_amount": 1061375.68
+  },
+  "check": {
+    "clean_price": 104.265625,
+    "settlement_date": "2026-12-29",
+    "accrued_interest": 1.871942934782611,
+    "yield_to_maturity": 3.741927248871238,
+    "invoice_amount": 1061375.67934783
+  },
+  "variants": {
+    "settle-T+0": {
+      "settlement_date": "2026-12-28",
+      "accrued_interest": 1.8607336956521738,
+      "invoice_amount": 1061263.5869565217
+    },
+    "settle-T+2": {
+      "settlement_date": "2026-12-30",
+      "accrued_interest": 1.8831521739130435,
+      "invoice_amount": 1061487.7717391304
+    },
+    "other-side": {
+      "clean_price": 104.234375,
+      "yield_to_maturity": 3.7446623042648635,
+      "invoice_amount": 1061063.1793478262
+    },
+    "dash-read-as-decimal": {
+      "clean_price": 104.08,
+      "yield_to_maturity": 3.7581882016677457,
+      "invoice_amount": 1059519.4293478262
+    },
+    "fraction-of-32nd-ignored": {
+      "clean_price": 104.25,
+      "yield_to_maturity": 3.7432946512851597,
+      "invoice_amount": 1061219.4293478262
+    }
+  },
+  "sources": [
+    "answers: own 32nds parser and T+1 on the listed holidays; FinTekkers valuation-service RunValuation YIELD_TO_MATURITY, ACCRUED_INTEREST, MARKET_VALUE (invoice)",
+    "check: exact-fraction tokenising parser, numpy.busday_offset, QuantLib BondFunctions.bondYield and FixedRateBond.accruedAmount"
+  ],
+  "tolerances": {
+    "clean_price": {
+      "kind": "absolute",
+      "value": 1e-06
+    },
+    "settlement_date": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_interest": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "yield_to_maturity": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "invoice_amount": {
+      "kind": "absolute",
+      "value": 0.01
+    }
+  },
+  "units": {
+    "clean_price": "per 100 face",
+    "settlement_date": "date",
+    "accrued_interest": "per 100 face",
+    "yield_to_maturity": "%",
+    "invoice_amount": "USD"
+  }
+}

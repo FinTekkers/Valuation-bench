@@ -1,0 +1,90 @@
+{
+  "id": "bonds-portfolio-risk-chained-2027-000",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.portfolio-risk-chained",
+  "instrument": {
+    "security_master": [
+      {
+        "security": "TII 1 3/4 04/15/36",
+        "type": "US Treasury Inflation-Protected Security (TIPS)",
+        "coupon_rate_pct": 1.75,
+        "dated_date": "2026-04-15",
+        "maturity_date": "2036-04-15",
+        "reference_cpi_on_dated_date": 314.53533
+      },
+      {
+        "security": "T 1 3/4 04/15/37",
+        "type": "US Treasury note",
+        "coupon_rate_pct": 1.75,
+        "issue_date": "2027-04-15",
+        "maturity_date": "2037-04-15"
+      },
+      {
+        "security": "B 0 06/08/28",
+        "type": "US Treasury bill (26-week)",
+        "issue_date": "2027-12-09",
+        "maturity_date": "2028-06-08"
+      },
+      {
+        "security": "T 3 1/4 04/15/41",
+        "type": "US Treasury bond",
+        "coupon_rate_pct": 3.25,
+        "issue_date": "2011-04-15",
+        "maturity_date": "2041-04-15"
+      },
+      {
+        "security": "COBA 4.45 02/07/37",
+        "type": "US corporate bond, Cobalt Foods Co, senior unsecured, fixed coupon, non-callable",
+        "coupon_rate_pct": 4.45,
+        "issue_date": "2007-02-07",
+        "maturity_date": "2037-02-07"
+      }
+    ]
+  },
+  "market": {
+    "position_blotter": "BOOK RATES-RV-2   POSITIONS FOR SETTLEMENT 24-MAR-2028\n#  SECURITY                      FACE (USD)   PRICE\n1  TII 1 3/4 04/15/36             2,000,000   104.679688\n2  T 1 3/4 04/15/37             (1,000,000)   86.429688\n3  B 0 06/08/28                  10,000,000   4.135% disc\n4  T 3 1/4 04/15/41               1,000,000   96.070312\n5  COBA 4.45 02/07/37            25,000,000   101.573",
+    "cpi_u_nsa": {
+      "2027-09": 333.992,
+      "2027-10": 335.876,
+      "2027-11": 336.576,
+      "2027-12": 337.509,
+      "2028-01": 338.227,
+      "2028-02": 339.405
+    },
+    "notes": "Treasury and TIPS prices are dealer quotes; the bill is quoted at its discount rate; the corporate price is in decimal; faces in parentheses or with a minus sign are short"
+  },
+  "question": "Value this book for settlement on the blotter date. Give its total market value including accrued interest, with short positions negative (total_market_value); its DV01, the dollar gain on the whole book if every position's yield (the real yield for the TIPS) falls by one basis point, shorts counting negative (portfolio_dv01); and the market-value-weighted modified duration of the book, weighting each position's modified duration by its signed market value (mv_weighted_modified_duration).",
+  "outputs": [
+    {
+      "name": "total_market_value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "total market value of the book including accrued interest, shorts negative",
+      "answer": 37820797.97
+    },
+    {
+      "name": "portfolio_dv01",
+      "unit": "USD per bp",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "dollars the book gains if every position's yield falls 1bp (the TIPS's real yield), shorts counting negative",
+      "answer": 20695.3487678567
+    },
+    {
+      "name": "mv_weighted_modified_duration",
+      "unit": "years",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.005
+      },
+      "description": "average of the positions' modified durations weighted by their signed market values",
+      "answer": 5.471949266411256
+    }
+  ]
+}

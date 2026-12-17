@@ -1,6 +1,6 @@
 [project]
 name = "valuation-bench"
-version = "0.1.0"
+version = "0.2.0"
 description = "FinTekkers Valuation Bench: an AI benchmark for valuing financial products"
 requires-python = ">=3.11"
 dependencies = ["jsonschema>=4.21", "numpy>=1.26"]

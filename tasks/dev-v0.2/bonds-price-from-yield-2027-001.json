@@ -1,0 +1,54 @@
+{
+  "id": "bonds-price-from-yield-2027-001",
+  "area": "bonds",
+  "level": 2,
+  "template": "bonds.price-from-yield",
+  "instrument": {
+    "type": "US corporate bond",
+    "coupon_rate_pct": 5.0,
+    "coupon_frequency": "semiannual",
+    "maturity_date": "2039-04-01",
+    "issue_date": "2025-10-01",
+    "day_count": "30/360 US (bond basis)",
+    "coupon_dates": "unadjusted",
+    "redemption": 100
+  },
+  "market": {
+    "settlement_date": "2027-07-29",
+    "yield_to_maturity_pct": 5.728,
+    "yield_convention": "street convention, semiannual compounding; the first period is the fraction of a coupon period from settlement to the next coupon under the bond's day count"
+  },
+  "question": "Price the bond at the given yield to maturity for the given settlement date: the clean price (clean_price), the accrued interest (accrued_interest) and the dirty price (dirty_price), all per 100 face.",
+  "outputs": [
+    {
+      "name": "clean_price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "clean price per 100 face",
+      "answer": 93.8567665458351
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "accrued interest per 100 face",
+      "answer": 1.638888888888889
+    },
+    {
+      "name": "dirty_price",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "dirty (full) price per 100 face",
+      "answer": 95.49565543468889
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "bonds-tbill-yields-2027-000",
+  "answers": {
+    "price": 99.19694444444444,
+    "bond_equivalent_yield": 5.00827478445236,
+    "money_market_yield": 4.939668280552997
+  },
+  "check": {
+    "price": 99.19694444444444,
+    "bond_equivalent_yield": 5.008274784449566,
+    "money_market_yield": 4.939668280552997
+  },
+  "variants": {
+    "price-on-365-basis": {
+      "price": 99.20794520547945,
+      "bond_equivalent_yield": 4.939120541052601,
+      "money_market_yield": 4.87146135555873
+    },
+    "discount-rate-as-yield": {
+      "bond_equivalent_yield": 4.9,
+      "money_market_yield": 4.9
+    },
+    "bey-on-360-basis": {
+      "bond_equivalent_yield": 4.939668280552997
+    },
+    "mmy-on-365-basis": {
+      "money_market_yield": 5.008274784449567
+    }
+  },
+  "sources": [
+    "answers: own discount formula (price), own 360d/(360-dt) (money_market_yield), FinTekkers valuation-service RunValuation BOND_EQUIVALENT_YIELD (bond_equivalent_yield)",
+    "check: exact fractions: price = 100(1-dt/360), BEY = 365d/(360-dt), MMY = (100/P-1)*360/t"
+  ],
+  "tolerances": {
+    "price": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "bond_equivalent_yield": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "money_market_yield": {
+      "kind": "bp",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "price": "per 100 face",
+    "bond_equivalent_yield": "%",
+    "money_market_yield": "%"
+  }
+}

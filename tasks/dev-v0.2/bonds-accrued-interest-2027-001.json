@@ -1,0 +1,53 @@
+{
+  "id": "bonds-accrued-interest-2027-001",
+  "area": "bonds",
+  "level": 1,
+  "template": "bonds.accrued-interest",
+  "instrument": {
+    "type": "US Treasury bond",
+    "coupon_rate_pct": 4.375,
+    "coupon_frequency": "semiannual",
+    "maturity_date": "2036-10-15",
+    "issue_date": "2026-04-15",
+    "day_count": "Actual/Actual (ICMA)",
+    "coupon_dates": "unadjusted, on the maturity day-of-month",
+    "ex_coupon": "none"
+  },
+  "market": {
+    "settlement_date": "2027-04-19",
+    "face_amount_usd": 5000000
+  },
+  "question": "Compute the accrued interest at settlement: the number of days accrued under the bond's day count (accrued_days), the accrued interest per 100 face (accrued_interest) and the accrued interest in dollars on the face amount held (accrued_amount).",
+  "outputs": [
+    {
+      "name": "accrued_days",
+      "unit": "days",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "days of interest accrued, last coupon date to settlement",
+      "answer": 4
+    },
+    {
+      "name": "accrued_interest",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "accrued interest per 100 face",
+      "answer": 0.04781420765027322
+    },
+    {
+      "name": "accrued_amount",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest in dollars for the face amount held",
+      "answer": 2390.710382513661
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "bonds-portfolio-risk-chained-2027-001",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.portfolio-risk-chained",
+  "instrument": {
+    "security_master": [
+      {
+        "security": "T 3 1/4 03/15/33",
+        "type": "US Treasury note",
+        "coupon_rate_pct": 3.25,
+        "issue_date": "2023-03-15",
+        "maturity_date": "2033-03-15"
+      },
+      {
+        "security": "T 2 1/4 12/15/45",
+        "type": "US Treasury bond",
+        "coupon_rate_pct": 2.25,
+        "issue_date": "2015-12-15",
+        "maturity_date": "2045-12-15"
+      },
+      {
+        "security": "TII 0 5/8 04/15/29",
+        "type": "US Treasury Inflation-Protected Security (TIPS)",
+        "coupon_rate_pct": 0.625,
+        "dated_date": "2024-04-15",
+        "maturity_date": "2029-04-15",
+        "reference_cpi_on_dated_date": 293.76607
+      },
+      {
+        "security": "B 0 10/30/25",
+        "type": "US Treasury bill (26-week)",
+        "issue_date": "2025-05-01",
+        "maturity_date": "2025-10-30"
+      },
+      {
+        "security": "LARC 4.25 05/11/31",
+        "type": "US corporate bond, Larchmont Telecom Inc, senior unsecured, fixed coupon, non-callable",
+        "coupon_rate_pct": 4.25,
+        "issue_date": "2011-05-11",
+        "maturity_date": "2031-05-11"
+      }
+    ]
+  },
+  "market": {
+    "position_blotter": "BOOK RATES-RV-2   POSITIONS FOR SETTLEMENT 17-JUL-2025\n#  SECURITY                      FACE (USD)   PRICE\n1  T 3 1/4 03/15/33              -1,000,000   91.554688\n2  T 2 1/4 12/15/45              15,000,000   64.773438\n3  TII 0 5/8 04/15/29             7,000,000   96.375\n4  B 0 10/30/25                  20,000,000   3.085% disc\n5  LARC 4.25 05/11/31            10,000,000   89.166",
+    "cpi_u_nsa": {
+      "2025-01": 304.404,
+      "2025-02": 304.954,
+      "2025-03": 305.896,
+      "2025-04": 306.705,
+      "2025-05": 307.309,
+      "2025-06": 308.924
+    },
+    "notes": "Treasury and TIPS prices are dealer quotes; the bill is quoted at its discount rate; the corporate price is in decimal; faces in parentheses or with a minus sign are short"
+  },
+  "question": "Value this book for settlement on the blotter date. Give its total market value including accrued interest, with short positions negative (total_market_value); its DV01, the dollar gain on the whole book if every position's yield (the real yield for the TIPS) falls by one basis point, shorts counting negative (portfolio_dv01); and the market-value-weighted modified duration of the book, weighting each position's modified duration by its signed market value (mv_weighted_modified_duration).",
+  "outputs": [
+    {
+      "name": "total_market_value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "total market value of the book including accrued interest, shorts negative",
+      "answer": 44695775.82
+    },
+    {
+      "name": "portfolio_dv01",
+      "unit": "USD per bp",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "dollars the book gains if every position's yield falls 1bp (the TIPS's real yield), shorts counting negative",
+      "answer": 21503.788296650477
+    },
+    {
+      "name": "mv_weighted_modified_duration",
+      "unit": "years",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.005
+      },
+      "description": "average of the positions' modified durations weighted by their signed market values",
+      "answer": 4.811145552570182
+    }
+  ]
+}

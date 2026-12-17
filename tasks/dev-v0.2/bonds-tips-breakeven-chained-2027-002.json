@@ -1,0 +1,82 @@
+{
+  "id": "bonds-tips-breakeven-chained-2027-002",
+  "area": "bonds",
+  "level": 3,
+  "template": "bonds.tips-breakeven-chained",
+  "instrument": {
+    "tips": {
+      "security": "TII 0 3/4 10/15/32",
+      "type": "US Treasury Inflation-Protected Security (TIPS)",
+      "coupon_rate_pct": 0.75,
+      "dated_date": "2022-10-15",
+      "maturity_date": "2032-10-15",
+      "reference_cpi_on_dated_date": 277.76387
+    },
+    "nominal_treasury": {
+      "security": "T 3 3/4 08/15/32",
+      "type": "US Treasury note",
+      "coupon_rate_pct": 3.75,
+      "issue_date": "2025-08-15",
+      "maturity_date": "2032-08-15"
+    }
+  },
+  "market": {
+    "settlement_date": "2027-03-08",
+    "tips_clean_price": 95.234,
+    "nominal_clean_price_32nds": "98-24 1/2",
+    "tips_face_held_usd": 10000000,
+    "holding_end_date": "2027-05-20",
+    "cpi_u_nsa": {
+      "2026-10": 318.724,
+      "2026-11": 318.305,
+      "2026-12": 319.108,
+      "2027-01": 320.252,
+      "2027-02": 320.837,
+      "2027-03": 321.887,
+      "2027-04": 322.658
+    }
+  },
+  "question": "Both bonds trade for settlement on the settlement date at the quoted prices. Compute the TIPS's real yield (real_yield), the nominal note's yield (nominal_yield) and the breakeven inflation rate as nominal minus real yield in basis points (breakeven_bp). You buy the given face of the TIPS on the settlement date and hold it to the holding end date: by how much does the inflation compensation on your holding (its inflation-adjusted principal minus its face) grow over that period (inflation_compensation_earned)?",
+  "outputs": [
+    {
+      "name": "real_yield",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "the TIPS's real yield to maturity at its quoted price",
+      "answer": 1.643611961557362
+    },
+    {
+      "name": "nominal_yield",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "the nominal note's yield to maturity at its quoted price",
+      "answer": 4.0042971865058155
+    },
+    {
+      "name": "breakeven_bp",
+      "unit": "bp",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.2
+      },
+      "description": "breakeven inflation: nominal yield minus real yield, in bp",
+      "answer": 236.06852249484538
+    },
+    {
+      "name": "inflation_compensation_earned",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "increase in the TIPS holding's inflation compensation (inflation-adjusted principal minus face) from the purchase settlement date to the end date",
+      "answer": 76100.0
+    }
+  ]
+}
