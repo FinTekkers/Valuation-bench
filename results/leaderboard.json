@@ -1,8 +1,38 @@
 {
   "benchmark": "FinTekkers Valuation Bench",
   "version": "0.1.0",
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "rows": [
+    {
+      "model": "claude-cli:opus",
+      "track": "tool-use",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-17",
+      "benchmark_version": "0.1.0",
+      "tasks": 403,
+      "score": 97.85,
+      "by_area": {
+        "bonds": 95.51,
+        "equities": 99.04,
+        "options": 100.0,
+        "rates-fx": 97.44
+      },
+      "by_level": {
+        "1": 99.63,
+        "2": 97.44,
+        "3": 96.15,
+        "4": 100.0
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 24
+      },
+      "convention_misses": [],
+      "cost_usd": 35.4219,
+      "name": "Claude Opus 5.5",
+      "maker": "Anthropic"
+    },
     {
       "model": "claude-cli:opus",
       "track": "closed-book",
@@ -90,6 +120,49 @@
       "maker": "Anthropic"
     },
     {
+      "model": "muse:muse-spark-1.3",
+      "track": "closed-book",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-17",
+      "benchmark_version": "0.1.0",
+      "tasks": 403,
+      "score": 97.0,
+      "by_area": {
+        "bonds": 96.06,
+        "equities": 97.12,
+        "options": 100.0,
+        "rates-fx": 95.73
+      },
+      "by_level": {
+        "1": 100.0,
+        "2": 99.17,
+        "3": 89.9,
+        "4": 99.49
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 31,
+        "ex-date-t+2-rule": 3,
+        "usd-holiday-counted-on-t1": 1
+      },
+      "convention_misses": [
+        {
+          "area": "equities",
+          "diagnosis": "ex-date-t+2-rule",
+          "count": 3
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "usd-holiday-counted-on-t1",
+          "count": 1
+        }
+      ],
+      "cost_usd": 0,
+      "name": "Muse Spark 1.3",
+      "maker": "Meta"
+    },
+    {
       "model": "claude-cli:sonnet",
       "track": "closed-book",
       "set": "test",
@@ -148,6 +221,157 @@
       ],
       "cost_usd": 16.8757,
       "name": "Claude Sonnet 5.5",
+      "maker": "Anthropic"
+    },
+    {
+      "model": "claude-cli:haiku",
+      "track": "closed-book",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-17",
+      "benchmark_version": "0.1.0",
+      "tasks": 403,
+      "score": 37.08,
+      "by_area": {
+        "bonds": 34.04,
+        "equities": 49.28,
+        "options": 17.69,
+        "rates-fx": 41.88
+      },
+      "by_level": {
+        "1": 54.58,
+        "2": 30.84,
+        "3": 17.47,
+        "4": 75.64
+      },
+      "unparsed": 4,
+      "misses_by_diagnosis": {
+        "unexplained": 584,
+        "no-interpolation": 9,
+        "no-parseable-answer": 8,
+        "daycount-act-365-both": 7,
+        "simple-not-compounded": 7,
+        "discount-rate-not-mmy": 5,
+        "ex-date-t+2-rule": 5,
+        "wrong-quantile-index": 4,
+        "cad-t-plus-2": 3,
+        "clean-vs-dirty": 2,
+        "dividend-on-pay-date": 2,
+        "rates-swapped": 2,
+        "lookback-without-shift": 2,
+        "fraction-of-32nd-ignored": 1,
+        "dash-read-as-decimal": 1,
+        "rho-per-1.00": 1,
+        "call-put-swap": 1,
+        "zero-act-360-time": 1,
+        "forward-act-365": 1,
+        "usd-holiday-counted-on-t1": 1,
+        "unweighted-weekends": 1
+      },
+      "convention_misses": [
+        {
+          "area": "bonds",
+          "diagnosis": "no-interpolation",
+          "count": 9
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "no-parseable-answer",
+          "count": 8
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "daycount-act-365-both",
+          "count": 7
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "simple-not-compounded",
+          "count": 7
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "discount-rate-not-mmy",
+          "count": 5
+        },
+        {
+          "area": "equities",
+          "diagnosis": "ex-date-t+2-rule",
+          "count": 5
+        },
+        {
+          "area": "equities",
+          "diagnosis": "wrong-quantile-index",
+          "count": 4
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "cad-t-plus-2",
+          "count": 3
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "clean-vs-dirty",
+          "count": 2
+        },
+        {
+          "area": "equities",
+          "diagnosis": "dividend-on-pay-date",
+          "count": 2
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "rates-swapped",
+          "count": 2
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "lookback-without-shift",
+          "count": 2
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "fraction-of-32nd-ignored",
+          "count": 1
+        },
+        {
+          "area": "bonds",
+          "diagnosis": "dash-read-as-decimal",
+          "count": 1
+        },
+        {
+          "area": "options",
+          "diagnosis": "rho-per-1.00",
+          "count": 1
+        },
+        {
+          "area": "options",
+          "diagnosis": "call-put-swap",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "zero-act-360-time",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "forward-act-365",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "usd-holiday-counted-on-t1",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "unweighted-weekends",
+          "count": 1
+        }
+      ],
+      "cost_usd": 52.4347,
+      "name": "Claude Haiku 4.5",
       "maker": "Anthropic"
     }
   ]
