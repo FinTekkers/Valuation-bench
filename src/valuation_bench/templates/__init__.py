@@ -1,7 +1,7 @@
 """Template modules register themselves on import (core.register)."""
 from importlib import import_module
 
-MODULES = ("bonds", "equities", "rates_fx", "options")
+MODULES = ("bonds", "bonds_hard", "equities", "rates_fx", "options")
 
 
 def load_all() -> None:
