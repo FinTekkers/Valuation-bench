@@ -24,7 +24,7 @@ from valuation_bench.templates import load_all
 ROOT = Path(__file__).resolve().parent.parent
 VALIDATOR = Draft202012Validator(json.loads((ROOT / "schema" / "task.schema.json").read_text()))
 load_all()
-TEMPLATES = sorted(n for n in REGISTRY if n.startswith("bonds.") and not n.endswith("-hard"))  # v0.1; -hard: test_bonds_hard.py
+TEMPLATES = sorted(n for n in REGISTRY if n.startswith("bonds.") and not n.endswith(("-hard", "-chained")))  # v0.1; v0.2 in test_bonds_hard.py and test_chained.py
 SEED, PER_TEMPLATE = 1, 4
 
 

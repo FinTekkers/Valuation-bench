@@ -34,6 +34,46 @@
   "warnings": [],
   "errors": []
  },
+ "0327a43ca024faa0551bc5e2": {
+  "measures": {
+   "DV01": 1541.589488137709,
+   "MODIFIED_DURATION": 1.5772449733916871,
+   "DIRTY_PRICE": 97.73938190607734,
+   "YIELD_TO_MATURITY": 0.03897055150963553,
+   "ACCRUED_INTEREST": 72375.69060773481,
+   "MARKET_VALUE": 9773938.19
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-26",
+  "warnings": [],
+  "errors": []
+ },
+ "04fa2c92896912f1bfaad1e9": {
+  "measures": {
+   "DV01": 1188.6818594786535,
+   "MODIFIED_DURATION": 12.176862639381218,
+   "DIRTY_PRICE": 97.6180724609913,
+   "YIELD_TO_MATURITY": 0.04997047941233918,
+   "ACCRUED_INTEREST": 6195.652173913043,
+   "MARKET_VALUE": 976180.72
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-10-02",
+  "warnings": [],
+  "errors": []
+ },
+ "052fa10de98edf49092f9f79": {
+  "measures": {
+   "YIELD_TO_MATURITY": 0.032135403560843656
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-08-07",
+  "warnings": [],
+  "errors": []
+ },
  "06040ca4cc03776f77947c86": {
   "measures": {
    "BOND_EQUIVALENT_YIELD": 0.040160991429930994
@@ -41,6 +81,21 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2023-08-17",
+  "warnings": [],
+  "errors": []
+ },
+ "094146c12bc3add45d79733b": {
+  "measures": {
+   "DV01": 971.5015667508671,
+   "MODIFIED_DURATION": 14.756858924822913,
+   "DIRTY_PRICE": 65.83389945652173,
+   "YIELD_TO_MATURITY": 0.038959948440347704,
+   "ACCRUED_INTEREST": 213.9945652173913,
+   "MARKET_VALUE": 658338.99
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-08-22",
   "warnings": [],
   "errors": []
  },
@@ -76,6 +131,36 @@
   "warnings": [],
   "errors": []
  },
+ "0ad65ab5eb6e9d754a022acb": {
+  "measures": {
+   "DV01": 13902.295501797142,
+   "MODIFIED_DURATION": 6.047634357053093,
+   "DIRTY_PRICE": 114.93994743236667,
+   "YIELD_TO_MATURITY": 0.048029512030990276,
+   "ACCRUED_INTEREST": 291333.3333333333,
+   "MARKET_VALUE": 22987989.48
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-10-02",
+  "warnings": [],
+  "errors": []
+ },
+ "0b3a096b059c61db868bd4b0": {
+  "measures": {
+   "DV01": 6067.58442657445,
+   "MODIFIED_DURATION": 6.185584087152162,
+   "DIRTY_PRICE": 98.09234408723333,
+   "YIELD_TO_MATURITY": 0.06840564166829337,
+   "ACCRUED_INTEREST": 177083.33333333334,
+   "MARKET_VALUE": 9809234.41
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-08-22",
+  "warnings": [],
+  "errors": []
+ },
  "0e20d9a88808416cb3f2213d": {
   "measures": {
    "INFLATION_ADJUSTED_PRINCIPAL": 108.26,
@@ -88,6 +173,12 @@
   "settlement_date": "2027-09-27",
   "warnings": [],
   "errors": []
+ },
+ "10bf1d8540ca8b1c59b9999c": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 103.94208094304423
+  },
+  "warnings": []
  },
  "1485bfacd44a5d52394a60c4": {
   "measures": {
@@ -104,6 +195,36 @@
   ],
   "errors": []
  },
+ "153486d3a2d0fb5c6218604b": {
+  "measures": {
+   "DV01": -235.24813446628352,
+   "MODIFIED_DURATION": 0.15786470018862753,
+   "DIRTY_PRICE": 99.3458888889,
+   "YIELD_TO_MATURITY": 0.0421637770819722,
+   "ACCRUED_INTEREST": 0.0,
+   "MARKET_VALUE": -14901883.33
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-26",
+  "warnings": [],
+  "errors": []
+ },
+ "15ecc0e19103f1ec1c342862": {
+  "measures": {
+   "DV01": 974.6153189481241,
+   "MODIFIED_DURATION": 3.150220825354335,
+   "DIRTY_PRICE": 103.12666666666667,
+   "YIELD_TO_MATURITY": 0.04634284922912292,
+   "ACCRUED_INTEREST": 1400.0,
+   "MARKET_VALUE": 3093800.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-26",
+  "warnings": [],
+  "errors": []
+ },
  "17f0ae0740f8723445dec763": {
   "measures": {
    "BOND_EQUIVALENT_YIELD": 0.048682400413825475
@@ -111,6 +232,21 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2023-10-26",
+  "warnings": [],
+  "errors": []
+ },
+ "199189c98af3d0bda568b173": {
+  "measures": {
+   "DV01": 190.5856578293024,
+   "MODIFIED_DURATION": 0.09559115297118356,
+   "DIRTY_PRICE": 99.6879166667,
+   "YIELD_TO_MATURITY": 0.03313381714795594,
+   "ACCRUED_INTEREST": 0.0,
+   "MARKET_VALUE": 19937583.33
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-09-18",
   "warnings": [],
   "errors": []
  },
@@ -138,6 +274,36 @@
   "warnings": [],
   "errors": []
  },
+ "20474bec11f3deb969e44783": {
+  "measures": {
+   "DV01": 235.7023460387732,
+   "MODIFIED_DURATION": 0.15801702741472484,
+   "DIRTY_PRICE": 99.44175,
+   "YIELD_TO_MATURITY": 0.03585759325840973,
+   "ACCRUED_INTEREST": 0.0,
+   "MARKET_VALUE": 14916262.5
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-08-04",
+  "warnings": [],
+  "errors": []
+ },
+ "2147c37b9cf1e90332e42f12": {
+  "measures": {
+   "DV01": 26411.73602218723,
+   "MODIFIED_DURATION": 7.07353967466081,
+   "DIRTY_PRICE": 93.34695653436667,
+   "YIELD_TO_MATURITY": 0.0660000000000491,
+   "ACCRUED_INTEREST": 246666.66666666666,
+   "MARKET_VALUE": 37338782.62
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-05",
+  "warnings": [],
+  "errors": []
+ },
  "23e5f159dce3e25a0b391ccd": {
   "measures": {
    "YIELD_TO_MATURITY": 0.03569910346345984,
@@ -151,6 +317,21 @@
   "warnings": [],
   "errors": []
  },
+ "2aeb4106d6badf5853386a7d": {
+  "measures": {
+   "DV01": 11328.381342084029,
+   "MODIFIED_DURATION": 6.830773266699954,
+   "DIRTY_PRICE": 82.92166128035555,
+   "YIELD_TO_MATURITY": 0.06862000000007311,
+   "ACCRUED_INTEREST": 25361.11111111111,
+   "MARKET_VALUE": 16584332.25
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-09-08",
+  "warnings": [],
+  "errors": []
+ },
  "2ee896cd8fec00a82c306fd1": {
   "measures": {
    "YIELD_TO_MATURITY": 0.0420411165737344,
@@ -161,6 +342,36 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2026-03-03",
+  "warnings": [],
+  "errors": []
+ },
+ "303721900fcd6b1bd57119d3": {
+  "measures": {
+   "DV01": 3428.9601453546225,
+   "MODIFIED_DURATION": 12.100316767742596,
+   "DIRTY_PRICE": 94.45923913043478,
+   "YIELD_TO_MATURITY": 0.043690251877319786,
+   "ACCRUED_INTEREST": 9792.798913043478,
+   "MARKET_VALUE": 2833777.18
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-04-15",
+  "warnings": [],
+  "errors": []
+ },
+ "34223f0e431b6ee947034a4c": {
+  "measures": {
+   "DV01": 16256.218168839183,
+   "MODIFIED_DURATION": 7.6066435089957976,
+   "DIRTY_PRICE": 106.8553965334,
+   "YIELD_TO_MATURITY": 0.05710000000002859,
+   "ACCRUED_INTEREST": 441000.0,
+   "MARKET_VALUE": 21371079.31
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2028-07-18",
   "warnings": [],
   "errors": []
  },
@@ -194,6 +405,21 @@
   "warnings": [],
   "errors": []
  },
+ "3c3e6f898c46cbf75e3c2acd": {
+  "measures": {
+   "DV01": 2509.4221340299414,
+   "MODIFIED_DURATION": 2.5599956749610264,
+   "DIRTY_PRICE": 98.02446771978022,
+   "YIELD_TO_MATURITY": 0.03966596138593472,
+   "ACCRUED_INTEREST": 81353.02197802198,
+   "MARKET_VALUE": 9802446.77
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-12-27",
+  "warnings": [],
+  "errors": []
+ },
  "3c666dceaa8b3f2e6f201fc4": {
   "measures": {
    "ACCRUED_INTEREST": 31.967569444444443
@@ -201,6 +427,21 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2020-10-01",
+  "warnings": [],
+  "errors": []
+ },
+ "3cfa878e1e3e38145e1909fe": {
+  "measures": {
+   "DV01": 1208.9654897173043,
+   "MODIFIED_DURATION": 3.7719981058148804,
+   "DIRTY_PRICE": 106.83687670765028,
+   "YIELD_TO_MATURITY": 0.03579072398651249,
+   "ACCRUED_INTEREST": 38934.42622950819,
+   "MARKET_VALUE": 3205106.31
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-09-18",
   "warnings": [],
   "errors": []
  },
@@ -250,6 +491,33 @@
   "warnings": [],
   "errors": []
  },
+ "3f07682faaebb3154af6e8d8": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 107.0392550301049
+  },
+  "warnings": []
+ },
+ "3f07dc76d27ad9c69c98b051": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 105.76475508624591
+  },
+  "warnings": []
+ },
+ "4103cf9306c404d24e0809e0": {
+  "measures": {
+   "DV01": -323.72360227096306,
+   "MODIFIED_DURATION": 0.2174904110121019,
+   "DIRTY_PRICE": 99.23,
+   "YIELD_TO_MATURITY": 0.0358964666901466,
+   "ACCRUED_INTEREST": 0.0,
+   "MARKET_VALUE": -14884500.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-12-27",
+  "warnings": [],
+  "errors": []
+ },
  "4457228d74ca698944ac0662": {
   "measures": {
    "ACCRUED_INTEREST": 0.5926644312939905
@@ -282,6 +550,21 @@
   "warnings": [],
   "errors": []
  },
+ "4eb550c6be7542281300ceea": {
+  "measures": {
+   "DV01": 11467.763052497587,
+   "MODIFIED_DURATION": 6.844259640530434,
+   "DIRTY_PRICE": 83.77650509185555,
+   "YIELD_TO_MATURITY": 0.06711999999999296,
+   "ACCRUED_INTEREST": 25361.11111111111,
+   "MARKET_VALUE": 16755301.02
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-09-08",
+  "warnings": [],
+  "errors": []
+ },
  "5047a1121c498219de539306": {
   "measures": {
    "DIRTY_PRICE": 93.81970778348696,
@@ -304,6 +587,38 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2028-04-03",
+  "warnings": [],
+  "errors": []
+ },
+ "53da2bb852efdb12a9bf2032": {
+  "measures": {
+   "DV01": 5511.9121566347685,
+   "MODIFIED_DURATION": 4.503744029411922,
+   "DIRTY_PRICE": 105.31737741712708,
+   "YIELD_TO_MATURITY": 0.010879006416176576,
+   "ACCRUED_INTEREST": 61393.363259668506,
+   "MARKET_VALUE": 12238511.16
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-04-15",
+  "warnings": [
+   "YIELD_TO_MATURITY for TIPS is the real yield (same as REAL_YIELD); a nominal yield needs an inflation forecast"
+  ],
+  "errors": []
+ },
+ "546b00dc31ad5c940047e899": {
+  "measures": {
+   "DV01": 16576.249860732205,
+   "MODIFIED_DURATION": 7.639038663792814,
+   "DIRTY_PRICE": 108.4969627088,
+   "YIELD_TO_MATURITY": 0.05510000000001669,
+   "ACCRUED_INTEREST": 441000.0,
+   "MARKET_VALUE": 21699392.54
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2028-07-18",
   "warnings": [],
   "errors": []
  },
@@ -365,6 +680,33 @@
   "warnings": [],
   "errors": []
  },
+ "5c53ed9e62b473df4ead3bf8": {
+  "measures": {
+   "DV01": -6501.495644003345,
+   "MODIFIED_DURATION": 17.49184889329909,
+   "DIRTY_PRICE": 53.09816576086956,
+   "YIELD_TO_MATURITY": 0.04606351765217428,
+   "ACCRUED_INTEREST": -30387.228260869564,
+   "MARKET_VALUE": -3716871.61
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-08-04",
+  "warnings": [],
+  "errors": []
+ },
+ "5e71aa962e97757ed311af0a": {
+  "measures": {
+   "REAL_YIELD": 0.0226145524904065,
+   "INDEX_RATIO": 1.03024,
+   "INFLATION_COMPENSATION": 60480.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-12-18",
+  "warnings": [],
+  "errors": []
+ },
  "5e7260b1dede0872a47f29ba": {
   "measures": {
    "BOND_EQUIVALENT_YIELD": 0.04644683021392936
@@ -372,6 +714,21 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2027-07-01",
+  "warnings": [],
+  "errors": []
+ },
+ "5ea96161419e89c0590de2c4": {
+  "measures": {
+   "DV01": 1558.2686667742441,
+   "MODIFIED_DURATION": 3.241901671172738,
+   "DIRTY_PRICE": 96.133,
+   "YIELD_TO_MATURITY": 0.05583624088416634,
+   "ACCRUED_INTEREST": 78000.0,
+   "MARKET_VALUE": 4806650.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-05-14",
   "warnings": [],
   "errors": []
  },
@@ -398,6 +755,21 @@
   "warnings": [],
   "errors": []
  },
+ "609a00452c44d644a1ba0af8": {
+  "measures": {
+   "DV01": 946.9449795560361,
+   "MODIFIED_DURATION": 17.36976279704949,
+   "DIRTY_PRICE": 54.51686304644809,
+   "YIELD_TO_MATURITY": 0.046007102752752126,
+   "ACCRUED_INTEREST": 2903.0054644808743,
+   "MARKET_VALUE": 545168.64
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-09-08",
+  "warnings": [],
+  "errors": []
+ },
  "61324fa0f89e9120c5560a28": {
   "measures": {
    "YIELD_TO_MATURITY": 0.03593356166652787,
@@ -411,6 +783,39 @@
   "warnings": [],
   "errors": []
  },
+ "642ee9974f61271ced06ab7d": {
+  "measures": {
+   "REAL_YIELD": 0.007970704801914487,
+   "INDEX_RATIO": 1.05577,
+   "INFLATION_COMPENSATION": 1115400.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-08-07",
+  "warnings": [],
+  "errors": []
+ },
+ "65c7a8bccb3053c7a2e180ab": {
+  "measures": {
+   "DV01": 13001.027139674783,
+   "MODIFIED_DURATION": 5.9698424135011265,
+   "DIRTY_PRICE": 108.88919873556667,
+   "YIELD_TO_MATURITY": 0.05702951203089192,
+   "ACCRUED_INTEREST": 291333.3333333333,
+   "MARKET_VALUE": 21777839.74
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-10-02",
+  "warnings": [],
+  "errors": []
+ },
+ "65e47a5c1cc8ac95c65fc5a5": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 105.60129784942873
+  },
+  "warnings": []
+ },
  "662a29e6ebf401bc4665822c": {
   "measures": {
    "YIELD_TO_MATURITY": 0.045314707448273844,
@@ -421,6 +826,43 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2026-02-24",
+  "warnings": [],
+  "errors": []
+ },
+ "69a5d65b36d64fdf2dab0b7c": {
+  "measures": {
+   "DV01": 25839.8714485861,
+   "MODIFIED_DURATION": 7.043587908144866,
+   "DIRTY_PRICE": 91.71416537126666,
+   "YIELD_TO_MATURITY": 0.06850000000010129,
+   "ACCRUED_INTEREST": 246666.66666666666,
+   "MARKET_VALUE": 36685666.15
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-05",
+  "warnings": [],
+  "errors": []
+ },
+ "6dd12687254aea8327ed17c3": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 104.23163699716814,
+   "TAX_PROFIT_LOSS": -3436.32
+  },
+  "warnings": []
+ },
+ "6de0cfccee9cd50d99648385": {
+  "measures": {
+   "DV01": 280.40309366884435,
+   "MODIFIED_DURATION": 2.844787995469692,
+   "DIRTY_PRICE": 98.5673076923077,
+   "YIELD_TO_MATURITY": 0.0450677858287193,
+   "ACCRUED_INTEREST": 14423.076923076924,
+   "MARKET_VALUE": 985673.08
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-05-14",
   "warnings": [],
   "errors": []
  },
@@ -527,6 +969,23 @@
   ],
   "errors": []
  },
+ "7629e991a8d513b503156598": {
+  "measures": {
+   "DV01": 6650.702390311855,
+   "MODIFIED_DURATION": 3.1545138895204468,
+   "DIRTY_PRICE": 99.17832137978142,
+   "YIELD_TO_MATURITY": 0.009452000416280908,
+   "ACCRUED_INTEREST": 39567.967896174865,
+   "MARKET_VALUE": 21083129.2
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-08-02",
+  "warnings": [
+   "YIELD_TO_MATURITY for TIPS is the real yield (same as REAL_YIELD); a nominal yield needs an inflation forecast"
+  ],
+  "errors": []
+ },
  "764efd1613df1dae7e8e8970": {
   "measures": {
    "YIELD_TO_MATURITY": 0.0314711388220282,
@@ -540,6 +999,23 @@
   "warnings": [],
   "errors": []
  },
+ "77cb41138c5c2faf93afbb75": {
+  "measures": {
+   "DV01": -2176.2538847900883,
+   "MODIFIED_DURATION": 6.019596375019317,
+   "DIRTY_PRICE": 108.18399931693989,
+   "YIELD_TO_MATURITY": 0.008399751674495982,
+   "ACCRUED_INTEREST": -5626.716086065574,
+   "MARKET_VALUE": -3615282.07
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-05-14",
+  "warnings": [
+   "YIELD_TO_MATURITY for TIPS is the real yield (same as REAL_YIELD); a nominal yield needs an inflation forecast"
+  ],
+  "errors": []
+ },
  "7999df871cb08ddf7bd5d0f7": {
   "measures": {
    "ACCRUED_INTEREST": 14.63813888888889
@@ -547,6 +1023,21 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2021-08-30",
+  "warnings": [],
+  "errors": []
+ },
+ "7a21257b2ce034c7ac3e0a5c": {
+  "measures": {
+   "DV01": 1129.862082069282,
+   "MODIFIED_DURATION": 13.954492155789092,
+   "DIRTY_PRICE": 80.96762457962707,
+   "YIELD_TO_MATURITY": 0.05245807927245471,
+   "ACCRUED_INTEREST": 5283.149171270718,
+   "MARKET_VALUE": 809676.25
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-05",
   "warnings": [],
   "errors": []
  },
@@ -562,6 +1053,13 @@
   "warnings": [],
   "errors": []
  },
+ "7ee4889d97f9f18e273a5ba3": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 106.36184111361344,
+   "TAX_PROFIT_LOSS": -189391.38
+  },
+  "warnings": []
+ },
  "81bbcc7fb8301e4123dc6d1b": {
   "measures": {
    "YIELD_TO_MATURITY": 0.03914911551834633,
@@ -572,6 +1070,33 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2025-02-26",
+  "warnings": [],
+  "errors": []
+ },
+ "857cc32f9e27ad46ff4ca1ae": {
+  "measures": {
+   "DV01": 632.6759027774034,
+   "MODIFIED_DURATION": 16.24561584471563,
+   "DIRTY_PRICE": 38.94440868384809,
+   "YIELD_TO_MATURITY": 0.0660071027527675,
+   "ACCRUED_INTEREST": 2903.0054644808743,
+   "MARKET_VALUE": 389444.09
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-09-08",
+  "warnings": [],
+  "errors": []
+ },
+ "86a773cf5be09ff04dd00a3b": {
+  "measures": {
+   "REAL_YIELD": 0.01899989020294906,
+   "INDEX_RATIO": 1.00979,
+   "INFLATION_COMPENSATION": 19580.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-07-29",
   "warnings": [],
   "errors": []
  },
@@ -588,6 +1113,34 @@
   "warnings": [],
   "errors": []
  },
+ "8ad96642e0b92e4f11198df8": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 106.90162561698739
+  },
+  "warnings": []
+ },
+ "8b81db2d03b2162eb50d464e": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 105.77148958285055,
+   "TAX_PROFIT_LOSS": -49482.65
+  },
+  "warnings": []
+ },
+ "8bc8068a8ac56532753faee9": {
+  "measures": {
+   "DV01": 617.1748004707813,
+   "MODIFIED_DURATION": 7.833660048313509,
+   "DIRTY_PRICE": 78.78498641304348,
+   "YIELD_TO_MATURITY": 0.039057721525268256,
+   "ACCRUED_INTEREST": 1521.7391304347825,
+   "MARKET_VALUE": 787849.87
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2028-07-18",
+  "warnings": [],
+  "errors": []
+ },
  "8c65784c05fd3ce7e770eeea": {
   "measures": {
    "YIELD_TO_MATURITY": 0.03615905614265092,
@@ -598,6 +1151,51 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2027-07-29",
+  "warnings": [],
+  "errors": []
+ },
+ "8e9ef1340aba61076dc644f9": {
+  "measures": {
+   "DV01": 6456.843509103353,
+   "MODIFIED_DURATION": 6.262679288827815,
+   "DIRTY_PRICE": 103.10033791163333,
+   "YIELD_TO_MATURITY": 0.0604056416683048,
+   "ACCRUED_INTEREST": 177083.33333333334,
+   "MARKET_VALUE": 10310033.79
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-08-22",
+  "warnings": [],
+  "errors": []
+ },
+ "8ef4d95fa36d915b0c7ffe6b": {
+  "measures": {
+   "DV01": 66.48709379939785,
+   "MODIFIED_DURATION": 0.13360886682984124,
+   "DIRTY_PRICE": 99.5249722222,
+   "YIELD_TO_MATURITY": 0.03610556203753799,
+   "ACCRUED_INTEREST": 0.0,
+   "MARKET_VALUE": 4976248.61
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-04-15",
+  "warnings": [],
+  "errors": []
+ },
+ "8f7b012db3c7e13dc8279c4d": {
+  "measures": {
+   "DV01": 1088.907580523126,
+   "MODIFIED_DURATION": 13.299222644260812,
+   "DIRTY_PRICE": 81.87753597711492,
+   "YIELD_TO_MATURITY": 0.056430614567322825,
+   "ACCRUED_INTEREST": 9913.674033149171,
+   "MARKET_VALUE": 818775.36
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-13",
   "warnings": [],
   "errors": []
  },
@@ -613,6 +1211,38 @@
   "warnings": [],
   "errors": []
  },
+ "901c4a1d4e3d7f1df12cf035": {
+  "measures": {
+   "DV01": 25384.712788702407,
+   "MODIFIED_DURATION": 7.218210167512827,
+   "DIRTY_PRICE": 87.919,
+   "YIELD_TO_MATURITY": 0.061513563980053455,
+   "ACCRUED_INTEREST": 574000.0,
+   "MARKET_VALUE": 35167600.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-13",
+  "warnings": [],
+  "errors": []
+ },
+ "91acca352081972b29c22de9": {
+  "measures": {
+   "DV01": 2290.9772504494613,
+   "MODIFIED_DURATION": 6.6624003454676615,
+   "DIRTY_PRICE": 104.39561987704919,
+   "YIELD_TO_MATURITY": 0.014436553081913304,
+   "ACCRUED_INTEREST": 19979.27213114754,
+   "MARKET_VALUE": 3438666.44
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-08-04",
+  "warnings": [
+   "YIELD_TO_MATURITY for TIPS is the real yield (same as REAL_YIELD); a nominal yield needs an inflation forecast"
+  ],
+  "errors": []
+ },
  "93c8148d5b8a4d0c3999d63c": {
   "measures": {
    "YIELD_TO_MATURITY": 0.04543312978895065,
@@ -623,6 +1253,17 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2027-06-01",
+  "warnings": [],
+  "errors": []
+ },
+ "9527aad06cb386252efbfa58": {
+  "measures": {
+   "INDEX_RATIO": 1.04849,
+   "INFLATION_COMPENSATION": 96980.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2028-05-23",
   "warnings": [],
   "errors": []
  },
@@ -735,6 +1376,21 @@
   "warnings": [],
   "errors": []
  },
+ "a49311e3840332735de8c6c1": {
+  "measures": {
+   "DV01": 1251.9188834716524,
+   "MODIFIED_DURATION": 13.81202094164996,
+   "DIRTY_PRICE": 90.63980490331491,
+   "YIELD_TO_MATURITY": 0.048930614567328924,
+   "ACCRUED_INTEREST": 9913.674033149171,
+   "MARKET_VALUE": 906398.05
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-13",
+  "warnings": [],
+  "errors": []
+ },
  "a4dbb3d099ae0de3b7afa78c": {
   "measures": {
    "YIELD_TO_MATURITY": 0.03943009804072452,
@@ -745,6 +1401,21 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2026-06-09",
+  "warnings": [],
+  "errors": []
+ },
+ "a6c7113ee7d8467c10c5e53e": {
+  "measures": {
+   "DV01": 10349.352054743133,
+   "MODIFIED_DURATION": 8.111868802680977,
+   "DIRTY_PRICE": 85.05522222222223,
+   "YIELD_TO_MATURITY": 0.05899570172945555,
+   "ACCRUED_INTEREST": 109083.33333333333,
+   "MARKET_VALUE": 12758283.33
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-12-27",
   "warnings": [],
   "errors": []
  },
@@ -806,6 +1477,23 @@
   "warnings": [],
   "errors": []
  },
+ "ac7cad425ebb0cb09d883ff8": {
+  "measures": {
+   "DV01": 12531.854475107224,
+   "MODIFIED_DURATION": 5.172727869480062,
+   "DIRTY_PRICE": 105.55135758196721,
+   "YIELD_TO_MATURITY": 0.015223987471115344,
+   "ACCRUED_INTEREST": 232348.04098360657,
+   "MARKET_VALUE": 24226780.9
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-09-18",
+  "warnings": [
+   "YIELD_TO_MATURITY for TIPS is the real yield (same as REAL_YIELD); a nominal yield needs an inflation forecast"
+  ],
+  "errors": []
+ },
  "ae7204cf6dcce7c46534b98c": {
   "measures": {
    "YIELD_TO_MATURITY": 0.016391087600279127,
@@ -848,6 +1536,42 @@
   "warnings": [],
   "errors": []
  },
+ "b2681a42ed10d24b2182c62c": {
+  "measures": {
+   "YIELD_TO_MATURITY": 0.05018387342985105
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-09-17",
+  "warnings": [],
+  "errors": []
+ },
+ "b33403567738b77dc1131361": {
+  "measures": {
+   "INDEX_RATIO": 1.04814,
+   "INFLATION_COMPENSATION": 96280.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-07-07",
+  "warnings": [],
+  "errors": []
+ },
+ "b3c8b443bc220d6cd24d5551": {
+  "measures": {
+   "DV01": 1367.1618310799038,
+   "MODIFIED_DURATION": 14.6359632827773,
+   "DIRTY_PRICE": 93.41112741712708,
+   "YIELD_TO_MATURITY": 0.04245807927245438,
+   "ACCRUED_INTEREST": 5283.149171270718,
+   "MARKET_VALUE": 934111.28
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-05",
+  "warnings": [],
+  "errors": []
+ },
  "b528a776e6fd544d29fb171b": {
   "measures": {
    "YIELD_TO_MATURITY": 0.041192335329428675,
@@ -873,6 +1597,34 @@
   "settlement_date": "2026-08-03",
   "warnings": [],
   "errors": []
+ },
+ "b898cbb881f86f488e72591e": {
+  "measures": {
+   "DV01": -563.5799718034784,
+   "MODIFIED_DURATION": 5.7906001536421075,
+   "DIRTY_PRICE": 97.32669444444444,
+   "YIELD_TO_MATURITY": 0.05019695215543251,
+   "ACCRUED_INTEREST": -6056.944444444444,
+   "MARKET_VALUE": -973266.94
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-08-04",
+  "warnings": [],
+  "errors": []
+ },
+ "b92cce286db5638f7e656bd4": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 105.907642969588
+  },
+  "warnings": []
+ },
+ "b984a95ba5e6e304890c0e09": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 106.52266877340689,
+   "TAX_PROFIT_LOSS": 8226.19
+  },
+  "warnings": []
  },
  "b9d273166d694267cf691561": {
   "measures": {
@@ -918,6 +1670,32 @@
   "warnings": [],
   "errors": []
  },
+ "ba34da14fd0b62276997c45b": {
+  "measures": {
+   "INDEX_RATIO": 1.0316,
+   "INFLATION_COMPENSATION": 63200.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2028-02-16",
+  "warnings": [],
+  "errors": []
+ },
+ "bb49d032f923546a1e883449": {
+  "measures": {
+   "DV01": 4282.69812726232,
+   "MODIFIED_DURATION": 7.3777257145722395,
+   "DIRTY_PRICE": 82.92718404696133,
+   "YIELD_TO_MATURITY": 0.039708379417968766,
+   "ACCRUED_INTEREST": 44668.50828729282,
+   "MARKET_VALUE": 5804902.89
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-08-02",
+  "warnings": [],
+  "errors": []
+ },
  "bc2a39418b526d492c6b7517": {
   "measures": {
    "YIELD_TO_MATURITY": 0.042165504399550635,
@@ -931,6 +1709,21 @@
   "warnings": [],
   "errors": []
  },
+ "c042a2b2a8913f041b604010": {
+  "measures": {
+   "DV01": 24835.260023198454,
+   "MODIFIED_DURATION": 7.190315008041012,
+   "DIRTY_PRICE": 86.3496939822,
+   "YIELD_TO_MATURITY": 0.06401356398012278,
+   "ACCRUED_INTEREST": 574000.0,
+   "MARKET_VALUE": 34539877.59
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-13",
+  "warnings": [],
+  "errors": []
+ },
  "c1c3bf9b496b44ae7d387f65": {
   "measures": {
    "BOND_EQUIVALENT_YIELD": 0.054826697713358526
@@ -938,6 +1731,21 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2023-11-02",
+  "warnings": [],
+  "errors": []
+ },
+ "c278c72b7e1bd7788c071da3": {
+  "measures": {
+   "DV01": -755.472421727438,
+   "MODIFIED_DURATION": 2.4644828205002804,
+   "DIRTY_PRICE": 102.18133333333333,
+   "YIELD_TO_MATURITY": 0.057372166364371896,
+   "ACCRUED_INTEREST": -46000.0,
+   "MARKET_VALUE": -3065440.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-04-15",
   "warnings": [],
   "errors": []
  },
@@ -951,6 +1759,17 @@
   "warnings": [],
   "errors": []
  },
+ "c2cef8b341b394fbae2cf872": {
+  "measures": {
+   "INDEX_RATIO": 1.06698,
+   "INFLATION_COMPENSATION": 1339600.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-12-10",
+  "warnings": [],
+  "errors": []
+ },
  "c3b234265227fefc2ba54c7a": {
   "measures": {
    "BOND_EQUIVALENT_YIELD": 0.031909506544318726,
@@ -959,6 +1778,36 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2027-08-26",
+  "warnings": [],
+  "errors": []
+ },
+ "c5396073b1e63e1ae092b6c5": {
+  "measures": {
+   "DV01": 14006.617154210606,
+   "MODIFIED_DURATION": 6.056252066459288,
+   "DIRTY_PRICE": 115.63766666666666,
+   "YIELD_TO_MATURITY": 0.04702951203093631,
+   "ACCRUED_INTEREST": 291333.3333333333,
+   "MARKET_VALUE": 23127533.33
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-10-02",
+  "warnings": [],
+  "errors": []
+ },
+ "c5b7cdbc4f8a744efe4ed994": {
+  "measures": {
+   "DV01": 591.3953432858624,
+   "MODIFIED_DURATION": 7.80575159809682,
+   "DIRTY_PRICE": 75.76404858054347,
+   "YIELD_TO_MATURITY": 0.04405772152519926,
+   "ACCRUED_INTEREST": 1521.7391304347825,
+   "MARKET_VALUE": 757640.49
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2028-07-18",
   "warnings": [],
   "errors": []
  },
@@ -1018,6 +1867,93 @@
   "warnings": [],
   "errors": []
  },
+ "d297fdeb0d59adfb560743f5": {
+  "measures": {
+   "DV01": 4769.36886012684,
+   "MODIFIED_DURATION": 2.5095570568493804,
+   "DIRTY_PRICE": 95.0241168478261,
+   "YIELD_TO_MATURITY": 0.03750069371893204,
+   "ACCRUED_INTEREST": 115760.86956521739,
+   "MARKET_VALUE": 19004823.37
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-08-04",
+  "warnings": [],
+  "errors": []
+ },
+ "d33ffd6c83f5816ff558e9bb": {
+  "measures": {
+   "DV01": 15788.852510382081,
+   "MODIFIED_DURATION": 7.557931721674056,
+   "DIRTY_PRICE": 104.452203935,
+   "YIELD_TO_MATURITY": 0.06009999999995993,
+   "ACCRUED_INTEREST": 441000.0,
+   "MARKET_VALUE": 20890440.79
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2028-07-18",
+  "warnings": [],
+  "errors": []
+ },
+ "d34b8c5a39f78841a8223e29": {
+  "measures": {
+   "REAL_YIELD": 0.022203214617129076,
+   "INDEX_RATIO": 1.01927,
+   "INFLATION_COMPENSATION": 38540.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-09-17",
+  "warnings": [],
+  "errors": []
+ },
+ "d39967617416ceb448691085": {
+  "measures": {
+   "DV01": 24204.317347221757,
+   "MODIFIED_DURATION": 6.953316768247182,
+   "DIRTY_PRICE": 87.02435885616667,
+   "YIELD_TO_MATURITY": 0.07600000000008224,
+   "ACCRUED_INTEREST": 246666.66666666666,
+   "MARKET_VALUE": 34809743.55
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-05",
+  "warnings": [],
+  "errors": []
+ },
+ "d80e0aeb24f81e233d070b94": {
+  "measures": {
+   "DV01": 4164.540686639008,
+   "MODIFIED_DURATION": 2.5576160798377483,
+   "DIRTY_PRICE": 108.55266666666667,
+   "YIELD_TO_MATURITY": 0.040940556818829486,
+   "ACCRUED_INTEREST": 166750.0,
+   "MARKET_VALUE": 16282900.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-09-18",
+  "warnings": [],
+  "errors": []
+ },
+ "d8759a72e5bd7358118be120": {
+  "measures": {
+   "DV01": -130.79417366498112,
+   "MODIFIED_DURATION": 0.0655750137029828,
+   "DIRTY_PRICE": 99.7286666667,
+   "YIELD_TO_MATURITY": 0.042186970508088964,
+   "ACCRUED_INTEREST": 0.0,
+   "MARKET_VALUE": -19945733.33
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-08-02",
+  "warnings": [],
+  "errors": []
+ },
  "d9456013729fe78fe0076f1c": {
   "measures": {
    "YIELD_TO_MATURITY": 0.039694867417438495,
@@ -1058,6 +1994,51 @@
   "warnings": [],
   "errors": []
  },
+ "dcc90d4eaf80223c9d68d474": {
+  "measures": {
+   "DV01": 9753.144867906443,
+   "MODIFIED_DURATION": 6.66277806237296,
+   "DIRTY_PRICE": 73.19127829715555,
+   "YIELD_TO_MATURITY": 0.08712000000003475,
+   "ACCRUED_INTEREST": 25361.11111111111,
+   "MARKET_VALUE": 14638255.66
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-09-08",
+  "warnings": [],
+  "errors": []
+ },
+ "df9c426ee900c41957cb6fad": {
+  "measures": {
+   "DV01": 1835.1613442761097,
+   "MODIFIED_DURATION": 2.4780498777133997,
+   "DIRTY_PRICE": 105.79525,
+   "YIELD_TO_MATURITY": 0.05085579940691633,
+   "ACCRUED_INTEREST": 108937.5,
+   "MARKET_VALUE": 7405667.5
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-08-02",
+  "warnings": [],
+  "errors": []
+ },
+ "dfbe6ebcd4b33ea68cba9277": {
+  "measures": {
+   "DV01": 5047.727307697588,
+   "MODIFIED_DURATION": 2.0462555336931265,
+   "DIRTY_PRICE": 98.67247222222223,
+   "YIELD_TO_MATURITY": 0.05395424982697415,
+   "ACCRUED_INTEREST": 308368.05555555556,
+   "MARKET_VALUE": 24668118.06
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-08-04",
+  "warnings": [],
+  "errors": []
+ },
  "e1aa2aa083d626b65a0955a5": {
   "measures": {
    "YIELD_TO_MATURITY": 0.0489551539355932,
@@ -1071,6 +2052,54 @@
   "warnings": [],
   "errors": []
  },
+ "e2b840e9bbb000e7c7a1bedc": {
+  "measures": {
+   "DV01": 11053.758801332728,
+   "MODIFIED_DURATION": 4.85709885597399,
+   "DIRTY_PRICE": 99.70359979281768,
+   "YIELD_TO_MATURITY": 0.019408129755900262,
+   "ACCRUED_INTEREST": 144551.62430939227,
+   "MARKET_VALUE": 22757944.87
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-26",
+  "warnings": [
+   "YIELD_TO_MATURITY for TIPS is the real yield (same as REAL_YIELD); a nominal yield needs an inflation forecast"
+  ],
+  "errors": []
+ },
+ "e923f9bad22eb13cbfb1d72d": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 106.16201069132752
+  },
+  "warnings": []
+ },
+ "eae3b58f188c8a5bfe051b75": {
+  "measures": {
+   "YIELD_TO_MATURITY": 0.04991047826987183
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-12-18",
+  "warnings": [],
+  "errors": []
+ },
+ "eb25f80207c2c4f67850986f": {
+  "measures": {
+   "DV01": 301.6910236991288,
+   "MODIFIED_DURATION": 0.30561451988412136,
+   "DIRTY_PRICE": 98.7161944444,
+   "YIELD_TO_MATURITY": 0.04261975343778596,
+   "ACCRUED_INTEREST": 0.0,
+   "MARKET_VALUE": 9871619.44
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-05-14",
+  "warnings": [],
+  "errors": []
+ },
  "ec19f798dcc62452d7a3a003": {
   "measures": {
    "YIELD_TO_MATURITY": 0.04832594807548645,
@@ -1081,6 +2110,51 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2025-05-27",
+  "warnings": [],
+  "errors": []
+ },
+ "ed6606dc797a5bafad16ccdf": {
+  "measures": {
+   "DV01": 6558.401440966653,
+   "MODIFIED_DURATION": 6.28188340335657,
+   "DIRTY_PRICE": 104.40183333333333,
+   "YIELD_TO_MATURITY": 0.058405641668364344,
+   "ACCRUED_INTEREST": 177083.33333333334,
+   "MARKET_VALUE": 10440183.33
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-08-22",
+  "warnings": [],
+  "errors": []
+ },
+ "ee0cff4c649777e303b16767": {
+  "measures": {
+   "DV01": 23774.78424979363,
+   "MODIFIED_DURATION": 7.134253852668521,
+   "DIRTY_PRICE": 83.3120910076,
+   "YIELD_TO_MATURITY": 0.06901356397999399,
+   "ACCRUED_INTEREST": 574000.0,
+   "MARKET_VALUE": 33324836.4
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-05-13",
+  "warnings": [],
+  "errors": []
+ },
+ "ef8af160c3f4735731a33201": {
+  "measures": {
+   "DV01": 1399.1730364381021,
+   "MODIFIED_DURATION": 12.659241948915671,
+   "DIRTY_PRICE": 110.5258152173913,
+   "YIELD_TO_MATURITY": 0.039970479412360566,
+   "ACCRUED_INTEREST": 6195.652173913043,
+   "MARKET_VALUE": 1105258.15
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-10-02",
   "warnings": [],
   "errors": []
  },
@@ -1098,6 +2172,27 @@
   "warnings": [],
   "errors": []
  },
+ "f4b68e76d2c59382c6d27b05": {
+  "measures": {
+   "ADJUSTED_COST_BASIS": 105.45862255829151
+  },
+  "warnings": []
+ },
+ "f6420c2eff1e94e1ed5aeeca": {
+  "measures": {
+   "DV01": 824.414198457597,
+   "MODIFIED_DURATION": 14.495078435948434,
+   "DIRTY_PRICE": 56.87545618332174,
+   "YIELD_TO_MATURITY": 0.04895994844030153,
+   "ACCRUED_INTEREST": 213.9945652173913,
+   "MARKET_VALUE": 568754.56
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-08-22",
+  "warnings": [],
+  "errors": []
+ },
  "f70ceed08267588be92a8fd3": {
   "measures": {
    "YIELD_TO_MATURITY": 0.04599729962123091,
@@ -1108,6 +2203,63 @@
   "call_yields": [],
   "yield_to_worst_date": null,
   "settlement_date": "2026-09-29",
+  "warnings": [],
+  "errors": []
+ },
+ "f7c4c5b7961ebebc6b2b1d0c": {
+  "measures": {
+   "DV01": 5780.4267343354095,
+   "MODIFIED_DURATION": 4.931408085530436,
+   "DIRTY_PRICE": 100.31283967391305,
+   "YIELD_TO_MATURITY": 0.00754724120254977,
+   "ACCRUED_INTEREST": 39294.32404891304,
+   "MARKET_VALUE": 11721655.62
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-12-27",
+  "warnings": [
+   "YIELD_TO_MATURITY for TIPS is the real yield (same as REAL_YIELD); a nominal yield needs an inflation forecast"
+  ],
+  "errors": []
+ },
+ "fa1cb53b5a30ac94c9cd84ca": {
+  "measures": {
+   "YIELD_TO_MATURITY": 0.047102390957105826
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-07-29",
+  "warnings": [],
+  "errors": []
+ },
+ "fa28e47394a2b8c7ab8de86d": {
+  "measures": {
+   "DV01": -462.4312266717274,
+   "MODIFIED_DURATION": 5.36158551052955,
+   "DIRTY_PRICE": 86.24896978021978,
+   "YIELD_TO_MATURITY": 0.039290855957679637,
+   "ACCRUED_INTEREST": -3739.697802197802,
+   "MARKET_VALUE": -862489.7
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2027-04-15",
+  "warnings": [],
+  "errors": []
+ },
+ "fda64a6f8f35da6a4035ae42": {
+  "measures": {
+   "DV01": -3815.2454621729203,
+   "MODIFIED_DURATION": 10.7307364755208,
+   "DIRTY_PRICE": 71.10873463114754,
+   "YIELD_TO_MATURITY": 0.03912446324777177,
+   "ACCRUED_INTEREST": -15983.606557377048,
+   "MARKET_VALUE": -3555436.74
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-09-18",
   "warnings": [],
   "errors": []
  }
