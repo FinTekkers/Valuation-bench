@@ -1,4 +1,4 @@
-"""The tool-use track's Python sandbox: numpy only, no network, time-limited.
+"""The analyst track's Python sandbox: numpy only, no network, time-limited.
 
 `vbpy` (scripts/vbpy) runs code with the sandbox interpreter inside a
 network-less namespace (`unshare -n`). The sandbox venv holds numpy and
@@ -25,13 +25,14 @@ def ensure() -> Path:
     return py
 
 
-def run(code: str, timeout: int = 60) -> str:
-    """Run `code`; return combined stdout/stderr (truncated), never raising."""
+def run(code: str, timeout: int = 60, cwd: str | None = None) -> str:
+    """Run `code` in `cwd` (the task's data files; default $VB_WORKDIR); return stdout/stderr, never raising."""
+    cwd = cwd or os.environ.get("VB_WORKDIR") or None
     py = ensure()
     cmd = ["sudo", "-n", "unshare", "-n", "--", "setpriv", f"--reuid={os.getuid()}",
            f"--regid={os.getgid()}", "--init-groups", str(py), "-I", "-"]
     try:
-        p = subprocess.run(cmd, input=code, capture_output=True, text=True, timeout=timeout, check=False)
+        p = subprocess.run(cmd, input=code, capture_output=True, text=True, timeout=timeout, check=False, cwd=cwd)
         out = (p.stdout + p.stderr)[-8000:]
         return out if out.strip() else "(no output)"
     except subprocess.TimeoutExpired:

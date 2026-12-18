@@ -98,6 +98,40 @@
     "template": {
       "type": "string",
       "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "closed-book",
+          "analyst"
+        ]
+      },
+      "minItems": 1,
+      "description": "Tracks this task is scored on (default: both). Data tasks are analyst-only."
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "description": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Raw data files, stored at tasks/<set>/files/<id>/<name>, copied into the analyst sandbox's working directory."
     }
   }
 }

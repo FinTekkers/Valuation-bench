@@ -8,7 +8,7 @@
                        Closed-book only: Muse's own shell sandbox can't run on hosts that block
                        unprivileged user namespaces, and disabling it would allow network access.
 
-Every adapter sees the same prompt (prompt.render) and, for tool-use, the same
+Every adapter sees the same prompt (prompt.render) and, for the analyst track, the same
 single tool: run Python in the sandbox.
 """
 from __future__ import annotations
@@ -48,23 +48,25 @@ class LimitHit(InfraError):
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 
-def run(adapter: str, prompt: str, track: str, timeout: int = 900, effort: str | None = None) -> tuple[str, dict]:
+def run(adapter: str, prompt: str, track: str, timeout: int = 900, effort: str | None = None,
+        workdir: str | None = None) -> tuple[str, dict]:
     """`effort` is the reasoning level (None = the provider's default); it is recorded per run."""
     kind, _, model = adapter.partition(":")
     if effort and kind not in ("claude-cli", "muse"):
         raise ValueError(f"--effort is supported for claude-cli and muse adapters, not {kind}")
     if kind == "claude-cli":
-        return _claude_cli(model, prompt, track, timeout, effort)
+        return _claude_cli(model, prompt, track, timeout, effort, workdir)
     if kind == "anthropic":
-        return _anthropic(model, prompt, track)
+        return _anthropic(model, prompt, track, workdir)
     if kind == "openai":
-        return _openai(model, prompt, track)
+        return _openai(model, prompt, track, workdir)
     if kind == "muse":
         return _muse(model, prompt, track, timeout, effort)
     raise ValueError(f"unknown adapter {adapter!r}")
 
 
-def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str | None = None) -> tuple[str, dict]:
+def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str | None = None,
+                workdir: str | None = None) -> tuple[str, dict]:
     cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--no-session-persistence",
            "--system-prompt", SYSTEM]
     if effort:
@@ -77,7 +79,8 @@ def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str |
         cmd += ["--tools", "Bash", "--allowedTools", f"Bash({VBPY}:*)", "--max-turns", str(MAX_TOOL_TURNS * 2)]
     t0 = time.time()
     p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, check=False,
-                       cwd="/tmp", env={**os.environ, "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"})
+                       cwd="/tmp", env={**os.environ, "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+                                        **({"VB_WORKDIR": workdir} if workdir else {})})
     meta = {"seconds": round(time.time() - t0, 1), "returncode": p.returncode}
     try:
         out = json.loads(p.stdout)
@@ -103,7 +106,7 @@ def _post(url: str, headers: dict, body: dict) -> dict:
         return json.loads(r.read())
 
 
-def _anthropic(model: str, prompt: str, track: str) -> tuple[str, dict]:
+def _anthropic(model: str, prompt: str, track: str, workdir: str | None = None) -> tuple[str, dict]:
     key = os.environ["ANTHROPIC_API_KEY"]
     headers = {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
     tools = [{"name": "run_python", "description": TOOL_DESC,
@@ -112,7 +115,7 @@ def _anthropic(model: str, prompt: str, track: str) -> tuple[str, dict]:
     usage = {"input_tokens": 0, "output_tokens": 0}
     for _ in range(MAX_TOOL_TURNS + 1):
         body = {"model": model, "max_tokens": 16000, "system": SYSTEM, "messages": msgs}
-        if track == "tool-use":
+        if track == "analyst":
             body["tools"] = tools
         r = _post("https://api.anthropic.com/v1/messages", headers, body)
         for k in usage:
@@ -122,12 +125,12 @@ def _anthropic(model: str, prompt: str, track: str) -> tuple[str, dict]:
         if not calls:
             return "".join(c.get("text", "") for c in r["content"]), {"model": model, **usage}
         msgs.append({"role": "user", "content": [
-            {"type": "tool_result", "tool_use_id": c["id"], "content": sandbox.run(c["input"].get("code", ""))}
+            {"type": "tool_result", "tool_use_id": c["id"], "content": sandbox.run(c["input"].get("code", ""), cwd=workdir)}
             for c in calls]})
     return "", {"model": model, "error": "tool turn limit", **usage}
 
 
-def _openai(model: str, prompt: str, track: str) -> tuple[str, dict]:
+def _openai(model: str, prompt: str, track: str, workdir: str | None = None) -> tuple[str, dict]:
     base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     headers = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}", "Content-Type": "application/json"}
     tools = [{"type": "function", "function": {"name": "run_python", "description": TOOL_DESC, "parameters": {
@@ -136,7 +139,7 @@ def _openai(model: str, prompt: str, track: str) -> tuple[str, dict]:
     usage = {"input_tokens": 0, "output_tokens": 0}
     for _ in range(MAX_TOOL_TURNS + 1):
         body = {"model": model, "messages": msgs}
-        if track == "tool-use":
+        if track == "analyst":
             body["tools"] = tools
         r = _post(f"{base}/chat/completions", headers, body)
         u = r.get("usage") or {}
@@ -149,7 +152,7 @@ def _openai(model: str, prompt: str, track: str) -> tuple[str, dict]:
             return m.get("content") or "", {"model": model, **usage}
         for c in calls:
             code = json.loads(c["function"].get("arguments") or "{}").get("code", "")
-            msgs.append({"role": "tool", "tool_call_id": c["id"], "content": sandbox.run(code)})
+            msgs.append({"role": "tool", "tool_call_id": c["id"], "content": sandbox.run(code, cwd=workdir)})
     return "", {"model": model, "error": "tool turn limit", **usage}
 
 
@@ -158,7 +161,7 @@ MUSE_WORKSPACE = Path(os.environ.get("VB_MUSE_WORKSPACE", "/tmp/valuation-bench-
 
 def _muse(model: str, prompt: str, track: str, timeout: int, effort: str | None = None) -> tuple[str, dict]:
     if track != "closed-book":
-        raise InfraError("muse: tool-use needs a working Muse sandbox; run closed-book only")
+        raise InfraError("muse: the analyst track needs a working Muse sandbox; run closed-book only")
     MUSE_WORKSPACE.mkdir(parents=True, exist_ok=True)
     pf = MUSE_WORKSPACE / f"prompt-{os.getpid()}-{time.time_ns()}.txt"
     pf.write_text(f"{SYSTEM}\n\n{prompt}")

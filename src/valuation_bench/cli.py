@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import shutil
 import subprocess
+import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
@@ -20,7 +22,17 @@ from . import __version__, adapters
 from .grade import grade
 from .prompt import render
 
-TRACKS = ("closed-book", "tool-use")
+TRACKS = ("closed-book", "analyst")
+TRACK_ALIASES = {"tool-use": "analyst"}  # the analyst track was called tool-use in v0.1
+
+
+def track_of(name: str) -> str:
+    return TRACK_ALIASES.get(name, name)
+
+
+def task_tracks(task: dict) -> list[str]:
+    """The tracks a task is scored on: both unless it lists its own (data tasks are analyst-only)."""
+    return [track_of(t) for t in task.get("tracks", TRACKS)]
 MAX_TIMEOUTS = 2
 
 
@@ -82,8 +94,20 @@ def write_results(out: Path, rows: list[dict], tasks: dict, meta: dict) -> dict:
     return summary
 
 
+def task_workdir(tasks_dir: Path, task: dict) -> str | None:
+    """A fresh copy of the task's data files (tasks/<set>/files/<id>/), or None if it has none."""
+    if not task.get("files"):
+        return None
+    src = tasks_dir / "files" / task["id"]
+    dst = Path(tempfile.mkdtemp(prefix=f"vb-{task['id'][:40]}-"))
+    for f in task["files"]:
+        shutil.copy2(src / f["name"], dst / f["name"])
+    return str(dst)
+
+
 def cmd_run(a) -> None:
-    tasks = load_dir(a.tasks)
+    a.track = track_of(a.track)
+    tasks = {k: t for k, t in load_dir(a.tasks).items() if a.track in task_tracks(t)}
     if a.limit:
         tasks = dict(list(tasks.items())[: a.limit])
     answers = answers_for(tasks, a.answers, a.tasks)
@@ -107,8 +131,9 @@ def cmd_run(a) -> None:
         if stop["why"]:
             return None
         prompt = render(_public(tasks[tid]), a.track)
+        workdir = task_workdir(a.tasks, tasks[tid])
         try:
-            reply, meta = adapters.run(a.adapter, prompt, a.track, effort=a.effort)
+            reply, meta = adapters.run(a.adapter, prompt, a.track, effort=a.effort, workdir=workdir)
         except adapters.LimitHit as exc:
             stop["why"] = f"usage limit: {exc}"
             return None
@@ -161,7 +186,9 @@ def _public(task: dict) -> dict:
 
 def cmd_prompts(a) -> None:
     for tid, t in load_dir(a.tasks).items():
-        for track in a.track or TRACKS:
+        for track in [track_of(x) for x in a.track] if a.track else TRACKS:
+            if track not in task_tracks(t):
+                continue
             print(json.dumps({"id": tid, "track": track, "prompt": render(_public(t), track)}))
 
 
@@ -171,7 +198,7 @@ def cmd_grade(a) -> None:
     rows, track, model = [], None, a.model
     for line in a.replies.read_text().splitlines():
         rec = json.loads(line)
-        track = rec.get("track", track)
+        track = track_of(rec.get("track", track) or "")
         g = grade(answers[rec["id"]], rec.get("reply", ""))
         rows.append({**asdict(g), "meta": rec.get("meta", {})})
     missing = set(tasks) - {r["id"] for r in rows}
@@ -194,6 +221,7 @@ def cmd_leaderboard(a) -> None:
     # The version a visitor sees is the test set's, not the package's (the page shows it as "Test set v...").
     for r in rows:
         r["benchmark_version"] = a.test_set
+        r["track"] = track_of(r["track"])
     board = {"benchmark": "FinTekkers Valuation Bench", "version": a.test_set,
              "generated": dt.date.today().isoformat(), "rows": rows}
     a.out.parent.mkdir(parents=True, exist_ok=True)
@@ -208,7 +236,7 @@ def main(argv=None) -> None:
     r.add_argument("--tasks", type=Path, required=True)
     r.add_argument("--answers", type=Path, help="answer records (test set); omit for the dev set")
     r.add_argument("--adapter", required=True, help="claude-cli:sonnet | anthropic:<model> | openai:<model>")
-    r.add_argument("--track", choices=TRACKS, required=True)
+    r.add_argument("--track", choices=[*TRACKS, *TRACK_ALIASES], required=True)
     r.add_argument("--effort", choices=adapters.EFFORTS, help="reasoning level; omit for the provider default")
     r.add_argument("--set", choices=["dev", "test"], default="dev")
     r.add_argument("--jobs", type=int, default=2)
@@ -217,7 +245,7 @@ def main(argv=None) -> None:
     r.set_defaults(fn=cmd_run)
     x = sub.add_parser("prompts")
     x.add_argument("--tasks", type=Path, required=True)
-    x.add_argument("--track", action="append", choices=TRACKS)
+    x.add_argument("--track", action="append", choices=[*TRACKS, *TRACK_ALIASES])
     x.set_defaults(fn=cmd_prompts)
     g = sub.add_parser("grade")
     g.add_argument("--tasks", type=Path, required=True)

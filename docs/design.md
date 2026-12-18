@@ -38,7 +38,7 @@ A task ships only when two independent computations agree on every answer.
 ## Tracks
 
 - **Closed-book:** the model answers in text.
-- **Tool-use:** a sandbox with Python and numpy, no finance libraries and no
+- **Analyst** (called tool-use in v0.1): a sandbox with Python and numpy, plus any raw data files the task provides, no finance libraries and no
   internet. The gap between the tracks is a headline result.
 
 ## Scoring

@@ -82,7 +82,7 @@ def test_cli_limit_and_errors_are_never_scored(monkeypatch, tmp_path):
             "question": "q", "outputs": [{"name": "v", "unit": "USD",
                                           "tolerance": {"kind": "absolute", "value": 0.01}, "answer": 1.0}]}))
 
-    def fake(adapter, prompt, track):
+    def fake(adapter, prompt, track, **kw):
         raise adapters.LimitHit("You've hit your session limit")
 
     monkeypatch.setattr(adapters, "run", fake)
@@ -106,7 +106,7 @@ def test_cli_scores_a_task_that_times_out_twice_as_no_answer(monkeypatch, tmp_pa
         "question": "q", "outputs": [{"name": "v", "unit": "USD",
                                       "tolerance": {"kind": "absolute", "value": 0.01}, "answer": 1.0}]}))
 
-    def slow(adapter, prompt, track, effort=None):
+    def slow(adapter, prompt, track, **kw):
         raise subprocess.TimeoutExpired("muse", 900)
 
     monkeypatch.setattr(adapters, "run", slow)
@@ -131,7 +131,7 @@ def test_cli_scores_output_cap_twice_as_no_answer(monkeypatch, tmp_path):
         "question": "q", "outputs": [{"name": "v", "unit": "%",
                                       "tolerance": {"kind": "bp", "value": 0.1}, "answer": 1.0}]}))
 
-    def capped(adapter, prompt, track, effort=None):
+    def capped(adapter, prompt, track, **kw):
         raise adapters.NoAnswer("response exceeded the 32000 output token maximum")
 
     monkeypatch.setattr(adapters, "run", capped)
@@ -141,3 +141,34 @@ def test_cli_scores_output_cap_twice_as_no_answer(monkeypatch, tmp_path):
         cli.main(args)
     cli.main(args)
     assert _json.loads((out / "summary.json").read_text())["score"] == 0.0
+
+
+def test_data_tasks_run_only_on_the_analyst_track_with_their_files(monkeypatch, tmp_path):
+    import json as _json
+    from pathlib import Path
+
+    from valuation_bench import adapters, cli
+
+    tdir = tmp_path / "tasks" / "dev"
+    (tdir / "files" / "d0").mkdir(parents=True)
+    (tdir / "files" / "d0" / "holdings.csv").write_text("cusip,par\nX,100\n")
+    out = {"name": "v", "unit": "USD", "tolerance": {"kind": "absolute", "value": 0.01}, "answer": 100.0}
+    (tdir / "d0.json").write_text(_json.dumps({
+        "id": "d0", "area": "bonds", "level": 4, "template": "bonds.x", "tracks": ["analyst"],
+        "files": [{"name": "holdings.csv"}], "instrument": {}, "market": {}, "question": "q", "outputs": [out]}))
+    (tdir / "t0.json").write_text(_json.dumps({
+        "id": "t0", "area": "bonds", "level": 1, "template": "bonds.x", "instrument": {}, "market": {},
+        "question": "q", "outputs": [out]}))
+    seen = {}
+
+    def answer(adapter, prompt, track, workdir=None, **kw):
+        seen[(track, "holdings.csv" in prompt)] = workdir and (Path(workdir) / "holdings.csv").read_text()
+        return '```json\n{"answers": {"v": 100}}\n```', {}
+
+    monkeypatch.setattr(adapters, "run", answer)
+    cli.main(["run", "--tasks", str(tdir), "--adapter", "x:y", "--track", "closed-book", "--out", str(tmp_path / "cb")])
+    assert _json.loads((tmp_path / "cb" / "summary.json").read_text())["tasks"] == 1  # data task skipped
+    cli.main(["run", "--tasks", str(tdir), "--adapter", "x:y", "--track", "tool-use", "--out", str(tmp_path / "an")])
+    summary = _json.loads((tmp_path / "an" / "summary.json").read_text())
+    assert summary["tasks"] == 2 and summary["track"] == "analyst"  # old name accepted, recorded as analyst
+    assert seen[("analyst", True)] == "cusip,par\nX,100\n"

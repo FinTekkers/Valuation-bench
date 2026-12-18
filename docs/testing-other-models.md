@@ -1,13 +1,13 @@
 # Testing a model on Valuation Bench
 
 Every model gets the same prompt (`src/valuation_bench/prompt.py`), the same
-system prompt, and in the tool-use track the same single tool. Don't change
+system prompt, and in the analyst track the same single tool. Don't change
 any of them: results are only comparable when nothing but the model differs.
 
 ## The rules
 
 - **Closed-book track:** no tools, no code execution, no retrieval.
-- **Tool-use track:** exactly one tool, "run Python 3 with numpy". No
+- **Analyst track:** exactly one tool, "run Python 3 with numpy". No
   internet, no finance libraries (QuantLib, etc.), at most 12 tool calls per
   task. The reference sandbox (`scripts/vbpy`) enforces this.
 - One attempt per task. No retries on wrong answers, no majority voting.
@@ -23,7 +23,7 @@ git clone https://github.com/FinTekkers/Valuation-bench && cd Valuation-bench
 bash scripts/checks/install.sh          # .venv with the package
 ```
 
-Linux is needed for the tool-use sandbox (`unshare -n` via sudo).
+Linux is needed for the analyst sandbox (`unshare -n` via sudo).
 
 ## Option 1: a built-in adapter
 
@@ -37,7 +37,7 @@ Linux is needed for the tool-use sandbox (`unshare -n` via sudo).
 .venv/bin/valuation-bench run --tasks tasks/dev --adapter openai:gpt-5 \
     --track closed-book --set dev --out runs/gpt-5-closed
 .venv/bin/valuation-bench run --tasks tasks/dev --adapter openai:gpt-5 \
-    --track tool-use --set dev --out runs/gpt-5-tools
+    --track analyst --set dev --out runs/gpt-5-analyst
 ```
 
 Examples of `OPENAI_BASE_URL`:
