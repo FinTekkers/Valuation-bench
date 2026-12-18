@@ -1,7 +1,7 @@
 {
   "benchmark": "FinTekkers Valuation Bench",
-  "version": "0.1.0",
-  "generated": "2026-12-17",
+  "version": "0.2.0",
+  "generated": "2026-12-18",
   "rows": [
     {
       "model": "claude-cli:opus",
@@ -160,6 +160,61 @@
       ],
       "cost_usd": 0,
       "name": "Muse Spark 1.3",
+      "maker": "Meta"
+    },
+    {
+      "model": "muse:muse-ember-1.1",
+      "track": "closed-book",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-18",
+      "benchmark_version": "0.2.0",
+      "tasks": 403,
+      "score": 93.55,
+      "by_area": {
+        "bonds": 92.84,
+        "equities": 92.31,
+        "options": 99.1,
+        "rates-fx": 91.6
+      },
+      "by_level": {
+        "1": 100.0,
+        "2": 96.31,
+        "3": 81.97,
+        "4": 97.44
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 53,
+        "ex-date-t+2-rule": 6,
+        "rates-swapped": 2,
+        "dividend-on-pay-date": 1,
+        "usd-holiday-counted-on-t1": 1
+      },
+      "convention_misses": [
+        {
+          "area": "equities",
+          "diagnosis": "ex-date-t+2-rule",
+          "count": 6
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "rates-swapped",
+          "count": 2
+        },
+        {
+          "area": "equities",
+          "diagnosis": "dividend-on-pay-date",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "usd-holiday-counted-on-t1",
+          "count": 1
+        }
+      ],
+      "cost_usd": 0,
+      "name": "Muse Ember 1.1",
       "maker": "Meta"
     },
     {
