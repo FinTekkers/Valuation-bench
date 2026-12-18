@@ -15,15 +15,20 @@ from pathlib import Path
 from .core import REGISTRY, generate, write_files, write_json
 from .templates import load_all
 
-# The v0.2 set (owner, 17 Dec 2026): the hard and chained bond templates, plus a small
-# floor of v0.1 bond templates FinTekkers supports, plus the analyst data tasks (raw files in, a report out). Options, FX forwards and SOFR are dropped.
+# The v0.2 set: the hard and chained bond templates, a floor of v0.1 bond templates, the analyst
+# data tasks (raw files in, a report out), and every v0.1 equities, rates-fx and options template
+# (owner, 18 Dec 2026: v0.2 keeps all four areas).
 V02_FLOOR = ("bonds.accrued-interest", "bonds.tbill-yields", "bonds.price-from-yield",
              "bonds.yield-and-risk", "bonds.tips-inflation", "bonds.treasury-32nds")
 
 
 def v02_templates() -> list[str]:
+    """v0.2: the new hard, chained and analyst templates, the v0.1 bond floor, and every v0.1
+    equities, rates-fx and options template (owner, 18 Dec: v0.2 keeps all areas)."""
     load_all()
-    return sorted(n for n in REGISTRY if n.endswith(("-hard", "-chained", "-analyst")) or n in V02_FLOOR)
+    return sorted(n for n in REGISTRY
+                  if n.endswith(("-hard", "-chained", "-analyst")) or n in V02_FLOOR
+                  or REGISTRY[n].area in ("equities", "rates-fx", "options"))
 
 
 def build(seed: int, per_template: int, areas: list[str] | None = None, templates: list[str] | None = None):
