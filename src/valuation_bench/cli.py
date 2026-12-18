@@ -191,7 +191,10 @@ def cmd_leaderboard(a) -> None:
         r.update({k: v for k, v in names.get(r["model"], {}).items() if k in ("name", "maker")})
     rows = [r for r in rows if r.get("set") == "test" or a.include_dev]
     rows.sort(key=lambda r: -(r["score"] or 0))
-    board = {"benchmark": "FinTekkers Valuation Bench", "version": __version__,
+    # The version a visitor sees is the test set's, not the package's (the page shows it as "Test set v...").
+    for r in rows:
+        r["benchmark_version"] = a.test_set
+    board = {"benchmark": "FinTekkers Valuation Bench", "version": a.test_set,
              "generated": dt.date.today().isoformat(), "rows": rows}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(board, indent=2) + "\n")
@@ -228,6 +231,7 @@ def main(argv=None) -> None:
     lb = sub.add_parser("leaderboard")
     lb.add_argument("runs", type=Path, nargs="+", help="summary.json files")
     lb.add_argument("--include-dev", action="store_true")
+    lb.add_argument("--test-set", required=True, help='the test set these runs scored, e.g. "0.1"')
     lb.add_argument("--names", type=Path, help='JSON {"<adapter>": {"name": ..., "maker": ...}}')
     lb.add_argument("--out", type=Path, default=Path("results/leaderboard.json"))
     lb.set_defaults(fn=cmd_leaderboard)
