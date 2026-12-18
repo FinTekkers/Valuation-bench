@@ -1,0 +1,342 @@
+{
+ "023a32562baeb144ef05e9e7": {
+  "measures": {
+   "MARKET_VALUE": 484855.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-31",
+  "warnings": [],
+  "errors": []
+ },
+ "0cf1b25e28ea79b0d8265f45": {
+  "measures": {
+   "MARKET_VALUE": 5102693.75
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "13006c0f2b922a0aef72e7f5": {
+  "measures": {
+   "MARKET_VALUE": 1866730.77
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "1323925824d05b5d343a4ee4": {
+  "measures": {
+   "ACCRUED_INTEREST": 10619.904891304348
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-28",
+  "warnings": [],
+  "errors": []
+ },
+ "1a28d4ad01f2bc80ed00297d": {
+  "measures": {
+   "ACCRUED_INTEREST": 5194.444444444444
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-29",
+  "warnings": [],
+  "errors": []
+ },
+ "1c2c57c05cf0a92c0bafdacc": {
+  "measures": {
+   "ACCRUED_INTEREST": 27625.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-29",
+  "warnings": [],
+  "errors": []
+ },
+ "37c75dfed29addbf61fce690": {
+  "measures": {
+   "PROFIT_LOSS": 775.31
+  },
+  "warnings": []
+ },
+ "3999a7ad2d88eea76eaf229b": {
+  "measures": {
+   "MARKET_VALUE": 259690.94
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "3bd043557078fecc0d5be13b": {
+  "measures": {
+   "MARKET_VALUE": 1495796.54
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "3d1c51ea82348052087042e0": {
+  "measures": {
+   "PROFIT_LOSS": 464.16
+  },
+  "warnings": []
+ },
+ "3ebb2708d660789940319bfa": {
+  "measures": {
+   "MARKET_VALUE": 2107455.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-31",
+  "warnings": [],
+  "errors": []
+ },
+ "489bbc01f99799d2800086ae": {
+  "measures": {
+   "ACCRUED_INTEREST": 4899.305555555556
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-24",
+  "warnings": [],
+  "errors": []
+ },
+ "491fd7974cf24dc09fcf8c7a": {
+  "measures": {
+   "ACCRUED_INTEREST": 12734.375
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-28",
+  "warnings": [],
+  "errors": []
+ },
+ "4b48ff11839ce0dc5e18e2bd": {
+  "measures": {
+   "ACCRUED_INTEREST": 19218.75
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-29",
+  "warnings": [],
+  "errors": []
+ },
+ "4eb6df867b53cd53d3743202": {
+  "measures": {
+   "MARKET_VALUE": 2156566.25
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "516a53ec801424e64dbab417": {
+  "measures": {
+   "PROFIT_LOSS": 652.78
+  },
+  "warnings": []
+ },
+ "5da912dc720123edd197e6e6": {
+  "measures": {
+   "MARKET_VALUE": 11107242.45
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-31",
+  "warnings": [],
+  "errors": []
+ },
+ "5e24b7a18cf904e0295002e6": {
+  "measures": {
+   "ACCRUED_INTEREST": 46551.21527777778
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-28",
+  "warnings": [],
+  "errors": []
+ },
+ "61a2c1fa1c80ecd92a819731": {
+  "measures": {
+   "MARKET_VALUE": 2991593.07
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "72f384afb3115195273262b1": {
+  "measures": {
+   "ACCRUED_INTEREST": 8986.073369565218
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-28",
+  "warnings": [],
+  "errors": []
+ },
+ "7d526342cc2ac05aa0c5695c": {
+  "measures": {
+   "ACCRUED_INTEREST": 13945.3125
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "8eadd633fb85a97a24fc7627": {
+  "measures": {
+   "ACCRUED_INTEREST": 22152.777777777777
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-29",
+  "warnings": [],
+  "errors": []
+ },
+ "ae7f6e22ad676702c6e46494": {
+  "measures": {
+   "ACCRUED_INTEREST": 19036.458333333332
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-28",
+  "warnings": [],
+  "errors": []
+ },
+ "b9112048f6861fd0608f937f": {
+  "measures": {
+   "MARKET_VALUE": 7597500.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "c2f339502c7e1b2bbcf0153d": {
+  "measures": {
+   "MARKET_VALUE": 1004052.31
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-31",
+  "warnings": [],
+  "errors": []
+ },
+ "c9a154555ba0bedf84b3c7cc": {
+  "measures": {
+   "ACCRUED_INTEREST": 18437.5
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-29",
+  "warnings": [],
+  "errors": []
+ },
+ "cc2e5c1d6048e29462cd774b": {
+  "measures": {
+   "ACCRUED_INTEREST": 17500.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-23",
+  "warnings": [],
+  "errors": []
+ },
+ "d2079b4b298880ac533190e5": {
+  "measures": {
+   "ACCRUED_INTEREST": 12882.8125
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-22",
+  "warnings": [],
+  "errors": []
+ },
+ "dbf553d06331d9fbefa531b7": {
+  "measures": {
+   "ACCRUED_INTEREST": 23437.5
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "dc82de415de7b550dd7bce53": {
+  "measures": {
+   "PROFIT_LOSS": 10395.83
+  },
+  "warnings": []
+ },
+ "dffe9d0ff35f50e60ac3afe0": {
+  "measures": {
+   "ACCRUED_INTEREST": 9770.833333333334
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-22",
+  "warnings": [],
+  "errors": []
+ },
+ "e662ef5b8bbc31b4cddcab6c": {
+  "measures": {
+   "ACCRUED_INTEREST": 83702.44565217392
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-28",
+  "warnings": [],
+  "errors": []
+ },
+ "e848bc55e0c6e2d6a505ef60": {
+  "measures": {
+   "MARKET_VALUE": 3619969.79
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ },
+ "ea58efed5850f30f7b4d1380": {
+  "measures": {
+   "PROFIT_LOSS": 10250.0
+  },
+  "warnings": []
+ },
+ "f9ef4df639fd74756db3425b": {
+  "measures": {
+   "ACCRUED_INTEREST": 22395.833333333332
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-24",
+  "warnings": [],
+  "errors": []
+ },
+ "fd2ee0d70209e4468a0454c1": {
+  "measures": {
+   "MARKET_VALUE": 10951045.67
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2024-05-30",
+  "warnings": [],
+  "errors": []
+ }
+}

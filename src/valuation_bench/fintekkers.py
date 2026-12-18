@@ -121,7 +121,7 @@ def _build(req: dict):
     (ISO dates), clean_price (per 100), face (position face), measures (names),
     and optionally base_cpi + cpi ([[year, month, value]]), spread_bps +
     fixings ([[auction_date, high_rate_pct, bill_issue, bill_maturity]]),
-    calls ([[date, price, type]]).
+    calls ([[date, price, type]]); or trade_date (+ settlement_lag) in place of settlement.
     """
     import pytz
     from fintekkers.models.position.measure_pb2 import MeasureProto as M
@@ -200,13 +200,15 @@ def _build(req: dict):
     price = PriceProto(price=S.serialize(_d(req["clean_price"])), price_type=PERCENTAGE, security=sec)
     position = PositionProto(measures=[MeasureMapEntry(
         measure=M.DIRECTED_QUANTITY, measure_decimal_value=S.serialize(_d(req["face"])))])
-    settle = date.fromisoformat(req["settlement"])
+    # settle on the given date (trade date = settlement, lag 0), or, with "trade_date", let the
+    # service settle it "settlement_lag" (default 1) SIFMA business days later
+    trade = req.get("trade_date")
+    settle = date.fromisoformat(trade or req["settlement"])
     as_of = pytz.utc.localize(datetime(settle.year, settle.month, settle.day, 21))
     request = ValuationRequests.typed(S.serialize(as_of), for_security(sec, price, md), position,
                                       [M.Value(n) for n in req["measures"]])
-    # settle on the given date: trade date = settlement, lag 0
-    request.settlement_convention.CopyFrom(
-        ValuationRequests.settlement_convention(S.serialize(settle), 0, "US_SIFMA"))
+    request.settlement_convention.CopyFrom(ValuationRequests.settlement_convention(
+        S.serialize(settle), req.get("settlement_lag", 1) if trade else 0, "US_SIFMA"))
     return request
 
 

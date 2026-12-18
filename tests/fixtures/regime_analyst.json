@@ -1,0 +1,986 @@
+{
+ "00efc09036ca4dd2468498c8": {
+  "measures": {
+   "ACCRUED_INTEREST": 11718.75,
+   "MARKET_VALUE": 24849609.38
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-15",
+  "warnings": [],
+  "errors": []
+ },
+ "01eae2a3fd22b4206656938b": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 183.223,
+   "ACCRUED_INTEREST": 36525.0520260989,
+   "MARKET_VALUE": 5103965.07,
+   "REFERENCE_CPI": 325.22155,
+   "INDEX_RATIO": 1.83223
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-09",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "024aa138281d3575e7e1189f": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 125.07,
+   "ACCRUED_INTEREST": 3589.8148777173915,
+   "MARKET_VALUE": 5845482.49,
+   "REFERENCE_CPI": 325.57806,
+   "INDEX_RATIO": 1.2507
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-12-31",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "0276642213ac483529b277c6": {
+  "measures": {
+   "ACCRUED_INTEREST": 54093.07065217391,
+   "MARKET_VALUE": 25835343.07
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-18",
+  "warnings": [],
+  "errors": []
+ },
+ "04f0dabc596a0032c189ef6e": {
+  "measures": {
+   "ACCRUED_INTEREST": 573.7704918032787,
+   "MARKET_VALUE": 1926198.77
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "08717175793810ffcb074b32": {
+  "measures": {
+   "ACCRUED_INTEREST": 1501.358695652174
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-18",
+  "warnings": [],
+  "errors": []
+ },
+ "0e44a8bc76de1e960c700f22": {
+  "measures": {
+   "ACCRUED_INTEREST": 161413.04347826086,
+   "MARKET_VALUE": 21810631.79
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-16",
+  "warnings": [],
+  "errors": []
+ },
+ "0f383f1e28c2ec77af8959d9": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 103.287,
+   "ACCRUED_INTEREST": 2888.897444751381,
+   "MARKET_VALUE": 2105828.36,
+   "REFERENCE_CPI": 324.09771,
+   "INDEX_RATIO": 1.03287
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-02-11",
+  "warnings": [],
+  "errors": []
+ },
+ "0ff79bb86eb225c0876afc7b": {
+  "measures": {
+   "ACCRUED_INTEREST": 25000.0,
+   "MARKET_VALUE": 9642968.75
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-16",
+  "warnings": [],
+  "errors": []
+ },
+ "1036ac6b88622843c98a8db6": {
+  "measures": {
+   "ACCRUED_INTEREST": 69613.25966850828,
+   "MARKET_VALUE": 10568441.39
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "1369b6dfd5ac5d63f978f1b7": {
+  "measures": {
+   "ACCRUED_INTEREST": 12212.96459478022,
+   "REFERENCE_CPI": 325.1631,
+   "INDEX_RATIO": 2.01041
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-12-15",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "16d8865c7f0a6e93947bc1fe": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 126.387,
+   "ACCRUED_INTEREST": 6568.346127717391,
+   "MARKET_VALUE": 3699685.36,
+   "REFERENCE_CPI": 324.93471,
+   "INDEX_RATIO": 1.26387
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-15",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "1dafbbaadd80bf42d62a61cf": {
+  "measures": {
+   "ACCRUED_INTEREST": 3729.3956043956046,
+   "MARKET_VALUE": 2821268.46
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-14",
+  "warnings": [],
+  "errors": []
+ },
+ "1e71adb88b18bdbae4d202bf": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 126.048,
+   "ACCRUED_INTEREST": 1305.745856353591,
+   "MARKET_VALUE": 11256259.69,
+   "REFERENCE_CPI": 324.06371,
+   "INDEX_RATIO": 1.26048
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-02-25",
+  "warnings": [],
+  "errors": []
+ },
+ "1f7f16f4bc22b96eb983c52a": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 108.828,
+   "ACCRUED_INTEREST": 5500.545652173913,
+   "MARKET_VALUE": 1774380.66,
+   "REFERENCE_CPI": 323.49703,
+   "INDEX_RATIO": 1.08828
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-10-16",
+  "warnings": [],
+  "errors": []
+ },
+ "270b60573691e8761d0dd1b7": {
+  "measures": {
+   "ACCRUED_INTEREST": 23756.906077348067,
+   "MARKET_VALUE": 9693678.79
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "278785ae3ab7551ba687951f": {
+  "measures": {
+   "ACCRUED_INTEREST": 76766.30434782608,
+   "MARKET_VALUE": 45061141.3
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "2eafedb8aad97ac9599458b2": {
+  "measures": {
+   "ACCRUED_INTEREST": 9904.891304347826,
+   "MARKET_VALUE": 3077170.52
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-16",
+  "warnings": [],
+  "errors": []
+ },
+ "3165f7b28d87c8f8d2087e3d": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 102.75,
+   "ACCRUED_INTEREST": 12666.350138121546,
+   "MARKET_VALUE": 15811080.9,
+   "REFERENCE_CPI": 324.26542,
+   "INDEX_RATIO": 1.0275
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-29",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "393444b7d52ead5f7c516cf8": {
+  "measures": {
+   "ACCRUED_INTEREST": 34081.49171270718,
+   "MARKET_VALUE": 5229784.62
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "3a87f0488a63a96407a47e2f": {
+  "measures": {
+   "ACCRUED_INTEREST": 95718.2320441989,
+   "MARKET_VALUE": 13361343.23
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "3ddea6acff159e0e9e6e6889": {
+  "measures": {
+   "ACCRUED_INTEREST": 191436.4640883978,
+   "MARKET_VALUE": 21433623.96
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "3edb426af96482d59546abcf": {
+  "measures": {
+   "ACCRUED_INTEREST": 6236.413043478261,
+   "MARKET_VALUE": 3209087.97
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-18",
+  "warnings": [],
+  "errors": []
+ },
+ "40aa993e28dd820dab1d3c5f": {
+  "measures": {
+   "ACCRUED_INTEREST": 2700.407608695652,
+   "MARKET_VALUE": 4820473.85
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-22",
+  "warnings": [],
+  "errors": []
+ },
+ "40bb019259a9d64efb9473f4": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 150.393,
+   "ACCRUED_INTEREST": 51237.83254076087,
+   "MARKET_VALUE": 7537989.36,
+   "REFERENCE_CPI": 325.05935,
+   "INDEX_RATIO": 1.50393
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-12-11",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "430e44b184fd2d17ec0c1e2a": {
+  "measures": {
+   "ACCRUED_INTEREST": 35818.614130434784,
+   "MARKET_VALUE": 14141677.99
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "44040d726aeb91f696f38c54": {
+  "measures": {
+   "ACCRUED_INTEREST": 28280.38674033149,
+   "MARKET_VALUE": 4494881.95
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "4aecd7115c72e3200bf25019": {
+  "measures": {
+   "ACCRUED_INTEREST": 84069.29347826086,
+   "MARKET_VALUE": 15751452.1
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-18",
+  "warnings": [],
+  "errors": []
+ },
+ "4d7309a9939a7aa1c289a954": {
+  "measures": {
+   "ACCRUED_INTEREST": 4402.173913043478,
+   "MARKET_VALUE": 2701941.23
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-16",
+  "warnings": [],
+  "errors": []
+ },
+ "4d7a54777f5999c60a30296a": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 108.601,
+   "ACCRUED_INTEREST": 9262.809476902174,
+   "MARKET_VALUE": 3172351.78,
+   "REFERENCE_CPI": 323.49703,
+   "INDEX_RATIO": 1.08601
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-10-16",
+  "warnings": [],
+  "errors": []
+ },
+ "4fe47da21c57ea42fb528e54": {
+  "measures": {
+   "ACCRUED_INTEREST": 205502.71739130435,
+   "MARKET_VALUE": 51342221.47
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-18",
+  "warnings": [],
+  "errors": []
+ },
+ "51d6300b95d2272d9098222f": {
+  "measures": {
+   "ACCRUED_INTEREST": 8804.347826086956,
+   "MARKET_VALUE": 3169116.85
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "53b1b73e1605f300e7138d06": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 200.976,
+   "ACCRUED_INTEREST": 34225.274175824175,
+   "MARKET_VALUE": 6380513.51,
+   "REFERENCE_CPI": 325.05935,
+   "INDEX_RATIO": 2.00976
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-12-11",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "556df241dbbd148862bc7202": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 128.799,
+   "ACCRUED_INTEREST": 136280.19191576086,
+   "MARKET_VALUE": 31920955.29,
+   "REFERENCE_CPI": 325.22155,
+   "INDEX_RATIO": 1.28799
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-09",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "5a4f49dc9145316f287e4327": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 126.06,
+   "ACCRUED_INTEREST": 1567.1861413043478,
+   "MARKET_VALUE": 3601515.79,
+   "REFERENCE_CPI": 324.33307,
+   "INDEX_RATIO": 1.2606
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-11-14",
+  "warnings": [],
+  "errors": []
+ },
+ "5f03a07fa867bbb934c15552": {
+  "measures": {
+   "ACCRUED_INTEREST": 3515.625,
+   "MARKET_VALUE": 963164.07
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-14",
+  "warnings": [],
+  "errors": []
+ },
+ "651871113c29b31fbbd5ac73": {
+  "measures": {
+   "ACCRUED_INTEREST": 7257.513661202186,
+   "MARKET_VALUE": 21583429.39
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "694fee7127c47f64dc0c4501": {
+  "measures": {
+   "ACCRUED_INTEREST": 82479.5081967213,
+   "MARKET_VALUE": 54369588.89
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "6aba660afb54a47e2cf24d7a": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 101.812,
+   "ACCRUED_INTEREST": 108175.25,
+   "MARKET_VALUE": 20800668.84,
+   "REFERENCE_CPI": 324.09771,
+   "INDEX_RATIO": 1.01812
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-02-11",
+  "warnings": [],
+  "errors": []
+ },
+ "6c7ffbe4f2a3ecd914662dbb": {
+  "measures": {
+   "ACCRUED_INTEREST": 26968.232044198896,
+   "MARKET_VALUE": 4783608.86
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-22",
+  "warnings": [],
+  "errors": []
+ },
+ "6f1c14c7d3a4b8da64fcc3d2": {
+  "measures": {
+   "ACCRUED_INTEREST": 5055.248618784531,
+   "MARKET_VALUE": 1033844.31
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "72baf1cb556703d1493c35b7": {
+  "measures": {
+   "ACCRUED_INTEREST": 49671.96132596685,
+   "MARKET_VALUE": 4923109.46
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "7a18c7f79c985aaf367c9b0c": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 131.378,
+   "ACCRUED_INTEREST": 7439.914364640884,
+   "MARKET_VALUE": 13022586.23,
+   "REFERENCE_CPI": 324.06371,
+   "INDEX_RATIO": 1.31378
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-02-25",
+  "warnings": [],
+  "errors": []
+ },
+ "81c2a619f935fda75c43dc6d": {
+  "measures": {
+   "ACCRUED_INTEREST": 1633.8315217391305
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "822cfa2caf293c8c9ef5c520": {
+  "measures": {
+   "ACCRUED_INTEREST": 1080.1630434782608,
+   "MARKET_VALUE": 2950220.79
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-14",
+  "warnings": [],
+  "errors": []
+ },
+ "8473204969e2684ccc568599": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 131.768,
+   "ACCRUED_INTEREST": 27391.989130434784,
+   "MARKET_VALUE": 4902807.99,
+   "REFERENCE_CPI": 324.93471,
+   "INDEX_RATIO": 1.31768
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-15",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "85983b10da01626ec1462902": {
+  "measures": {
+   "ACCRUED_INTEREST": 2391.304347826087,
+   "MARKET_VALUE": 1063055.36
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-16",
+  "warnings": [],
+  "errors": []
+ },
+ "860654b678cc662132fa7288": {
+  "measures": {
+   "ACCRUED_INTEREST": 15041.436464088398,
+   "MARKET_VALUE": 2160041.44
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-16",
+  "warnings": [],
+  "errors": []
+ },
+ "9719159401143c3dcb7466f5": {
+  "measures": {
+   "ACCRUED_INTEREST": 2010.8695652173913,
+   "MARKET_VALUE": 1057089.0
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "994a399724286cabecfd269b": {
+  "measures": {
+   "ACCRUED_INTEREST": 248618.78453038674,
+   "MARKET_VALUE": 46059165.66
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-15",
+  "warnings": [],
+  "errors": []
+ },
+ "9dfdcad3dceb1445a2358b8d": {
+  "measures": {
+   "ACCRUED_INTEREST": 39232.336956521736,
+   "MARKET_VALUE": 25663255.78
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "a0f0cfaae3f95f9da5f37a85": {
+  "measures": {
+   "ACCRUED_INTEREST": 5400.815217391304,
+   "MARKET_VALUE": 9194853.95
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-22",
+  "warnings": [],
+  "errors": []
+ },
+ "a371d0ef9eed5f6f77d78932": {
+  "measures": {
+   "ACCRUED_INTEREST": 1457.2010869565217
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "aa0343cd3830c37f14888689": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 100.987,
+   "ACCRUED_INTEREST": 1464.5904696132598,
+   "MARKET_VALUE": 2030198.74,
+   "REFERENCE_CPI": 324.26542,
+   "INDEX_RATIO": 1.00987
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-29",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "ab563ffb08045d16868995ba": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 105.637,
+   "ACCRUED_INTEREST": 68319.58152173914,
+   "MARKET_VALUE": 10715786.42,
+   "REFERENCE_CPI": 324.7176,
+   "INDEX_RATIO": 1.05637
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-11-28",
+  "warnings": [],
+  "errors": []
+ },
+ "b2b176c057ee6c21b6bc06fb": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 125.828,
+   "ACCRUED_INTEREST": 10599.641304347826,
+   "MARKET_VALUE": 15116840.86,
+   "REFERENCE_CPI": 323.49703,
+   "INDEX_RATIO": 1.25828
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-10-16",
+  "warnings": [],
+  "errors": []
+ },
+ "beaa12b7305e9ca0989fa87e": {
+  "measures": {
+   "ACCRUED_INTEREST": 14385.245901639344,
+   "MARKET_VALUE": 2894619.63
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "c2f5c0cef08342c5bfaf8be3": {
+  "measures": {
+   "ACCRUED_INTEREST": 2607.0441988950274,
+   "MARKET_VALUE": 4752607.04
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-15",
+  "warnings": [],
+  "errors": []
+ },
+ "c3056968bfe495ed0e8cbe5a": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 143.505,
+   "ACCRUED_INTEREST": 12210.59867527174,
+   "MARKET_VALUE": 2830878.63,
+   "REFERENCE_CPI": 324.26542,
+   "INDEX_RATIO": 1.43505
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-01-29",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "c33351f0bd8f4469fd5ade03": {
+  "measures": {
+   "ACCRUED_INTEREST": 1633.8315217391305
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "c37ad3367bef474ada0104b8": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 134.359,
+   "ACCRUED_INTEREST": 72678.90879755435,
+   "MARKET_VALUE": 24951399.6,
+   "REFERENCE_CPI": 324.33307,
+   "INDEX_RATIO": 1.34359
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-11-14",
+  "warnings": [],
+  "errors": []
+ },
+ "c631958bdbfa04a8b7c54eb8": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 103.166,
+   "ACCRUED_INTEREST": 50338.98063858696,
+   "MARKET_VALUE": 5315230.41,
+   "REFERENCE_CPI": 325.57806,
+   "INDEX_RATIO": 1.03166
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-12-31",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "d2a743caf3c51b94032ff1ce": {
+  "measures": {
+   "ACCRUED_INTEREST": 56555.70652173913,
+   "MARKET_VALUE": 26803626.02
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "d5709ec2e2abc1753c18ce5f": {
+  "measures": {
+   "ACCRUED_INTEREST": 375.6830601092896,
+   "MARKET_VALUE": 4987485.06
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-22",
+  "warnings": [],
+  "errors": []
+ },
+ "d740194fe6a23da48ebb5109": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 105.543,
+   "ACCRUED_INTEREST": 4631.84633152174,
+   "MARKET_VALUE": 1002013.2,
+   "REFERENCE_CPI": 323.91613,
+   "INDEX_RATIO": 1.05543
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-10-30",
+  "warnings": [],
+  "errors": []
+ },
+ "da1c59c2419de10bf41b6cfb": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 200.527,
+   "ACCRUED_INTEREST": 29955.097870879123,
+   "MARKET_VALUE": 10610104.28,
+   "REFERENCE_CPI": 324.33307,
+   "INDEX_RATIO": 2.00527
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-11-14",
+  "warnings": [],
+  "errors": []
+ },
+ "e0b93a480f6871647f062520": {
+  "measures": {
+   "ACCRUED_INTEREST": 46807.065217391304,
+   "MARKET_VALUE": 19826494.57
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-22",
+  "warnings": [],
+  "errors": []
+ },
+ "e0e67ad582e4114fb9978e8d": {
+  "measures": {
+   "ACCRUED_INTEREST": 5604.619565217391,
+   "MARKET_VALUE": 9272401.5
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "e24d034c70509dbf5fd76eac": {
+  "measures": {
+   "ACCRUED_INTEREST": 8145.380434782609,
+   "MARKET_VALUE": 1969161.01
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "e3203c2cc7c5b15e52f3b2b2": {
+  "measures": {
+   "ACCRUED_INTEREST": 197341.16022099447,
+   "MARKET_VALUE": 48591872.41
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-22",
+  "warnings": [],
+  "errors": []
+ },
+ "e35e396880368961cfdff7e7": {
+  "measures": {
+   "ACCRUED_INTEREST": 13756.79347826087,
+   "MARKET_VALUE": 4910045.85
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-14",
+  "warnings": [],
+  "errors": []
+ },
+ "e458f68ed89e2443abd40f1f": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 100.924,
+   "ACCRUED_INTEREST": 16074.307665745857,
+   "MARKET_VALUE": 7699209.49,
+   "REFERENCE_CPI": 324.06371,
+   "INDEX_RATIO": 1.00924
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-02-25",
+  "warnings": [],
+  "errors": []
+ },
+ "eb99c1952bab7019b11796d6": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 143.857,
+   "ACCRUED_INTEREST": 51894.067255434784,
+   "MARKET_VALUE": 16968297.19,
+   "REFERENCE_CPI": 325.05935,
+   "INDEX_RATIO": 1.43857
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-12-11",
+  "warnings": [
+   "CPI-U 2025-10 was not published; used the 31 CFR 356 Appendix B fallback 325.604 from CPI-U 2025-09 and 2024-09 (N = 1 month after the last reported month)"
+  ],
+  "errors": []
+ },
+ "ecc2f60fdf4423128514d372": {
+  "measures": {
+   "ACCRUED_INTEREST": 36956.52173913043,
+   "MARKET_VALUE": 21118987.77
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-18",
+  "warnings": [],
+  "errors": []
+ },
+ "ee71de2235f5157612d05eb8": {
+  "measures": {
+   "ACCRUED_INTEREST": 15778.688524590163,
+   "MARKET_VALUE": 9653669.32
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-21",
+  "warnings": [],
+  "errors": []
+ },
+ "ef4f4723db13ff90d2d3df60": {
+  "measures": {
+   "ACCRUED_INTEREST": 19361.41304347826,
+   "MARKET_VALUE": 5136939.54
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2021-06-22",
+  "warnings": [],
+  "errors": []
+ },
+ "f66fb40184687928191073ce": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 126.703,
+   "ACCRUED_INTEREST": 4725.111878453039,
+   "MARKET_VALUE": 24712799.98,
+   "REFERENCE_CPI": 324.09771,
+   "INDEX_RATIO": 1.26703
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2026-02-11",
+  "warnings": [],
+  "errors": []
+ },
+ "f8679e45b778c7286882e404": {
+  "measures": {
+   "INFLATION_ADJUSTED_PRINCIPAL": 106.918,
+   "ACCRUED_INTEREST": 16299.184239130434,
+   "MARKET_VALUE": 3184747.29,
+   "REFERENCE_CPI": 324.7176,
+   "INDEX_RATIO": 1.06918
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2025-11-28",
+  "warnings": [],
+  "errors": []
+ },
+ "fe483faee3cf3345ce33acef": {
+  "measures": {
+   "ACCRUED_INTEREST": 121823.2044198895,
+   "MARKET_VALUE": 14561081.01
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-17",
+  "warnings": [],
+  "errors": []
+ },
+ "fe56388475774ff15238698c": {
+  "measures": {
+   "ACCRUED_INTEREST": 92679.55801104972,
+   "MARKET_VALUE": 10034085.81
+  },
+  "call_yields": [],
+  "yield_to_worst_date": null,
+  "settlement_date": "2022-06-17",
+  "warnings": [],
+  "errors": []
+ }
+}

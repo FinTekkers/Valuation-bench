@@ -99,7 +99,8 @@ def task_workdir(tasks_dir: Path, task: dict) -> str | None:
     if not task.get("files"):
         return None
     src = tasks_dir / "files" / task["id"]
-    dst = Path(tempfile.mkdtemp(prefix=f"vb-{task['id'][:40]}-"))
+    # A neutral name: the task id contains the template name (e.g. "juneteenth"), which would be a hint.
+    dst = Path(tempfile.mkdtemp(prefix="vb-task-"))
     for f in task["files"]:
         shutil.copy2(src / f["name"], dst / f["name"])
     return str(dst)
