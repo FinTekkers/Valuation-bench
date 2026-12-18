@@ -9,6 +9,7 @@ would be under a common wrong convention, used by the grader to explain a miss.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from collections.abc import Callable
@@ -55,6 +56,19 @@ class Output:
     description: str = ""
 
 
+@dataclass(frozen=True)
+class DataFile:
+    """A raw input file an analyst-track task ships (tasks/<set>/files/<id>/<name>)."""
+
+    name: str
+    content: str | bytes
+    description: str = ""
+
+    @property
+    def data(self) -> bytes:
+        return self.content.encode() if isinstance(self.content, str) else self.content
+
+
 @dataclass
 class Instance:
     """One generated task with its answers (never shipped together in the test set)."""
@@ -71,6 +85,8 @@ class Instance:
     check: dict[str, float | str]  # the second, independent computation
     variants: dict[str, dict[str, float | str]] = field(default_factory=dict)
     sources: list[str] = field(default_factory=list)  # how the answers were computed
+    tracks: list[str] = field(default_factory=list)  # empty: both tracks; data tasks: ["analyst"]
+    files: list[DataFile] = field(default_factory=list)  # raw data files (analyst track)
 
     def task_json(self, with_answers: bool) -> dict:
         outs = []
@@ -81,7 +97,7 @@ class Instance:
             if with_answers:
                 d["answer"] = self.answers[o.name]
             outs.append(d)
-        return {
+        d = {
             "id": self.id,
             "area": self.area,
             "level": self.level,
@@ -91,6 +107,12 @@ class Instance:
             "question": self.question,
             "outputs": outs,
         }
+        if self.tracks:
+            d["tracks"] = list(self.tracks)
+        if self.files:
+            d["files"] = [{"name": f.name, **({"description": f.description} if f.description else {}),
+                           "sha256": hashlib.sha256(f.data).hexdigest()} for f in self.files]
+        return d
 
     def answer_json(self) -> dict:
         return {
@@ -152,6 +174,14 @@ def generate(template: Template, seed: int, idx: int, max_tries: int = 50) -> In
         except Disagreement:
             continue
     raise RuntimeError(f"{template.name}: no agreeing instance after {max_tries} tries")
+
+
+def write_files(task_dir: Path, inst: Instance) -> None:
+    """Write an instance's data files to <task_dir>/files/<id>/."""
+    for f in inst.files:
+        p = task_dir / "files" / inst.id / f.name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(f.data)
 
 
 def write_json(path: Path, data: dict) -> None:

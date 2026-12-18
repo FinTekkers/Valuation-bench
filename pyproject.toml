@@ -20,5 +20,8 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+valuation_bench = ["data/**/*"]
+
 [tool.ruff]
 line-length = 100

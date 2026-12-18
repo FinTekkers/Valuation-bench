@@ -12,18 +12,18 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from .core import REGISTRY, generate, write_json
+from .core import REGISTRY, generate, write_files, write_json
 from .templates import load_all
 
 # The v0.2 set (owner, 17 Dec 2026): the hard and chained bond templates, plus a small
-# floor of v0.1 bond templates FinTekkers supports. Options, FX forwards and SOFR are dropped.
+# floor of v0.1 bond templates FinTekkers supports, plus the analyst data tasks (raw files in, a report out). Options, FX forwards and SOFR are dropped.
 V02_FLOOR = ("bonds.accrued-interest", "bonds.tbill-yields", "bonds.price-from-yield",
              "bonds.yield-and-risk", "bonds.tips-inflation", "bonds.treasury-32nds")
 
 
 def v02_templates() -> list[str]:
     load_all()
-    return sorted(n for n in REGISTRY if n.endswith(("-hard", "-chained")) or n in V02_FLOOR)
+    return sorted(n for n in REGISTRY if n.endswith(("-hard", "-chained", "-analyst")) or n in V02_FLOOR)
 
 
 def build(seed: int, per_template: int, areas: list[str] | None = None, templates: list[str] | None = None):
@@ -53,6 +53,7 @@ def main(argv=None) -> None:
     for inst in build(a.seed, a.per_template, a.area, v02_templates() if a.suite == "v0.2" else None):
         write_json(a.out / f"{inst.id}.json", inst.task_json(with_answers=a.set == "dev"))
         write_json(answers_dir / f"{inst.id}.json", inst.answer_json())
+        write_files(a.out, inst)
         n += 1
     print(f"wrote {n} tasks to {a.out} and answers to {answers_dir}")
 
