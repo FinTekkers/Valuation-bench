@@ -321,8 +321,10 @@ def ql_position(sec: Sec, settle: date, clean: float, face: float, ratio: float 
 
 
 def bill_check(sec: Sec, settle: date, d_pct: float, face: float) -> dict:
-    """Exact fractions: price 100(1-dt/360); the bond-equivalent yield i = (100/P-1)365/t and the
-    modified duration (t/365)/(1+it/365) = (t/365)(P/100) the service reports for a bill."""
+    """Exact fractions: price 100(1-dt/360) and the modified duration (t/365)(P/100) the service
+    reports for a bill (= (t/365)/(1+it/365) with i = (100/P-1)365/t, the simple rate). No yield is
+    returned: the service's YIELD_TO_MATURITY for a bill is annually compounded, (100/P)^(365/t)-1,
+    and its bill investment rate is BOND_EQUIVALENT_YIELD (simple up to a half-year, quadratic above)."""
     t = (sec.maturity - settle).days
     p = 100 * (1 - Fraction(str(d_pct)) / 100 * t / 360)
     mod = Fraction(t, 365) * p / 100
