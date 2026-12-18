@@ -71,6 +71,49 @@
       "maker": "Anthropic"
     },
     {
+      "model": "muse:muse-wonder-1.0",
+      "track": "closed-book",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-18",
+      "benchmark_version": "0.2.0",
+      "tasks": 403,
+      "score": 97.06,
+      "by_area": {
+        "bonds": 96.76,
+        "equities": 99.28,
+        "options": 95.64,
+        "rates-fx": 96.3
+      },
+      "by_level": {
+        "1": 98.53,
+        "2": 96.95,
+        "3": 95.03,
+        "4": 99.49
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 27,
+        "daycount-30-360-us": 1,
+        "usd-holiday-counted-on-t1": 1
+      },
+      "convention_misses": [
+        {
+          "area": "bonds",
+          "diagnosis": "daycount-30-360-us",
+          "count": 1
+        },
+        {
+          "area": "rates-fx",
+          "diagnosis": "usd-holiday-counted-on-t1",
+          "count": 1
+        }
+      ],
+      "cost_usd": 0,
+      "name": "Muse Wonder 1.0",
+      "maker": "Meta"
+    },
+    {
       "model": "claude-cli:sonnet",
       "track": "tool-use",
       "set": "test",
