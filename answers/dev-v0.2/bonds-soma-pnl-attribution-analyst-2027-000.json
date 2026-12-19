@@ -1,0 +1,185 @@
+{
+  "id": "bonds-soma-pnl-attribution-analyst-2027-000",
+  "answers": {
+    "market_value_start": 787877553737.17,
+    "market_value_end": 768464742163.09,
+    "change_in_market_value": -19412811574.08008,
+    "price_effect": 7302511425.558694,
+    "accrual_income": 353114850.81773967,
+    "inflation_accretion": 86192905.99279433,
+    "coupons_received": 0.0,
+    "runoff": 42280419200.0,
+    "purchases": 15125788443.550777,
+    "residual": -8.392333984375e-05,
+    "price_effect_91282CQG9": 74590969.4097119,
+    "price_effect_91282CLV1": 1712314.3799454616,
+    "price_effect_912797VY0": 14532097.229997372,
+    "price_effect_91282CQS3": 25451130.502567943,
+    "price_effect_912810UJ5": 68246320.30809844
+  },
+  "check": {
+    "market_value_start": 787877553737.1506,
+    "market_value_end": 768464742163.0808,
+    "change_in_market_value": -19412811574.069824,
+    "price_effect": 7302511425.536547,
+    "accrual_income": 353114850.8525317,
+    "inflation_accretion": 86192905.99278411,
+    "coupons_received": 0.0,
+    "runoff": 42280419200.0,
+    "purchases": 15125788443.54827,
+    "residual": 4.57763671875e-05,
+    "price_effect_91282CQG9": 74590969.40625,
+    "price_effect_91282CLV1": 1712314.3872599998,
+    "price_effect_912797VY0": 14532097.22849895,
+    "price_effect_91282CQS3": 25451130.5,
+    "price_effect_912810UJ5": 68246320.3125
+  },
+  "variants": {
+    "clean-not-dirty": {
+      "market_value_start": 784385389539.2471,
+      "market_value_end": 764619162420.7776,
+      "change_in_market_value": -19766227118.469482,
+      "accrual_income": 0.0,
+      "inflation_accretion": 85892212.44560964
+    },
+    "ignore-index-ratio": {
+      "market_value_start": 762871181917.9092,
+      "market_value_end": 743328870422.1667,
+      "change_in_market_value": -19542311495.74243,
+      "price_effect": 7274064867.335586,
+      "accrual_income": 338254393.37373704,
+      "inflation_accretion": 0.0,
+      "price_effect_91282CLV1": 1603110.5
+    },
+    "eod-price-column": {
+      "market_value_start": 788025013090.9717,
+      "market_value_end": 767538954113.0687,
+      "change_in_market_value": -20486058977.902954,
+      "price_effect": 6226304509.039912,
+      "inflation_accretion": 86202899.47887942,
+      "purchases": 15128737962.72573,
+      "price_effect_91282CQG9": 61028974.96875,
+      "price_effect_91282CLV1": 2354432.2824824997,
+      "price_effect_912797VY0": 12172715.489324544,
+      "price_effect_91282CQS3": 22269739.1875,
+      "price_effect_912810UJ5": 54597056.25
+    },
+    "settle-t+1": {
+      "market_value_start": 787940336126.2494,
+      "market_value_end": 768590226744.9746,
+      "change_in_market_value": -19350109381.27478,
+      "accrual_income": 403577679.1470247,
+      "inflation_accretion": 98399325.63536672,
+      "price_effect_91282CLV1": 1712651.040465
+    },
+    "fed-published-inflation-compensation": {
+      "market_value_start": 787889891104.455,
+      "market_value_end": 768489311022.7473,
+      "change_in_market_value": -19400580081.70764,
+      "accrual_income": 353120987.5046811,
+      "inflation_accretion": 98385316.84480831,
+      "price_effect_91282CLV1": 1712651.0404750002
+    },
+    "runoff-at-market-value": {
+      "price_effect": 7285905574.538549,
+      "runoff": 42263813349.002,
+      "price_effect_912797VY0": 0.0
+    },
+    "purchases-at-par": {
+      "purchases": 15412176800.0
+    }
+  },
+  "sources": [
+    "answers: FinTekkers ledger-service Position/Search as of 2026-11-18 and 2026-11-25 on the 'Federal Reserve SOMA Holdings' portfolio (prices, accrued and index ratios implied by MARKET_VALUE, ACCRUED_INTEREST and INFLATION_COMPENSATION), bucketed; 2026-11-18: 71 lines from FinTekkers ledger-service Position/Search measures; 4 valued by FinTekkers valuation-service RunValuation at the file's Sell price (91282CPG0, 91282CRD5, 91282CRS2, 91282CRX1); 2026-11-25: 70 lines from FinTekkers ledger-service Position/Search measures; 5 valued by FinTekkers valuation-service RunValuation at the file's Sell price (912797XD4, 912797XJ1, 91282CPG0, 91282CRD5, 91282CRS2); coupon dates from the maturity-anchored semiannual schedule",
+    "check: own computation from the raw files; coupon dates from a QuantLib backward schedule"
+  ],
+  "tolerances": {
+    "market_value_start": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "market_value_end": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "change_in_market_value": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 1000.0
+    },
+    "price_effect": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    },
+    "accrual_income": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    },
+    "inflation_accretion": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    },
+    "coupons_received": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    },
+    "runoff": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "purchases": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "residual": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "price_effect_91282CQG9": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    },
+    "price_effect_91282CLV1": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    },
+    "price_effect_912797VY0": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    },
+    "price_effect_91282CQS3": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    },
+    "price_effect_912810UJ5": {
+      "kind": "relative",
+      "value": 1e-05,
+      "floor": 10.0
+    }
+  },
+  "units": {
+    "market_value_start": "USD",
+    "market_value_end": "USD",
+    "change_in_market_value": "USD",
+    "price_effect": "USD",
+    "accrual_income": "USD",
+    "inflation_accretion": "USD",
+    "coupons_received": "USD",
+    "runoff": "USD",
+    "purchases": "USD",
+    "residual": "USD",
+    "price_effect_91282CQG9": "USD",
+    "price_effect_91282CLV1": "USD",
+    "price_effect_912797VY0": "USD",
+    "price_effect_91282CQS3": "USD",
+    "price_effect_912810UJ5": "USD"
+  }
+}

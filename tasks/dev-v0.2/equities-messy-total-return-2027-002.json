@@ -1,0 +1,56 @@
+{
+  "id": "equities-messy-total-return-2027-002",
+  "area": "equities",
+  "level": 4,
+  "template": "equities.messy-total-return",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "vendor_extract": {
+      "format": "date|close|dividend (dividend column holds a cash dividend whose ex-date is that row's date, blank if none)",
+      "rows": [
+        "2021-10-28|1056.90|",
+        "2021-11-08|1127.25|",
+        "2021-11-11|1,137.81|",
+        "2021-10-20|1090.46|",
+        "2021-11-16|1172.71|",
+        "2021-11-01|1136.09|",
+        "2021-10-29|1093.43|",
+        "2021-11-19|1,194.37|",
+        "2021-11-15|1205.01|",
+        "2021-10-27|1066.45|",
+        "2021-11-18|1217.18|",
+        "2021-11-03|1196.13|",
+        "2021-11-09|1,165.65|",
+        "2021-11-05|1,129.57|6.17",
+        "2021-11-12|1193.93|",
+        "2021-10-21|$1037.54|",
+        "2021-10-22|$1047.34|",
+        "2021-11-02|$1,177.06|",
+        "2021-11-05|1,129.57|6.17",
+        "2021-11-04|1130.21|",
+        "2021-11-22|$1184.49|",
+        "2021-10-26|1051.06|",
+        "2021-11-17|1172.65|",
+        "2021-11-10|1,168.33|"
+      ]
+    },
+    "note": "raw vendor file: rows are not sorted, may contain an exact duplicate, may use thousands separators or a $ sign, and the vendor omits days it has no data for"
+  },
+  "question": "Clean the vendor extract, then compute XYZ's total return from the close on the earliest date in the file to the close on the latest date, reinvesting the cash dividend in XYZ at the close on its ex-date. Each dividend is paid once per share; use only the data provided.",
+  "outputs": [
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return from the earliest to the latest date in the table, dividend reinvested at its ex-date close",
+      "answer": 9.216292855742303
+    }
+  ]
+}

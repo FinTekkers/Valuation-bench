@@ -1,0 +1,58 @@
+{
+  "id": "rates-fx-fx-cross-bidask-2027-000",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.fx-cross-bidask",
+  "instrument": {
+    "type": "FX cross rate, two-way",
+    "pair": "NZD/CAD",
+    "quote_convention": "NZD/CAD = units of CAD per 1 NZD",
+    "pip_size": 0.0001
+  },
+  "market": {
+    "two_way_quotes": {
+      "NZD/USD": {
+        "bid": 0.67051,
+        "ask": 0.67081
+      },
+      "USD/CAD": {
+        "bid": 1.28906,
+        "ask": 1.28916
+      }
+    },
+    "quote_convention": "A/B bid/ask: the dealer buys/sells 1 A for B at bid/ask"
+  },
+  "question": "A dealer quotes only the two USD pairs shown. Compute the NZD/CAD cross bid and ask a client would get by dealing through USD on those quotes (cross_bid, cross_ask, unrounded) and the spread in NZD/CAD pips (spread_pips).",
+  "outputs": [
+    {
+      "name": "cross_bid",
+      "unit": "CAD per NZD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "NZD/CAD bid",
+      "answer": 0.8643276206000001
+    },
+    {
+      "name": "cross_ask",
+      "unit": "CAD per NZD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "NZD/CAD ask",
+      "answer": 0.8647814196000001
+    },
+    {
+      "name": "spread_pips",
+      "unit": "pips",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "ask minus bid in NZD/CAD pips (0.0001 per pip)",
+      "answer": 4.53798999999977
+    }
+  ]
+}

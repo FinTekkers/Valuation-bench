@@ -1,0 +1,35 @@
+{
+  "id": "options-strategy-value-2027-000",
+  "answers": {
+    "value": 75.28790417411233,
+    "delta": 0.10178642219606499
+  },
+  "check": {
+    "value": 75.28790417411233,
+    "delta": 0.1017864221960656
+  },
+  "variants": {
+    "no-dividend-adjustment": {
+      "value": 76.26778749670467,
+      "delta": 0.16382176342650956
+    }
+  },
+  "sources": [
+    "answers: closed-form BSM per leg",
+    "check: QuantLib BlackCalculator per leg on the forward"
+  ],
+  "tolerances": {
+    "value": {
+      "kind": "absolute",
+      "value": 0.005
+    },
+    "delta": {
+      "kind": "absolute",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "value": "USD",
+    "delta": "per 1 USD spot move"
+  }
+}

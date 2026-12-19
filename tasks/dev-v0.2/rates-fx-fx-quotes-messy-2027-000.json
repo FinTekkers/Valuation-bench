@@ -1,0 +1,49 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2027-000",
+  "area": "rates-fx",
+  "level": 4,
+  "template": "rates-fx.fx-quotes-messy",
+  "instrument": {
+    "type": "FX cross conversion",
+    "pair": "EUR/AUD",
+    "notional": {
+      "currency": "EUR",
+      "amount": 3000000
+    }
+  },
+  "market": {
+    "as_of_time_utc": "09:20:38.242",
+    "quotes_csv": "time_utc,pair,bid,ask,status\n09:20:03.861,EUR/USD,1.02519,1.02529,FIRM\n09:21:02.290,EUR/USD,1.02519,1.02549,FIRM\n09:20:28.311,aud usd,0.69101,0.69111,FIRM\n09:20:29.412,EURUSD,1.02874,1.02914,FIRM\n09:21:06.486,AUD-USD,0.68936,0.68956,FIRM\n09:20:23.568,GBPUSD,1.34110,1.34150,FIRM\n09:10:03.420,AUD/USD,0.69191,0.69201,FIRM\n09:20:12.279,USD-CAD,1.26666,1.26676,FIRM\n09:13:43.612, EUR/USD ,1.02489,1.02499,FIRM\n09:20:18.459,aud usd,0.69261,0.69271,FIRM\n09:20:34.863,EUR/USD,1.02769,1.02779,INDIC\n09:20:38.105,AUDUSD,0.68946,0.68966,INDIC",
+    "cleaning_rules": [
+      "pair names are written inconsistently; normalise them",
+      "use only rows with status FIRM (INDIC rows are indicative)",
+      "ignore rows timestamped after the as-of time",
+      "ignore stale rows: older than 60 seconds before the as-of time",
+      "for each pair use the most recent remaining row; mid = (bid + ask) / 2",
+      "rows for other pairs are irrelevant"
+    ]
+  },
+  "question": "Clean the dealer quote log as the rules say, then compute the EUR/AUD cross mid from the two USD pairs (cross_mid, AUD per EUR, unrounded) and the AUD equivalent of 3000000 EUR (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_mid",
+      "unit": "AUD per EUR",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "EUR/AUD mid from the cleaned quotes",
+      "answer": 1.4889300494891904
+    },
+    {
+      "name": "quote_amount",
+      "unit": "AUD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "AUD equivalent of 3000000 EUR at cross_mid",
+      "answer": 4466790.1484675715
+    }
+  ]
+}

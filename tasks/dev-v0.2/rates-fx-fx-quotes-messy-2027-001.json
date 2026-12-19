@@ -1,0 +1,49 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2027-001",
+  "area": "rates-fx",
+  "level": 4,
+  "template": "rates-fx.fx-quotes-messy",
+  "instrument": {
+    "type": "FX cross conversion",
+    "pair": "EUR/CHF",
+    "notional": {
+      "currency": "EUR",
+      "amount": 20000000
+    }
+  },
+  "market": {
+    "as_of_time_utc": "16:59:47.761",
+    "quotes_csv": "time_utc,pair,bid,ask,status\n16:59:12.004,AUD-USD,0.68690,0.68720,FIRM\n16:53:15.729,USD/CHF,0.83735,0.83755,FIRM\n16:59:33.319,EURUSD,1.19012,1.19032,FIRM\n16:59:33.478,USDCHF,0.84260,0.84270,INDIC\n16:59:28.868,usdchf,0.83895,0.83915,FIRM\n16:59:38.058,eurusd,1.18802,1.18842,INDIC\n17:00:00.558,eurusd,1.19317,1.19327,FIRM\n16:57:00.681, EUR/USD ,1.19127,1.19137,FIRM\n16:59:38.430,USDCAD,1.26479,1.26509,FIRM\n16:59:56.588,USD-CHF,0.83580,0.83590,FIRM\n16:59:05.733,usdchf,0.83685,0.83725,FIRM\n16:59:25.169,EUR/USD,1.19147,1.19177,FIRM",
+    "cleaning_rules": [
+      "pair names are written inconsistently; normalise them",
+      "use only rows with status FIRM (INDIC rows are indicative)",
+      "ignore rows timestamped after the as-of time",
+      "ignore stale rows: older than 60 seconds before the as-of time",
+      "for each pair use the most recent remaining row; mid = (bid + ask) / 2",
+      "rows for other pairs are irrelevant"
+    ]
+  },
+  "question": "Clean the dealer quote log as the rules say, then compute the EUR/CHF cross mid from the two USD pairs (cross_mid, CHF per EUR, unrounded) and the CHF equivalent of 20000000 EUR (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_mid",
+      "unit": "CHF per EUR",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "EUR/CHF mid from the cleaned quotes",
+      "answer": 0.998654091
+    },
+    {
+      "name": "quote_amount",
+      "unit": "CHF",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "CHF equivalent of 20000000 EUR at cross_mid",
+      "answer": 19973081.82
+    }
+  ]
+}

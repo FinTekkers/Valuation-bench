@@ -1,0 +1,41 @@
+{
+  "id": "options-implied-vol-2027-001",
+  "area": "options",
+  "level": 2,
+  "template": "options.implied-vol",
+  "instrument": {
+    "type": "European put option",
+    "underlying": "XYZ common stock",
+    "strike": 255.0,
+    "expiry": "2030-08-08",
+    "exercise": "European",
+    "value_unit": "per one share of underlying"
+  },
+  "market": {
+    "valuation_date": "2030-04-14",
+    "spot": 242.82,
+    "dividend_yield": {
+      "value_pct": 2.22,
+      "compounding": "continuous"
+    },
+    "time_to_expiry": "ACT/365F: calendar days from valuation date to expiry / 365 (116 days)",
+    "risk_free_rate": {
+      "value_pct": 7.2,
+      "compounding": "continuous"
+    },
+    "option_price": 25.91
+  },
+  "question": "The European put trades at 25.91. Find the Black-Scholes-Merton implied volatility (continuous dividend yield).",
+  "outputs": [
+    {
+      "name": "implied_vol",
+      "unit": "%",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "Black-Scholes-Merton implied volatility, annualised, in percent",
+      "answer": 39.27237065430794
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "equities-split-dividend-adjustment-2027-000",
+  "answers": {
+    "adjustment_factor": 4.963031423290204,
+    "adjusted_close": 52.40961182994455
+  },
+  "check": {
+    "adjustment_factor": 4.963031423290204,
+    "adjusted_close": 52.40961182994455
+  },
+  "variants": {
+    "forgot-split": {
+      "adjustment_factor": 0.9926062846580407,
+      "adjusted_close": 10.48192236598891
+    },
+    "ignore-dividends": {
+      "adjustment_factor": 5.0,
+      "adjusted_close": 52.800000000000004
+    },
+    "dividend-factor-on-ex-date-close": {
+      "adjustment_factor": 4.962013295346629,
+      "adjusted_close": 52.3988603988604
+    },
+    "split-ratio-inverted": {
+      "adjustment_factor": 0.19852125693160816,
+      "adjusted_close": 2.0963844731977823
+    }
+  },
+  "sources": [
+    "answers: product of per-event factors",
+    "check: day-by-day backward recursion in exact fractions"
+  ],
+  "tolerances": {
+    "adjustment_factor": {
+      "kind": "relative",
+      "value": 1e-05
+    },
+    "adjusted_close": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "adjustment_factor": "ratio",
+    "adjusted_close": "USD"
+  }
+}

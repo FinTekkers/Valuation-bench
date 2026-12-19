@@ -1,0 +1,39 @@
+{
+  "id": "rates-fx-fx-cross-2027-001",
+  "answers": {
+    "cross_rate": 122.69712672,
+    "quote_amount": 3067428168.0
+  },
+  "check": {
+    "cross_rate": 122.69712672,
+    "quote_amount": 3067428168.0
+  },
+  "variants": {
+    "inverted-cross": {
+      "cross_rate": 0.008150150103205285,
+      "quote_amount": 203753.75258013213
+    },
+    "wrong-combination": {
+      "cross_rate": 0.009280247686634662,
+      "quote_amount": 232006.19216586655
+    }
+  },
+  "sources": [
+    "answers: case analysis multiply/divide in rates_fx.cross_mid",
+    "check: USD value of each currency as exact fractions, then their ratio"
+  ],
+  "tolerances": {
+    "cross_rate": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "quote_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "cross_rate": "JPY per EUR",
+    "quote_amount": "JPY"
+  }
+}

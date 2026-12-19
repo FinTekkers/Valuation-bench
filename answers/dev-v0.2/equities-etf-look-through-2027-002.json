@@ -1,0 +1,39 @@
+{
+  "id": "equities-etf-look-through-2027-002",
+  "answers": {
+    "exposure_usd": 3030374.7616,
+    "exposure_pct": 10.677853282593375
+  },
+  "check": {
+    "exposure_usd": 3030374.7616,
+    "exposure_pct": 10.677853282593375
+  },
+  "variants": {
+    "direct-only": {
+      "exposure_usd": 2570000.0,
+      "exposure_pct": 9.055673009161382
+    },
+    "ignore-nested-etf": {
+      "exposure_usd": 3025156.0,
+      "exposure_pct": 10.659464411557435
+    }
+  },
+  "sources": [
+    "answers: explicit path sum",
+    "check: (I - W)^-1 holdings-matrix solve"
+  ],
+  "tolerances": {
+    "exposure_usd": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "exposure_pct": {
+      "kind": "bp",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "exposure_usd": "USD",
+    "exposure_pct": "%"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "rates-fx-fx-cross-2027-001",
+  "area": "rates-fx",
+  "level": 1,
+  "template": "rates-fx.fx-cross",
+  "instrument": {
+    "type": "FX cross rate",
+    "pair": "EUR/JPY",
+    "quote_convention": "EUR/JPY = units of JPY per 1 EUR",
+    "notional": {
+      "currency": "EUR",
+      "amount": 25000000
+    }
+  },
+  "market": {
+    "mid_quotes": {
+      "EUR/USD": 1.06708,
+      "USD/JPY": 114.984
+    },
+    "quote_convention": "A/B is the number of B per 1 A"
+  },
+  "question": "From the two USD mid quotes, compute the EUR/JPY cross mid rate (cross_rate, JPY per EUR, unrounded) and the JPY amount equivalent to 25000000 EUR at that rate (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_rate",
+      "unit": "JPY per EUR",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "EUR/JPY mid rate",
+      "answer": 122.69712672
+    },
+    {
+      "name": "quote_amount",
+      "unit": "JPY",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "JPY equivalent of the EUR notional at the cross mid",
+      "answer": 3067428168.0
+    }
+  ]
+}

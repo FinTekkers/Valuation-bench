@@ -1,0 +1,245 @@
+{
+  "id": "equities-stock-split-analyst-2027-001",
+  "answers": {
+    "shares_held": 724.0,
+    "share_change_corp_actions": -8025.0,
+    "cost_basis_open": 74969.68,
+    "avg_cost_per_share": 103.5492817679558,
+    "avg_cost_restated": 102.8652096123487,
+    "market_value": 70097.68,
+    "unrealized_pnl": -4872.000000000144,
+    "realized_pnl_e7199211": -344.18,
+    "realized_pnl_total": -344.45,
+    "dividend_income": 23.68,
+    "cash_in_lieu": 38.85,
+    "cash_in_lieu_pnl": -0.27,
+    "adjusted_close_start": 103.6,
+    "price_return_pct": -6.544401544401544,
+    "total_return_pct": -6.472067489869348,
+    "basis_per_share_e4387969": 102.4,
+    "basis_per_share_e9998576": 104.32,
+    "shares_open_e4387969": 290.625
+  },
+  "check": {
+    "shares_held": 724.0,
+    "share_change_corp_actions": -8025.0,
+    "cost_basis_open": 74969.68,
+    "avg_cost_per_share": 103.5492817679558,
+    "market_value": 70097.68,
+    "unrealized_pnl": -4872.0,
+    "realized_pnl_e7199211": -344.18,
+    "realized_pnl_total": -344.45,
+    "dividend_income": 23.68,
+    "cash_in_lieu": 38.85,
+    "cash_in_lieu_pnl": -0.27,
+    "avg_cost_restated": 102.8652096123487,
+    "basis_per_share_e4387969": 102.4,
+    "basis_per_share_e9998576": 104.32,
+    "shares_open_e4387969": 290.625,
+    "price_return_pct": -6.544401544401544,
+    "total_return_pct": -6.472067489869348,
+    "adjusted_close_start": 103.6
+  },
+  "variants": {
+    "split-not-applied-to-shares": {
+      "shares_held": 8749.0,
+      "share_change_corp_actions": 0.0,
+      "cost_basis_open": 113092.44,
+      "avg_cost_per_share": 12.92632758029489,
+      "avg_cost_restated": 12.858151201543588,
+      "market_value": 847078.18,
+      "unrealized_pnl": 733985.74,
+      "realized_pnl_e7199211": 37739.46,
+      "realized_pnl_total": 37739.46,
+      "cash_in_lieu": 0.0,
+      "cash_in_lieu_pnl": 0.0,
+      "basis_per_share_e4387969": 12.8,
+      "basis_per_share_e9998576": 13.04,
+      "shares_open_e4387969": 3333.0
+    },
+    "cost-basis-not-divided": {
+      "cost_basis_open": 9371.21,
+      "avg_cost_per_share": 12.943660220994476,
+      "avg_cost_restated": 12.858151201543588,
+      "unrealized_pnl": 60726.47,
+      "realized_pnl_e7199211": 37757.1,
+      "realized_pnl_total": 37791.06,
+      "cash_in_lieu_pnl": 33.96,
+      "basis_per_share_e4387969": 12.8,
+      "basis_per_share_e9998576": 13.04
+    },
+    "split-applied-twice": {
+      "shares_held": 0.0,
+      "share_change_corp_actions": -9028.0,
+      "cost_basis_open": 0.0,
+      "avg_cost_per_share": 0.0,
+      "avg_cost_restated": 822.9216768987897,
+      "market_value": 0.0,
+      "unrealized_pnl": 0.0,
+      "realized_pnl_e7199211": -103666.45,
+      "realized_pnl_total": -103883.45375,
+      "cash_in_lieu": 30.75625,
+      "cash_in_lieu_pnl": -217.00375,
+      "adjusted_close_start": 828.8,
+      "price_return_pct": -88.3180501930502,
+      "total_return_pct": -88.30900843623367,
+      "shares_open_e4387969": 0.0
+    },
+    "ratio-inverted": {
+      "shares_held": 72946.0,
+      "share_change_corp_actions": 64197.0,
+      "cost_basis_open": 117870.535,
+      "avg_cost_per_share": 1.6158601568283388,
+      "avg_cost_restated": 1.6072689001929485,
+      "market_value": 7062631.72,
+      "unrealized_pnl": 6944761.185,
+      "realized_pnl_e7199211": 42517.555,
+      "realized_pnl_total": 42517.555,
+      "cash_in_lieu": 0.0,
+      "cash_in_lieu_pnl": 0.0,
+      "adjusted_close_start": 1.61875,
+      "price_return_pct": 5881.158301158302,
+      "total_return_pct": 5885.787680648362,
+      "basis_per_share_e4387969": 1.6,
+      "basis_per_share_e9998576": 1.63,
+      "shares_open_e4387969": 26664.0
+    },
+    "price-return-from-raw-closes": {
+      "adjusted_close_start": 12.95,
+      "price_return_pct": 647.6447876447877,
+      "total_return_pct": 648.2234600810452
+    },
+    "total-return-without-dividends": {
+      "total_return_pct": -6.544401544401544
+    },
+    "dividend-reinvested-at-ex-date": {
+      "total_return_pct": -6.473386651958081
+    },
+    "dividend-per-pre-split-share": {
+      "total_return_pct": -6.53535978758502
+    },
+    "fractional-shares-kept": {
+      "shares_held": 724.375,
+      "share_change_corp_actions": -8024.625,
+      "cost_basis_open": 75008.8,
+      "avg_cost_per_share": 103.54968075927523,
+      "market_value": 70133.9875,
+      "unrealized_pnl": -4874.8125,
+      "realized_pnl_total": -344.18,
+      "cash_in_lieu": 0.0,
+      "cash_in_lieu_pnl": 0.0
+    },
+    "cash-in-lieu-ignored": {
+      "realized_pnl_total": -344.18,
+      "cash_in_lieu": 0.0,
+      "cash_in_lieu_pnl": 0.0
+    },
+    "fraction-cost-not-allocated": {
+      "realized_pnl_total": -305.33,
+      "cash_in_lieu_pnl": 38.85
+    },
+    "cash-in-lieu-at-first-new-close": {
+      "realized_pnl_total": -345.575,
+      "cash_in_lieu": 37.725,
+      "cash_in_lieu_pnl": -1.395
+    }
+  },
+  "sources": [
+    "answers: own event engine (exact fractions, FIFO, split applied to every lot open at the ex-date 2021-08-02: shares x 1/8, cost per share / 1/8; GE fractional share removed from the latest lot and paid at the prior close x 8; dividends on the shares held at the previous close; returns on split-adjusted closes); market_value and unrealized_pnl: FinTekkers valuation-service RunValuation COMMON_STOCK MARKET_VALUE and PROFIT_LOSS for the split-adjusted position (DIRECTED_QUANTITY and UNADJUSTED_COST_BASIS; FinTekkers has no split model, so the split is applied before the call); split and dividend terms from the issuer's filings; as-traded prices from Yahoo chart data with later splits reversed",
+    "check: FIFO in as-booked units (post-split rows converted back by the ratio, fractional share in old shares at the old close), dividend shares counted from the trade rows, total return by holding one as-traded share through the split and reinvesting dividends, price return by chaining daily close ratios"
+  ],
+  "tolerances": {
+    "shares_held": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "share_change_corp_actions": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "shares_open_e4387969": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "basis_per_share_e4387969": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "basis_per_share_e9998576": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "avg_cost_per_share": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "avg_cost_restated": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "cost_basis_open": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "market_value": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "unrealized_pnl": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "realized_pnl_e7199211": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "realized_pnl_total": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "dividend_income": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "cash_in_lieu": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "cash_in_lieu_pnl": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "adjusted_close_start": {
+      "kind": "absolute",
+      "value": 0.0001
+    },
+    "price_return_pct": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "total_return_pct": {
+      "kind": "bp",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "shares_held": "shares",
+    "share_change_corp_actions": "shares",
+    "shares_open_e4387969": "shares",
+    "basis_per_share_e4387969": "USD per share",
+    "basis_per_share_e9998576": "USD per share",
+    "avg_cost_per_share": "USD per share",
+    "avg_cost_restated": "USD per share",
+    "cost_basis_open": "USD",
+    "market_value": "USD",
+    "unrealized_pnl": "USD",
+    "realized_pnl_e7199211": "USD",
+    "realized_pnl_total": "USD",
+    "dividend_income": "USD",
+    "cash_in_lieu": "USD",
+    "cash_in_lieu_pnl": "USD",
+    "adjusted_close_start": "USD per share",
+    "price_return_pct": "%",
+    "total_return_pct": "%"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "bonds-blotter-pnl-analyst-2027-001",
+  "answers": {
+    "market_value_td": 12465403.350000001,
+    "market_value_sd": 13528328.08,
+    "accrued_in_market_value": 79231.47369685322,
+    "mv_91282CNJ6": 3682591.72,
+    "mv_91282CDF5": 2353155.21,
+    "face_td_91282CDF5": 2500000.0,
+    "face_sd_91282CDF5": 0.0,
+    "accrued_bought": 234595.80680999276,
+    "accrued_sold": 6733.425414364641,
+    "coupons_received": 187500.0,
+    "realized_pnl": -75623.9,
+    "unrealized_pnl": -17792.157465469656,
+    "unrealized_91282CJG7": 44027.21,
+    "unrealized_912810FM5": -87620.88,
+    "realized_tax_pnl": 12002.51,
+    "adjusted_basis_912810FM5": 105.25080726242831
+  },
+  "check": {
+    "market_value_td": 12465403.348696854,
+    "market_value_sd": 13528328.07245376,
+    "accrued_in_market_value": 79231.47369685391,
+    "mv_91282CNJ6": 3682591.711956522,
+    "mv_91282CDF5": 2353155.214088398,
+    "face_td_91282CDF5": 2500000.0,
+    "face_sd_91282CDF5": 0.0,
+    "accrued_bought": 234595.8068099927,
+    "accrued_sold": 6733.4254143646685,
+    "coupons_received": 187500.0,
+    "realized_pnl": -75623.911542157,
+    "unrealized_pnl": -17792.152406617122,
+    "unrealized_91282CJG7": 44027.21426104993,
+    "unrealized_912810FM5": -87620.87277429149,
+    "realized_tax_pnl": 12002.509106999994,
+    "adjusted_basis_912810FM5": 105.25080726242837
+  },
+  "variants": {
+    "clean-market-value": {
+      "market_value_td": 12386171.875,
+      "market_value_sd": 13445859.375,
+      "mv_91282CNJ6": 3622265.625,
+      "mv_91282CDF5": 2350781.25
+    },
+    "settlement-date-positions": {
+      "market_value_td": 13528328.07245376,
+      "accrued_in_market_value": 82468.69745375996,
+      "mv_91282CDF5": 0.0,
+      "face_td_91282CDF5": 0.0
+    },
+    "trade-date-positions-for-settled": {
+      "market_value_sd": 12465403.348696854,
+      "face_sd_91282CDF5": 2500000.0
+    },
+    "accrued-to-next-business-day": {
+      "market_value_td": 12468300.748408599,
+      "market_value_sd": 13532157.792607494,
+      "accrued_in_market_value": 82128.87340859903,
+      "mv_91282CNJ6": 3683406.9293478257,
+      "mv_91282CDF5": 2353345.1312154694
+    },
+    "lifo-not-fifo": {
+      "realized_pnl": -100312.26072693993,
+      "realized_tax_pnl": -8217.980060408117,
+      "unrealized_pnl": 6896.196778165804,
+      "unrealized_912810FM5": -62932.523589508564,
+      "adjusted_basis_912810FM5": 104.51440099541695
+    },
+    "clean-pnl": {
+      "realized_pnl": 8632.8125,
+      "unrealized_pnl": 46582.03125,
+      "unrealized_91282CJG7": 39785.15625,
+      "unrealized_912810FM5": -10634.765625
+    },
+    "no-amortisation": {
+      "realized_tax_pnl": 8632.8125,
+      "adjusted_basis_912810FM5": 105.32421875
+    },
+    "straight-line-amortisation": {
+      "realized_tax_pnl": 12264.780437275036,
+      "adjusted_basis_912810FM5": 105.2455561090591
+    },
+    "compounded-within-period": {
+      "realized_tax_pnl": 12062.325768157614,
+      "adjusted_basis_912810FM5": 105.24937709246637
+    },
+    "accrued-at-trade-date": {
+      "accrued_bought": 230451.2596084562,
+      "accrued_sold": 5611.187845304011
+    },
+    "included-cancelled-trade": {
+      "market_value_td": 16884513.403044682,
+      "market_value_sd": 17947438.126801588,
+      "accrued_in_market_value": 151622.77804468028,
+      "mv_91282CNJ6": 8101701.766304349,
+      "accrued_bought": 296715.37202738406,
+      "unrealized_pnl": 11639.742973817874
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation measures chained per position (lot open date = trade date; the service settles lots T+1 SIFMA): 912810FM5: FinTekkers valuation-service RunValuation MARKET_VALUE, ACCRUED_INTEREST, PROFIT_LOSS; 91282CNJ6: FinTekkers valuation-service RunValuation MARKET_VALUE, ACCRUED_INTEREST, PROFIT_LOSS; 91282CJG7: FinTekkers valuation-service RunValuation MARKET_VALUE, ACCRUED_INTEREST, PROFIT_LOSS; 91282CDF5: FinTekkers valuation-service RunValuation MARKET_VALUE, ACCRUED_INTEREST, PROFIT_LOSS; unsettled purchase: MARKET_VALUE - clean cost - ACCRUED_INTEREST at its settlement; each trade's ACCRUED_INTEREST at its settlement; each sale: PROFIT_LOSS and TAX_PROFIT_LOSS on its FIFO-relieved lots at the sale price and settlement date; the partly sold bond's ADJUSTED_COST_BASIS; coupons from the coupon schedule",
+    "check: own exact-fraction FIFO over the blotter, QuantLib accrued interest and cash flows, chained.basis_closed_form constant-yield basis (bisection yield to cost)"
+  ],
+  "tolerances": {
+    "market_value_td": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "market_value_sd": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "accrued_in_market_value": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "mv_91282CNJ6": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "mv_91282CDF5": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "face_td_91282CDF5": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "face_sd_91282CDF5": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_bought": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "accrued_sold": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "coupons_received": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "realized_pnl": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "unrealized_pnl": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "unrealized_91282CJG7": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "unrealized_912810FM5": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "realized_tax_pnl": {
+      "kind": "absolute",
+      "value": 16.25
+    },
+    "adjusted_basis_912810FM5": {
+      "kind": "absolute",
+      "value": 0.0005
+    }
+  },
+  "units": {
+    "market_value_td": "USD",
+    "market_value_sd": "USD",
+    "accrued_in_market_value": "USD",
+    "mv_91282CNJ6": "USD",
+    "mv_91282CDF5": "USD",
+    "face_td_91282CDF5": "USD face",
+    "face_sd_91282CDF5": "USD face",
+    "accrued_bought": "USD",
+    "accrued_sold": "USD",
+    "coupons_received": "USD",
+    "realized_pnl": "USD",
+    "unrealized_pnl": "USD",
+    "unrealized_91282CJG7": "USD",
+    "unrealized_912810FM5": "USD",
+    "realized_tax_pnl": "USD",
+    "adjusted_basis_912810FM5": "per 100 face"
+  }
+}

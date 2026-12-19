@@ -1,0 +1,52 @@
+{
+  "id": "rates-fx-fx-forward-2027-002",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.fx-forward",
+  "instrument": {
+    "type": "FX outright forward",
+    "pair": "AUD/JPY",
+    "spot_value_date": "2029-02-01",
+    "forward_value_date": "2029-04-02",
+    "tenor": "2M"
+  },
+  "market": {
+    "spot_mid": 104.783,
+    "deposit_rates_pct": {
+      "AUD": {
+        "rate": 4.382,
+        "period": "2029-02-01 to 2029-04-02",
+        "compounding": "simple"
+      },
+      "JPY": {
+        "rate": 0.876,
+        "period": "2029-02-01 to 2029-04-02",
+        "compounding": "simple"
+      }
+    },
+    "note": "money-market deposit rates in each currency's standard day count"
+  },
+  "question": "Using covered interest parity with the deposit rates given, compute the AUD/JPY outright forward for value 2029-04-02 (forward_outright, unrounded) and the forward points in pips (forward_points, signed).",
+  "outputs": [
+    {
+      "name": "forward_outright",
+      "unit": "JPY per AUD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "AUD/JPY outright forward for the forward value date",
+      "answer": 104.18550501619568
+    },
+    {
+      "name": "forward_points",
+      "unit": "pips",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "forward minus spot in pips (0.01 per pip), signed",
+      "answer": -59.74949838043244
+    }
+  ]
+}

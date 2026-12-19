@@ -1,0 +1,188 @@
+{
+  "id": "equities-total-return-implied-ex-date-2027-002",
+  "area": "equities",
+  "level": 3,
+  "template": "equities.total-return-implied-ex-date",
+  "instrument": {
+    "type": "common stock",
+    "listing": "NYSE (US regular-way settlement)",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "closes": [
+      {
+        "date": "2032-04-26",
+        "close": 383.49
+      },
+      {
+        "date": "2032-04-27",
+        "close": 383.45
+      },
+      {
+        "date": "2032-04-28",
+        "close": 390.74
+      },
+      {
+        "date": "2032-04-29",
+        "close": 394.45
+      },
+      {
+        "date": "2032-04-30",
+        "close": 392.19
+      },
+      {
+        "date": "2032-05-03",
+        "close": 391.61
+      },
+      {
+        "date": "2032-05-04",
+        "close": 393.19
+      },
+      {
+        "date": "2032-05-05",
+        "close": 389.09
+      },
+      {
+        "date": "2032-05-06",
+        "close": 392.03
+      },
+      {
+        "date": "2032-05-07",
+        "close": 391.3
+      },
+      {
+        "date": "2032-05-10",
+        "close": 380.13
+      },
+      {
+        "date": "2032-05-11",
+        "close": 375.43
+      },
+      {
+        "date": "2032-05-12",
+        "close": 376.99
+      },
+      {
+        "date": "2032-05-13",
+        "close": 370.94
+      },
+      {
+        "date": "2032-05-14",
+        "close": 372.87
+      },
+      {
+        "date": "2032-05-17",
+        "close": 369.93
+      },
+      {
+        "date": "2032-05-18",
+        "close": 364.63
+      },
+      {
+        "date": "2032-05-19",
+        "close": 358.67
+      },
+      {
+        "date": "2032-05-20",
+        "close": 361.23
+      },
+      {
+        "date": "2032-05-21",
+        "close": 359.54
+      },
+      {
+        "date": "2032-05-24",
+        "close": 362.63
+      },
+      {
+        "date": "2032-05-25",
+        "close": 361.33
+      },
+      {
+        "date": "2032-05-26",
+        "close": 361.46
+      },
+      {
+        "date": "2032-05-27",
+        "close": 353.3
+      },
+      {
+        "date": "2032-05-28",
+        "close": 354.32
+      },
+      {
+        "date": "2032-05-31",
+        "close": 355.16
+      },
+      {
+        "date": "2032-06-01",
+        "close": 349.65
+      },
+      {
+        "date": "2032-06-02",
+        "close": 344.98
+      },
+      {
+        "date": "2032-06-03",
+        "close": 352.7
+      },
+      {
+        "date": "2032-06-04",
+        "close": 357.93
+      },
+      {
+        "date": "2032-06-07",
+        "close": 361.0
+      },
+      {
+        "date": "2032-06-08",
+        "close": 354.98
+      },
+      {
+        "date": "2032-06-09",
+        "close": 358.39
+      },
+      {
+        "date": "2032-06-10",
+        "close": 361.63
+      },
+      {
+        "date": "2032-06-11",
+        "close": 359.9
+      },
+      {
+        "date": "2032-06-14",
+        "close": 360.58
+      }
+    ],
+    "cash_dividends": [
+      {
+        "declared": "2032-04-06",
+        "record_date": "2032-05-10",
+        "pay_date": "2032-05-31",
+        "amount_per_share": 4.6
+      },
+      {
+        "declared": "2032-04-14",
+        "record_date": "2032-05-18",
+        "pay_date": "2032-06-07",
+        "amount_per_share": 3.49
+      }
+    ],
+    "note": "every date in the window is a trading day; there are no holidays in it"
+  },
+  "question": "An investor holds XYZ from the close on 2032-04-26 to the close on 2032-06-14. Compute the total return, reinvesting each cash dividend in XYZ at the closing price on the dividend's ex-date (work out the ex-date from the US market rules in force on those dates). No taxes or costs; fractional shares allowed.",
+  "outputs": [
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return with dividends reinvested at the ex-date close",
+      "answer": -3.9254158074696566
+    }
+  ]
+}

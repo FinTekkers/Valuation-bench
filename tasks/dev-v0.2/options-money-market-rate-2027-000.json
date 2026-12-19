@@ -1,0 +1,52 @@
+{
+  "id": "options-money-market-rate-2027-000",
+  "area": "options",
+  "level": 3,
+  "template": "options.money-market-rate",
+  "instrument": {
+    "type": "European put option",
+    "underlying": "XYZ common stock",
+    "strike": 285.0,
+    "expiry": "2033-04-10",
+    "exercise": "European",
+    "value_unit": "per one share of underlying"
+  },
+  "market": {
+    "valuation_date": "2032-07-25",
+    "spot": 259.51,
+    "dividend_yield": {
+      "value_pct": 3.43,
+      "compounding": "continuous"
+    },
+    "time_to_expiry": "ACT/365F: calendar days from valuation date to expiry / 365 (259 days)",
+    "volatility_pct": 36.13,
+    "usd_deposit_rate": {
+      "value_pct": 6.57,
+      "tenor": "259 days (matches the option)",
+      "quote": "money-market: simple interest, ACT/360"
+    }
+  },
+  "question": "Price the European put with the Black-Scholes-Merton model. The only rate available is the USD money-market deposit quote for the option's tenor; convert it to the continuously compounded ACT/365F rate the model needs and report both.",
+  "outputs": [
+    {
+      "name": "r_continuous",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "the risk-free rate as a continuously compounded ACT/365F rate",
+      "answer": 6.508611106246271
+    },
+    {
+      "name": "price",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.005
+      },
+      "description": "BSM value of the put per share",
+      "answer": 42.08153762137454
+    }
+  ]
+}

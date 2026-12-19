@@ -1,0 +1,37 @@
+{
+  "id": "equities-price-vs-total-return-2027-002",
+  "answers": {
+    "price_return": 13.159137415394294,
+    "total_return": 14.025192907526552
+  },
+  "check": {
+    "price_return": 13.159137415394301,
+    "total_return": 14.025192907526563
+  },
+  "variants": {
+    "price-return-only": {
+      "total_return": 13.159137415394294
+    },
+    "dividend-on-pay-date": {
+      "total_return": 14.031491492923887
+    }
+  },
+  "sources": [
+    "answers: share-count reinvestment at ex-date close",
+    "check: total-return index chained daily as (P_t + D_t)/P_{t-1} in exact fractions"
+  ],
+  "tolerances": {
+    "price_return": {
+      "kind": "bp",
+      "value": 0.5
+    },
+    "total_return": {
+      "kind": "bp",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "price_return": "%",
+    "total_return": "%"
+  }
+}

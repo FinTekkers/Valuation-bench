@@ -1,0 +1,226 @@
+{
+  "id": "bonds-soma-pnl-attribution-analyst-2027-002",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.soma-pnl-attribution-analyst",
+  "instrument": {
+    "portfolio": "Federal Reserve SOMA: Treasury bills, notes and bonds, TIPS and FRNs",
+    "holdings_files": [
+      "soma_tsy_asof_2026-11-18.json",
+      "soma_tsy_asof_2026-11-25.json"
+    ],
+    "universe_cusips": 73
+  },
+  "market": {
+    "start_date": "2026-11-18",
+    "end_date": "2026-11-25",
+    "price_column": "Sell",
+    "price_files": [
+      "fedinvest_securityprice_2026-11-18.csv",
+      "fedinvest_securityprice_2026-11-25.csv"
+    ]
+  },
+  "question": "You cover the Federal Reserve's System Open Market Account (SOMA). The files soma_tsy_asof_2026-11-18.json and soma_tsy_asof_2026-11-25.json hold the same universe of 73 CUSIPs from SOMA's published Treasury holdings on two consecutive report dates (a CUSIP absent from a file is not held then); treat them as the whole book. Attribute the change in market value from 2026-11-18 to 2026-11-25. Value everything as of the as-of date itself: accrued interest and TIPS index ratios to that date, no settlement lag, at FedInvest's Sell price (a clean price per 100; a TIPS's real price). Market value = clean price plus accrued interest, on inflation-adjusted principal for a TIPS. For each CUSIP let P be the clean price, A the accrued interest per 100 (bills: 0) and R the index ratio (1 except TIPS), at each date (subscripts 1, 2), q1 and q2 its par, and C the coupon per 100 whose scheduled (unadjusted) payment date falls after the first date and on or before the second. Held on both dates, with q = q1: price_effect = q R1 (P2 - P1)/100, accrual_income = q R1 (A2 - A1 + C)/100, inflation_accretion = q (R2 - R1)(P2 + A2)/100, coupons_received = q R1 C/100. Matured between the dates (held on the first date only): price_effect = q1 R1 (100 - P1)/100, accrual_income = q1 R1 (C - A1)/100, coupons_received = q1 R1 C/100, runoff = q1 (redeemed at par). Purchases: for par added (q2 > q1, including new CUSIPs with q1 = 0), purchases = (q2 - q1) R2 (P2 + A2)/100. Sum each bucket over the CUSIPs; then change_in_market_value = price_effect + accrual_income + inflation_accretion + purchases - runoff - coupons_received, and residual is change_in_market_value minus that sum. Report market_value_start, market_value_end, change_in_market_value, price_effect, accrual_income, inflation_accretion, coupons_received, runoff, purchases, residual, and the price effect of CUSIPs 912797XH5, 91282CNG2, 91282CBP5, 912797UZ8, 912828V49 as price_effect_<CUSIP>.",
+  "outputs": [
+    {
+      "name": "market_value_start",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of the first file's holdings",
+      "answer": 648139196770.0
+    },
+    {
+      "name": "market_value_end",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of the second file's holdings",
+      "answer": 628636145079.06
+    },
+    {
+      "name": "change_in_market_value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 1000.0
+      },
+      "description": "market_value_end - market_value_start",
+      "answer": -19503051690.93994
+    },
+    {
+      "name": "price_effect",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "price effect, as defined",
+      "answer": 5199546507.467365
+    },
+    {
+      "name": "accrual_income",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "accrual (coupon interest) income, as defined",
+      "answer": 271782568.201291
+    },
+    {
+      "name": "inflation_accretion",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "TIPS inflation accretion, as defined",
+      "answer": 74353533.26863617
+    },
+    {
+      "name": "coupons_received",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "coupons paid to SOMA in the week, as defined (positive)",
+      "answer": 0.0
+    },
+    {
+      "name": "runoff",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "par of the holdings that matured (positive)",
+      "answer": 42280419200.0
+    },
+    {
+      "name": "purchases",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of par added, as defined",
+      "answer": 17231684900.122704
+    },
+    {
+      "name": "residual",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "change_in_market_value minus the attribution",
+      "answer": 6.103515625e-05
+    },
+    {
+      "name": "price_effect_912797XH5",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "price effect of CUSIP 912797XH5",
+      "answer": 4098008.8998754085
+    },
+    {
+      "name": "price_effect_91282CNG2",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "price effect of CUSIP 91282CNG2",
+      "answer": 74868017.96699458
+    },
+    {
+      "name": "price_effect_91282CBP5",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "price effect of CUSIP 91282CBP5",
+      "answer": 29358709.410814065
+    },
+    {
+      "name": "price_effect_912797UZ8",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "price effect of CUSIP 912797UZ8",
+      "answer": 2073753.7700010655
+    },
+    {
+      "name": "price_effect_912828V49",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05,
+        "floor": 10.0
+      },
+      "description": "price effect of CUSIP 912828V49",
+      "answer": -15963609.14752796
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "soma_tsy_asof_2026-11-18.json",
+      "description": "NY Fed SOMA Treasury holdings as of 2026-11-18, as served by markets.newyorkfed.org /api/soma/tsy/get/asof/2026-11-18.json (a subset of the CUSIPs held, rows unchanged)",
+      "sha256": "6ecda9e75d93bfa73136e408824574979cf457cd904eac914cc966197df5aa8b"
+    },
+    {
+      "name": "soma_tsy_asof_2026-11-25.json",
+      "description": "NY Fed SOMA Treasury holdings as of 2026-11-25, as served by markets.newyorkfed.org /api/soma/tsy/get/asof/2026-11-25.json (a subset of the CUSIPs held, rows unchanged)",
+      "sha256": "d8b57d88639abb2f12a64873b201e60d56a6715f0ee5825ff19c8d27cb84a20a"
+    },
+    {
+      "name": "fedinvest_securityprice_2026-11-18.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2026-11-18 (securityprice.csv as downloaded; no header: CUSIP, security type, rate, maturity date, call date, buy, sell, end of day)",
+      "sha256": "2cd93d7c69e2c2e152e518b10ea486237002904b82f8a40b6bda033a1ff9756c"
+    },
+    {
+      "name": "fedinvest_securityprice_2026-11-25.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2026-11-25 (securityprice.csv as downloaded; no header: CUSIP, security type, rate, maturity date, call date, buy, sell, end of day)",
+      "sha256": "c2d4a08a70b8db282e15cfeda29525e7b7e59ae6b74698d9f840094ce79647a9"
+    },
+    {
+      "name": "cu.data.1.AllItems.CUUR0000SA0.txt",
+      "description": "BLS CPI-U, U.S. city average, all items, not seasonally adjusted: series CUUR0000SA0 rows of cu.data.1.AllItems",
+      "sha256": "c9952b2f9fb01bd5a5fa4a9ec307fd16d5b0b91a8dd99a6c2c67e7d428ed759c"
+    },
+    {
+      "name": "fiscaldata_tips_auctions.json",
+      "description": "FiscalData Treasury auctions (auctions_query) original-issue records of the TIPS in the holdings file(s)",
+      "sha256": "642854cbaabfacd1b38e5c231053320ed862e0dc08c724d1a354f0332fb74456"
+    },
+    {
+      "name": "ta_ws_13week_bills.json",
+      "description": "TreasuryDirect TA_WS securities/auctioned records for 13-week bill auctions from October 2026",
+      "sha256": "c88a0594bd2599a29d404aa83ef9612b635300decd0127e2a9c28a435c0f5233"
+    }
+  ]
+}

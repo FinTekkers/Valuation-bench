@@ -1,0 +1,210 @@
+{
+  "id": "bonds-soma-position-report-analyst-2027-002",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.soma-position-report-analyst",
+  "instrument": {
+    "portfolio": "Federal Reserve SOMA: Treasury bills, notes and bonds, TIPS and FRNs",
+    "holdings_file": "soma_tsy_asof_2026-11-10.json",
+    "lines": 81
+  },
+  "market": {
+    "as_of_date": "2026-11-10",
+    "price_file": "fedinvest_securityprice_2026-11-10.csv",
+    "price_column": "Sell",
+    "valuation_date": "2026-11-10"
+  },
+  "question": "You cover the Federal Reserve's System Open Market Account (SOMA). The file soma_tsy_asof_2026-11-10.json holds 81 of SOMA's Treasury holdings as published for 2026-11-10; treat them as the whole book. Write the position report for that date from the raw files. Value everything as of the as-of date itself: accrued interest and TIPS index ratios to that date, no settlement lag, at FedInvest's Sell price (a clean price per 100; a TIPS's real price). Market value = clean price plus accrued interest, on inflation-adjusted principal for a TIPS. Book DV01 and the market-value-weighted modified duration cover every holding except the FRNs; a coupon security's modified duration is with respect to its semiannual yield to maturity (the real yield for a TIPS) at that price, a bill's is (d/365)/(1 + y d/365) where y is its simple actual/365 yield and d the days to maturity. Report total_par, total_market_value, total_accrued_interest, book_dv01, mv_weighted_modified_duration, the market value of each bucket (market_value_bills, market_value_notes_bonds, market_value_tips, market_value_frns), tips_inflation_compensation (par x (index ratio - 1) summed over the TIPS) and the market value of CUSIPs 912810SY5, 912810TS7, 91282CNJ6, 91282CNQ0, 912797WG8, 912810SB5 as mv_<CUSIP>.",
+  "outputs": [
+    {
+      "name": "total_par",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "sum of par (face) of all holdings, before any inflation adjustment",
+      "answer": 850881246400.0
+    },
+    {
+      "name": "total_market_value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "sum of market values (with accrued interest)",
+      "answer": 787427621365.2002
+    },
+    {
+      "name": "total_accrued_interest",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "sum of accrued interest (on inflation-adjusted principal for TIPS)",
+      "answer": 6459018424.2449255
+    },
+    {
+      "name": "book_dv01",
+      "unit": "USD per bp",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0001
+      },
+      "description": "sum over all holdings except FRNs of modified duration x market value x 0.0001",
+      "answer": 414726581.35572475
+    },
+    {
+      "name": "mv_weighted_modified_duration",
+      "unit": "years",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0005
+      },
+      "description": "market-value-weighted average modified duration of all holdings except FRNs",
+      "answer": 5.320194194315914
+    },
+    {
+      "name": "market_value_bills",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of the Treasury bills",
+      "answer": 159454437508.14996
+    },
+    {
+      "name": "market_value_notes_bonds",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of the nominal notes and bonds",
+      "answer": 551276526629.5701
+    },
+    {
+      "name": "market_value_tips",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of the TIPS",
+      "answer": 68801823967.68001
+    },
+    {
+      "name": "market_value_frns",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of the floating rate notes",
+      "answer": 7894833259.8
+    },
+    {
+      "name": "tips_inflation_compensation",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "sum over TIPS of par x (index ratio - 1)",
+      "answer": 22697084083.714005
+    },
+    {
+      "name": "mv_912810SY5",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of CUSIP 912810SY5",
+      "answer": 20515250953.22
+    },
+    {
+      "name": "mv_912810TS7",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of CUSIP 912810TS7",
+      "answer": 2415819742.52
+    },
+    {
+      "name": "mv_91282CNJ6",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of CUSIP 91282CNJ6",
+      "answer": 4255801050.43
+    },
+    {
+      "name": "mv_91282CNQ0",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of CUSIP 91282CNQ0",
+      "answer": 2048152188.67
+    },
+    {
+      "name": "mv_912797WG8",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of CUSIP 912797WG8",
+      "answer": 13485253557.95
+    },
+    {
+      "name": "mv_912810SB5",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-06
+      },
+      "description": "market value of CUSIP 912810SB5",
+      "answer": 8805324650.94
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "soma_tsy_asof_2026-11-10.json",
+      "description": "NY Fed SOMA Treasury holdings as of 2026-11-10, as served by markets.newyorkfed.org /api/soma/tsy/get/asof/2026-11-10.json (a subset of the CUSIPs held, rows unchanged)",
+      "sha256": "364193e055e7a409a4a0370f7ee998d30806bfdfab0140c60d671e03b19f6d72"
+    },
+    {
+      "name": "fedinvest_securityprice_2026-11-10.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2026-11-10 (securityprice.csv as downloaded; no header: CUSIP, security type, rate, maturity date, call date, buy, sell, end of day)",
+      "sha256": "d657c9751fe6287f5be792da21d5ae3eaa6ca609e045ec284c2e2a4fd6f1850e"
+    },
+    {
+      "name": "cu.data.1.AllItems.CUUR0000SA0.txt",
+      "description": "BLS CPI-U, U.S. city average, all items, not seasonally adjusted: series CUUR0000SA0 rows of cu.data.1.AllItems",
+      "sha256": "fce22dbe341e5d45cf245f8c0b5a87e198c8907bfb4f555bc2e851a14c7eae15"
+    },
+    {
+      "name": "fiscaldata_tips_auctions.json",
+      "description": "FiscalData Treasury auctions (auctions_query) original-issue records of the TIPS in the holdings file(s)",
+      "sha256": "0fd21f8607b03e48320f3610c4cd5e154cd5915be7beafb2d442b8ab16d724e2"
+    },
+    {
+      "name": "ta_ws_13week_bills.json",
+      "description": "TreasuryDirect TA_WS securities/auctioned records for 13-week bill auctions from October 2026",
+      "sha256": "08e8173ad19a23baf217d8c5ddcb41270589ead291bb678939e0b8a46d8097df"
+    }
+  ]
+}

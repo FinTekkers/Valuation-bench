@@ -1,0 +1,42 @@
+{
+  "id": "rates-fx-sofr-compound-2027-001",
+  "answers": {
+    "compounded_rate": 1.1211245504895082,
+    "interest_amount": 140919.12752680626
+  },
+  "check": {
+    "compounded_rate": 1.1211245504895082,
+    "interest_amount": 140919.12752680623
+  },
+  "variants": {
+    "simple-not-compounded": {
+      "compounded_rate": 1.1180110497237568,
+      "interest_amount": 140527.77777777775
+    },
+    "unweighted-weekends": {
+      "compounded_rate": 1.1201217819188602,
+      "interest_amount": 140793.0850884123
+    },
+    "daycount-act-365": {
+      "interest_amount": 138983.43143542993
+    }
+  },
+  "sources": [
+    "answers: daily compounding loop in rates_fx.sofr_compound",
+    "check: QuantLib OvernightIndexedCoupon on a bespoke calendar with the fixings"
+  ],
+  "tolerances": {
+    "compounded_rate": {
+      "kind": "bp",
+      "value": 0.05
+    },
+    "interest_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "compounded_rate": "%",
+    "interest_amount": "USD"
+  }
+}

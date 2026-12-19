@@ -1,0 +1,227 @@
+{
+  "id": "equities-stock-split-analyst-2027-001",
+  "area": "equities",
+  "level": 4,
+  "template": "equities.stock-split-analyst",
+  "instrument": {
+    "type": "equity account position, P&L and return report",
+    "symbol": "GE",
+    "account": "XXXX-6379",
+    "currency": "USD"
+  },
+  "market": {
+    "report_date": "2021-09-21",
+    "return_window": [
+      "2021-06-23",
+      "2021-09-21"
+    ],
+    "files": [
+      "statement.csv",
+      "GE_prices.csv",
+      "GE_issuer_notices.txt"
+    ]
+  },
+  "question": "You are the operations analyst for account XXXX-6379, which holds GE only. The files are the account's broker activity export, GE's daily as-traded prices and the issuer's published notices. Prepare the position, P&L and return report as of the close on 2021-09-21. Definitions: lots are relieved first-in first-out; a lot's cost is its trade price times its shares (no fees); realized P&L covers every disposal; P&L excludes dividends; market value uses the report date's close; every share count and per-share figure is on the share basis in force on 2021-09-21; the total return reinvests each cash dividend at the close on its pay date. Report: shares_held, share_change_corp_actions, shares_open_e4387969, basis_per_share_e4387969, basis_per_share_e9998576, avg_cost_per_share, avg_cost_restated, cost_basis_open, market_value, unrealized_pnl, realized_pnl_e7199211, realized_pnl_total, dividend_income, cash_in_lieu, cash_in_lieu_pnl, adjusted_close_start, price_return_pct, total_return_pct (see the output list).",
+  "outputs": [
+    {
+      "name": "shares_held",
+      "unit": "shares",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "GE shares held at the close on 2021-09-21",
+      "answer": 724.0
+    },
+    {
+      "name": "share_change_corp_actions",
+      "unit": "shares",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "net change in the account's share count from corporate actions (negative if reduced)",
+      "answer": -8025.0
+    },
+    {
+      "name": "shares_open_e4387969",
+      "unit": "shares",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "shares of order E4387969 still open on 2021-09-21",
+      "answer": 290.625
+    },
+    {
+      "name": "basis_per_share_e4387969",
+      "unit": "USD per share",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "cost per share of the open lot from order E4387969, on the share basis in force on 2021-09-21",
+      "answer": 102.4
+    },
+    {
+      "name": "basis_per_share_e9998576",
+      "unit": "USD per share",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "cost per share of the open lot from order E9998576, on the share basis in force on 2021-09-21",
+      "answer": 104.32
+    },
+    {
+      "name": "avg_cost_per_share",
+      "unit": "USD per share",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "average cost per share of the shares held",
+      "answer": 103.5492817679558
+    },
+    {
+      "name": "avg_cost_restated",
+      "unit": "USD per share",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "average cost per share of the shares held at the close on 2021-07-08, on the share basis in force on 2021-09-21",
+      "answer": 102.8652096123487
+    },
+    {
+      "name": "cost_basis_open",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "total cost of the shares held",
+      "answer": 74969.68
+    },
+    {
+      "name": "market_value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "market value of the shares held at the 2021-09-21 close",
+      "answer": 70097.68
+    },
+    {
+      "name": "unrealized_pnl",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "unrealized P&L of the shares held at the 2021-09-21 close",
+      "answer": -4872.000000000144
+    },
+    {
+      "name": "realized_pnl_e7199211",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "realized P&L of order E7199211",
+      "answer": -344.18
+    },
+    {
+      "name": "realized_pnl_total",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "realized P&L of all disposals (sales and any cash in lieu of fractional shares)",
+      "answer": -344.45
+    },
+    {
+      "name": "dividend_income",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "cash dividends received up to 2021-09-21",
+      "answer": 23.68
+    },
+    {
+      "name": "cash_in_lieu",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "cash received in lieu of a fractional share",
+      "answer": 38.85
+    },
+    {
+      "name": "cash_in_lieu_pnl",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "realized P&L of the fractional share paid in cash",
+      "answer": -0.27
+    },
+    {
+      "name": "adjusted_close_start",
+      "unit": "USD per share",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0001
+      },
+      "description": "the 2021-06-23 close, on the share basis in force on 2021-09-21",
+      "answer": 103.6
+    },
+    {
+      "name": "price_return_pct",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "price return from the 2021-06-23 close to the 2021-09-21 close",
+      "answer": -6.544401544401544
+    },
+    {
+      "name": "total_return_pct",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "total return from the 2021-06-23 close to the 2021-09-21 close, each dividend reinvested at the close on its pay date",
+      "answer": -6.472067489869348
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "statement.csv",
+      "description": "the account's activity export from its broker (newest first)",
+      "sha256": "85e6f2275dd422b02c7a5d9474da4cc5e7727dad8368fd11852dd0ea89559a09"
+    },
+    {
+      "name": "GE_prices.csv",
+      "description": "daily as-traded (unadjusted) open, high, low and close per share in USD, from Yahoo Finance's chart data, restated to the prices as traded",
+      "sha256": "e6c5357cb3796de1397c54f388f9ab68d17a32050feeca072b9665ce3349247f"
+    },
+    {
+      "name": "GE_issuer_notices.txt",
+      "description": "the issuer's published notices for the period (SEC filing and press-release text)",
+      "sha256": "c5bc7b21434918600a14002801f7a3ae7083c3c825d5f3ac8b1392e354eecef7"
+    }
+  ]
+}

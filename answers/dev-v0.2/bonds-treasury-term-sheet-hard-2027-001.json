@@ -1,47 +1,51 @@
 {
   "id": "bonds-treasury-term-sheet-hard-2027-001",
   "answers": {
-    "settlement_date": "2028-07-05",
-    "accrued_interest": 0.3944672131147541,
-    "yield_to_maturity": 4.984767880141727,
-    "invoice_amount": 24809554.30327869
+    "settlement_date": "2028-02-22",
+    "accrued_interest": 0.9467213114754098,
+    "yield_to_maturity": 4.984243722763693,
+    "invoice_amount": 24875352.202868853
   },
   "check": {
-    "settlement_date": "2028-07-05",
-    "accrued_interest": 0.3944672131147576,
-    "yield_to_maturity": 4.984767880141739,
-    "invoice_amount": 24809554.30327869
+    "settlement_date": "2028-02-22",
+    "accrued_interest": 0.946721311475418,
+    "yield_to_maturity": 4.984243722763653,
+    "invoice_amount": 24875352.202868853
   },
   "variants": {
     "settle-T+0": {
-      "settlement_date": "2028-07-03",
-      "accrued_interest": 0.37192622950819676,
-      "yield_to_maturity": 4.981655919804306,
-      "invoice_amount": 24803919.057377048
+      "settlement_date": "2028-02-18",
+      "accrued_interest": 0.9016393442622951,
+      "yield_to_maturity": 4.979189725062461,
+      "invoice_amount": 24864081.711065575
     },
     "settle-T+2": {
-      "settlement_date": "2028-07-06",
-      "accrued_interest": 0.4057377049180328,
-      "invoice_amount": 24812371.92622951
+      "settlement_date": "2028-02-23",
+      "accrued_interest": 0.9579918032786886,
+      "invoice_amount": 24878169.825819675
     },
     "ignore-holiday": {
-      "settlement_date": "2028-07-04",
-      "accrued_interest": 0.3831967213114754,
-      "invoice_amount": 24806736.68032787
+      "settlement_date": "2028-02-21",
+      "accrued_interest": 0.9354508196721312,
+      "invoice_amount": 24872534.57991803
     },
     "dash-read-as-decimal": {
-      "yield_to_maturity": 5.417743108955819,
-      "invoice_amount": 24666116.803278685
+      "yield_to_maturity": 5.2165438468260605,
+      "invoice_amount": 24779180.327868853
     },
     "daycount-30-360": {
-      "accrued_interest": 0.4010416666666667
+      "accrued_interest": 0.9395833333333333
     },
     "simple-interest-first-fraction": {
-      "yield_to_maturity": 4.981294156966798
+      "yield_to_maturity": 4.979746022833755
+    },
+    "fraction-of-32nd-ignored": {
+      "yield_to_maturity": 4.9983630415490365,
+      "invoice_amount": 24869492.827868853
     },
     "no-eom-rule": {
-      "accrued_interest": 0.4035326086956522,
-      "invoice_amount": 24811820.652173914
+      "accrued_interest": 0.951923076923077,
+      "invoice_amount": 24876652.64423077
     }
   },
   "sources": [

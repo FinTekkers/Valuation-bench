@@ -1,0 +1,43 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2027-000",
+  "answers": {
+    "cross_mid": 1.4889300494891904,
+    "quote_amount": 4466790.1484675715
+  },
+  "check": {
+    "cross_mid": 1.4889300494891906,
+    "quote_amount": 4466790.1484675715
+  },
+  "variants": {
+    "indicative-quote-used": {
+      "cross_mid": 1.490428679157724,
+      "quote_amount": 4471286.037473172
+    },
+    "future-quote-used": {
+      "cross_mid": 1.487163867374467,
+      "quote_amount": 4461491.602123401
+    },
+    "first-valid-not-latest": {
+      "cross_mid": 1.4801489908468803,
+      "quote_amount": 4440446.972540641
+    }
+  },
+  "sources": [
+    "answers: filter + sort + latest per pair, then rates_fx.cross_mid",
+    "check: single pass with exact fractions, USD-value ratio"
+  ],
+  "tolerances": {
+    "cross_mid": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "quote_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "cross_mid": "AUD per EUR",
+    "quote_amount": "AUD"
+  }
+}

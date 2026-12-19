@@ -1,44 +1,50 @@
 {
   "id": "bonds-treasury-32nds-2027-002",
   "answers": {
-    "clean_price": 104.265625,
-    "settlement_date": "2026-12-29",
-    "accrued_interest": 1.8719429347826086,
-    "yield_to_maturity": 3.7419272488712414,
-    "invoice_amount": 1061375.68
+    "clean_price": 102.8046875,
+    "settlement_date": "2028-10-10",
+    "accrued_interest": 0.44198895027624313,
+    "yield_to_maturity": 2.978849122231913,
+    "invoice_amount": 2064933.53
   },
   "check": {
-    "clean_price": 104.265625,
-    "settlement_date": "2026-12-29",
-    "accrued_interest": 1.871942934782611,
-    "yield_to_maturity": 3.741927248871238,
-    "invoice_amount": 1061375.67934783
+    "clean_price": 102.8046875,
+    "settlement_date": "2028-10-10",
+    "accrued_interest": 0.44198895027625085,
+    "yield_to_maturity": 2.978849122231913,
+    "invoice_amount": 2064933.52900553
   },
   "variants": {
     "settle-T+0": {
-      "settlement_date": "2026-12-28",
-      "accrued_interest": 1.8607336956521738,
-      "invoice_amount": 1061263.5869565217
+      "settlement_date": "2028-10-06",
+      "accrued_interest": 0.39779005524861877,
+      "yield_to_maturity": 2.9825801878410427,
+      "invoice_amount": 2064049.5511049724
     },
     "settle-T+2": {
-      "settlement_date": "2026-12-30",
-      "accrued_interest": 1.8831521739130435,
-      "invoice_amount": 1061487.7717391304
+      "settlement_date": "2028-10-11",
+      "accrued_interest": 0.4530386740331492,
+      "invoice_amount": 2065154.523480663
+    },
+    "ignore-holiday": {
+      "settlement_date": "2028-10-09",
+      "accrued_interest": 0.430939226519337,
+      "invoice_amount": 2064712.534530387
     },
     "other-side": {
-      "clean_price": 104.234375,
-      "yield_to_maturity": 3.7446623042648635,
-      "invoice_amount": 1061063.1793478262
+      "clean_price": 102.7890625,
+      "yield_to_maturity": 2.984437466533081,
+      "invoice_amount": 2064621.0290055247
     },
     "dash-read-as-decimal": {
-      "clean_price": 104.08,
-      "yield_to_maturity": 3.7581882016677457,
-      "invoice_amount": 1059519.4293478262
+      "clean_price": 102.25,
+      "yield_to_maturity": 3.1778664454960275,
+      "invoice_amount": 2053839.7790055247
     },
     "fraction-of-32nd-ignored": {
-      "clean_price": 104.25,
-      "yield_to_maturity": 3.7432946512851597,
-      "invoice_amount": 1061219.4293478262
+      "clean_price": 102.78125,
+      "yield_to_maturity": 2.9872320236668837,
+      "invoice_amount": 2064464.7790055247
     }
   },
   "sources": [

@@ -1,0 +1,241 @@
+{
+  "id": "equities-price-vs-total-return-2027-001",
+  "area": "equities",
+  "level": 1,
+  "template": "equities.price-vs-total-return",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "closes": [
+      {
+        "date": "2031-09-08",
+        "close": 384.79
+      },
+      {
+        "date": "2031-09-09",
+        "close": 374.37
+      },
+      {
+        "date": "2031-09-10",
+        "close": 372.38
+      },
+      {
+        "date": "2031-09-11",
+        "close": 366.44
+      },
+      {
+        "date": "2031-09-12",
+        "close": 365.0
+      },
+      {
+        "date": "2031-09-15",
+        "close": 371.3
+      },
+      {
+        "date": "2031-09-16",
+        "close": 379.83
+      },
+      {
+        "date": "2031-09-17",
+        "close": 370.58
+      },
+      {
+        "date": "2031-09-18",
+        "close": 375.76
+      },
+      {
+        "date": "2031-09-19",
+        "close": 386.1
+      },
+      {
+        "date": "2031-09-22",
+        "close": 385.35
+      },
+      {
+        "date": "2031-09-23",
+        "close": 374.58
+      },
+      {
+        "date": "2031-09-24",
+        "close": 382.3
+      },
+      {
+        "date": "2031-09-25",
+        "close": 396.67
+      },
+      {
+        "date": "2031-09-26",
+        "close": 396.19
+      },
+      {
+        "date": "2031-09-29",
+        "close": 395.46
+      },
+      {
+        "date": "2031-09-30",
+        "close": 399.3
+      },
+      {
+        "date": "2031-10-01",
+        "close": 399.67
+      },
+      {
+        "date": "2031-10-02",
+        "close": 401.58
+      },
+      {
+        "date": "2031-10-03",
+        "close": 394.38
+      },
+      {
+        "date": "2031-10-06",
+        "close": 395.11
+      },
+      {
+        "date": "2031-10-07",
+        "close": 385.44
+      },
+      {
+        "date": "2031-10-08",
+        "close": 380.76
+      },
+      {
+        "date": "2031-10-09",
+        "close": 372.34
+      },
+      {
+        "date": "2031-10-10",
+        "close": 368.99
+      },
+      {
+        "date": "2031-10-13",
+        "close": 358.71
+      },
+      {
+        "date": "2031-10-14",
+        "close": 364.65
+      },
+      {
+        "date": "2031-10-15",
+        "close": 374.4
+      },
+      {
+        "date": "2031-10-16",
+        "close": 362.53
+      },
+      {
+        "date": "2031-10-17",
+        "close": 369.98
+      },
+      {
+        "date": "2031-10-20",
+        "close": 369.13
+      },
+      {
+        "date": "2031-10-21",
+        "close": 372.33
+      },
+      {
+        "date": "2031-10-22",
+        "close": 367.77
+      },
+      {
+        "date": "2031-10-23",
+        "close": 361.77
+      },
+      {
+        "date": "2031-10-24",
+        "close": 362.39
+      },
+      {
+        "date": "2031-10-27",
+        "close": 357.95
+      },
+      {
+        "date": "2031-10-28",
+        "close": 355.63
+      },
+      {
+        "date": "2031-10-29",
+        "close": 356.68
+      },
+      {
+        "date": "2031-10-30",
+        "close": 355.46
+      },
+      {
+        "date": "2031-10-31",
+        "close": 353.65
+      },
+      {
+        "date": "2031-11-03",
+        "close": 361.0
+      },
+      {
+        "date": "2031-11-04",
+        "close": 358.45
+      },
+      {
+        "date": "2031-11-05",
+        "close": 368.86
+      },
+      {
+        "date": "2031-11-06",
+        "close": 377.37
+      },
+      {
+        "date": "2031-11-07",
+        "close": 385.64
+      },
+      {
+        "date": "2031-11-10",
+        "close": 391.53
+      },
+      {
+        "date": "2031-11-11",
+        "close": 383.54
+      },
+      {
+        "date": "2031-11-12",
+        "close": 389.71
+      },
+      {
+        "date": "2031-11-13",
+        "close": 395.95
+      }
+    ],
+    "cash_dividends": [
+      {
+        "ex_date": "2031-10-07",
+        "pay_date": "2031-10-22",
+        "amount_per_share": 2.53
+      }
+    ]
+  },
+  "question": "An investor holds XYZ from the close on 2031-09-08 to the close on 2031-11-13. Compute the price return and the total return over the period. For the total return, each cash dividend is reinvested in XYZ shares at the closing price on its ex-date (no taxes or costs; fractional shares allowed).",
+  "outputs": [
+    {
+      "name": "price_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "close-to-close price return from the first to the last date",
+      "answer": 2.900283271394777
+    },
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return with each cash dividend reinvested at the close on its ex-date",
+      "answer": 3.575713212959286
+    }
+  ]
+}

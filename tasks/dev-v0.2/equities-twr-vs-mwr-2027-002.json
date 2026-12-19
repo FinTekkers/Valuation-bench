@@ -1,0 +1,70 @@
+{
+  "id": "equities-twr-vs-mwr-2027-002",
+  "area": "equities",
+  "level": 2,
+  "template": "equities.twr-vs-mwr",
+  "instrument": {
+    "type": "equity portfolio",
+    "currency": "USD"
+  },
+  "market": {
+    "start": {
+      "date": "2024-01-19",
+      "value": 3300000.0
+    },
+    "external_flows": [
+      {
+        "date": "2024-05-05",
+        "value_before_flow": 3769055.09,
+        "flow": -1140000.0
+      },
+      {
+        "date": "2024-06-01",
+        "value_before_flow": 2628623.91,
+        "flow": -903000.0
+      },
+      {
+        "date": "2024-12-14",
+        "value_before_flow": 1889925.27,
+        "flow": 661000.0
+      },
+      {
+        "date": "2025-03-30",
+        "value_before_flow": 2825239.9,
+        "flow": 420000.0
+      }
+    ],
+    "end": {
+      "date": "2025-07-20",
+      "value": 3172155.63
+    },
+    "conventions": {
+      "flow_sign": "positive = client contribution into the portfolio, negative = withdrawal",
+      "valuation": "value_before_flow is the portfolio value on that date just before the flow",
+      "xirr": "solve sum CF_i / (1 + r)^((d_i - d_0)/365) = 0 from the client's side (initial value and contributions negative, withdrawals and final value positive)"
+    }
+  },
+  "question": "Compute the portfolio's time-weighted return over the whole period (cumulative, by geometrically linking the sub-period returns between external flows) and its money-weighted return as an annualised XIRR.",
+  "outputs": [
+    {
+      "name": "twr",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "cumulative (not annualised) time-weighted return over the whole period",
+      "answer": 35.39763213999474
+    },
+    {
+      "name": "mwr",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 1.0
+      },
+      "description": "money-weighted return: annualised XIRR",
+      "answer": 25.275900200671416
+    }
+  ]
+}

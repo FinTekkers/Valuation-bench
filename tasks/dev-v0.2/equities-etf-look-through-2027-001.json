@@ -1,0 +1,65 @@
+{
+  "id": "equities-etf-look-through-2027-001",
+  "area": "equities",
+  "level": 1,
+  "template": "equities.etf-look-through",
+  "instrument": {
+    "type": "multi-asset portfolio",
+    "currency": "USD",
+    "holdings": [
+      {
+        "name": "XYZ common stock",
+        "market_value": 690000.0
+      },
+      {
+        "name": "ETF A",
+        "market_value": 8160000.0
+      },
+      {
+        "name": "ETF B",
+        "market_value": 2790000.0
+      },
+      {
+        "name": "other assets (no XYZ, no ETFs)",
+        "market_value": 9160000.0
+      }
+    ]
+  },
+  "market": {
+    "etf_holdings_weights": {
+      "ETF A": {
+        "XYZ common stock": 0.0177,
+        "note": "rest is other stocks"
+      },
+      "ETF B": {
+        "XYZ common stock": 0.0357,
+        "ETF A": 0.3335,
+        "note": "rest is other stocks"
+      }
+    },
+    "weights": "fractions of each ETF's net assets, as of today"
+  },
+  "question": "Compute the portfolio's total look-through exposure to XYZ common stock (direct, through each ETF, and through ETFs held inside ETFs) in dollars and as a percentage of the portfolio's total market value.",
+  "outputs": [
+    {
+      "name": "exposure_usd",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "look-through exposure to XYZ",
+      "answer": 950504.2305000001
+    },
+    {
+      "name": "exposure_pct",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "look-through exposure as % of the portfolio",
+      "answer": 4.5697318774038465
+    }
+  ]
+}

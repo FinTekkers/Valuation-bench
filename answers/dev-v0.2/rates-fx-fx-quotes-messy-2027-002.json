@@ -1,0 +1,43 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2027-002",
+  "answers": {
+    "cross_mid": 188.35336575,
+    "quote_amount": 188353365.75
+  },
+  "check": {
+    "cross_mid": 188.35336575,
+    "quote_amount": 188353365.75
+  },
+  "variants": {
+    "indicative-quote-used": {
+      "cross_mid": 189.03832154999998,
+      "quote_amount": 189038321.54999998
+    },
+    "future-quote-used": {
+      "cross_mid": 187.55943975000002,
+      "quote_amount": 187559439.75000003
+    },
+    "first-valid-not-latest": {
+      "cross_mid": 188.24269515000003,
+      "quote_amount": 188242695.15000004
+    }
+  },
+  "sources": [
+    "answers: filter + sort + latest per pair, then rates_fx.cross_mid",
+    "check: single pass with exact fractions, USD-value ratio"
+  ],
+  "tolerances": {
+    "cross_mid": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "quote_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "cross_mid": "JPY per GBP",
+    "quote_amount": "JPY"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "rates-fx-curve-bootstrap-2027-002",
+  "answers": {
+    "discount_factor": 0.8462061335323673,
+    "zero_rate": 5.607376883640484,
+    "forward_rate": 6.653637442099559
+  },
+  "check": {
+    "discount_factor": 0.8462061335323673,
+    "zero_rate": 5.607376883640481,
+    "forward_rate": 6.653637442099559
+  },
+  "variants": {
+    "linear-zero-interp": {
+      "discount_factor": 0.8462591029521167,
+      "zero_rate": 5.6052750478901885,
+      "forward_rate": 6.479769247366876
+    },
+    "zero-act-360-time": {
+      "zero_rate": 5.530563501672806
+    },
+    "forward-act-365": {
+      "forward_rate": 6.74604907323983
+    }
+  },
+  "sources": [
+    "answers: rates_fx.bootstrap (bisection per pillar) + log-linear DF interp",
+    "check: QuantLib PiecewiseLogLinearDiscount with DepositRateHelper and FixedRateBondHelper at par"
+  ],
+  "tolerances": {
+    "discount_factor": {
+      "kind": "absolute",
+      "value": 2e-06
+    },
+    "zero_rate": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "forward_rate": {
+      "kind": "bp",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "discount_factor": "per 1",
+    "zero_rate": "%",
+    "forward_rate": "%"
+  }
+}

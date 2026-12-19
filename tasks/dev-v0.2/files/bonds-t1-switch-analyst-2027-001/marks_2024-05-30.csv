@@ -1,0 +1,7 @@
+# Desk marks for 2024-05-30; Treasuries are priced from the FedInvest file
+Security ID,Description,Asset Class,Mark,Source
+SYNJNDXWQ,SLVH 5 1/4 10/15/30,CORP,98.569,SYNTHETIC desk mark (clean)
+SYNVKWOX6,BLWL 5 3/8 04/15/31,CORP,103.149,SYNTHETIC desk mark (clean)
+SYNXP7SMS,NWIND 3 1/4 09/15/31,CORP,96.970,SYNTHETIC desk mark (clean)
+JNJ,JNJ,EQ,138.06,Yahoo Finance adjusted close (FinTekkers market-data-inputs cache)
+JPM,JPM,EQ,191.10,Yahoo Finance adjusted close (FinTekkers market-data-inputs cache)

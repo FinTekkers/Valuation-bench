@@ -1,0 +1,48 @@
+{
+  "id": "rates-fx-fx-spot-date-2027-002",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.fx-spot-date",
+  "instrument": {
+    "type": "FX spot trade",
+    "pair": "CAD/JPY",
+    "trade_date": "2028-12-22",
+    "trade_date_weekday": "Friday",
+    "settlement_note": "a cross: the value date must also be a USD (New York) business day"
+  },
+  "market": {
+    "holidays": {
+      "CAD": [
+        "2028-12-25",
+        "2028-12-26",
+        "2029-01-01"
+      ],
+      "JPY": [
+        "2029-01-01",
+        "2029-01-02",
+        "2029-01-03",
+        "2029-01-08"
+      ],
+      "USD": [
+        "2028-12-25",
+        "2029-01-01",
+        "2029-01-15"
+      ]
+    },
+    "holidays_cover": "2028-12-12 to 2029-01-16",
+    "note": "Saturdays and Sundays are non-business days in every centre."
+  },
+  "question": "A CAD/JPY spot trade is done on 2028-12-22. Using the settlement holiday calendars given and market-standard FX spot conventions, what is the spot value date (spot_value_date)?",
+  "outputs": [
+    {
+      "name": "spot_value_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "spot value date, YYYY-MM-DD",
+      "answer": "2028-12-28"
+    }
+  ]
+}

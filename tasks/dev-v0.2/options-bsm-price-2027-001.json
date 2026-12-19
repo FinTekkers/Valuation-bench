@@ -1,0 +1,41 @@
+{
+  "id": "options-bsm-price-2027-001",
+  "area": "options",
+  "level": 1,
+  "template": "options.bsm-price",
+  "instrument": {
+    "type": "European call option",
+    "underlying": "XYZ common stock",
+    "strike": 33.5,
+    "expiry": "2034-07-29",
+    "exercise": "European",
+    "value_unit": "per one share of underlying"
+  },
+  "market": {
+    "valuation_date": "2033-09-17",
+    "spot": 40.5,
+    "dividend_yield": {
+      "value_pct": 2.97,
+      "compounding": "continuous"
+    },
+    "time_to_expiry": "ACT/365F: calendar days from valuation date to expiry / 365 (315 days)",
+    "risk_free_rate": {
+      "value_pct": 2.45,
+      "compounding": "continuous"
+    },
+    "volatility_pct": 44.8
+  },
+  "question": "Price the European call with the Black-Scholes-Merton model (continuous dividend yield).",
+  "outputs": [
+    {
+      "name": "price",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.005
+      },
+      "description": "BSM value of the call per share",
+      "answer": 9.865275335068649
+    }
+  ]
+}

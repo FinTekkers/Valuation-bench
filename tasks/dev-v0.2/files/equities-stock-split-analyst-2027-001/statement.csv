@@ -1,0 +1,10 @@
+"Transactions for account XXXX-6379 as of 09/21/2021"
+"SYNTHETIC trades generated for a benchmark; each trade price lies within that day's traded range. Dividends are the issuer's, paid on the shares the account held."
+"Corporate actions: share adjustments are not listed in this export. Where an issuer pays cash in lieu of fractional shares, this account was paid on the basis of the issuer's closing price on the trading day before the change took effect, adjusted by the ratio (basis (ii) of the issuer's proxy statement), and the fractional share was taken from the most recently acquired lot."
+
+"Date","Settlement Date","Order ID","Action","Symbol","Description","Quantity","Price","Fees & Comm","Amount"
+"08/16/2021","08/18/2021","E7199211","Sell","GE","GENERAL ELECTRIC CO","422","$102.37","$0.00","$43,200.14"
+"07/28/2021","07/30/2021","E9998576","Buy","GE","GENERAL ELECTRIC CO","3,470","$13.04","$0.00","-$45,248.80"
+"07/26/2021","","","Qualified Dividend","GE","GENERAL ELECTRIC CO","","","","$23.68"
+"07/08/2021","07/12/2021","E4387969","Buy","GE","GENERAL ELECTRIC CO","3,333","$12.80","$0.00","-$42,662.40"
+"06/18/2021","06/22/2021","E6182812","Buy","GE","GENERAL ELECTRIC CO","2,368","$12.94","$0.00","-$30,641.92"

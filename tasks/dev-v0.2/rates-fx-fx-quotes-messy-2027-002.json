@@ -1,0 +1,49 @@
+{
+  "id": "rates-fx-fx-quotes-messy-2027-002",
+  "area": "rates-fx",
+  "level": 4,
+  "template": "rates-fx.fx-quotes-messy",
+  "instrument": {
+    "type": "FX cross conversion",
+    "pair": "GBP/JPY",
+    "notional": {
+      "currency": "GBP",
+      "amount": 1000000
+    }
+  },
+  "market": {
+    "as_of_time_utc": "09:31:15.641",
+    "quotes_csv": "time_utc,pair,bid,ask,status\n09:30:48.103, NZD/USD ,0.58391,0.58411,FIRM\n09:31:15.533,USDJPY,153.611,153.631,INDIC\n09:31:10.865,GBP/USD,1.22820,1.22830,FIRM\n09:28:45.747,GBPUSD,1.23140,1.23170,FIRM\n09:24:54.993,USD-JPY,153.241,153.281,FIRM\n09:31:42.674,gbpusd,1.22455,1.22495,FIRM\n09:31:14.156,USD/JPY,153.336,153.366,FIRM\n09:31:02.182,GBPUSD,1.22860,1.22870,FIRM\n09:31:13.619,GBPUSD,1.23045,1.23065,INDIC\n09:31:10.899,USD-JPY,153.191,153.231,FIRM\n09:31:35.363,USD-JPY,153.121,153.161,FIRM\n09:30:57.876,eur usd,1.19731,1.19741,FIRM",
+    "cleaning_rules": [
+      "pair names are written inconsistently; normalise them",
+      "use only rows with status FIRM (INDIC rows are indicative)",
+      "ignore rows timestamped after the as-of time",
+      "ignore stale rows: older than 30 seconds before the as-of time",
+      "for each pair use the most recent remaining row; mid = (bid + ask) / 2",
+      "rows for other pairs are irrelevant"
+    ]
+  },
+  "question": "Clean the dealer quote log as the rules say, then compute the GBP/JPY cross mid from the two USD pairs (cross_mid, JPY per GBP, unrounded) and the JPY equivalent of 1000000 GBP (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_mid",
+      "unit": "JPY per GBP",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "GBP/JPY mid from the cleaned quotes",
+      "answer": 188.35336575
+    },
+    {
+      "name": "quote_amount",
+      "unit": "JPY",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "JPY equivalent of 1000000 GBP at cross_mid",
+      "answer": 188353365.75
+    }
+  ]
+}

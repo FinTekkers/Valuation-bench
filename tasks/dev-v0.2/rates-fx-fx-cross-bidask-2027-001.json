@@ -1,0 +1,58 @@
+{
+  "id": "rates-fx-fx-cross-bidask-2027-001",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.fx-cross-bidask",
+  "instrument": {
+    "type": "FX cross rate, two-way",
+    "pair": "EUR/NZD",
+    "quote_convention": "EUR/NZD = units of NZD per 1 EUR",
+    "pip_size": 0.0001
+  },
+  "market": {
+    "two_way_quotes": {
+      "EUR/USD": {
+        "bid": 1.15874,
+        "ask": 1.15894
+      },
+      "NZD/USD": {
+        "bid": 0.5964,
+        "ask": 0.5965
+      }
+    },
+    "quote_convention": "A/B bid/ask: the dealer buys/sells 1 A for B at bid/ask"
+  },
+  "question": "A dealer quotes only the two USD pairs shown. Compute the EUR/NZD cross bid and ask a client would get by dealing through USD on those quotes (cross_bid, cross_ask, unrounded) and the spread in EUR/NZD pips (spread_pips).",
+  "outputs": [
+    {
+      "name": "cross_bid",
+      "unit": "NZD per EUR",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "EUR/NZD bid",
+      "answer": 1.9425649622799666
+    },
+    {
+      "name": "cross_ask",
+      "unit": "NZD per EUR",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "EUR/NZD ask",
+      "answer": 1.9432260228034877
+    },
+    {
+      "name": "spread_pips",
+      "unit": "pips",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "ask minus bid in EUR/NZD pips (0.0001 per pip)",
+      "answer": 6.6106052352110645
+    }
+  ]
+}

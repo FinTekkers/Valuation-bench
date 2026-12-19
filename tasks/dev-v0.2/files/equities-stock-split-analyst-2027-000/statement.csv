@@ -1,0 +1,11 @@
+"Transactions for account XXXX-1678 as of 10/29/2020"
+"SYNTHETIC trades generated for a benchmark; each trade price lies within that day's traded range. Dividends are the issuer's, paid on the shares the account held."
+"Corporate actions: share adjustments are not listed in this export. Where an issuer pays cash in lieu of fractional shares, this account was paid on the basis of the issuer's closing price on the trading day before the change took effect, adjusted by the ratio (basis (ii) of the issuer's proxy statement), and the fractional share was taken from the most recently acquired lot."
+
+"Date","Settlement Date","Order ID","Action","Symbol","Description","Quantity","Price","Fees & Comm","Amount"
+"09/10/2020","09/14/2020","E2057901","Sell","AAPL","APPLE INC","1,095","$120.38","$0.00","$131,816.10"
+"08/28/2020","09/01/2020","E6094605","Sell","AAPL","APPLE INC","116","$503.92","$0.00","$58,454.72"
+"08/25/2020","08/27/2020","E1050505","Buy","AAPL","APPLE INC","150","$492.43","$0.00","-$73,864.50"
+"08/13/2020","08/17/2020","E2402144","Buy","AAPL","APPLE INC","245","$457.72","$0.00","-$112,141.40"
+"08/13/2020","","","Qualified Dividend","AAPL","APPLE INC","","","","$214.84"
+"07/28/2020","07/30/2020","E8658685","Buy","AAPL","APPLE INC","262","$377.87","$0.00","-$99,001.94"

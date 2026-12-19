@@ -1,0 +1,213 @@
+{
+  "id": "equities-split-dividend-adjustment-2027-000",
+  "area": "equities",
+  "level": 2,
+  "template": "equities.split-dividend-adjustment",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "raw_closes": [
+      {
+        "date": "2029-03-05",
+        "close": 10.56
+      },
+      {
+        "date": "2029-03-06",
+        "close": 10.46
+      },
+      {
+        "date": "2029-03-07",
+        "close": 10.56
+      },
+      {
+        "date": "2029-03-08",
+        "close": 11.05
+      },
+      {
+        "date": "2029-03-09",
+        "close": 11.02
+      },
+      {
+        "date": "2029-03-12",
+        "close": 11.07
+      },
+      {
+        "date": "2029-03-13",
+        "close": 11.18
+      },
+      {
+        "date": "2029-03-14",
+        "close": 11.0
+      },
+      {
+        "date": "2029-03-15",
+        "close": 10.96
+      },
+      {
+        "date": "2029-03-16",
+        "close": 10.98
+      },
+      {
+        "date": "2029-03-19",
+        "close": 11.04
+      },
+      {
+        "date": "2029-03-20",
+        "close": 10.72
+      },
+      {
+        "date": "2029-03-21",
+        "close": 10.73
+      },
+      {
+        "date": "2029-03-22",
+        "close": 10.72
+      },
+      {
+        "date": "2029-03-23",
+        "close": 11.07
+      },
+      {
+        "date": "2029-03-26",
+        "close": 10.92
+      },
+      {
+        "date": "2029-03-27",
+        "close": 10.88
+      },
+      {
+        "date": "2029-03-28",
+        "close": 10.95
+      },
+      {
+        "date": "2029-03-29",
+        "close": 10.9
+      },
+      {
+        "date": "2029-03-30",
+        "close": 11.0
+      },
+      {
+        "date": "2029-04-02",
+        "close": 11.02
+      },
+      {
+        "date": "2029-04-03",
+        "close": 10.82
+      },
+      {
+        "date": "2029-04-04",
+        "close": 10.53
+      },
+      {
+        "date": "2029-04-05",
+        "close": 10.42
+      },
+      {
+        "date": "2029-04-06",
+        "close": 10.51
+      },
+      {
+        "date": "2029-04-09",
+        "close": 10.18
+      },
+      {
+        "date": "2029-04-10",
+        "close": 52.78
+      },
+      {
+        "date": "2029-04-11",
+        "close": 52.58
+      },
+      {
+        "date": "2029-04-12",
+        "close": 51.49
+      },
+      {
+        "date": "2029-04-13",
+        "close": 53.05
+      },
+      {
+        "date": "2029-04-16",
+        "close": 52.91
+      },
+      {
+        "date": "2029-04-17",
+        "close": 52.72
+      },
+      {
+        "date": "2029-04-18",
+        "close": 52.74
+      },
+      {
+        "date": "2029-04-19",
+        "close": 52.32
+      },
+      {
+        "date": "2029-04-20",
+        "close": 53.45
+      },
+      {
+        "date": "2029-04-23",
+        "close": 51.51
+      },
+      {
+        "date": "2029-04-24",
+        "close": 50.77
+      },
+      {
+        "date": "2029-04-25",
+        "close": 50.96
+      },
+      {
+        "date": "2029-04-26",
+        "close": 51.59
+      },
+      {
+        "date": "2029-04-27",
+        "close": 52.79
+      }
+    ],
+    "corporate_actions": [
+      {
+        "ex_date": "2029-04-04",
+        "type": "regular cash dividend",
+        "amount_per_share": 0.08
+      },
+      {
+        "ex_date": "2029-04-10",
+        "type": "split",
+        "description": "1-for-5 reverse split",
+        "new_shares": 1,
+        "old_shares": 5
+      }
+    ],
+    "dividend_units": "each dividend amount is per share as the shares existed on its ex-date"
+  },
+  "question": "Back-adjust XYZ's price history to the last date (2029-04-27) using the CRSP/Yahoo multiplicative convention: for a split of N new shares for M old shares, multiply every close before the ex-date by M/N; for a cash dividend D (regular or special), multiply every close before the ex-date by (1 - D / C), where C is the raw close on the trading day immediately before the ex-date. Factors compound. Give the cumulative adjustment factor for 2029-03-05 and that day's adjusted close.",
+  "outputs": [
+    {
+      "name": "adjustment_factor",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "cumulative backward factor applied to the raw close on the target date",
+      "answer": 4.963031423290204
+    },
+    {
+      "name": "adjusted_close",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "adjusted close on the target date",
+      "answer": 52.40961182994455
+    }
+  ]
+}

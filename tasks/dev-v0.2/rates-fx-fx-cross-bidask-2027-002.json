@@ -1,0 +1,58 @@
+{
+  "id": "rates-fx-fx-cross-bidask-2027-002",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.fx-cross-bidask",
+  "instrument": {
+    "type": "FX cross rate, two-way",
+    "pair": "EUR/AUD",
+    "quote_convention": "EUR/AUD = units of AUD per 1 EUR",
+    "pip_size": 0.0001
+  },
+  "market": {
+    "two_way_quotes": {
+      "EUR/USD": {
+        "bid": 1.16032,
+        "ask": 1.16062
+      },
+      "AUD/USD": {
+        "bid": 0.62965,
+        "ask": 0.62985
+      }
+    },
+    "quote_convention": "A/B bid/ask: the dealer buys/sells 1 A for B at bid/ask"
+  },
+  "question": "A dealer quotes only the two USD pairs shown. Compute the EUR/AUD cross bid and ask a client would get by dealing through USD on those quotes (cross_bid, cross_ask, unrounded) and the spread in EUR/AUD pips (spread_pips).",
+  "outputs": [
+    {
+      "name": "cross_bid",
+      "unit": "AUD per EUR",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "EUR/AUD bid",
+      "answer": 1.8422164007303325
+    },
+    {
+      "name": "cross_ask",
+      "unit": "AUD per EUR",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "EUR/AUD ask",
+      "answer": 1.8432780115937424
+    },
+    {
+      "name": "spread_pips",
+      "unit": "pips",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "ask minus bid in EUR/AUD pips (0.0001 per pip)",
+      "answer": 10.616108634098342
+    }
+  ]
+}

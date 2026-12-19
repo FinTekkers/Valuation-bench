@@ -1,0 +1,110 @@
+{
+  "id": "rates-fx-sofr-averages-2027-001",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.sofr-averages",
+  "instrument": {
+    "type": "SOFR Averages (Federal Reserve Bank of New York)",
+    "publication_date": "2029-09-04",
+    "definition": "The n-day SOFR Average published on date P compounds SOFR over the n calendar days from P - n (inclusive) to P (exclusive): average = [prod(1 + SOFR_i * n_i / 360) - 1] * 360 / n, where SOFR_i is the SOFR for business day i in the period, n_i the calendar days it applies for (until the next business day or P). If P - n is not a business day, the SOFR of the business day before P - n applies from P - n until the first business day in the period."
+  },
+  "market": {
+    "sofr_fixings_pct": {
+      "2029-06-01": 0.71,
+      "2029-06-04": 0.72,
+      "2029-06-05": 0.73,
+      "2029-06-06": 0.73,
+      "2029-06-07": 0.73,
+      "2029-06-08": 0.74,
+      "2029-06-11": 0.73,
+      "2029-06-12": 0.75,
+      "2029-06-13": 0.73,
+      "2029-06-14": 0.73,
+      "2029-06-15": 0.73,
+      "2029-06-18": 0.74,
+      "2029-06-20": 0.74,
+      "2029-06-21": 0.74,
+      "2029-06-22": 0.74,
+      "2029-06-25": 0.74,
+      "2029-06-26": 0.74,
+      "2029-06-27": 0.74,
+      "2029-06-28": 0.73,
+      "2029-06-29": 0.78,
+      "2029-07-02": 0.73,
+      "2029-07-03": 0.73,
+      "2029-07-05": 0.74,
+      "2029-07-06": 0.74,
+      "2029-07-09": 0.76,
+      "2029-07-10": 0.76,
+      "2029-07-11": 0.75,
+      "2029-07-12": 0.75,
+      "2029-07-13": 0.76,
+      "2029-07-16": 0.78,
+      "2029-07-17": 0.78,
+      "2029-07-18": 0.78,
+      "2029-07-19": 0.78,
+      "2029-07-20": 0.77,
+      "2029-07-23": 0.77,
+      "2029-07-24": 0.76,
+      "2029-07-25": 0.75,
+      "2029-07-26": 0.73,
+      "2029-07-27": 0.73,
+      "2029-07-30": 0.73,
+      "2029-07-31": 0.73,
+      "2029-08-01": 0.73,
+      "2029-08-02": 0.73,
+      "2029-08-03": 0.74,
+      "2029-08-06": 0.74,
+      "2029-08-07": 0.74,
+      "2029-08-08": 0.74,
+      "2029-08-09": 0.74,
+      "2029-08-10": 0.74,
+      "2029-08-13": 0.72,
+      "2029-08-14": 0.72,
+      "2029-08-15": 0.73,
+      "2029-08-16": 0.73,
+      "2029-08-17": 0.73,
+      "2029-08-20": 0.73,
+      "2029-08-21": 0.73,
+      "2029-08-22": 0.73,
+      "2029-08-23": 0.73,
+      "2029-08-24": 0.73,
+      "2029-08-27": 0.72,
+      "2029-08-28": 0.72,
+      "2029-08-29": 0.72,
+      "2029-08-30": 0.72,
+      "2029-08-31": 0.74
+    },
+    "fixings_note": "SOFR in percent, keyed by the business day it applies to (its value date; it is published the next business day).",
+    "us_government_securities_holidays": [
+      "2029-05-28",
+      "2029-06-19",
+      "2029-07-04",
+      "2029-09-03"
+    ],
+    "business_days": "weekdays that are not in us_government_securities_holidays"
+  },
+  "question": "Compute the 30-day and 90-day SOFR Averages published on 2029-09-04 (sofr_30d_average and sofr_90d_average, in percent, to at least 5 decimal places).",
+  "outputs": [
+    {
+      "name": "sofr_30d_average",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "30-day SOFR Average published on the date",
+      "answer": 0.7322083301557925
+    },
+    {
+      "name": "sofr_90d_average",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "90-day SOFR Average published on the date",
+      "answer": 0.742005559132064
+    }
+  ]
+}

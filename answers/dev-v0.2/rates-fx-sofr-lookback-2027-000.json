@@ -1,0 +1,47 @@
+{
+  "id": "rates-fx-sofr-lookback-2027-000",
+  "answers": {
+    "compounded_rate": 4.1021897877385785,
+    "interest_amount": 2096674.7803997176
+  },
+  "check": {
+    "compounded_rate": 4.1021897877385785,
+    "interest_amount": 2096674.7803997176
+  },
+  "variants": {
+    "no-lookback": {
+      "compounded_rate": 4.103059573438918,
+      "interest_amount": 2097119.3375354465
+    },
+    "lookback-without-shift": {
+      "compounded_rate": 4.100896296564936,
+      "interest_amount": 2096013.662688745
+    },
+    "simple-not-compounded": {
+      "compounded_rate": 4.059784946236559,
+      "interest_amount": 2075001.1947431301
+    },
+    "unweighted-weekends": {
+      "compounded_rate": 4.088107268155624,
+      "interest_amount": 2089477.0481684296
+    }
+  },
+  "sources": [
+    "answers: daily compounding loop in rates_fx.sofr_compound",
+    "check: QuantLib OvernightIndexedCoupon(lookbackDays, applyObservationShift)"
+  ],
+  "tolerances": {
+    "compounded_rate": {
+      "kind": "bp",
+      "value": 0.05
+    },
+    "interest_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "compounded_rate": "%",
+    "interest_amount": "USD"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "rates-fx-fx-cross-2027-000",
+  "answers": {
+    "cross_rate": 1.1380700066,
+    "quote_amount": 1138070.0066
+  },
+  "check": {
+    "cross_rate": 1.1380700066,
+    "quote_amount": 1138070.0066
+  },
+  "variants": {
+    "inverted-cross": {
+      "cross_rate": 0.878680568155481,
+      "quote_amount": 878680.568155481
+    },
+    "wrong-combination": {
+      "cross_rate": 1.6180693010278302,
+      "quote_amount": 1618069.3010278302
+    }
+  },
+  "sources": [
+    "answers: case analysis multiply/divide in rates_fx.cross_mid",
+    "check: USD value of each currency as exact fractions, then their ratio"
+  ],
+  "tolerances": {
+    "cross_rate": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "quote_amount": {
+      "kind": "relative",
+      "value": 1e-05
+    }
+  },
+  "units": {
+    "cross_rate": "CHF per GBP",
+    "quote_amount": "CHF"
+  }
+}

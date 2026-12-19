@@ -1,0 +1,59 @@
+{
+  "id": "equities-historical-var-es-2027-000",
+  "answers": {
+    "var_95": 174603.0,
+    "es_95": 211435.4,
+    "var_99": 228932.0,
+    "es_99": 262872.5
+  },
+  "check": {
+    "var_95": 174603.0,
+    "es_95": 211435.4,
+    "var_99": 228932.0,
+    "es_99": 262872.5
+  },
+  "variants": {
+    "wrong-quantile-index": {
+      "var_95": 171336.0,
+      "es_95": 207790.0,
+      "var_99": 224334.0,
+      "es_99": 250026.33333333334
+    },
+    "numpy-percentile-interpolated": {
+      "var_95": 171499.34999999998,
+      "var_99": 224379.97999999998
+    },
+    "es-excludes-var-observation": {
+      "es_95": 215527.88888888888,
+      "es_99": 296813.0
+    }
+  },
+  "sources": [
+    "answers: sort losses descending, k-th and mean of top k",
+    "check: counting-based quantile and heapq top-k with fsum"
+  ],
+  "tolerances": {
+    "var_95": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "es_95": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "var_99": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "es_99": {
+      "kind": "relative",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "var_95": "USD",
+    "es_95": "USD",
+    "var_99": "USD",
+    "es_99": "USD"
+  }
+}

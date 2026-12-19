@@ -1,42 +1,39 @@
 {
   "id": "bonds-treasury-32nds-2027-000",
   "answers": {
-    "clean_price": 91.1640625,
-    "settlement_date": "2025-04-03",
-    "accrued_interest": 0.5925414364640884,
-    "yield_to_maturity": 3.376986946365887,
-    "invoice_amount": 917566.04
+    "clean_price": 70.1875,
+    "settlement_date": "2027-12-07",
+    "accrued_interest": 1.0869565217391304,
+    "yield_to_maturity": 4.522277406538441,
+    "invoice_amount": 17818614.13
   },
   "check": {
-    "clean_price": 91.1640625,
-    "settlement_date": "2025-04-03",
-    "accrued_interest": 0.592541436464078,
-    "yield_to_maturity": 3.3769869463658835,
-    "invoice_amount": 917566.03936464
+    "clean_price": 70.1875,
+    "settlement_date": "2027-12-07",
+    "accrued_interest": 1.0869565217391353,
+    "yield_to_maturity": 4.52227740653844,
+    "invoice_amount": 17818614.13043479
   },
   "variants": {
     "settle-T+0": {
-      "settlement_date": "2025-04-02",
-      "accrued_interest": 0.5849447513812155,
-      "invoice_amount": 917490.0725138122
+      "settlement_date": "2027-12-06",
+      "accrued_interest": 1.0801630434782608,
+      "invoice_amount": 17816915.760869566
     },
     "settle-T+2": {
-      "settlement_date": "2025-04-04",
-      "accrued_interest": 0.6001381215469613,
-      "invoice_amount": 917642.0062154697
+      "settlement_date": "2027-12-08",
+      "accrued_interest": 1.09375,
+      "invoice_amount": 17820312.5
     },
     "other-side": {
-      "clean_price": 91.171875,
-      "invoice_amount": 917644.1643646408
+      "clean_price": 70.203125,
+      "yield_to_maturity": 4.520945611961684,
+      "invoice_amount": 17822520.38043478
     },
     "dash-read-as-decimal": {
-      "clean_price": 91.05,
-      "yield_to_maturity": 3.385557206439876,
-      "invoice_amount": 916425.4143646408
-    },
-    "fraction-of-32nd-ignored": {
-      "clean_price": 91.15625,
-      "invoice_amount": 917487.9143646408
+      "clean_price": 70.06,
+      "yield_to_maturity": 4.533159135329427,
+      "invoice_amount": 17786739.13043478
     }
   },
   "sources": [

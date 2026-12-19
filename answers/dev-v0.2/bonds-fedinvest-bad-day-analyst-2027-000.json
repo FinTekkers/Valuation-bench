@@ -1,0 +1,169 @@
+{
+  "id": "bonds-fedinvest-bad-day-analyst-2027-000",
+  "answers": {
+    "n_flagged": 1.0,
+    "n_single_side": 3.0,
+    "price_91282CKJ9": 100.03125,
+    "price_91282CQY0": 99.03125,
+    "price_91282CRB9": 99.15625,
+    "yield_91282CQY0": 4.772827110619351,
+    "yield_91282CMK4": 4.864319219820863,
+    "yield_912810RJ9": 5.432858406134407,
+    "par_2y": 4.8024235028277396,
+    "par_5y": 4.861032680572991,
+    "par_10y": 4.963625921889319,
+    "par_2y_change": -7.6533012161340785,
+    "par_5y_change": -8.509024577292479,
+    "par_10y_change": -7.777400418785518
+  },
+  "check": {
+    "n_flagged": 1.0,
+    "n_single_side": 3.0,
+    "price_91282CKJ9": 100.03125,
+    "price_91282CQY0": 99.03125,
+    "price_91282CRB9": 99.15625,
+    "yield_91282CQY0": 4.77282711061934,
+    "yield_91282CMK4": 4.86431921982087,
+    "yield_912810RJ9": 5.43285840613442,
+    "par_2y": 4.802423502827738,
+    "par_5y": 4.861032680572966,
+    "par_10y": 4.9636259218893075,
+    "par_2y_change": -7.653301216134878,
+    "par_5y_change": -8.509024577294522,
+    "par_10y_change": -7.777400418786495
+  },
+  "variants": {
+    "eod-carried-forward": {
+      "n_single_side": 0.0,
+      "price_91282CQY0": 98.90625,
+      "price_91282CRB9": 99.0625,
+      "yield_91282CQY0": 4.857242333448436,
+      "yield_91282CMK4": 4.950548252448105,
+      "yield_912810RJ9": 5.492993839109249,
+      "par_2y": 4.886051208293962,
+      "par_2y_change": 0.7094693304875221,
+      "par_5y": 4.950678813865833,
+      "par_5y_change": 0.4555887519922308,
+      "par_10y": 5.035750455579788,
+      "par_10y_change": -0.5649470497384179
+    },
+    "sell-column-only": {
+      "n_single_side": 0.0,
+      "yield_91282CMK4": 4.866075043185806,
+      "yield_912810RJ9": 5.435387608370673,
+      "par_2y": 4.808897546249429,
+      "par_2y_change": -7.005896873965778,
+      "par_5y": 4.864347938381469,
+      "par_5y_change": -8.353663512273446,
+      "par_10y": 4.967385443526889,
+      "par_10y_change": -8.69237257372344
+    },
+    "buy-column-else-sell": {
+      "n_single_side": 0.0,
+      "yield_91282CMK4": 4.8625635606704165,
+      "yield_912810RJ9": 5.43033023240618,
+      "par_2y": 4.795950584161255,
+      "par_2y_change": -7.4469402230340265,
+      "par_5y": 4.857718052394302,
+      "par_5y_change": -8.631515392380162,
+      "par_10y": 4.95987015242019,
+      "par_10y_change": -8.886553175951128
+    },
+    "settle-T+0": {
+      "yield_91282CQY0": 4.7693804857705215,
+      "par_2y": 4.795935142659259,
+      "par_2y_change": -8.078563516041104,
+      "par_5y": 4.856431714958402,
+      "par_5y_change": -8.809067496977185,
+      "par_10y": 4.96965173363584,
+      "par_10y_change": -7.363344607155398
+    },
+    "par-nearest-not-interpolated": {
+      "par_2y": 4.805460447988072,
+      "par_5y": 4.859697055033863,
+      "par_10y": 5.006627296318687,
+      "par_10y_change": -6.975390189330266
+    },
+    "single-side-counted-as-flagged": {
+      "n_flagged": 4.0
+    }
+  },
+  "sources": [
+    "answers: FinTekkers MDI-183 price rule (SELL as bid, BUY as ask, END OF DAY as mid, zero sides unset) resolved by ledger-models Price.get_price_quote (LM-508); FinTekkers valuation-service RunValuation YIELD_TO_MATURITY at T+1 SIFMA settlement; par yields interpolated from those yields",
+    "check: plain-Python policy in exact fractions; QuantLib FixedRateBond yields (ActualActual ISMA, semiannual compounding)"
+  ],
+  "tolerances": {
+    "n_flagged": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "n_single_side": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "price_91282CKJ9": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "price_91282CQY0": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "price_91282CRB9": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "yield_91282CQY0": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_91282CMK4": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "yield_912810RJ9": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "par_2y": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "par_5y": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "par_10y": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "par_2y_change": {
+      "kind": "absolute",
+      "value": 0.1
+    },
+    "par_5y_change": {
+      "kind": "absolute",
+      "value": 0.1
+    },
+    "par_10y_change": {
+      "kind": "absolute",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "n_flagged": "count",
+    "n_single_side": "count",
+    "price_91282CKJ9": "per 100 face",
+    "price_91282CQY0": "per 100 face",
+    "price_91282CRB9": "per 100 face",
+    "yield_91282CQY0": "%",
+    "yield_91282CMK4": "%",
+    "yield_912810RJ9": "%",
+    "par_2y": "%",
+    "par_5y": "%",
+    "par_10y": "%",
+    "par_2y_change": "bp",
+    "par_5y_change": "bp",
+    "par_10y_change": "bp"
+  }
+}

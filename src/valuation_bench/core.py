@@ -165,15 +165,17 @@ def register(t: Template) -> Template:
 
 def generate(template: Template, seed: int, idx: int, max_tries: int = 50) -> Instance:
     """A checked instance of `template`, deterministic in (seed, idx)."""
+    rejected: list[str] = []
     for attempt in range(max_tries):
         rng = random.Random(f"{template.name}|{seed}|{idx}|{attempt}")
-        inst = template.build(rng, f"{template.name.replace('.', '-')}-{seed}-{idx:03d}")
-        try:
+        try:  # a build may reject its own draw by raising Disagreement too
+            inst = template.build(rng, f"{template.name.replace('.', '-')}-{seed}-{idx:03d}")
             agree(inst)
             return inst
-        except Disagreement:
+        except Disagreement as exc:
+            rejected.append(str(exc))
             continue
-    raise RuntimeError(f"{template.name}: no agreeing instance after {max_tries} tries")
+    raise RuntimeError(f"{template.name}: no agreeing instance after {max_tries} tries; last: {rejected[-1:]}")
 
 
 def write_files(task_dir: Path, inst: Instance) -> None:

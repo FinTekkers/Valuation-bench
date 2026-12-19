@@ -68,7 +68,7 @@ from pathlib import Path
 import QuantLib as ql
 
 from .. import fintekkers as fk
-from ..core import DataFile, Instance, Output, Template, register
+from ..core import DataFile, Disagreement, Instance, Output, Template, register
 from .bonds import (
     Redraw,
     ab,
@@ -463,7 +463,9 @@ def build(rng: random.Random, iid: str) -> Instance:
     check = {k: check[k] for k in names}
     variants = {v: {k: x for k, x in alt.items() if k in answers} for v, alt in variants.items()}
     if abs(fk_pl - variants["corp-equity-t+1-before-switch"]["realized_pnl_round_trip"]) > 0.01:
-        raise RuntimeError(f"valuation-service lot P&L {fk_pl} no longer matches the T+1-before-switch variant")
+        # The service should still show the VS-224 gap (T+1 before the switch); a draw where it
+        # matches neither that nor anything we can explain is rejected and redrawn, never shipped.
+        raise Disagreement(f"valuation-service lot P&L {fk_pl} doesn't match the T+1-before-switch variant")
     files = [DataFile("executions.csv", blotter_csv(book, rng),
                       "broker execution blotter export (synthetic trades; header lines start with #)"),
              DataFile(f"fedinvest_{R}.csv", raw(f"fedinvest_{R}.csv.gz"),

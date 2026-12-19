@@ -1,0 +1,200 @@
+{
+  "id": "bonds-t1-switch-analyst-2027-000",
+  "answers": {
+    "settle_e541879": "2024-05-28",
+    "settle_e541889": "2024-05-29",
+    "settle_e541885": "2024-05-28",
+    "settle_e541899": "2024-05-29",
+    "settle_e541897": "2024-05-29",
+    "n_settling_2024_05_29": 6.0,
+    "position_synunev4m_2024_05_28": 4000000.0,
+    "position_aapl_2024_05_28": 0.0,
+    "position_synaur6ev_2024_05_28": 3000000.0,
+    "position_synunev4m_2024_05_29": 6000000.0,
+    "position_aapl_2024_05_29": 2100.0,
+    "position_synaur6ev_2024_05_29": 0.0,
+    "accrued_e541879": 57729.166666666664,
+    "accrued_e541889": 4083.3333333333335,
+    "accrued_e541885": 23344.78021978022,
+    "accrued_e541871": 35808.72252747253,
+    "realized_pnl_round_trip": 1909.1666666666679,
+    "market_value_settled": 17137523.88
+  },
+  "check": {
+    "settle_e541879": "2024-05-28",
+    "settle_e541889": "2024-05-29",
+    "settle_e541885": "2024-05-28",
+    "settle_e541899": "2024-05-29",
+    "settle_e541897": "2024-05-29",
+    "n_settling_2024_05_29": 6.0,
+    "position_synunev4m_2024_05_28": 4000000.0,
+    "position_aapl_2024_05_28": 0.0,
+    "position_synaur6ev_2024_05_28": 3000000.0,
+    "position_synunev4m_2024_05_29": 6000000.0,
+    "position_aapl_2024_05_29": 2100.0,
+    "position_synaur6ev_2024_05_29": 0.0,
+    "accrued_e541879": 57729.16666666683,
+    "accrued_e541889": 4083.3333333334385,
+    "accrued_e541885": 23344.780219780263,
+    "accrued_e541871": 35808.722527472804,
+    "realized_pnl_round_trip": 1909.1666666665878,
+    "market_value_settled": 17137523.886752136
+  },
+  "variants": {
+    "corp-equity-t+1-before-switch": {
+      "settle_e541879": "2024-05-24",
+      "settle_e541889": "2024-05-28",
+      "n_settling_2024_05_29": 4.0,
+      "position_aapl_2024_05_28": 2900.0,
+      "accrued_e541879": 56312.50000000021,
+      "accrued_e541889": 3937.500000000149,
+      "realized_pnl_round_trip": 2263.3333333332434
+    },
+    "corp-equity-t+2-after-switch": {
+      "settle_e541899": "2024-05-30",
+      "n_settling_2024_05_29": 3.0,
+      "position_synunev4m_2024_05_29": 4000000.0,
+      "position_aapl_2024_05_29": 2900.0,
+      "position_synaur6ev_2024_05_29": 3000000.0,
+      "realized_pnl_round_trip": 2263.3333333332434,
+      "market_value_settled": 17641068.60897436
+    },
+    "memorial-day-ignored": {
+      "settle_e541879": "2024-05-27",
+      "settle_e541889": "2024-05-28",
+      "settle_e541885": "2024-05-27",
+      "n_settling_2024_05_29": 4.0,
+      "position_aapl_2024_05_28": 2900.0,
+      "accrued_e541879": 57375.000000000175,
+      "accrued_e541889": 3937.500000000149,
+      "accrued_e541885": 23118.131868132277
+    },
+    "treasuries-t+2": {
+      "settle_e541885": "2024-05-29",
+      "settle_e541897": "2024-05-30",
+      "accrued_e541885": 23571.428571428245,
+      "accrued_e541871": 36177.88461538485,
+      "market_value_settled": 11809999.848290598
+    },
+    "trade-date-positions": {
+      "position_synunev4m_2024_05_28": 6000000.0,
+      "position_aapl_2024_05_28": 2100.0,
+      "position_synaur6ev_2024_05_28": 0.0
+    },
+    "accrued-at-trade-date": {
+      "accrued_e541879": 55958.333333333554,
+      "accrued_e541889": 3354.166666666658,
+      "accrued_e541885": 22438.1868131871,
+      "accrued_e541871": 35439.560439560206,
+      "realized_pnl_round_trip": 2263.33333333324
+    },
+    "clean-pnl": {
+      "realized_pnl_round_trip": -570.0
+    },
+    "corp-act-act-daycount": {
+      "accrued_e541879": 57479.50819672143,
+      "accrued_e541889": 3994.565217391277,
+      "realized_pnl_round_trip": 1868.52459016369,
+      "market_value_settled": 17136940.053498
+    }
+  },
+  "sources": [
+    "answers: settlement dates and positions by our rule (Treasuries T+1; corporates and stocks T+2 for trade dates to 2024-05-24, T+1 from 2024-05-28 under amended Rule 15c6-1; SIFMA holidays); FinTekkers valuation-service RunValuation: ACCRUED_INTEREST per sampled trade and per round-trip leg at its settlement date; MARKET_VALUE per settled bond position at 2024-05-30",
+    "check: QuantLib UnitedStates GovernmentBond/NYSE calendars, QuantLib FixedRateBond accrued (ActualActual ISMA / Thirty360 USA), exact-fraction running balances",
+    "FinTekkers gap: FinTekkers valuation-service RunValuation PROFIT_LOSS with the round trip's lot = 2263.34 (lot settled T+1 from its trade date, valuation-service engine/settlement.rs), the corp-equity-t+1-before-switch variant"
+  ],
+  "tolerances": {
+    "settle_e541879": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "settle_e541889": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "settle_e541885": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "settle_e541899": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "settle_e541897": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "n_settling_2024_05_29": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "position_synunev4m_2024_05_28": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "position_aapl_2024_05_28": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "position_synaur6ev_2024_05_28": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "position_synunev4m_2024_05_29": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "position_aapl_2024_05_29": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "position_synaur6ev_2024_05_29": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_e541879": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_e541889": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_e541885": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_e541871": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "realized_pnl_round_trip": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "market_value_settled": {
+      "kind": "absolute",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "settle_e541879": "date",
+    "settle_e541889": "date",
+    "settle_e541885": "date",
+    "settle_e541899": "date",
+    "settle_e541897": "date",
+    "n_settling_2024_05_29": "count",
+    "position_synunev4m_2024_05_28": "face",
+    "position_aapl_2024_05_28": "shares",
+    "position_synaur6ev_2024_05_28": "face",
+    "position_synunev4m_2024_05_29": "face",
+    "position_aapl_2024_05_29": "shares",
+    "position_synaur6ev_2024_05_29": "face",
+    "accrued_e541879": "USD",
+    "accrued_e541889": "USD",
+    "accrued_e541885": "USD",
+    "accrued_e541871": "USD",
+    "realized_pnl_round_trip": "USD",
+    "market_value_settled": "USD"
+  }
+}

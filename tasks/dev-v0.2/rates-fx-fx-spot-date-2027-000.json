@@ -1,0 +1,35 @@
+{
+  "id": "rates-fx-fx-spot-date-2027-000",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.fx-spot-date",
+  "instrument": {
+    "type": "FX spot trade",
+    "pair": "EUR/USD",
+    "trade_date": "2028-01-14",
+    "trade_date_weekday": "Friday"
+  },
+  "market": {
+    "holidays": {
+      "EUR": [],
+      "USD": [
+        "2028-01-17"
+      ]
+    },
+    "holidays_cover": "2028-01-04 to 2028-02-08",
+    "note": "Saturdays and Sundays are non-business days in every centre."
+  },
+  "question": "A EUR/USD spot trade is done on 2028-01-14. Using the settlement holiday calendars given and market-standard FX spot conventions, what is the spot value date (spot_value_date)?",
+  "outputs": [
+    {
+      "name": "spot_value_date",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "spot value date, YYYY-MM-DD",
+      "answer": "2028-01-18"
+    }
+  ]
+}

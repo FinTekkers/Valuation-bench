@@ -1,0 +1,111 @@
+{
+  "id": "rates-fx-sofr-averages-2027-002",
+  "area": "rates-fx",
+  "level": 2,
+  "template": "rates-fx.sofr-averages",
+  "instrument": {
+    "type": "SOFR Averages (Federal Reserve Bank of New York)",
+    "publication_date": "2026-10-08",
+    "definition": "The n-day SOFR Average published on date P compounds SOFR over the n calendar days from P - n (inclusive) to P (exclusive): average = [prod(1 + SOFR_i * n_i / 360) - 1] * 360 / n, where SOFR_i is the SOFR for business day i in the period, n_i the calendar days it applies for (until the next business day or P). If P - n is not a business day, the SOFR of the business day before P - n applies from P - n until the first business day in the period."
+  },
+  "market": {
+    "sofr_fixings_pct": {
+      "2026-07-07": 3.95,
+      "2026-07-08": 3.97,
+      "2026-07-09": 3.97,
+      "2026-07-10": 3.99,
+      "2026-07-13": 3.99,
+      "2026-07-14": 3.99,
+      "2026-07-15": 3.99,
+      "2026-07-16": 3.97,
+      "2026-07-17": 3.97,
+      "2026-07-20": 3.97,
+      "2026-07-21": 3.97,
+      "2026-07-22": 3.97,
+      "2026-07-23": 3.97,
+      "2026-07-24": 3.97,
+      "2026-07-27": 3.96,
+      "2026-07-28": 3.96,
+      "2026-07-29": 3.96,
+      "2026-07-30": 3.96,
+      "2026-07-31": 4.01,
+      "2026-08-03": 3.97,
+      "2026-08-04": 3.96,
+      "2026-08-05": 3.96,
+      "2026-08-06": 3.96,
+      "2026-08-07": 3.96,
+      "2026-08-10": 3.96,
+      "2026-08-11": 3.98,
+      "2026-08-12": 3.96,
+      "2026-08-13": 3.98,
+      "2026-08-14": 3.98,
+      "2026-08-17": 3.98,
+      "2026-08-18": 3.98,
+      "2026-08-19": 3.98,
+      "2026-08-20": 3.98,
+      "2026-08-21": 3.98,
+      "2026-08-24": 3.97,
+      "2026-08-25": 3.97,
+      "2026-08-26": 3.97,
+      "2026-08-27": 3.97,
+      "2026-08-28": 3.97,
+      "2026-08-31": 3.99,
+      "2026-09-01": 3.98,
+      "2026-09-02": 3.98,
+      "2026-09-03": 3.98,
+      "2026-09-04": 3.99,
+      "2026-09-08": 3.99,
+      "2026-09-09": 4.01,
+      "2026-09-10": 4.02,
+      "2026-09-11": 4.04,
+      "2026-09-14": 4.04,
+      "2026-09-15": 4.04,
+      "2026-09-16": 4.04,
+      "2026-09-17": 4.04,
+      "2026-09-18": 4.05,
+      "2026-09-21": 4.05,
+      "2026-09-22": 4.05,
+      "2026-09-23": 4.04,
+      "2026-09-24": 4.04,
+      "2026-09-25": 4.04,
+      "2026-09-28": 4.04,
+      "2026-09-29": 4.04,
+      "2026-09-30": 4.12,
+      "2026-10-01": 4.06,
+      "2026-10-02": 4.04,
+      "2026-10-05": 4.04,
+      "2026-10-06": 4.04,
+      "2026-10-07": 4.04
+    },
+    "fixings_note": "SOFR in percent, keyed by the business day it applies to (its value date; it is published the next business day).",
+    "us_government_securities_holidays": [
+      "2026-07-03",
+      "2026-09-07",
+      "2026-10-12"
+    ],
+    "business_days": "weekdays that are not in us_government_securities_holidays"
+  },
+  "question": "Compute the 30-day and 90-day SOFR Averages published on 2026-10-08 (sofr_30d_average and sofr_90d_average, in percent, to at least 5 decimal places).",
+  "outputs": [
+    {
+      "name": "sofr_30d_average",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "30-day SOFR Average published on the date",
+      "answer": 4.048070830074479
+    },
+    {
+      "name": "sofr_90d_average",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.05
+      },
+      "description": "90-day SOFR Average published on the date",
+      "answer": 4.017613219580873
+    }
+  ]
+}

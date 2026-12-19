@@ -1,0 +1,235 @@
+{
+  "id": "bonds-juneteenth-settlement-analyst-2027-000",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.juneteenth-settlement-analyst",
+  "instrument": {
+    "portfolio": "US Treasury notes trading account",
+    "files": [
+      "blotter_2021-06.csv",
+      "blotter_2022-06.csv"
+    ]
+  },
+  "market": {
+    "settlement": "regular",
+    "prices": "Price column: clean, per 100 face (decimal or 32nds)"
+  },
+  "question": "A Treasury desk's two June blotters (blotter_2021-06.csv and blotter_2022-06.csv) were exported before settlement dates were assigned; every trade is for regular settlement in the US Treasury market. For trades 212490, 215262, 216973, 213415, 229152, 223993 give the settlement date (settle_<id>), the accrued interest on the face traded at settlement (accrued_<id>, USD) and the invoice amount (invoice_<id>, USD: principal amount at the clean price plus accrued interest, on the face traded, each rounded to the cent), with <id> the trade id. Then give each blotter's net cash (net_cash_2021 and net_cash_2022, USD): the sum of its invoice amounts, buys positive and sells negative.",
+  "outputs": [
+    {
+      "name": "settle_212490",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade 212490 (regular settlement)",
+      "answer": "2021-06-16"
+    },
+    {
+      "name": "accrued_212490",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest at settlement on trade 212490's face",
+      "answer": 16508.152173913044
+    },
+    {
+      "name": "invoice_212490",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "invoice (settlement) amount of trade 212490",
+      "answer": 5067094.09
+    },
+    {
+      "name": "settle_215262",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade 215262 (regular settlement)",
+      "answer": "2021-06-18"
+    },
+    {
+      "name": "accrued_215262",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest at settlement on trade 215262's face",
+      "answer": 692.9347826086956
+    },
+    {
+      "name": "invoice_215262",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "invoice (settlement) amount of trade 215262",
+      "answer": 2986396.06
+    },
+    {
+      "name": "settle_216973",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade 216973 (regular settlement)",
+      "answer": "2021-06-21"
+    },
+    {
+      "name": "accrued_216973",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest at settlement on trade 216973's face",
+      "answer": 26494.565217391304
+    },
+    {
+      "name": "invoice_216973",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "invoice (settlement) amount of trade 216973",
+      "answer": 15078643.01
+    },
+    {
+      "name": "settle_213415",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade 213415 (regular settlement)",
+      "answer": "2021-06-22"
+    },
+    {
+      "name": "accrued_213415",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest at settlement on trade 213415's face",
+      "answer": 87126.35869565218
+    },
+    {
+      "name": "invoice_213415",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "invoice (settlement) amount of trade 213415",
+      "answer": 24964079.49
+    },
+    {
+      "name": "settle_229152",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade 229152 (regular settlement)",
+      "answer": "2022-06-17"
+    },
+    {
+      "name": "accrued_229152",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest at settlement on trade 229152's face",
+      "answer": 121823.2044198895
+    },
+    {
+      "name": "invoice_229152",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "invoice (settlement) amount of trade 229152",
+      "answer": 10087448.2
+    },
+    {
+      "name": "settle_223993",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade 223993 (regular settlement)",
+      "answer": "2022-06-21"
+    },
+    {
+      "name": "accrued_223993",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest at settlement on trade 223993's face",
+      "answer": 107113.25966850828
+    },
+    {
+      "name": "invoice_223993",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "invoice (settlement) amount of trade 223993",
+      "answer": 19131332.01
+    },
+    {
+      "name": "net_cash_2021",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.05
+      },
+      "description": "the 2021 blotter's net invoice amount: buys positive, sells negative",
+      "answer": 47369667.12
+    },
+    {
+      "name": "net_cash_2022",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.05
+      },
+      "description": "the 2022 blotter's net invoice amount: buys positive, sells negative",
+      "answer": 38605841.5
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "blotter_2021-06.csv",
+      "description": "OMS trade blotter export, Treasury desk, June 2021",
+      "sha256": "111a195bede49a5958c8ff649226b3cee5371f7cbb7b48bb949cc45b9d30e053"
+    },
+    {
+      "name": "blotter_2022-06.csv",
+      "description": "OMS trade blotter export, Treasury desk, June 2022",
+      "sha256": "fa5d49e223d1f30000d94155b10d44e9db299a668405be0cb26f0e31cb65da9e"
+    }
+  ]
+}

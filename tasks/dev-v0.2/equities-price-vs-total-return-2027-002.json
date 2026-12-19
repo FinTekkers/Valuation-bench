@@ -1,0 +1,205 @@
+{
+  "id": "equities-price-vs-total-return-2027-002",
+  "area": "equities",
+  "level": 1,
+  "template": "equities.price-vs-total-return",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "closes": [
+      {
+        "date": "2021-11-22",
+        "close": 63.53
+      },
+      {
+        "date": "2021-11-23",
+        "close": 65.52
+      },
+      {
+        "date": "2021-11-24",
+        "close": 64.9
+      },
+      {
+        "date": "2021-11-25",
+        "close": 66.25
+      },
+      {
+        "date": "2021-11-26",
+        "close": 66.5
+      },
+      {
+        "date": "2021-11-29",
+        "close": 68.32
+      },
+      {
+        "date": "2021-11-30",
+        "close": 69.27
+      },
+      {
+        "date": "2021-12-01",
+        "close": 70.85
+      },
+      {
+        "date": "2021-12-02",
+        "close": 68.36
+      },
+      {
+        "date": "2021-12-03",
+        "close": 66.81
+      },
+      {
+        "date": "2021-12-06",
+        "close": 66.69
+      },
+      {
+        "date": "2021-12-07",
+        "close": 64.52
+      },
+      {
+        "date": "2021-12-08",
+        "close": 66.15
+      },
+      {
+        "date": "2021-12-09",
+        "close": 68.34
+      },
+      {
+        "date": "2021-12-10",
+        "close": 65.54
+      },
+      {
+        "date": "2021-12-13",
+        "close": 66.25
+      },
+      {
+        "date": "2021-12-14",
+        "close": 68.5
+      },
+      {
+        "date": "2021-12-15",
+        "close": 67.16
+      },
+      {
+        "date": "2021-12-16",
+        "close": 67.15
+      },
+      {
+        "date": "2021-12-17",
+        "close": 66.96
+      },
+      {
+        "date": "2021-12-20",
+        "close": 66.36
+      },
+      {
+        "date": "2021-12-21",
+        "close": 69.06
+      },
+      {
+        "date": "2021-12-22",
+        "close": 69.25
+      },
+      {
+        "date": "2021-12-23",
+        "close": 68.86
+      },
+      {
+        "date": "2021-12-24",
+        "close": 69.69
+      },
+      {
+        "date": "2021-12-27",
+        "close": 69.65
+      },
+      {
+        "date": "2021-12-28",
+        "close": 70.94
+      },
+      {
+        "date": "2021-12-29",
+        "close": 71.42
+      },
+      {
+        "date": "2021-12-30",
+        "close": 70.9
+      },
+      {
+        "date": "2021-12-31",
+        "close": 69.6
+      },
+      {
+        "date": "2022-01-03",
+        "close": 69.34
+      },
+      {
+        "date": "2022-01-04",
+        "close": 68.79
+      },
+      {
+        "date": "2022-01-05",
+        "close": 68.75
+      },
+      {
+        "date": "2022-01-06",
+        "close": 67.33
+      },
+      {
+        "date": "2022-01-07",
+        "close": 70.77
+      },
+      {
+        "date": "2022-01-10",
+        "close": 70.63
+      },
+      {
+        "date": "2022-01-11",
+        "close": 70.52
+      },
+      {
+        "date": "2022-01-12",
+        "close": 70.76
+      },
+      {
+        "date": "2022-01-13",
+        "close": 71.8
+      },
+      {
+        "date": "2022-01-14",
+        "close": 71.89
+      }
+    ],
+    "cash_dividends": [
+      {
+        "ex_date": "2021-12-22",
+        "pay_date": "2022-01-05",
+        "amount_per_share": 0.53
+      }
+    ]
+  },
+  "question": "An investor holds XYZ from the close on 2021-11-22 to the close on 2022-01-14. Compute the price return and the total return over the period. For the total return, each cash dividend is reinvested in XYZ shares at the closing price on its ex-date (no taxes or costs; fractional shares allowed).",
+  "outputs": [
+    {
+      "name": "price_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "close-to-close price return from the first to the last date",
+      "answer": 13.159137415394294
+    },
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return with each cash dividend reinvested at the close on its ex-date",
+      "answer": 14.025192907526552
+    }
+  ]
+}

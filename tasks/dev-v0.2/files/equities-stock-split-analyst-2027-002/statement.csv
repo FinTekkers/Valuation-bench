@@ -1,0 +1,10 @@
+"Transactions for account XXXX-2996 as of 07/31/2024"
+"SYNTHETIC trades generated for a benchmark; each trade price lies within that day's traded range. Dividends are the issuer's, paid on the shares the account held."
+"Corporate actions: share adjustments are not listed in this export. Where an issuer pays cash in lieu of fractional shares, this account was paid on the basis of the issuer's closing price on the trading day before the change took effect, adjusted by the ratio (basis (ii) of the issuer's proxy statement), and the fractional share was taken from the most recently acquired lot."
+
+"Date","Settlement Date","Order ID","Action","Symbol","Description","Quantity","Price","Fees & Comm","Amount"
+"07/10/2024","07/11/2024","E5055102","Sell","NVDA","NVIDIA CORP","1,205","$132.70","$0.00","$159,903.50"
+"06/28/2024","","","Qualified Dividend","NVDA","NVIDIA CORP","","","","$23.70"
+"06/07/2024","06/10/2024","E5269572","Buy","NVDA","NVIDIA CORP","73","$1,189.61","$0.00","-$86,841.53"
+"05/16/2024","05/17/2024","E1613903","Buy","NVDA","NVIDIA CORP","83","$943.78","$0.00","-$78,333.74"
+"05/06/2024","05/07/2024","E3016843","Buy","NVDA","NVIDIA CORP","81","$919.57","$0.00","-$74,485.17"

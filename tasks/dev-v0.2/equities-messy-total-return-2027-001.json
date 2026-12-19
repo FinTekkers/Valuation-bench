@@ -1,0 +1,61 @@
+{
+  "id": "equities-messy-total-return-2027-001",
+  "area": "equities",
+  "level": 4,
+  "template": "equities.messy-total-return",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "vendor_extract": {
+      "format": "date|close|dividend (dividend column holds a cash dividend whose ex-date is that row's date, blank if none)",
+      "rows": [
+        "2032-02-04|$1,095.66|",
+        "2032-02-06|1,189.59|",
+        "2032-03-03|1306.98|",
+        "2032-02-02|1145.16|",
+        "2032-02-12|1335.23|",
+        "2032-03-01|1,302.18|",
+        "2032-02-25|1296.37|",
+        "2032-03-04|1,291.85|",
+        "2032-02-17|1209.18|",
+        "2032-02-24|1,327.00|",
+        "2032-01-26|1054.26|",
+        "2032-01-30|1169.33|",
+        "2032-02-27|$1,253.10|",
+        "2032-01-27|1,095.83|",
+        "2032-02-23|1299.40|",
+        "2032-02-09|1,220.76|",
+        "2032-02-05|1130.57|",
+        "2032-03-02|1,286.67|",
+        "2032-01-29|1,123.47|",
+        "2032-02-20|1,295.39|",
+        "2032-02-13|1,295.55|",
+        "2032-02-26|1282.42|",
+        "2032-02-19|1222.04|",
+        "2032-02-16|$1252.53|",
+        "2032-02-03|1121.71|",
+        "2032-02-11|1252.22|",
+        "2032-02-18|1,193.28|10.77",
+        "2032-02-18|1,193.28|10.77",
+        "2032-01-28|1107.00|"
+      ]
+    },
+    "note": "raw vendor file: rows are not sorted, may contain an exact duplicate, may use thousands separators or a $ sign, and the vendor omits days it has no data for"
+  },
+  "question": "Clean the vendor extract, then compute XYZ's total return from the close on the earliest date in the file to the close on the latest date, reinvesting the cash dividend in XYZ at the close on its ex-date. Each dividend is paid once per share; use only the data provided.",
+  "outputs": [
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return from the earliest to the latest date in the table, dividend reinvested at its ex-date close",
+      "answer": 23.64214214496938
+    }
+  ]
+}

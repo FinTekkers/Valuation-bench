@@ -1,0 +1,273 @@
+{
+  "id": "bonds-missing-cpi-tips-analyst-2027-001",
+  "answers": {
+    "ref_cpi_tp22721": 323.91613,
+    "index_ratio_tp22721": 1.29042,
+    "adj_principal_tp22721": 1290420.0,
+    "accrued_tp22721": 2814.027309782609,
+    "ref_cpi_tp48793": 325.05935,
+    "index_ratio_tp48793": 1.31818,
+    "adj_principal_tp48793": 19772700.000000004,
+    "accrued_tp48793": 63401.592391304344,
+    "ref_cpi_tp54925": 325.22155,
+    "index_ratio_tp54925": 1.37256,
+    "adj_principal_tp54925": 10294200.0,
+    "accrued_tp54925": 41120.85326086957,
+    "ref_cpi_tp95877": 324.09771,
+    "index_ratio_tp95877": 1.54703,
+    "adj_principal_tp95877": 3867575.0,
+    "accrued_tp95877": 5048.14692679558,
+    "ref_cpi_tp59258": 324.06371,
+    "index_ratio_tp59258": 1.06702,
+    "adj_principal_tp59258": 8002650.0,
+    "accrued_tp59258": 12462.690435082874,
+    "net_settlement_cash": 100437273.97
+  },
+  "check": {
+    "ref_cpi_tp22721": 323.91613,
+    "index_ratio_tp22721": 1.29042,
+    "adj_principal_tp22721": 1290420.0,
+    "accrued_tp22721": 2814.027309782678,
+    "ref_cpi_tp48793": 325.05935,
+    "index_ratio_tp48793": 1.31818,
+    "adj_principal_tp48793": 19772700.0,
+    "accrued_tp48793": 63401.59239130339,
+    "ref_cpi_tp54925": 325.22155,
+    "index_ratio_tp54925": 1.37256,
+    "adj_principal_tp54925": 10294200.0,
+    "accrued_tp54925": 41120.85326087043,
+    "ref_cpi_tp95877": 324.09771,
+    "index_ratio_tp95877": 1.54703,
+    "adj_principal_tp95877": 3867575.0,
+    "accrued_tp95877": 5048.146926795695,
+    "ref_cpi_tp59258": 324.06371,
+    "index_ratio_tp59258": 1.06702,
+    "adj_principal_tp59258": 8002650.0,
+    "accrued_tp59258": 12462.690435083065,
+    "net_settlement_cash": 100437273.97
+  },
+  "variants": {
+    "october-interpolated": {
+      "ref_cpi_tp48793": 324.69065,
+      "index_ratio_tp48793": 1.31669,
+      "adj_principal_tp48793": 19750350.0,
+      "accrued_tp48793": 63329.92663043382,
+      "ref_cpi_tp54925": 324.37352,
+      "index_ratio_tp54925": 1.36899,
+      "adj_principal_tp54925": 10267425.0,
+      "accrued_tp54925": 41013.89877717478,
+      "net_settlement_cash": 100330724.55
+    },
+    "september-carried-forward": {
+      "ref_cpi_tp48793": 324.8,
+      "index_ratio_tp48793": 1.31713,
+      "adj_principal_tp48793": 19756950.0,
+      "accrued_tp48793": 63351.08967391209,
+      "ref_cpi_tp54925": 324.62503,
+      "index_ratio_tp54925": 1.37005,
+      "adj_principal_tp54925": 10275375.0,
+      "accrued_tp54925": 41045.65557065304,
+      "net_settlement_cash": 100362405.12
+    },
+    "october-zero": {
+      "ref_cpi_tp48793": 220.02581,
+      "index_ratio_tp48793": 0.89225,
+      "adj_principal_tp48793": 13383750.0,
+      "accrued_tp48793": 42915.285326086305,
+      "ref_cpi_tp54925": 83.64439,
+      "index_ratio_tp54925": 0.35301,
+      "adj_principal_tp54925": 2647575.0,
+      "accrued_tp54925": 10575.911005435006,
+      "net_settlement_cash": 70091800.75
+    },
+    "last-monthly-change": {
+      "ref_cpi_tp48793": 325.06645,
+      "index_ratio_tp48793": 1.31821,
+      "adj_principal_tp48793": 19773150.0,
+      "accrued_tp48793": 63403.035326086,
+      "ref_cpi_tp54925": 325.23787,
+      "index_ratio_tp54925": 1.37263,
+      "adj_principal_tp54925": 10294725.0,
+      "accrued_tp54925": 41122.95040760956,
+      "net_settlement_cash": 100439415.72
+    },
+    "fallback-unrounded": {
+      "ref_cpi_tp48793": 325.05948,
+      "ref_cpi_tp54925": 325.22183,
+      "index_ratio_tp54925": 1.37257,
+      "adj_principal_tp54925": 10294275.0,
+      "accrued_tp54925": 41121.15285326174,
+      "net_settlement_cash": 100437330.81
+    },
+    "lag-2-months": {
+      "ref_cpi_tp22721": 324.74684,
+      "index_ratio_tp22721": 1.29373,
+      "adj_principal_tp22721": 1293730.0,
+      "accrued_tp22721": 2821.2454483696347,
+      "ref_cpi_tp48793": 325.12594,
+      "index_ratio_tp48793": 1.31845,
+      "adj_principal_tp48793": 19776750.0,
+      "accrued_tp48793": 63414.578804346864,
+      "ref_cpi_tp54925": 324.10445,
+      "index_ratio_tp54925": 1.36785,
+      "adj_principal_tp54925": 10258875.0,
+      "accrued_tp54925": 40979.74524456608,
+      "ref_cpi_tp95877": 324.48186,
+      "index_ratio_tp95877": 1.54887,
+      "adj_principal_tp95877": 3872175.0,
+      "accrued_tp95877": 5054.151070442104,
+      "ref_cpi_tp59258": 325.08086,
+      "index_ratio_tp59258": 1.07037,
+      "adj_principal_tp59258": 8027775.0,
+      "accrued_tp59258": 12501.818111188037,
+      "net_settlement_cash": 100433859.83
+    },
+    "no-interpolation": {
+      "ref_cpi_tp22721": 323.048,
+      "index_ratio_tp22721": 1.28696,
+      "adj_principal_tp22721": 1286960.0,
+      "accrued_tp22721": 2806.4820652174603,
+      "ref_cpi_tp48793": 324.8,
+      "index_ratio_tp48793": 1.31713,
+      "adj_principal_tp48793": 19756950.0,
+      "accrued_tp48793": 63351.08967391209,
+      "ref_cpi_tp54925": 325.604,
+      "index_ratio_tp54925": 1.37418,
+      "adj_principal_tp54925": 10306350.0,
+      "accrued_tp54925": 41169.38722826174,
+      "ref_cpi_tp95877": 324.122,
+      "index_ratio_tp95877": 1.54715,
+      "adj_principal_tp95877": 3867875.0,
+      "accrued_tp95877": 5048.538501381331,
+      "ref_cpi_tp59258": 324.122,
+      "index_ratio_tp59258": 1.06722,
+      "adj_principal_tp59258": 8004150.0,
+      "accrued_tp59258": 12465.026415746048,
+      "net_settlement_cash": 100424299.4
+    },
+    "accrued-not-adjusted": {
+      "accrued_tp22721": 2180.706521739184,
+      "accrued_tp48793": 48097.82608695579,
+      "accrued_tp54925": 29959.239130435417,
+      "accrued_tp95877": 3263.121546961401,
+      "accrued_tp59258": 11679.903314917306,
+      "net_settlement_cash": 100400757.95
+    },
+    "price-not-adjusted": {
+      "net_settlement_cash": 84579860.05
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation REFERENCE_CPI, INDEX_RATIO, INFLATION_ADJUSTED_PRINCIPAL (per 100, x face), ACCRUED_INTEREST and MARKET_VALUE (settlement amount) per trade at its booked settlement date, CPI readings as BLS published them (October 2025 absent: the service fills Treasury's 31 CFR 356 App. B fallback 325.604, VS-163/LM-496); FiscalData ref_cpi_on_dated_date as the base CPI. FinTekkers matches Treasury's published Ref CPI and index ratios (TreasuryDirect CPI_20251126/CPI_20251218) across the gap",
+    "check: own App. B fallback in Decimal (324.800 x (324.800/315.301)^(1/12) -> 325.604, Treasury SPL_20251126_1); QuantLib CPI.laggedFixing (USCPI, 3-month lag, linear) with exact-fraction truncate-6/round-5; QuantLib FixedRateBond.accruedAmount x ratio; exact-fraction cash"
+  ],
+  "tolerances": {
+    "ref_cpi_tp22721": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "index_ratio_tp22721": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "adj_principal_tp22721": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_tp22721": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "ref_cpi_tp48793": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "index_ratio_tp48793": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "adj_principal_tp48793": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_tp48793": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "ref_cpi_tp54925": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "index_ratio_tp54925": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "adj_principal_tp54925": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_tp54925": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "ref_cpi_tp95877": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "index_ratio_tp95877": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "adj_principal_tp95877": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_tp95877": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "ref_cpi_tp59258": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "index_ratio_tp59258": {
+      "kind": "absolute",
+      "value": 5e-06
+    },
+    "adj_principal_tp59258": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "accrued_tp59258": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "net_settlement_cash": {
+      "kind": "absolute",
+      "value": 0.05
+    }
+  },
+  "units": {
+    "ref_cpi_tp22721": "index",
+    "index_ratio_tp22721": "ratio",
+    "adj_principal_tp22721": "USD",
+    "accrued_tp22721": "USD",
+    "ref_cpi_tp48793": "index",
+    "index_ratio_tp48793": "ratio",
+    "adj_principal_tp48793": "USD",
+    "accrued_tp48793": "USD",
+    "ref_cpi_tp54925": "index",
+    "index_ratio_tp54925": "ratio",
+    "adj_principal_tp54925": "USD",
+    "accrued_tp54925": "USD",
+    "ref_cpi_tp95877": "index",
+    "index_ratio_tp95877": "ratio",
+    "adj_principal_tp95877": "USD",
+    "accrued_tp95877": "USD",
+    "ref_cpi_tp59258": "index",
+    "index_ratio_tp59258": "ratio",
+    "adj_principal_tp59258": "USD",
+    "accrued_tp59258": "USD",
+    "net_settlement_cash": "USD"
+  }
+}

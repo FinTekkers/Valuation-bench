@@ -1,0 +1,47 @@
+{
+  "id": "rates-fx-fx-forward-2027-001",
+  "answers": {
+    "forward_outright": 82.9467714804344,
+    "forward_points": -111.52285195655907
+  },
+  "check": {
+    "forward_outright": 82.9467714804344,
+    "forward_points": -111.52285195655907
+  },
+  "variants": {
+    "daycount-act-360-both": {
+      "forward_outright": 82.92851239820759,
+      "forward_points": -113.34876017924103
+    },
+    "daycount-act-365-both": {
+      "forward_outright": 82.9437934747,
+      "forward_points": -111.82065252999962
+    },
+    "rates-swapped": {
+      "forward_outright": 85.19222289039708,
+      "forward_points": 113.02228903970786
+    },
+    "continuous-not-simple": {
+      "forward_outright": 82.93641089929912,
+      "forward_points": -112.55891007008785
+    }
+  },
+  "sources": [
+    "answers: covered interest parity closed form in rates_fx.fx_forward",
+    "check: ratio of QuantLib InterestRate simple discount factors"
+  ],
+  "tolerances": {
+    "forward_outright": {
+      "kind": "absolute",
+      "value": 0.001
+    },
+    "forward_points": {
+      "kind": "absolute",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "forward_outright": "JPY per AUD",
+    "forward_points": "pips"
+  }
+}

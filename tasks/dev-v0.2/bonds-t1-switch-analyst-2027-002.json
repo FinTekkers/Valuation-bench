@@ -1,0 +1,221 @@
+{
+  "id": "bonds-t1-switch-analyst-2027-002",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.t1-switch-analyst",
+  "instrument": {
+    "account": "US cash securities account: US Treasury notes/bonds, US corporate bonds, US common stocks",
+    "files": [
+      "executions.csv",
+      "fedinvest_2024-05-30.csv",
+      "marks_2024-05-30.csv"
+    ]
+  },
+  "market": {
+    "report_date": "2024-05-30",
+    "pricing": "FedInvest END OF DAY on 2024-05-30; marks file for the rest"
+  },
+  "question": "You run middle-office reporting for a US securities account. From executions.csv (every execution since the account opened on 20 May 2024, flat before then) and the price files for 2024-05-30, produce the account's settlement report. Every trade settles regular way (no special settlement terms were agreed). Definitions: a settlement-date position at the close of a day is the sum of the signed quantities (face for bonds, shares for stocks) of the trades settled on or before that day. Accrued interest paid on a purchase is the accrued interest the buyer pays the seller for the trade's face at settlement, in USD. The round trip's realized P&L = (sale clean proceeds + accrued interest received) - (purchase clean cost + accrued interest paid). The market value of the settlement-date positions on 2024-05-30 uses each position at the close of 2024-05-30: Treasuries at the FedInvest END OF DAY price, corporate bonds and stocks at the marks file, bonds at face x (clean price + accrued interest to 2024-05-30) / 100, stocks at shares x price. Give: settle_e579383, settle_e579394, settle_e579389, settle_e579398, settle_e579374, n_settling_2024_05_29, position_aapl_2024_05_28, position_91282chy0_2024_05_28, position_synqt2hv4_2024_05_28, position_aapl_2024_05_29, position_91282chy0_2024_05_29, position_synqt2hv4_2024_05_29, accrued_e579383, accrued_e579397, accrued_e579389, accrued_e579411, realized_pnl_round_trip, market_value_settled.",
+  "outputs": [
+    {
+      "name": "settle_e579383",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade E579383",
+      "answer": "2024-05-28"
+    },
+    {
+      "name": "settle_e579394",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade E579394",
+      "answer": "2024-05-29"
+    },
+    {
+      "name": "settle_e579389",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade E579389",
+      "answer": "2024-05-28"
+    },
+    {
+      "name": "settle_e579398",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade E579398",
+      "answer": "2024-05-29"
+    },
+    {
+      "name": "settle_e579374",
+      "unit": "date",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement date of trade E579374",
+      "answer": "2024-05-22"
+    },
+    {
+      "name": "n_settling_2024_05_29",
+      "unit": "count",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "number of blotter trades settling on 29 May 2024",
+      "answer": 6.0
+    },
+    {
+      "name": "position_aapl_2024_05_28",
+      "unit": "shares",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement-date position in AAPL at the close of 2024-05-28",
+      "answer": 0.0
+    },
+    {
+      "name": "position_91282chy0_2024_05_28",
+      "unit": "face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement-date position in 91282CHY0 at the close of 2024-05-28",
+      "answer": 5000000.0
+    },
+    {
+      "name": "position_synqt2hv4_2024_05_28",
+      "unit": "face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement-date position in SYNQT2HV4 at the close of 2024-05-28",
+      "answer": 3000000.0
+    },
+    {
+      "name": "position_aapl_2024_05_29",
+      "unit": "shares",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement-date position in AAPL at the close of 2024-05-29",
+      "answer": 1700.0
+    },
+    {
+      "name": "position_91282chy0_2024_05_29",
+      "unit": "face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement-date position in 91282CHY0 at the close of 2024-05-29",
+      "answer": 1000000.0
+    },
+    {
+      "name": "position_synqt2hv4_2024_05_29",
+      "unit": "face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement-date position in SYNQT2HV4 at the close of 2024-05-29",
+      "answer": 4000000.0
+    },
+    {
+      "name": "accrued_e579383",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest paid on purchase E579383",
+      "answer": 12541.666666666666
+    },
+    {
+      "name": "accrued_e579397",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest paid on purchase E579397",
+      "answer": 25055.555555555555
+    },
+    {
+      "name": "accrued_e579389",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest paid on purchase E579389",
+      "answer": 46501.358695652176
+    },
+    {
+      "name": "accrued_e579411",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest paid on purchase E579411",
+      "answer": 2420.1766304347825
+    },
+    {
+      "name": "realized_pnl_round_trip",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "realized P&L of the round trip in SYNCQV3GR (trades E579374 and E579404)",
+      "answer": 4033.3333333333285
+    },
+    {
+      "name": "market_value_settled",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "market value of the settlement-date positions on 2024-05-30",
+      "answer": 11568840.090000002
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "executions.csv",
+      "description": "broker execution blotter export (synthetic trades; header lines start with #)",
+      "sha256": "7bdbc336b6dcdbd62d061bc0e7c60e6487409c4583cea1823d85c6c004d5bbd3"
+    },
+    {
+      "name": "fedinvest_2024-05-30.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2024-05-30 (CSV FORMAT download, as published)",
+      "sha256": "59dea77d04f0e75170231237aa34c58e27feb06b516554e5cc2f4c3b05c23523"
+    },
+    {
+      "name": "marks_2024-05-30.csv",
+      "description": "desk marks for corporate bonds and stocks on 2024-05-30",
+      "sha256": "2bea50e68dfe9adbad711ece3924513e4fdf477f55218da00967c5ddd6901581"
+    }
+  ]
+}

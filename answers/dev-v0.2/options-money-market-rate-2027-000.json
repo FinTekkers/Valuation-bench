@@ -1,0 +1,45 @@
+{
+  "id": "options-money-market-rate-2027-000",
+  "answers": {
+    "r_continuous": 6.508611106246271,
+    "price": 42.08153762137454
+  },
+  "check": {
+    "r_continuous": 6.508611106246271,
+    "price": 42.081537621374565
+  },
+  "variants": {
+    "rate-not-converted": {
+      "r_continuous": 6.569999999999999,
+      "price": 42.00440300339628
+    },
+    "act365-simple-conversion": {
+      "r_continuous": 6.421452648202443,
+      "price": 42.19121707105987
+    },
+    "no-dividend-adjustment": {
+      "price": 38.85271630384594
+    },
+    "call-put-swap": {
+      "price": 23.21481836324817
+    }
+  },
+  "sources": [
+    "answers: ln(1 + r\u00b7d/360)/(d/365), then closed-form BSM",
+    "check: QuantLib FlatForward(Simple, Actual360) curve in AnalyticEuropeanEngine; InterestRate.equivalentRate"
+  ],
+  "tolerances": {
+    "r_continuous": {
+      "kind": "bp",
+      "value": 0.1
+    },
+    "price": {
+      "kind": "absolute",
+      "value": 0.005
+    }
+  },
+  "units": {
+    "r_continuous": "%",
+    "price": "USD"
+  }
+}

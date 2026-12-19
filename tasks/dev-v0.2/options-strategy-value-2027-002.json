@@ -1,0 +1,64 @@
+{
+  "id": "options-strategy-value-2027-002",
+  "area": "options",
+  "level": 2,
+  "template": "options.strategy-value",
+  "instrument": {
+    "type": "long straddle",
+    "underlying": "XYZ common stock",
+    "expiry": "2029-09-20",
+    "exercise": "European",
+    "legs": [
+      {
+        "option": "call",
+        "strike": 165.0,
+        "position": "long",
+        "quantity": 1
+      },
+      {
+        "option": "put",
+        "strike": 165.0,
+        "position": "long",
+        "quantity": 1
+      }
+    ],
+    "unit": "values per one share of underlying"
+  },
+  "market": {
+    "valuation_date": "2029-02-02",
+    "spot": 173.53,
+    "dividend_yield": {
+      "value_pct": 3.72,
+      "compounding": "continuous"
+    },
+    "time_to_expiry": "ACT/365F: calendar days from valuation date to expiry / 365 (230 days)",
+    "risk_free_rate": {
+      "value_pct": 3.48,
+      "compounding": "continuous"
+    },
+    "volatility_pct": 35.61
+  },
+  "question": "Value the long straddle with the Black-Scholes-Merton model (continuous dividend yield): give the net value and the net delta per share.",
+  "outputs": [
+    {
+      "name": "value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.005
+      },
+      "description": "net value of the strategy per share (long = +)",
+      "answer": 37.74686023973604
+    },
+    {
+      "name": "delta",
+      "unit": "per 1 USD spot move",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.001
+      },
+      "description": "net delta of the strategy per share",
+      "answer": 0.24099222582884056
+    }
+  ]
+}

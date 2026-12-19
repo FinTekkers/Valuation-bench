@@ -1,0 +1,182 @@
+{
+  "id": "equities-total-return-implied-ex-date-2027-000",
+  "area": "equities",
+  "level": 3,
+  "template": "equities.total-return-implied-ex-date",
+  "instrument": {
+    "type": "common stock",
+    "listing": "NYSE (US regular-way settlement)",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "closes": [
+      {
+        "date": "2025-04-18",
+        "close": 107.85
+      },
+      {
+        "date": "2025-04-21",
+        "close": 105.99
+      },
+      {
+        "date": "2025-04-22",
+        "close": 106.16
+      },
+      {
+        "date": "2025-04-23",
+        "close": 107.96
+      },
+      {
+        "date": "2025-04-24",
+        "close": 104.36
+      },
+      {
+        "date": "2025-04-25",
+        "close": 102.08
+      },
+      {
+        "date": "2025-04-28",
+        "close": 101.66
+      },
+      {
+        "date": "2025-04-29",
+        "close": 104.99
+      },
+      {
+        "date": "2025-04-30",
+        "close": 104.18
+      },
+      {
+        "date": "2025-05-01",
+        "close": 104.08
+      },
+      {
+        "date": "2025-05-02",
+        "close": 106.44
+      },
+      {
+        "date": "2025-05-05",
+        "close": 107.61
+      },
+      {
+        "date": "2025-05-06",
+        "close": 108.86
+      },
+      {
+        "date": "2025-05-07",
+        "close": 108.62
+      },
+      {
+        "date": "2025-05-08",
+        "close": 108.0
+      },
+      {
+        "date": "2025-05-09",
+        "close": 108.0
+      },
+      {
+        "date": "2025-05-12",
+        "close": 110.1
+      },
+      {
+        "date": "2025-05-13",
+        "close": 109.09
+      },
+      {
+        "date": "2025-05-14",
+        "close": 107.66
+      },
+      {
+        "date": "2025-05-15",
+        "close": 108.28
+      },
+      {
+        "date": "2025-05-16",
+        "close": 108.27
+      },
+      {
+        "date": "2025-05-19",
+        "close": 108.24
+      },
+      {
+        "date": "2025-05-20",
+        "close": 109.23
+      },
+      {
+        "date": "2025-05-21",
+        "close": 108.66
+      },
+      {
+        "date": "2025-05-22",
+        "close": 110.65
+      },
+      {
+        "date": "2025-05-23",
+        "close": 110.78
+      },
+      {
+        "date": "2025-05-26",
+        "close": 109.87
+      },
+      {
+        "date": "2025-05-27",
+        "close": 111.98
+      },
+      {
+        "date": "2025-05-28",
+        "close": 110.55
+      },
+      {
+        "date": "2025-05-29",
+        "close": 112.24
+      },
+      {
+        "date": "2025-05-30",
+        "close": 114.28
+      },
+      {
+        "date": "2025-06-02",
+        "close": 117.91
+      },
+      {
+        "date": "2025-06-03",
+        "close": 117.61
+      },
+      {
+        "date": "2025-06-04",
+        "close": 113.52
+      },
+      {
+        "date": "2025-06-05",
+        "close": 114.48
+      },
+      {
+        "date": "2025-06-06",
+        "close": 114.35
+      }
+    ],
+    "cash_dividends": [
+      {
+        "declared": "2025-03-29",
+        "record_date": "2025-04-24",
+        "pay_date": "2025-05-13",
+        "amount_per_share": 0.86
+      }
+    ],
+    "note": "every date in the window is a trading day; there are no holidays in it"
+  },
+  "question": "An investor holds XYZ from the close on 2025-04-18 to the close on 2025-06-06. Compute the total return, reinvesting each cash dividend in XYZ at the closing price on the dividend's ex-date (work out the ex-date from the US market rules in force on those dates). No taxes or costs; fractional shares allowed.",
+  "outputs": [
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return with dividends reinvested at the ex-date close",
+      "answer": 6.900625540526684
+    }
+  ]
+}

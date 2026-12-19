@@ -1,34 +1,36 @@
 {
   "id": "bonds-yield-and-risk-2027-001",
   "answers": {
-    "yield_to_maturity": 0.31161833794675503,
-    "macaulay_duration": 19.417976980515853,
-    "modified_duration": 19.38776905866307,
-    "convexity": 423.8294872565837,
-    "dv01": 2506.668896305872
+    "yield_to_maturity": 3.263821152807622,
+    "macaulay_duration": 14.571332473184931,
+    "modified_duration": 14.337359585728384,
+    "convexity": 269.02464540876605,
+    "dv01": 1729.151153518053
   },
   "check": {
-    "yield_to_maturity": 0.31161833794676275,
-    "macaulay_duration": 19.41797698051587,
-    "modified_duration": 19.38776905866309,
-    "convexity": 423.82948725658434,
-    "dv01": 2506.6709893461334
+    "yield_to_maturity": 3.263821152807602,
+    "macaulay_duration": 14.571332473184947,
+    "modified_duration": 14.337359585728402,
+    "convexity": 269.02464540876656,
+    "dv01": 1729.152268139842
   },
   "variants": {
     "annual-not-semiannual": {
-      "modified_duration": 19.357608130302122,
-      "convexity": 432.16055066206303,
-      "dv01": 2502.7693521769224
+      "yield_to_maturity": 3.290452474101409,
+      "modified_duration": 14.107143617013868,
+      "convexity": 267.2833844797957,
+      "dv01": 1701.3860545484204
     },
     "clean-vs-dirty": {
-      "yield_to_maturity": 0.3378736975146008,
-      "macaulay_duration": 19.407900497937757,
-      "modified_duration": 19.375168698497106,
-      "dv01": 2492.3248255311883
+      "yield_to_maturity": 3.3522567694648036,
+      "macaulay_duration": 14.52055409948476,
+      "modified_duration": 14.281183135278736,
+      "convexity": 267.5316782550358,
+      "dv01": 1700.7175372140687
     },
     "daycount-30-360-us": {
-      "macaulay_duration": 19.416299529153207,
-      "modified_duration": 19.38610228517447
+      "macaulay_duration": 14.56949711877717,
+      "modified_duration": 14.335558248370374
     }
   },
   "sources": [

@@ -1,0 +1,76 @@
+{
+  "id": "options-bsm-greeks-2027-001",
+  "answers": {
+    "delta": 0.5882296623380201,
+    "gamma": 0.0021114218969438612,
+    "vega": 1.000455474556223,
+    "theta": -0.04886810851608324,
+    "rho": 1.1641444784741688
+  },
+  "check": {
+    "delta": 0.5882296623380203,
+    "gamma": 0.0021114218969438617,
+    "vega": 1.000455474556223,
+    "theta": -0.04886810851608328,
+    "rho": 1.1641444784741681
+  },
+  "variants": {
+    "vega-per-1.00": {
+      "vega": 100.04554745562231
+    },
+    "theta-per-year": {
+      "theta": -17.836859608370382
+    },
+    "theta-per-trading-day": {
+      "theta": -0.07078118892210469
+    },
+    "rho-per-1.00": {
+      "rho": 116.41444784741688
+    },
+    "no-dividend-adjustment": {
+      "delta": 0.6565937582348649,
+      "gamma": 0.002182435188380415,
+      "vega": 1.034103717139475,
+      "theta": -0.06509575721632202,
+      "rho": 1.270384638178041
+    },
+    "call-put-swap": {
+      "delta": -0.3511177725402891,
+      "theta": -0.03242278395779,
+      "rho": -2.3923860406852406
+    }
+  },
+  "sources": [
+    "answers: closed-form BSM greeks",
+    "check: QuantLib AnalyticEuropeanEngine greeks"
+  ],
+  "tolerances": {
+    "delta": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "gamma": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "vega": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "theta": {
+      "kind": "relative",
+      "value": 0.001
+    },
+    "rho": {
+      "kind": "relative",
+      "value": 0.001
+    }
+  },
+  "units": {
+    "delta": "per 1 USD spot move",
+    "gamma": "delta change per 1 USD spot move",
+    "vega": "USD per 1 vol point",
+    "theta": "USD per calendar day",
+    "rho": "USD per 1% rate"
+  }
+}

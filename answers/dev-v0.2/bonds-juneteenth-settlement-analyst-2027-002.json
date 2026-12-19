@@ -1,0 +1,235 @@
+{
+  "id": "bonds-juneteenth-settlement-analyst-2027-002",
+  "answers": {
+    "settle_219821": "2021-06-16",
+    "accrued_219821": 49524.45652173913,
+    "invoice_219821": 15024915.09,
+    "settle_217653": "2021-06-18",
+    "accrued_217653": 10792.349726775956,
+    "invoice_217653": 2092432.98,
+    "settle_212585": "2021-06-21",
+    "accrued_212585": 4222.146739130435,
+    "invoice_212585": 1027854.96,
+    "settle_224572": "2022-06-17",
+    "accrued_224572": 326.0869565217391,
+    "invoice_224572": 901263.59,
+    "settle_226393": "2022-06-17",
+    "accrued_226393": 134806.62983425416,
+    "invoice_226393": 19463712.88,
+    "settle_228724": "2022-06-21",
+    "accrued_228724": 140027.32240437157,
+    "invoice_228724": 24191785.13,
+    "net_cash_2021": -7878062.470000001,
+    "net_cash_2022": -37487078.9
+  },
+  "check": {
+    "settle_219821": "2021-06-16",
+    "accrued_219821": 49524.45652173898,
+    "invoice_219821": 15024915.090000002,
+    "settle_217653": "2021-06-18",
+    "accrued_217653": 10792.349726775896,
+    "invoice_217653": 2092432.98,
+    "settle_212585": "2021-06-21",
+    "accrued_212585": 4222.14673913035,
+    "invoice_212585": 1027854.9600000001,
+    "net_cash_2021": -7878062.469999999,
+    "settle_224572": "2022-06-17",
+    "accrued_224572": 326.0869565218094,
+    "invoice_224572": 901263.59,
+    "settle_226393": "2022-06-17",
+    "accrued_226393": 134806.6298342543,
+    "invoice_226393": 19463712.88,
+    "settle_228724": "2022-06-21",
+    "accrued_228724": 140027.32240437355,
+    "invoice_228724": 24191785.13,
+    "net_cash_2022": -37487078.9
+  },
+  "variants": {
+    "juneteenth-2021-closed": {
+      "settle_217653": "2021-06-21",
+      "accrued_217653": 11202.185792349883,
+      "invoice_217653": 2092842.8199999998,
+      "settle_212585": "2021-06-22",
+      "accrued_212585": 4259.510869565109,
+      "invoice_212585": 1027892.3200000001,
+      "net_cash_2021": -7876682.949999999
+    },
+    "juneteenth-2022-not-observed": {
+      "settle_228724": "2022-06-20",
+      "accrued_228724": 138319.6721311486,
+      "invoice_228724": 24190077.48,
+      "net_cash_2022": -37488786.55
+    },
+    "juneteenth-2022-observed-friday": {
+      "settle_224572": "2022-06-20",
+      "accrued_224572": 346.46739130428375,
+      "invoice_224572": 901283.97,
+      "settle_226393": "2022-06-20",
+      "accrued_226393": 138121.54696132505,
+      "invoice_226393": 19467027.8,
+      "net_cash_2022": -37490373.44
+    },
+    "settle-T+2": {
+      "settle_219821": "2021-06-17",
+      "accrued_219821": 49983.01630434798,
+      "invoice_219821": 15025373.65,
+      "settle_217653": "2021-06-21",
+      "accrued_217653": 11202.185792349883,
+      "invoice_217653": 2092842.8199999998,
+      "settle_212585": "2021-06-22",
+      "accrued_212585": 4259.510869565109,
+      "invoice_212585": 1027892.3200000001,
+      "net_cash_2021": -7878153.31,
+      "settle_224572": "2022-06-21",
+      "accrued_224572": 353.26086956510846,
+      "invoice_224572": 901290.76,
+      "settle_226393": "2022-06-21",
+      "accrued_226393": 139226.51933701677,
+      "invoice_226393": 19468132.77,
+      "settle_228724": "2022-06-22",
+      "accrued_228724": 141734.97267759294,
+      "invoice_228724": 24193492.779999997,
+      "net_cash_2022": -37493143.71
+    },
+    "no-end-of-month-rule": {
+      "accrued_219821": 50068.681318681316,
+      "invoice_219821": 15025459.31,
+      "net_cash_2021": -7877864.08,
+      "net_cash_2022": -37487569.849999994
+    },
+    "clean-invoice": {
+      "invoice_219821": 14975390.63,
+      "invoice_217653": 2081640.63,
+      "invoice_212585": 1023632.81,
+      "net_cash_2021": -7727929.679999998,
+      "invoice_224572": 900937.5,
+      "invoice_226393": 19328906.25,
+      "invoice_228724": 24051757.81,
+      "net_cash_2022": -37355703.12
+    },
+    "accrued-to-trade-date": {
+      "accrued_219821": 49065.89673912999,
+      "invoice_219821": 15024456.530000001,
+      "accrued_217653": 10655.7377049179,
+      "invoice_217653": 2092296.3699999999,
+      "accrued_212585": 4110.054347826075,
+      "invoice_212585": 1027742.8600000001,
+      "net_cash_2021": -7877151.609999998,
+      "accrued_224572": 319.2934782607626,
+      "invoice_224572": 901256.79,
+      "accrued_226393": 133701.65745856255,
+      "invoice_226393": 19462607.91,
+      "accrued_228724": 133196.72131147375,
+      "invoice_228724": 24184954.529999997,
+      "net_cash_2022": -37489431.57
+    }
+  },
+  "sources": [
+    "answers: FinTekkers valuation-service RunValuation settlement date from the trade date (settlement_convention T+1, US_SIFMA, a dated holiday list: no Juneteenth close in 2021, 20 Jun 2022 closed), ACCRUED_INTEREST and MARKET_VALUE (invoice) at that settlement",
+    "check: numpy busday_offset over our own SIFMA list (Fed/NY Fed 17-18 Jun 2021: no close in 2021; SIFMA 14 Jul 2021: full close Mon 20 Jun 2022), QuantLib FixedRateBond.accruedAmount, exact-fraction invoices"
+  ],
+  "tolerances": {
+    "settle_219821": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_219821": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "invoice_219821": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "settle_217653": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_217653": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "invoice_217653": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "settle_212585": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_212585": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "invoice_212585": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "settle_224572": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_224572": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "invoice_224572": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "settle_226393": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_226393": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "invoice_226393": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "settle_228724": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "accrued_228724": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "invoice_228724": {
+      "kind": "absolute",
+      "value": 0.01
+    },
+    "net_cash_2021": {
+      "kind": "absolute",
+      "value": 0.05
+    },
+    "net_cash_2022": {
+      "kind": "absolute",
+      "value": 0.05
+    }
+  },
+  "units": {
+    "settle_219821": "date",
+    "accrued_219821": "USD",
+    "invoice_219821": "USD",
+    "settle_217653": "date",
+    "accrued_217653": "USD",
+    "invoice_217653": "USD",
+    "settle_212585": "date",
+    "accrued_212585": "USD",
+    "invoice_212585": "USD",
+    "settle_224572": "date",
+    "accrued_224572": "USD",
+    "invoice_224572": "USD",
+    "settle_226393": "date",
+    "accrued_226393": "USD",
+    "invoice_226393": "USD",
+    "settle_228724": "date",
+    "accrued_228724": "USD",
+    "invoice_228724": "USD",
+    "net_cash_2021": "USD",
+    "net_cash_2022": "USD"
+  }
+}

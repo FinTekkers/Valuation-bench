@@ -1,0 +1,182 @@
+{
+  "id": "equities-split-dividend-adjustment-2027-002",
+  "area": "equities",
+  "level": 2,
+  "template": "equities.split-dividend-adjustment",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "raw_closes": [
+      {
+        "date": "2026-02-10",
+        "close": 207.56
+      },
+      {
+        "date": "2026-02-11",
+        "close": 201.35
+      },
+      {
+        "date": "2026-02-12",
+        "close": 199.84
+      },
+      {
+        "date": "2026-02-13",
+        "close": 202.01
+      },
+      {
+        "date": "2026-02-16",
+        "close": 201.41
+      },
+      {
+        "date": "2026-02-17",
+        "close": 200.73
+      },
+      {
+        "date": "2026-02-18",
+        "close": 202.72
+      },
+      {
+        "date": "2026-02-19",
+        "close": 205.65
+      },
+      {
+        "date": "2026-02-20",
+        "close": 206.55
+      },
+      {
+        "date": "2026-02-23",
+        "close": 208.35
+      },
+      {
+        "date": "2026-02-24",
+        "close": 212.45
+      },
+      {
+        "date": "2026-02-25",
+        "close": 219.81
+      },
+      {
+        "date": "2026-02-26",
+        "close": 222.09
+      },
+      {
+        "date": "2026-02-27",
+        "close": 208.99
+      },
+      {
+        "date": "2026-03-02",
+        "close": 214.09
+      },
+      {
+        "date": "2026-03-03",
+        "close": 205.36
+      },
+      {
+        "date": "2026-03-04",
+        "close": 200.44
+      },
+      {
+        "date": "2026-03-05",
+        "close": 204.26
+      },
+      {
+        "date": "2026-03-06",
+        "close": 202.92
+      },
+      {
+        "date": "2026-03-09",
+        "close": 204.39
+      },
+      {
+        "date": "2026-03-10",
+        "close": 201.95
+      },
+      {
+        "date": "2026-03-11",
+        "close": 201.62
+      },
+      {
+        "date": "2026-03-12",
+        "close": 200.11
+      },
+      {
+        "date": "2026-03-13",
+        "close": 196.98
+      },
+      {
+        "date": "2026-03-16",
+        "close": 196.0
+      },
+      {
+        "date": "2026-03-17",
+        "close": 194.56
+      },
+      {
+        "date": "2026-03-18",
+        "close": 193.65
+      },
+      {
+        "date": "2026-03-19",
+        "close": 66.56
+      },
+      {
+        "date": "2026-03-20",
+        "close": 66.42
+      },
+      {
+        "date": "2026-03-23",
+        "close": 64.94
+      },
+      {
+        "date": "2026-03-24",
+        "close": 66.02
+      }
+    ],
+    "corporate_actions": [
+      {
+        "ex_date": "2026-02-27",
+        "type": "special cash dividend",
+        "amount_per_share": 14.85
+      },
+      {
+        "ex_date": "2026-03-03",
+        "type": "regular cash dividend",
+        "amount_per_share": 1.47
+      },
+      {
+        "ex_date": "2026-03-19",
+        "type": "split",
+        "description": "3-for-1 split",
+        "new_shares": 3,
+        "old_shares": 1
+      }
+    ],
+    "dividend_units": "each dividend amount is per share as the shares existed on its ex-date"
+  },
+  "question": "Back-adjust XYZ's price history to the last date (2026-03-24) using the CRSP/Yahoo multiplicative convention: for a split of N new shares for M old shares, multiply every close before the ex-date by M/N; for a cash dividend D (regular or special), multiply every close before the ex-date by (1 - D / C), where C is the raw close on the trading day immediately before the ex-date. Factors compound. Give the cumulative adjustment factor for 2026-02-19 and that day's adjusted close.",
+  "outputs": [
+    {
+      "name": "adjustment_factor",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "cumulative backward factor applied to the raw close on the target date",
+      "answer": 0.30890935200096253
+    },
+    {
+      "name": "adjusted_close",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "adjusted close on the target date",
+      "answer": 63.52720823899795
+    }
+  ]
+}

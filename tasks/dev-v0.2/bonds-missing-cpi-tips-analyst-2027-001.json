@@ -1,0 +1,257 @@
+{
+  "id": "bonds-missing-cpi-tips-analyst-2027-001",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.missing-cpi-tips-analyst",
+  "instrument": {
+    "portfolio": "US Treasury Inflation-Protected Securities trading account",
+    "files": [
+      "tips_trades.csv",
+      "cu.data.1.AllItems.CUUR0000SA0.txt",
+      "cu.footnote.txt",
+      "fiscaldata_tips_auctions.json"
+    ]
+  },
+  "market": {
+    "report_date": "2026-02-27",
+    "trade_file_settlement": "Settle Date column as booked"
+  },
+  "question": "Settlement report for the desk's TIPS trades (tips_trades.csv), prepared on 27 February 2026 from the raw files: the trade file, BLS's CPI-U series and FiscalData's original-issue records of the TIPS. For trades TP22721, TP48793, TP54925, TP95877, TP59258, at each trade's settlement date, give the reference CPI (ref_cpi_<id>), the index ratio (index_ratio_<id>), the inflation-adjusted principal of the face traded (adj_principal_<id>, USD) and the accrued interest the buyer pays (accrued_<id>, USD), with <id> the trade id in lower case. Then give the net settlement cash of the whole file (net_settlement_cash, USD): the sum over every trade of its settlement amount (the inflation-adjusted principal amount at the clean price plus the inflation-adjusted accrued interest, on the face traded, each rounded to the cent), buys positive and sells negative. Use Treasury's own rules for the figures Treasury pays and settles on.",
+  "outputs": [
+    {
+      "name": "ref_cpi_tp22721",
+      "unit": "index",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "reference CPI for trade TP22721's settlement date",
+      "answer": 323.91613
+    },
+    {
+      "name": "index_ratio_tp22721",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "index ratio of trade TP22721's TIPS at its settlement",
+      "answer": 1.29042
+    },
+    {
+      "name": "adj_principal_tp22721",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "inflation-adjusted principal of the face traded in TP22721, at settlement",
+      "answer": 1290420.0
+    },
+    {
+      "name": "accrued_tp22721",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest the buyer pays in trade TP22721",
+      "answer": 2814.027309782609
+    },
+    {
+      "name": "ref_cpi_tp48793",
+      "unit": "index",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "reference CPI for trade TP48793's settlement date",
+      "answer": 325.05935
+    },
+    {
+      "name": "index_ratio_tp48793",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "index ratio of trade TP48793's TIPS at its settlement",
+      "answer": 1.31818
+    },
+    {
+      "name": "adj_principal_tp48793",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "inflation-adjusted principal of the face traded in TP48793, at settlement",
+      "answer": 19772700.000000004
+    },
+    {
+      "name": "accrued_tp48793",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest the buyer pays in trade TP48793",
+      "answer": 63401.592391304344
+    },
+    {
+      "name": "ref_cpi_tp54925",
+      "unit": "index",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "reference CPI for trade TP54925's settlement date",
+      "answer": 325.22155
+    },
+    {
+      "name": "index_ratio_tp54925",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "index ratio of trade TP54925's TIPS at its settlement",
+      "answer": 1.37256
+    },
+    {
+      "name": "adj_principal_tp54925",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "inflation-adjusted principal of the face traded in TP54925, at settlement",
+      "answer": 10294200.0
+    },
+    {
+      "name": "accrued_tp54925",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest the buyer pays in trade TP54925",
+      "answer": 41120.85326086957
+    },
+    {
+      "name": "ref_cpi_tp95877",
+      "unit": "index",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "reference CPI for trade TP95877's settlement date",
+      "answer": 324.09771
+    },
+    {
+      "name": "index_ratio_tp95877",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "index ratio of trade TP95877's TIPS at its settlement",
+      "answer": 1.54703
+    },
+    {
+      "name": "adj_principal_tp95877",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "inflation-adjusted principal of the face traded in TP95877, at settlement",
+      "answer": 3867575.0
+    },
+    {
+      "name": "accrued_tp95877",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest the buyer pays in trade TP95877",
+      "answer": 5048.14692679558
+    },
+    {
+      "name": "ref_cpi_tp59258",
+      "unit": "index",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "reference CPI for trade TP59258's settlement date",
+      "answer": 324.06371
+    },
+    {
+      "name": "index_ratio_tp59258",
+      "unit": "ratio",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 5e-06
+      },
+      "description": "index ratio of trade TP59258's TIPS at its settlement",
+      "answer": 1.06702
+    },
+    {
+      "name": "adj_principal_tp59258",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "inflation-adjusted principal of the face traded in TP59258, at settlement",
+      "answer": 8002650.0
+    },
+    {
+      "name": "accrued_tp59258",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "accrued interest the buyer pays in trade TP59258",
+      "answer": 12462.690435082874
+    },
+    {
+      "name": "net_settlement_cash",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.05
+      },
+      "description": "sum over every trade in the file of its settlement amount, buys positive, sells negative",
+      "answer": 100437273.97
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "tips_trades.csv",
+      "description": "the desk's TIPS trade file (OMS export)",
+      "sha256": "261b38d3697e44c690db70e5b8d8524a6192d02d9d3d02f46a47341574dbb2c2"
+    },
+    {
+      "name": "cu.data.1.AllItems.CUUR0000SA0.txt",
+      "description": "BLS CPI-U, U.S. city average, all items, not seasonally adjusted: the series CUUR0000SA0 rows of download.bls.gov/pub/time.series/cu/cu.data.1.AllItems, January 2024 on, as published",
+      "sha256": "df2a230b973071d92f7ce4cb3a8da8dc752b83ac26687b84519a6eb9e7148cc8"
+    },
+    {
+      "name": "cu.footnote.txt",
+      "description": "BLS footnote codes for the cu.data files (download.bls.gov/pub/time.series/cu/cu.footnote)",
+      "sha256": "d92c2f0b60f9a52f9184f366f9d5b61fc6659181959be718fa332e43f9983903"
+    },
+    {
+      "name": "fiscaldata_tips_auctions.json",
+      "description": "FiscalData Treasury auctions (auctions_query) original-issue records of the TIPS in the trade file",
+      "sha256": "810295c0046b762b534077d76f609115e295993da415f51b34bcc3564e4068d1"
+    }
+  ]
+}

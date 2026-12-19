@@ -1,0 +1,45 @@
+{
+  "id": "rates-fx-fx-cross-2027-002",
+  "area": "rates-fx",
+  "level": 1,
+  "template": "rates-fx.fx-cross",
+  "instrument": {
+    "type": "FX cross rate",
+    "pair": "NZD/CAD",
+    "quote_convention": "NZD/CAD = units of CAD per 1 NZD",
+    "notional": {
+      "currency": "NZD",
+      "amount": 10000000
+    }
+  },
+  "market": {
+    "mid_quotes": {
+      "NZD/USD": 0.61536,
+      "USD/CAD": 1.27749
+    },
+    "quote_convention": "A/B is the number of B per 1 A"
+  },
+  "question": "From the two USD mid quotes, compute the NZD/CAD cross mid rate (cross_rate, CAD per NZD, unrounded) and the CAD amount equivalent to 10000000 NZD at that rate (quote_amount).",
+  "outputs": [
+    {
+      "name": "cross_rate",
+      "unit": "CAD per NZD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "NZD/CAD mid rate",
+      "answer": 0.7861162464
+    },
+    {
+      "name": "quote_amount",
+      "unit": "CAD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 1e-05
+      },
+      "description": "CAD equivalent of the NZD notional at the cross mid",
+      "answer": 7861162.464
+    }
+  ]
+}

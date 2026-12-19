@@ -1,0 +1,55 @@
+{
+  "id": "rates-fx-fx-cross-bidask-2027-002",
+  "answers": {
+    "cross_bid": 1.8422164007303325,
+    "cross_ask": 1.8432780115937424,
+    "spread_pips": 10.616108634098342
+  },
+  "check": {
+    "cross_bid": 1.8422164007303325,
+    "cross_ask": 1.8432780115937426,
+    "spread_pips": 10.616108634099366
+  },
+  "variants": {
+    "wrong-side": {
+      "cross_bid": 1.8428015564202334,
+      "cross_ask": 1.8426927046122092,
+      "spread_pips": -1.0885180802411298
+    },
+    "inverted-cross": {
+      "cross_bid": 0.5425117609553515,
+      "cross_ask": 0.5428243932708219
+    },
+    "mid-for-both-sides": {
+      "cross_bid": 1.8427471218737594,
+      "cross_ask": 1.8427471218737594,
+      "spread_pips": 0.0
+    },
+    "wrong-pip-size": {
+      "spread_pips": 0.10616108634098342
+    }
+  },
+  "sources": [
+    "answers: textbook case rules in rates_fx.cross_bid_ask",
+    "check: sell-base-for-USD then buy-quote-with-USD legs in exact fractions"
+  ],
+  "tolerances": {
+    "cross_bid": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "cross_ask": {
+      "kind": "absolute",
+      "value": 1e-05
+    },
+    "spread_pips": {
+      "kind": "absolute",
+      "value": 0.1
+    }
+  },
+  "units": {
+    "cross_bid": "AUD per EUR",
+    "cross_ask": "AUD per EUR",
+    "spread_pips": "pips"
+  }
+}

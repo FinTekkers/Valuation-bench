@@ -1,0 +1,58 @@
+{
+  "id": "equities-messy-total-return-2027-000",
+  "area": "equities",
+  "level": 4,
+  "template": "equities.messy-total-return",
+  "instrument": {
+    "type": "common stock",
+    "currency": "USD",
+    "ticker": "XYZ"
+  },
+  "market": {
+    "vendor_extract": {
+      "format": "date|close|dividend (dividend column holds a cash dividend whose ex-date is that row's date, blank if none)",
+      "rows": [
+        "2026-12-02|730.95|",
+        "2026-12-03|758.47|",
+        "2026-12-14|846.11|",
+        "2026-11-11|904.77|",
+        "2026-11-13|$913.55|",
+        "2026-11-27|845.30|",
+        "2026-12-01|743.73|",
+        "2026-12-08|845.89|",
+        "2026-11-24|$945.01|",
+        "2026-11-16|866.30|11.39",
+        "2026-11-20|911.47|",
+        "2026-11-19|872.23|",
+        "2026-11-10|971.62|",
+        "2026-11-30|799.69|",
+        "2026-11-12|885.06|",
+        "2026-12-11|855.99|",
+        "2026-11-25|878.96|",
+        "2026-11-17|861.94|",
+        "2026-11-26|$884.75|",
+        "2026-12-10|876.24|",
+        "2026-12-07|826.75|",
+        "2026-11-16|866.30|11.39",
+        "2026-12-09|852.64|",
+        "2026-11-23|932.65|",
+        "2026-11-09|989.41|",
+        "2026-11-18|887.13|"
+      ]
+    },
+    "note": "raw vendor file: rows are not sorted, may contain an exact duplicate, may use thousands separators or a $ sign, and the vendor omits days it has no data for"
+  },
+  "question": "Clean the vendor extract, then compute XYZ's total return from the close on the earliest date in the file to the close on the latest date, reinvesting the cash dividend in XYZ at the close on its ex-date. Each dividend is paid once per share; use only the data provided.",
+  "outputs": [
+    {
+      "name": "total_return",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.5
+      },
+      "description": "total return from the earliest to the latest date in the table, dividend reinvested at its ex-date close",
+      "answer": -13.359017545850971
+    }
+  ]
+}

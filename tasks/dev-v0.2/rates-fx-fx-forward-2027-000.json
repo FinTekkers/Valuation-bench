@@ -1,0 +1,52 @@
+{
+  "id": "rates-fx-fx-forward-2027-000",
+  "area": "rates-fx",
+  "level": 3,
+  "template": "rates-fx.fx-forward",
+  "instrument": {
+    "type": "FX outright forward",
+    "pair": "GBP/CHF",
+    "spot_value_date": "2029-10-03",
+    "forward_value_date": "2030-07-03",
+    "tenor": "9M"
+  },
+  "market": {
+    "spot_mid": 1.04987,
+    "deposit_rates_pct": {
+      "GBP": {
+        "rate": 4.449,
+        "period": "2029-10-03 to 2030-07-03",
+        "compounding": "simple"
+      },
+      "CHF": {
+        "rate": 1.491,
+        "period": "2029-10-03 to 2030-07-03",
+        "compounding": "simple"
+      }
+    },
+    "note": "money-market deposit rates in each currency's standard day count"
+  },
+  "question": "Using covered interest parity with the deposit rates given, compute the GBP/CHF outright forward for value 2030-07-03 (forward_outright, unrounded) and the forward points in pips (forward_points, signed).",
+  "outputs": [
+    {
+      "name": "forward_outright",
+      "unit": "CHF per GBP",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "GBP/CHF outright forward for the forward value date",
+      "answer": 1.027547850880609
+    },
+    {
+      "name": "forward_points",
+      "unit": "pips",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "forward minus spot in pips (0.0001 per pip), signed",
+      "answer": -223.22149119391008
+    }
+  ]
+}

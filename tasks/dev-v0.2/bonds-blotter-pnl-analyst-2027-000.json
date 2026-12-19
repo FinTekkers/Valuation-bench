@@ -1,0 +1,197 @@
+{
+  "id": "bonds-blotter-pnl-analyst-2027-000",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.blotter-pnl-analyst",
+  "instrument": {
+    "portfolio": "Treasury trading account (US Treasury notes and bonds)",
+    "files": [
+      "blotter.csv",
+      "fedinvest_2026-12-01.csv"
+    ]
+  },
+  "market": {
+    "report_date": "2026-12-01",
+    "pricing": "FedInvest END OF DAY price on 2026-12-01",
+    "tax": "taxable US account; \u00a7171 election in effect; FIFO lots",
+    "short_first_accrual_period": "for a lot's first accrual period (its settlement date to the next coupon date) use simple interest at the lot's yield over that fraction of a coupon period; the accrued interest paid to the seller is netted against the first coupon received"
+  },
+  "question": "You run the P&L for a Treasury trading account. Produce the account's report as of the close on 2026-12-01 from blotter.csv and the FedInvest price file for 2026-12-01. Mark every position at that file's END OF DAY price. Definitions: cancelled trades are ignored. Trade-date positions include every trade with a trade date on or before the report date; settlement-date positions only those settled on or before it. Market value = face x (END OF DAY clean price + accrued interest to the report date) / 100. Accrued interest bought (sold) is the accrued interest paid on purchases (received on sales) at their settlement dates, for every trade in the blotter. Coupons received are the coupon payments the account was entitled to, dated after its first settlement and on or before the report date. Sales relieve lots first-in, first-out. Realized P&L of a sale = proceeds including the accrued interest received - full cost of the lots relieved (clean cost + accrued interest paid at their settlement). Unrealized P&L of a trade-date position = its market value - full cost of its open lots. Coupons are in neither P&L. For US federal income tax (taxable account, election to amortize bond premium in effect, each security treated as issued at par, lots relieved first-in, first-out, amortization from each lot's settlement date): the realized gain or loss on sales, measured at each sale's settlement date with clean proceeds, and the adjusted basis of the open lot(s) of the partly sold security at the report date. Give: market_value_td, market_value_sd, accrued_in_market_value, mv_91282CBL4, mv_91282CFT3, face_td_912810SF6, face_sd_912810SF6, accrued_bought, accrued_sold, coupons_received, realized_pnl, unrealized_pnl, unrealized_912810SF6, unrealized_91282CFT3, realized_tax_pnl, adjusted_basis_912810FF0.",
+  "outputs": [
+    {
+      "name": "market_value_td",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "market value (with accrued interest) of the trade-date positions",
+      "answer": 11442644.6
+    },
+    {
+      "name": "market_value_sd",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "market value (with accrued interest) of the settlement-date positions",
+      "answer": 14603446.64
+    },
+    {
+      "name": "accrued_in_market_value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "accrued interest included in market_value_td",
+      "answer": 52800.84599447514
+    },
+    {
+      "name": "mv_91282CBL4",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "market value (with accrued) of the trade-date position in 91282CBL4",
+      "answer": 3666375.68
+    },
+    {
+      "name": "mv_91282CFT3",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "market value (with accrued) of the trade-date position in 91282CFT3",
+      "answer": 5391652.28
+    },
+    {
+      "name": "face_td_912810SF6",
+      "unit": "USD face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "trade-date position in 912810SF6",
+      "answer": 2000000.0
+    },
+    {
+      "name": "face_sd_912810SF6",
+      "unit": "USD face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "settlement-date position in 912810SF6",
+      "answer": 0.0
+    },
+    {
+      "name": "accrued_bought",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "accrued interest paid on all purchases",
+      "answer": 168369.88424813835
+    },
+    {
+      "name": "accrued_sold",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "accrued interest received on all sales",
+      "answer": 11094.613259668507
+    },
+    {
+      "name": "coupons_received",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.01
+      },
+      "description": "coupon interest received",
+      "answer": 144375.0
+    },
+    {
+      "name": "realized_pnl",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "realized P&L on sales",
+      "answer": -107334.41
+    },
+    {
+      "name": "unrealized_pnl",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "unrealized P&L of the trade-date positions",
+      "answer": -37989.629130434834
+    },
+    {
+      "name": "unrealized_912810SF6",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "unrealized P&L of the position in 912810SF6",
+      "answer": -22194.28913043483
+    },
+    {
+      "name": "unrealized_91282CFT3",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1.0
+      },
+      "description": "unrealized P&L of the position in 91282CFT3",
+      "answer": -24571.71
+    },
+    {
+      "name": "realized_tax_pnl",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 22.5
+      },
+      "description": "realized gain or loss for US federal income tax on sales",
+      "answer": -12565.85
+    },
+    {
+      "name": "adjusted_basis_912810FF0",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.0005
+      },
+      "description": "adjusted tax basis per 100 face of the open lot(s) of 912810FF0 at the report date",
+      "answer": 101.33370139231438
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "blotter.csv",
+      "description": "OMS trade blotter export (synthetic trades; header lines start with #)",
+      "sha256": "3ab0dd070f65e0c583b616c482955f45a766740014784022f865c62e1d359484"
+    },
+    {
+      "name": "fedinvest_2026-12-01.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2026-12-01 (CSV FORMAT download, as published)",
+      "sha256": "bfa7b361cdea88a697d2fcb5fb4012b1d998dbe0743beaae86e211a08d5b93d9"
+    }
+  ]
+}

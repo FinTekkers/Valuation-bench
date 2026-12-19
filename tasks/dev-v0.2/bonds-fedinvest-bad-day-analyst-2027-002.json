@@ -1,0 +1,236 @@
+{
+  "id": "bonds-fedinvest-bad-day-analyst-2027-002",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.fedinvest-bad-day-analyst",
+  "instrument": {
+    "watch_list": [
+      {
+        "cusip": "91282CNE7",
+        "security": "T 3 7/8 05/31/27"
+      },
+      {
+        "cusip": "91282CGB1",
+        "security": "T 3 7/8 12/31/29"
+      },
+      {
+        "cusip": "91282CNY3",
+        "security": "T 3 3/8 09/15/28"
+      },
+      {
+        "cusip": "91282CLY5",
+        "security": "T 4 1/4 11/30/26"
+      },
+      {
+        "cusip": "91282CNW7",
+        "security": "T 3 7/8 08/31/32"
+      },
+      {
+        "cusip": "912810PU6",
+        "security": "T 5 05/15/37"
+      },
+      {
+        "cusip": "91282CDK4",
+        "security": "T 1 1/4 11/30/26"
+      },
+      {
+        "cusip": "91282CRX1",
+        "security": "T 5 11/15/36"
+      },
+      {
+        "cusip": "91282CLU3",
+        "security": "T 4 1/8 10/31/31"
+      },
+      {
+        "cusip": "91282CJT9",
+        "security": "T 4 01/15/27"
+      },
+      {
+        "cusip": "91282CRU7",
+        "security": "T 4 5/8 10/31/28"
+      },
+      {
+        "cusip": "9128285M8",
+        "security": "T 3 1/8 11/15/28"
+      },
+      {
+        "cusip": "912810EZ7",
+        "security": "T 6 5/8 02/15/27"
+      },
+      {
+        "cusip": "912810SQ2",
+        "security": "T 1 1/8 08/15/40"
+      },
+      {
+        "cusip": "91282CPP0",
+        "security": "T 3 1/2 12/15/28"
+      }
+    ]
+  },
+  "market": {
+    "report_date": "2026-12-04",
+    "previous_day": "2026-12-03",
+    "files": [
+      "fedinvest_2026-12-04.csv",
+      "fedinvest_2026-12-03.csv"
+    ]
+  },
+  "question": "FedInvest's file for 2026-12-04 came in without END OF DAY prices. Build the desk's clean price set for its watch list of 15 Treasuries for 2026-12-04 under the desk's price policy (a desk rule, not a market convention): use END OF DAY when it is present; else the midpoint of BUY and SELL when both are quoted; else the one side that is quoted; else flag the security as having no usable price (this includes a security missing from the file). A price of 0 in the file means not quoted. Then compute each priced security's yield to maturity for regular settlement on the price date, and the desk's simple par yield at 2, 5 and 10 years: for tenor T, take the priced securities on the list maturing more than one year after settlement, the nearest with time to maturity at or below T and the nearest above it (time to maturity = actual days from settlement to maturity / 365.25), and interpolate their yields linearly in time to maturity. Do the same for 2026-12-03 from its file (same list, same policy) and report the change in each par yield in basis points (report day minus previous day). Give: n_flagged, n_single_side, price_91282CNE7, price_912810PU6, price_91282CLU3, yield_91282CRX1, yield_91282CNY3, yield_912810PU6, par_2y, par_5y, par_10y, par_2y_change, par_5y_change, par_10y_change.",
+  "outputs": [
+    {
+      "name": "n_flagged",
+      "unit": "count",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "securities on the list with no usable price on the report date",
+      "answer": 2.0
+    },
+    {
+      "name": "n_single_side",
+      "unit": "count",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.5
+      },
+      "description": "securities priced from a single quoted side",
+      "answer": 3.0
+    },
+    {
+      "name": "price_91282CNE7",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "clean price chosen for 91282CNE7 on 2026-12-04",
+      "answer": 99.65625
+    },
+    {
+      "name": "price_912810PU6",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "clean price chosen for 912810PU6 on 2026-12-04",
+      "answer": 101.2109375
+    },
+    {
+      "name": "price_91282CLU3",
+      "unit": "per 100 face",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 1e-05
+      },
+      "description": "clean price chosen for 91282CLU3 on 2026-12-04",
+      "answer": 96.8515625
+    },
+    {
+      "name": "yield_91282CRX1",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to maturity of 91282CRX1 on 2026-12-04",
+      "answer": 5.006627296318696
+    },
+    {
+      "name": "yield_91282CNY3",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to maturity of 91282CNY3 on 2026-12-04",
+      "answer": 4.801115243709883
+    },
+    {
+      "name": "yield_912810PU6",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "yield to maturity of 912810PU6 on 2026-12-04",
+      "answer": 4.850401074469853
+    },
+    {
+      "name": "par_2y",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "simple par yield at 2 years on 2026-12-04",
+      "answer": 4.794428073440315
+    },
+    {
+      "name": "par_5y",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "simple par yield at 5 years on 2026-12-04",
+      "answer": 4.857635889766398
+    },
+    {
+      "name": "par_10y",
+      "unit": "%",
+      "tolerance": {
+        "kind": "bp",
+        "value": 0.1
+      },
+      "description": "simple par yield at 10 years on 2026-12-04",
+      "answer": 4.988070037922286
+    },
+    {
+      "name": "par_2y_change",
+      "unit": "bp",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "change in the 2-year par yield from 2026-12-03",
+      "answer": -7.336510143742281
+    },
+    {
+      "name": "par_5y_change",
+      "unit": "bp",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "change in the 5-year par yield from 2026-12-03",
+      "answer": -8.135024450002337
+    },
+    {
+      "name": "par_10y_change",
+      "unit": "bp",
+      "tolerance": {
+        "kind": "absolute",
+        "value": 0.1
+      },
+      "description": "change in the 10-year par yield from 2026-12-03",
+      "answer": -7.375427791414335
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "fedinvest_2026-12-04.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2026-12-04 (CSV FORMAT download, as loaded)",
+      "sha256": "abad29d84211c0a800a96cc27a091639a9fb4719b44a2d9c8851773350d90f3a"
+    },
+    {
+      "name": "fedinvest_2026-12-03.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2026-12-03 (CSV FORMAT download)",
+      "sha256": "80bd3a6f05a3fea8b7ea462f863ca62818fb896d09e4ecb37485f417ac384ef7"
+    }
+  ]
+}

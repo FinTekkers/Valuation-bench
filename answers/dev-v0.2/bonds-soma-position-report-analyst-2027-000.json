@@ -1,0 +1,214 @@
+{
+  "id": "bonds-soma-position-report-analyst-2027-000",
+  "answers": {
+    "total_par": 648117107900.0,
+    "total_market_value": 597440559790.2902,
+    "total_accrued_interest": 5063143228.753551,
+    "tips_inflation_compensation": 17207704626.626,
+    "market_value_bills": 119319904381.43999,
+    "market_value_notes_bonds": 420277826481.69006,
+    "market_value_tips": 47816880951.21999,
+    "market_value_frns": 10025947975.94,
+    "book_dv01": 295667044.83087134,
+    "mv_weighted_modified_duration": 5.03336210717747,
+    "mv_91282CPH8": 3982442215.43,
+    "mv_91282CQU8": 10220799724.03,
+    "mv_912797UX3": 4529378936.07,
+    "mv_912810SY5": 20515250953.22,
+    "mv_912810QA9": 15702340075.71,
+    "mv_91282CQM6": 3786913270.7
+  },
+  "check": {
+    "total_par": 648117107900.0,
+    "total_market_value": 597440559790.1903,
+    "total_accrued_interest": 5063143228.690982,
+    "tips_inflation_compensation": 17207704626.625996,
+    "market_value_bills": 119319904381.44595,
+    "market_value_notes_bonds": 420277826481.6534,
+    "market_value_tips": 47816880951.20875,
+    "market_value_frns": 10025947975.882277,
+    "book_dv01": 295667044.82813233,
+    "mv_weighted_modified_duration": 5.033362107131204,
+    "mv_91282CPH8": 3982442215.42543,
+    "mv_91282CQU8": 10220799724.026638,
+    "mv_912797UX3": 4529378936.0739355,
+    "mv_912810SY5": 20515250953.22079,
+    "mv_912810QA9": 15702340075.707878,
+    "mv_91282CQM6": 3786913270.6770043
+  },
+  "variants": {
+    "clean-not-dirty": {
+      "total_market_value": 592377416561.4991,
+      "total_accrued_interest": 0.0,
+      "market_value_notes_bonds": 415324672957.78125,
+      "market_value_tips": 47718563595.49473,
+      "market_value_frns": 10014275626.77744,
+      "book_dv01": 292106855.1757796,
+      "mv_weighted_modified_duration": 5.015888449034283,
+      "mv_91282CPH8": 3979065356.5655437,
+      "mv_91282CQU8": 10031065143.75,
+      "mv_912810SY5": 20197483213.6875,
+      "mv_912810QA9": 15552808010.4375,
+      "mv_91282CQM6": 3782519958.671328
+    },
+    "ignore-index-ratio": {
+      "total_market_value": 581176762060.483,
+      "total_accrued_interest": 5026121817.259868,
+      "tips_inflation_compensation": 0.0,
+      "market_value_tips": 31553083221.501648,
+      "book_dv01": 288715988.22047937,
+      "mv_weighted_modified_duration": 5.054986898394122,
+      "mv_91282CPH8": 3838831527.9642854
+    },
+    "tips-accrued-unadjusted": {
+      "total_market_value": 597403538378.7592,
+      "total_accrued_interest": 5026121817.259868,
+      "market_value_tips": 47779859539.77763,
+      "mv_91282CPH8": 3982320442.654829
+    },
+    "par-not-market-value": {
+      "total_market_value": 648117107900.0,
+      "market_value_bills": 120786005800.0,
+      "market_value_notes_bonds": 482174004400.0,
+      "market_value_tips": 35153711700.0,
+      "market_value_frns": 10003386000.0,
+      "book_dv01": 370484302.71180516,
+      "mv_weighted_modified_duration": 5.805929100046284,
+      "mv_91282CPH8": 4050773800.0,
+      "mv_91282CQU8": 10327995000.0,
+      "mv_912797UX3": 4630435600.0,
+      "mv_912810SY5": 29035016300.0,
+      "mv_912810QA9": 18071527100.0,
+      "mv_91282CQM6": 3776715600.0
+    },
+    "eod-price-column": {
+      "total_market_value": 597895759536.06,
+      "market_value_bills": 119351214724.51723,
+      "market_value_notes_bonds": 420662725523.05963,
+      "market_value_tips": 47855871312.60106,
+      "book_dv01": 296140777.3722469,
+      "mv_weighted_modified_duration": 5.037523130951456,
+      "mv_91282CPH8": 3985068661.2053404,
+      "mv_91282CQU8": 10230482219.339138,
+      "mv_912797UX3": 4530711436.526547,
+      "mv_912810SY5": 20542471281.00204,
+      "mv_912810QA9": 15719282132.364128
+    },
+    "settle-t+1": {
+      "total_market_value": 597549965870.3414,
+      "total_accrued_interest": 5153947838.8092375,
+      "tips_inflation_compensation": 17228105678.311005,
+      "market_value_notes_bonds": 420360727926.7952,
+      "market_value_tips": 47841041472.25909,
+      "market_value_frns": 10028292089.84112,
+      "book_dv01": 295417189.06796396,
+      "mv_weighted_modified_duration": 5.028192188503546,
+      "mv_91282CPH8": 3984237606.566947,
+      "mv_91282CQU8": 10223127755.686474,
+      "mv_912810SY5": 20518801430.757473,
+      "mv_912810QA9": 15705777594.449726,
+      "mv_91282CQM6": 3787795574.1618648
+    },
+    "fed-published-inflation-compensation": {
+      "total_market_value": 597459199536.3477,
+      "total_accrued_interest": 5063181504.817317,
+      "tips_inflation_compensation": 17228105678.309998,
+      "market_value_tips": 47835520697.36631,
+      "mv_91282CPH8": 3983977748.038511
+    },
+    "frn-no-accrued": {
+      "total_market_value": 597428887441.0853,
+      "total_accrued_interest": 5051470879.586145,
+      "market_value_frns": 10014275626.77744,
+      "mv_91282CQM6": 3782519958.671328
+    }
+  },
+  "sources": [
+    "answers: FinTekkers ledger-service Position/Search as of 2026-11-10 on the 'Federal Reserve SOMA Holdings' portfolio, aggregated: 70 lines from FinTekkers ledger-service Position/Search measures; 3 valued by FinTekkers valuation-service RunValuation at the file's Sell price (91282CMJ7, 91282CPG0, 91282CQM6)",
+    "check: own computation from the raw files (act/act ICMA accrual, Newton yield and modified duration, 3-month-lag interpolated reference CPI with Treasury rounding, FRN daily accrual at the 13-week bill money-market yield plus spread)"
+  ],
+  "tolerances": {
+    "total_par": {
+      "kind": "absolute",
+      "value": 1.0
+    },
+    "total_market_value": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "total_accrued_interest": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "book_dv01": {
+      "kind": "relative",
+      "value": 0.0001
+    },
+    "mv_weighted_modified_duration": {
+      "kind": "absolute",
+      "value": 0.0005
+    },
+    "market_value_bills": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "market_value_notes_bonds": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "market_value_tips": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "market_value_frns": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "tips_inflation_compensation": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "mv_91282CPH8": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "mv_91282CQU8": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "mv_912797UX3": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "mv_912810SY5": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "mv_912810QA9": {
+      "kind": "relative",
+      "value": 1e-06
+    },
+    "mv_91282CQM6": {
+      "kind": "relative",
+      "value": 1e-06
+    }
+  },
+  "units": {
+    "total_par": "USD",
+    "total_market_value": "USD",
+    "total_accrued_interest": "USD",
+    "book_dv01": "USD per bp",
+    "mv_weighted_modified_duration": "years",
+    "market_value_bills": "USD",
+    "market_value_notes_bonds": "USD",
+    "market_value_tips": "USD",
+    "market_value_frns": "USD",
+    "tips_inflation_compensation": "USD",
+    "mv_91282CPH8": "USD",
+    "mv_91282CQU8": "USD",
+    "mv_912797UX3": "USD",
+    "mv_912810SY5": "USD",
+    "mv_912810QA9": "USD",
+    "mv_91282CQM6": "USD"
+  }
+}
