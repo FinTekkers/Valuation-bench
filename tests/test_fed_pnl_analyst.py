@@ -324,8 +324,8 @@ REDRAWN_WHEN_SHIPPED = ("bonds-treasury-odd-coupon-hard-2027-002", "bonds-treasu
 
 
 def test_the_v02_dev_set_regenerates_byte_identical(tmp_path, monkeypatch, no_network):
-    """`generate dev --suite v0.2` with the shipped seed rewrites tasks/dev-v0.2 and answers/dev-v0.2
-    byte for byte. Templates whose answers come from valuation-service are built from the recorded
+    """`generate dev --suite v0.2` with the shipped seed rewrites the task and answer *.json files of
+    tasks/dev-v0.2 and answers/dev-v0.2 byte for byte (each task pins its data files by sha256). Templates whose answers come from valuation-service are built from the recorded
     replies; one with no recorded reply is left out by name, never silently. A JSON file may differ
     only in the last digits of a float, a near-zero residue by under 1e-5 (numpy and QuantLib builds round
     differently; main does too)."""
@@ -348,8 +348,9 @@ def test_the_v02_dev_set_regenerates_byte_identical(tmp_path, monkeypatch, no_ne
     assert len(unrecorded) < len(generate.v02_templates()) // 2, sorted(unrecorded)
     for shipped, again in ((ROOT / "tasks" / "dev-v0.2", out), (ROOT / "answers" / "dev-v0.2", answers)):
         def files(d):
-            return sorted(p.relative_to(d) for p in d.rglob("*") if p.is_file()
-                          and not any(part.startswith(skip + ("unrecorded-",)) for part in p.relative_to(d).parts))
+            # Task and answer *.json files only: set-level files (set.key, set.version) are not generated.
+            return sorted(p.relative_to(d) for p in d.glob("*.json")
+                          if not p.name.startswith(skip + ("unrecorded-",)))
         mine = files(shipped)
         assert mine and mine == files(again)
         for rel in mine:
