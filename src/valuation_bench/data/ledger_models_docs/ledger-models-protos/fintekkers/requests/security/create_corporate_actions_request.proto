@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package fintekkers.requests.security;
+
+import "fintekkers/models/security/corporate_action/dividend.proto";
+import "fintekkers/models/security/corporate_action/split.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+import "fintekkers/requests/util/operation.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "CreateCorporateActionsRequestProtos";
+
+// Creates or updates dividends and splits (LM-591), for
+// Security.CreateOrUpdateCorporateActions. See
+// docs/adr/corporate_action_requests.md.
+//
+// Uniqueness is by each record's uuid: re-sending a uuid updates that record.
+// The client should set uuid, so a retry does not create a duplicate.
+//
+// Missing security_id, ex_date, amount, from_quantity or to_quantity on any
+// record, both lists empty, or an unknown security_id: the response's
+// errors_or_warnings names the record and field, and nothing from the
+// request is stored. The gRPC status mapping is up to the service.
+message CreateCorporateActionsRequestProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  fintekkers.requests.util.RequestOperationTypeProto operation_type = 10;
+
+  repeated fintekkers.models.security.corporate_action.DividendProto dividends = 20;
+  repeated fintekkers.models.security.corporate_action.SplitProto splits = 21;
+
+  // Knowledge time of the request: when the sender learned these records.
+  // Precedence: a record's own as_of wins. A record whose as_of is unset
+  // takes this one. Both unset: the server's receive time.
+  fintekkers.models.util.LocalTimestampProto as_of = 22;
+}

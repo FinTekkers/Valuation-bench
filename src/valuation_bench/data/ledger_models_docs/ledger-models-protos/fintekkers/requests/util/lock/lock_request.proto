@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package fintekkers.requests.util.lock;
+
+// import "fintekkers/models/util/endpoint.proto";
+import "fintekkers/models/util/lock/node_partition.proto";
+import "fintekkers/models/util/endpoint.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "LockRequestProtos";
+
+message LockRequestProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  //The namespace/partition to get the lock for. Generally, when requesting a 
+  //lock the caller should only specify the namespace, meaning that its up to 
+  //the lock service to pick a partition for you. 
+  //
+  //If the partition number is also specified the lock service will ONLY try
+  //to get the lock on that parition and fail if it the lock is already taken
+  fintekkers.models.util.lock.NodePartition node_partition = 11;
+  fintekkers.models.util.Endpoint endpoint = 12;
+}
+
+

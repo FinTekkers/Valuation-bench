@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package fintekkers.requests.security;
+
+import "fintekkers/models/util/local_date.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/uuid.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "QueryCorporateActionsRequestProtos";
+
+// Finds dividends and splits (LM-591), for Security.SearchCorporateActions:
+// unary, paged. See docs/adr/corporate_action_requests.md.
+//
+// ex_date_from after ex_date_to, or a bad or expired page_token, is an
+// invalid argument. An unknown security_id is not an error: it matches
+// nothing. The gRPC status mapping is up to the service.
+message QueryCorporateActionsRequestProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // The securities to search. Empty = all securities.
+  repeated fintekkers.models.util.UUIDProto security_ids = 20;
+
+  // Inclusive lower bound on ex_date. Unset = no lower bound.
+  fintekkers.models.util.LocalDateProto ex_date_from = 21;
+
+  // Inclusive upper bound on ex_date. Unset = no upper bound.
+  fintekkers.models.util.LocalDateProto ex_date_to = 22;
+
+  // Knowledge time: return the records as known at this instant, before any
+  // later correction. Unset = latest.
+  fintekkers.models.util.LocalTimestampProto as_of = 23;
+
+  // Paging (see docs/adr/query_paging.md). Max records returned in this
+  // response, dividends and splits together. Unset or 0 = no client page
+  // cap. The server may cap `limit` and return fewer items; fewer items does
+  // not mean last page, only an empty `next_page_token` does.
+  int32 limit = 50;
+
+  // Paging (see docs/adr/query_paging.md). Opaque token copied from a
+  // previous response's `next_page_token`. Unset or empty = first page.
+  // Clients must not parse or build tokens; send the other request fields
+  // unchanged across pages.
+  string page_token = 51;
+}

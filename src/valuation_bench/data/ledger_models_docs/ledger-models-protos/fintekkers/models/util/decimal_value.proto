@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package fintekkers.models.util;
+
+// An exact decimal: value = unscaled_value x 10^-scale. See
+// docs/adr/compact_decimal.md.
+//
+// Presence rule: a non-empty unscaled_value means the decimal is set. Zero
+// is the single byte 0x00, so a set zero is never empty. An empty
+// unscaled_value means the decimal is unset.
+//
+// LM-318 deleted the old decimal string, field 10, in place,
+// with no reserved line: bytes written before it are not readable.
+message DecimalValueProto {
+  // Sketched in 2023 (scale = 1, bytes value = 3) and never released.
+  reserved 1, 3;
+
+  // The unscaled integer in minimal two's-complement big-endian form, of any
+  // size. Zero is 0x00. Non-empty means the decimal is set.
+  bytes unscaled_value = 11;
+
+  // The number of digits after the decimal point. Never negative: an exponent
+  // such as 1E+3 is stored as unscaled 1000, scale 0.
+  uint32 scale = 12;
+}

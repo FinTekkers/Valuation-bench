@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package fintekkers.requests.price;
+
+import "fintekkers/models/price/price.proto";
+import "fintekkers/requests/price/query_price_request.proto";
+
+import "fintekkers/requests/util/errors/summary.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "QueryPriceResponseProtos";
+
+message QueryPriceResponseProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  fintekkers.requests.price.QueryPriceRequestProto query_price_request = 20;
+
+  repeated fintekkers.models.price.PriceProto price_response = 30;
+
+  //If no errors or warnings in the response then the request was processed successfully without any
+  //contingencies. Servers populate this with a warning when `limit` was unset and a default cap was
+  //applied, or when other notable behavior occurred (matching QueryTransactionResponseProto).
+  util.errors.SummaryProto errors_or_warnings = 40;
+
+  // Paging (see docs/adr/query_paging.md). Opaque token for the next page;
+  // pass it back as the request's `page_token`. Empty = last page. For
+  // streaming Search, only the final message of the stream carries it.
+  // Old clients that ignore it get exactly today's results.
+  string next_page_token = 50;
+
+  // Row cap (see docs/adr/query_price_truncation.md). True only when the
+  // server stopped at `row_cap` and more matching rows exist that the caller
+  // cannot reach by paging: `truncated` is set only when `next_page_token` is
+  // empty. A page that returns a `next_page_token` is never truncated; follow
+  // the token instead. Unset (reads as false) when the result is complete.
+  // Servers that predate this field never set it, so unset also means "not
+  // reported". For streaming Search, only the final message of the stream
+  // carries it.
+  // To recover when true: raise the request's `limit`, up to the server
+  // ceiling, or narrow the as-of window with a shorter `date_range` or
+  // `horizon`.
+  bool truncated = 60;
+
+  // Row cap (see docs/adr/query_price_truncation.md). The effective cap the
+  // server applied, in rows: the request's `limit` clamped to the server
+  // ceiling, or the default cap when `limit` is unset or < 1. Set when
+  // `truncated` is true. Unset (reads as 0) when the result is complete. For
+  // streaming Search, counts rows across the whole stream and only the final
+  // message carries it.
+  int32 row_cap = 61;
+}

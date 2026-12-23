@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package fintekkers.models.transaction;
+
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_date.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/uuid.proto";
+
+import "fintekkers/models/portfolio/portfolio.proto";
+import "fintekkers/models/strategy/strategy_allocation.proto";
+import "fintekkers/models/security/security.proto";
+import "fintekkers/models/price/price.proto";
+import "fintekkers/models/position/position_status.proto";
+import "fintekkers/models/transaction/settlement_status.proto";
+import "fintekkers/models/transaction/transaction_type.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "TransactionProtos";
+
+message TransactionProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  //Primary Key
+  util.UUIDProto uuid = 5;
+  util.LocalTimestampProto as_of = 6;
+
+  // When true, only uuid is populated — resolve full entity via TransactionService.GetByIds.
+  // See docs/adr/is_link_pattern.md.
+  bool is_link = 7;
+
+  util.LocalTimestampProto valid_from = 8;
+  util.LocalTimestampProto valid_to = 9;
+
+  //Transaction details
+  fintekkers.models.portfolio.PortfolioProto portfolio = 10;
+  fintekkers.models.security.SecurityProto security = 11;
+  TransactionTypeProto transaction_type=12;
+  fintekkers.models.util.DecimalValueProto quantity = 13;
+  fintekkers.models.price.PriceProto price = 14;
+
+  //NOTE: We're using timestamps for dates. The time portion will be ignored when parsing
+  fintekkers.models.util.LocalDateProto trade_date = 15;
+  // While settlement_status is PENDING, settlement_date holds the estimated
+  // payout date. Once SETTLED, it holds the actual payout date. Reading the
+  // original estimate after settlement needs an as_of query.
+  // See docs/adr/cash_settlement_lifecycle.md.
+  fintekkers.models.util.LocalDateProto settlement_date = 16;
+  // LM-644: PENDING until the cash moves, then SETTLED. Unset (UNSPECIFIED)
+  // reads and counts exactly as rows did before LM-644.
+  SettlementStatusProto settlement_status = 17;
+
+  //Lineage
+//  TransactionProto cashTransaction = 20;
+//  TransactionProto parentTransaction = 21;
+  repeated TransactionProto childTransactions = 20;
+
+  //Business metadata
+  fintekkers.models.position.PositionStatusProto position_status=25;
+  string trade_name = 26;
+  fintekkers.models.strategy.StrategyAllocationProto strategy_allocation=27;
+
+  //System-based fields
+  bool is_cancelled=30;
+
+  // LM-676: the DividendProto (its uuid) this transaction credits. Set means
+  // this DEPOSIT is the cash credit for that dividend; unset means it is not
+  // a dividend credit. Owed versus paid is settlement_status: PENDING until
+  // the cash moves on pay_date, then SETTLED. No new state. Optional: rows
+  // from before LM-676 read as unset. See docs/adr/dividend.md.
+  util.UUIDProto dividend_id = 31;
+}

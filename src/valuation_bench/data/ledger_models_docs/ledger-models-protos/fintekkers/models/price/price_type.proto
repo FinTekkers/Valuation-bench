@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package fintekkers.models.price;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PriceTypeProtos";
+
+enum PriceTypeProto {
+  // Unset. The ledger-models create-transaction wrappers never emit it on a
+  // trade price: they use the caller's price_type, else the default for the
+  // security's product_type in hierarchy.json default_price_types (bonds
+  // PERCENTAGE, stocks ABSOLUTE), else raise a typed input error. See
+  // docs/adr/default_price_types.md (LM-461).
+  UNKNOWN_PRICE_TYPE = 0;
+  // Price in local currency (e.g. equity prices, futures). For equities it is
+  // the traded close: the price as the market printed it, never split- or
+  // dividend-adjusted. Raw equity close rows are PriceSourceProto.MARKET with
+  // PriceKindProto.CLOSE. A split restates lot quantity and per-share cost,
+  // never stored prices (docs/adr/split.md, LM-591). Split-adjusted and
+  // total-return series are not stored as prices: they come only from
+  // Valuation.RunPriceSeries, served by Security.GetPriceSeries.
+  ABSOLUTE = 1;
+  PERCENTAGE = 2; //Price as a percentage (e.g. bond prices quoted as % of par)
+  BASIS_POINTS = 3; //Price in basis points (e.g. spreads)
+  INDEX_LEVEL = 4; //Index level (e.g. CPI readings)
+  RATE = 5; //Reference-rate fixing (e.g. SOFR, 13-week T-bill). Unit is the one ReferenceRateFixingProto.rate defines for the security's index.
+}

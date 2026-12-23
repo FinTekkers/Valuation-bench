@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package fintekkers.models.security;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "AssetClassProtos";
+
+// Asset class of a security, as a proto enum.
+//
+// The ONE canonical asset-class vocabulary (codes and parent/child tree)
+// is `asset_classes` in ledger-models-protos/hierarchy.json. Every value
+// here, except UNKNOWN_ASSET_CLASS, either names a hierarchy.json code or
+// is marked deprecated with a comment pointing at hierarchy.json (CI test:
+// AssetClassVocabularyTest / test_asset_class_vocabulary.py). Use
+// ProductHierarchy.assetClassMatches (asset_class_matches in Python) to
+// filter stored values against a code; it walks the tree and resolves
+// legacy values such as "Cash", "Equity" and "Fixed Income".
+// See docs/adr/asset_class_vocabulary.md.
+//
+// Note: the SecurityProto.asset_class field is currently `string` (security.proto
+// field 11). This enum defines the canonical values; the field type stays
+// string in this release to avoid coordinating a breaking change with
+// ledger-service / valuation-service / market-data-inputs. A follow-up
+// will flip the field type after a data-normalization audit.
+//
+// Initial values are conservative — only those with active usage in the
+// codebase as of the v0.1.x line:
+//   Cash, Equity, Fixed Income, Index
+// Add new variants only when there is concrete consumer demand.
+//
+// Naming note: proto3 enforces package-wide uniqueness for enum value
+// names (C++ scoping rules — enum values are siblings of their type, not
+// children of it). `IdentifierTypeProto.CASH` already exists in this
+// package, so the cash-asset-class value is named `CASH_ASSET_CLASS` to
+// disambiguate. The other values (FIXED_INCOME, EQUITY, INDEX) are
+// unique within the package and stay bare.
+enum AssetClassProto {
+  UNKNOWN_ASSET_CLASS = 0;
+  FIXED_INCOME = 1;
+  EQUITY = 2;
+  // Deprecated: canonical asset-class codes live in hierarchy.json. Use the
+  // hierarchy.json code CASH; "CASH_ASSET_CLASS" is an alias of it there.
+  CASH_ASSET_CLASS = 3 [deprecated = true];
+  // INDEX covers reference instruments like SP500, CMT-derived treasury
+  // indices, etc. — used in market-data-inputs today. Borderline as an
+  // "asset class" in finance terminology, but matches in-use data.
+  // Deprecated: canonical asset-class codes live in hierarchy.json, which
+  // has no INDEX code. Indices are modelled by instrument_type
+  // REFERENCE_INDEX plus the underlying's asset class (e.g. EQUITY_INDEX is
+  // EQUITY). A stored "INDEX" asset class matches no filter.
+  INDEX = 4 [deprecated = true];
+  // VOLATILITY covers volatility-class reference instruments — VIX
+  // (CBOE Volatility Index), VVIX, etc. Stored as INDEX at the
+  // proto type level (these are reference indices, not holdable
+  // instruments) but distinct asset_class to differentiate from
+  // equity / fixed-income reference indices like SP500 or CMT yields.
+  // Added per FinTekkers/second-brain#236.
+  VOLATILITY = 5;
+
+  // CRYPTO covers cryptocurrency holdings — BTC, ETH, and other crypto
+  // assets. Pairs with ProductTypeProto.CRYPTOCURRENCY. Added per
+  // FinTekkers/second-brain#237.
+  CRYPTO = 6;
+}

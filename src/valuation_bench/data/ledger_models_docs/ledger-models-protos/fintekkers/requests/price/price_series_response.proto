@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package fintekkers.requests.price;
+
+import "fintekkers/models/price/price_series.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/uuid.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PriceSeriesResponseProtos";
+
+// Response of Valuation.RunPriceSeries and Security.GetPriceSeries (LM-592):
+// one security's price series, one PriceSeriesProto per requested basis, as
+// (date, value) points. See docs/adr/price_series.md. This comment is the
+// spec: the only place the formulas are written down. Only
+// Valuation.RunPriceSeries computes them; the ledger-models wrappers never do.
+//
+// Terms, for one security from start_date to end_date:
+//   - t is a date with a raw close. Dates without a close have no point.
+//   - P_t is the raw traded close on t (PriceTypeProto.ABSOLUTE, never
+//     adjusted). P_{t-1} is the raw close of the previous point in the
+//     series, not of the previous calendar day.
+//   - D_t is the gross dividend per share with ex-date t, before withholding
+//     tax: DividendProto.amount, in the same currency and per-share unit as
+//     P_t. Otherwise 0.
+//   - r_t is the new/old ratio of a split effective on t:
+//     SplitProto.to_quantity / SplitProto.from_quantity. Otherwise 1.
+//   - A dividend or split whose ex-date has no close applies at the next
+//     close in the series: it adds to that date's D_t, or multiplies into
+//     that date's r_t. One with no later close up to end_date plays no part
+//     in TOTAL_RETURN. TR on the first point is S, so a dividend applied
+//     there plays no part.
+//
+// RAW returns P_t.
+//
+// PRICE_RETURN returns S_t, the close back-adjusted for splits:
+//   S_t = P_t / Π new/old
+// where the product runs over the splits with an ex-date after t, up to
+// end_date. The last S equals the last raw close.
+//
+// TOTAL_RETURN returns TR_t, the split-adjusted close with dividends
+// reinvested:
+//   TR_t = TR_{t-1} × (P_t + D_t) / (P_{t-1} / r_t)
+// TR starts at S on the first date. With no dividends, TOTAL_RETURN equals
+// PRICE_RETURN on every date.
+//
+// Dividends reinvest at the ex-date close, gross of withholding tax. pay_date
+// plays no part in the series. Back-adjustment is to end_date, so the same
+// date can show a different S or TR when end_date changes.
+//
+// There is one series per requested basis, in request order; a repeated
+// basis is returned once. Points ascend by date. A date with no close has no
+// point: absent never means 0. A range with no closes returns each requested
+// series with no points.
+message PriceSeriesResponseProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // The security, as requested.
+  fintekkers.models.util.UUIDProto security_id = 10;
+
+  // One series per requested basis, in request order.
+  repeated fintekkers.models.price.PriceSeriesProto series = 11;
+}

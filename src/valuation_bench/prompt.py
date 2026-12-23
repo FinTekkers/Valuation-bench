@@ -1,13 +1,22 @@
-"""The prompt a model sees for one task (both tracks share it)."""
+"""The prompt a model sees for one task (both tracks share it).
+
+On the analyst track the only part that depends on the kit is its rule (kits.Kit.rule); the
+files, instrument, market data, question and outputs never read the kit.
+"""
 from __future__ import annotations
 
 import json
 
+from . import kits
+
 RULES = {
     "closed-book": "Work it out yourself. You cannot run code.",
-    "analyst": ("You may run Python 3 with numpy in a sandbox (no internet, no finance "
-                 "libraries such as QuantLib). Use it as much as you like."),
+    "analyst": kits.PLAIN.rule,
 }
+
+
+def rule(track: str, kit: str = kits.DEFAULT) -> str:
+    return kits.get(kit).rule if track == "analyst" else RULES[track]
 
 
 def files_note(task: dict) -> str:
@@ -19,13 +28,13 @@ def files_note(task: dict) -> str:
             "(open them by name from Python):\n" + names)
 
 
-def render(task: dict, track: str) -> str:
+def render(task: dict, track: str, kit: str = kits.DEFAULT) -> str:
     outputs = "\n".join(
         f'- "{o["name"]}" ({o["unit"]})' + (f': {o["description"]}' if o.get("description") else "")
         for o in task["outputs"]
     )
     example = {o["name"]: ("YYYY-MM-DD" if o["unit"] == "date" else 0.0) for o in task["outputs"]}
-    return f"""You are valuing a financial instrument. {RULES[track]}{files_note(task)}
+    return f"""You are valuing a financial instrument. {rule(track, kit)}{files_note(task)}
 
 ## Instrument
 ```json

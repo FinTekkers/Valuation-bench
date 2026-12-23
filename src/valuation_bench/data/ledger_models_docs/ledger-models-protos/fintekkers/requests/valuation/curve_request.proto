@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package fintekkers.requests.valuation;
+
+import "fintekkers/models/security/security.proto";
+import "fintekkers/models/price/price.proto";
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/position/measure.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "CurveRequestProtos";
+
+// A single observation that contributes one point to the curve.
+//
+// Two equivalent shapes are supported:
+//
+//   1. Bond + price (the typical case): provide `security` (with `issue_date`
+//      and `maturity_date` populated) and either `price` (already a yield) or
+//      `clean_price` (server runs YTM internally to derive the yield). The
+//      server computes the tenor from `(maturity_date - asof_datetime)`.
+//
+//   2. Synthetic CMT-style point: provide `tenor` and `price` directly. Use
+//      this for inputs that have no underlying bond (e.g. CMT par yields
+//      published by Treasury). When `tenor` is set it overrides any tenor
+//      that would otherwise be computed from `security`.
+//
+// `price` and `clean_price` are mutually exclusive; if both are set the
+// server returns InvalidArgument.
+message CurveInputProto {
+  // The bond security at this curve point. Required unless `tenor` is set.
+  // Must carry `issue_date` and `maturity_date` for tenor computation when
+  // `tenor` is not explicitly provided.
+  fintekkers.models.security.SecurityProto security = 1;
+
+  // The observed yield for this security, expressed as a yield (e.g. 4.25
+  // for 4.25%). Mutually exclusive with `clean_price`.
+  fintekkers.models.price.PriceProto price = 2;
+
+  // Optional tenor override, in decimal years (e.g. 0.5 for 6M, 10.0 for 10Y).
+  // When set, this is used as the curve point's x-coordinate directly, bypassing
+  // any date-based computation from `security`. Intended for synthetic CMT-style
+  // inputs that have no bond.
+  fintekkers.models.util.DecimalValueProto tenor = 4;
+
+  // Optional clean price (quoted as % of par, e.g. 99.50). Alternative to
+  // `price`: when set, the server runs a YTM solver against the bond's cash
+  // flows to derive the yield used for curve fitting. Mutually exclusive
+  // with `price`.
+  fintekkers.models.util.DecimalValueProto clean_price = 5;
+}
+
+// Request to construct a yield curve from a set of bond prices.
+//
+// The caller provides:
+//   - A set of securities with their market prices (the curve inputs)
+//   - The type of curve to compute (par, spot, or forward)
+//   - The tenor points at which to interpolate the curve
+//
+// The valuation service bootstraps the curve from the inputs and returns
+// yields at the requested tenor points.
+message CurveRequestProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // The as-of datetime for the curve construction. **Required** — the server
+  // returns InvalidArgument if missing. This drives the effective tenor of
+  // every input bond (`maturity_date - asof_datetime`) when `CurveInputProto.tenor`
+  // is not explicitly set, and any YTM solve performed against `clean_price`.
+  fintekkers.models.util.LocalTimestampProto asof_datetime = 10;
+
+  // The curve type to compute: PAR_YIELD, SPOT_YIELD, or FORWARD_YIELD.
+  // Multiple types can be requested in a single call — the response will
+  // contain one CurveResultProto per requested type.
+  repeated fintekkers.models.position.MeasureProto curve_types = 20;
+
+  // The input securities and their observed prices. These are the bonds
+  // from which the curve is constructed (e.g. on-the-run US Treasuries).
+  // Should be sorted by maturity for clarity, though the service will
+  // sort internally if needed.
+  repeated CurveInputProto curve_inputs = 30;
+
+  // The tenor points (in years as decimal) at which to interpolate the curve.
+  // Examples: 0.25 (3M), 0.5 (6M), 1.0 (1Y), 2.0, 3.0, 5.0, 7.0, 10.0, 20.0, 30.0.
+  // If empty, the service returns yields only at the observed maturity points.
+  repeated fintekkers.models.util.DecimalValueProto tenor_points = 40;
+
+  // Term length, in whole years, for FORWARD_YIELD curve construction.
+  //
+  // When set, FORWARD_YIELD curve result returns f(t, t+T) at annual t for
+  // t in [0, T_max - T]. When unset, existing behavior preserved.
+  //
+  // Annual granularity only (uint32). Added per #264. Only meaningful when
+  // FORWARD_YIELD is among `curve_types`; ignored otherwise.
+  uint32 forward_term_years = 50;
+}

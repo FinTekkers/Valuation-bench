@@ -1,0 +1,783 @@
+syntax = "proto3";
+
+package fintekkers.requests.valuation;
+
+import "fintekkers/models/portfolio/amortisation_elections.proto";
+import "fintekkers/models/position/tax_lot.proto";
+import "fintekkers/models/security/mbs_program.proto";
+import "fintekkers/models/security/security.proto";
+import "fintekkers/models/security/index/index_type.proto";
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_date.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "ProductInputProtos";
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ProductInput — the dispatch field on ValuationRequestProto.
+//
+// Exactly one variant should be set per request. The service routes to the
+// appropriate calculation engine based on which oneof field is populated.
+//
+// Field numbers are reserved per the platform product roadmap:
+//   1–7  fixed-income (bond, callable, tips, muni, amortizing, ...)
+//   8    frn
+//   9–12 rates/credit (swap, xccy, repo, loan)
+//   13   mbs
+//   14   equity
+//   15   cash
+//   16+  other (money market, futures, scenario, krd, ...)
+//
+// The input types grouped by valuation engine: docs/adr/product_input_engine_input_types.md.
+// ═══════════════════════════════════════════════════════════════════════════
+message ProductInput {
+  oneof input {
+    // Intended for coupon_type FIXED. Not validated today; see VS-69.
+    BondInput bond = 1;
+    TipsInput tips = 2;
+    // Intended for coupon_type FLOAT.
+    FrnInput frn = 8;
+    // MORTGAGE_BACKED. Valued by the bond engine today (G8, VS-71); see MbsInput.
+    MbsInput mbs = 13;
+    // Equities and funds priced per share. See EquityInput.
+    EquityInput equity = 14;
+    // Cash and money-market funds priced at NAV per unit. See CashInput.
+    CashInput cash = 15;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BondInput — valuation request for a fixed-rate bond.
+//
+// Static security details (coupon_rate, coupon_frequency, face_value,
+// maturity_date) are read from the SecurityProto. dated_date is not read
+// today; see VS-69.
+//
+// Settlement date is read from ValuationRequestProto.asof_datetime.
+// When ValuationRequestProto.settlement_convention is set, the settlement date
+// is the effective settlement date it derives instead (LM-509).
+//
+// clean_price (2) or yield_to_maturity (3), never both (LM-571).
+// ═══════════════════════════════════════════════════════════════════════════
+message BondInput {
+  // The bond security, with bond_details populated.
+  // Intended: ProductTypeProto.TREASURY_NOTE with coupon_type FIXED. A FLOAT
+  // coupon belongs on FrnInput (ProductInput.frn).
+  // Not validated today: any product_type is accepted and coupon_type is
+  // ignored. Check tracked in VS-69.
+  fintekkers.models.security.SecurityProto security = 1;
+
+  // Market clean price as a percentage of face value (e.g. 99.75 = 99.75% of par).
+  // Instead of a price, a client may send yield_to_maturity (3); sending both
+  // is INVALID_ARGUMENT (LM-571).
+  fintekkers.models.util.DecimalValueProto clean_price = 2;
+
+  // Optional yield to price the bond from (LM-571; amends LM-400, under which
+  // CLEAN_PRICE was only ever an input). See docs/adr/bond_yield_input.md.
+  //
+  // Units: decimal, 0-1 scale (e.g. 0.06 = 6.00% annual), the units of
+  // MeasureProto.YIELD_TO_MATURITY. Not a percentage: clean_price is a
+  // percentage of par, this is not (send 0.06, never 6).
+  //
+  // A price or a yield is required only for price-dependent measures: those
+  // whose catalog depends_on reaches CLEAN_PRICE, directly or through another
+  // measure (e.g. MARKET_VALUE, YIELD_TO_MATURITY, DIRTY_PRICE).
+  //
+  // A yield with no clean_price: the server solves the clean price from the
+  // yield, and that solved clean price is the price every price-dependent
+  // measure uses:
+  //   - CLEAN_PRICE returns the solved clean price.
+  //   - DIRTY_PRICE is the solved clean price plus accrued interest.
+  //   - ACCRUED_INTEREST is computed as before; it does not depend on price.
+  //     It is the gap between the solved clean price and DIRTY_PRICE.
+  //   - The risk measures, MACAULAY_DURATION, MODIFIED_DURATION, DV01 and
+  //     CONVEXITY, use the dirty price built on the solved clean price.
+  //   - Every other price-dependent measure (e.g. MARKET_VALUE,
+  //     CURRENT_YIELD) uses it too. YIELD_TO_MATURITY returns this yield.
+  //
+  // Both clean_price and yield_to_maturity set: INVALID_ARGUMENT. Neither one
+  // wins. The shared validator (check_product_input) reports it on
+  // product_input.bond.yield_to_maturity.
+  //
+  // yield_convention (30) governs both directions; there is no second
+  // convention field. COMPOUNDED inverts the MeasureProto YIELD_TO_MATURITY
+  // equation (w = DSC/E). STREET inverts the MSRB Rule G-33 final-period
+  // formula for CORP_BOND and AGENCY, and the E-basis simple-interest formula
+  // for TREASURY_NOTE and TREASURY_BOND (LM-579), for the bonds each applies to.
+  //
+  // Absent when unset. Unset is not 0: a zero yield is a real input.
+  optional fintekkers.models.util.DecimalValueProto yield_to_maturity = 3;
+
+  // The Treasury benchmark curve, as benchmark securities and their market
+  // clean prices; the engine bootstraps the zero curve from them as
+  // SecurityBasedCurveInput specifies (LM-584). Required for Z_SPREAD,
+  // G_SPREAD and CS01: when one of them is requested and this is missing,
+  // the request fails with INVALID_ARGUMENT naming benchmark_curve. Ignored
+  // when none of them is requested.
+  SecurityBasedCurveInput benchmark_curve = 10;
+
+  // Inputs for ADJUSTED_COST_BASIS; see CostBasisInput.
+  CostBasisInput cost_basis = 20;
+
+  // Optional yield convention (LM-522; moved here from
+  // ValuationRequestProto.yield_convention in LM-527, owner ruling 28 Nov 2026).
+  // A per-product calculation choice, like TipsInput.assumed_inflation_rate,
+  // not a request-wide setting like settlement_convention. This comment is the
+  // spec; valuation-service does the maths (VS-177), ledger-models only carries
+  // the value. See YieldConventionProto and docs/adr/yield_convention.md.
+  //   - COMPOUNDED (0, the default; unset reads COMPOUNDED): today's yield,
+  //     compounded at the coupon frequency, exactly as MeasureProto
+  //     YIELD_TO_MATURITY defines it. That definition's "Street/SIFMA stub
+  //     convention" (w = DSC/E) is COMPOUNDED, not STREET.
+  //   - STREET: a simple yield in the bond's final coupon period, on the day
+  //     basis of the bond's product type. Two rules, never both on one bond:
+  //   - STREET, CORP_BOND and AGENCY (LM-522): the G-33 basis applies only to
+  //     CORP_BOND and AGENCY bonds with one cash flow left
+  //     (a fixed coupon, with redemption plus the final coupon still to pay):
+  //       y = (redemption + final coupon) / dirty price − 1,
+  //       annualised as 360 / days to maturity.
+  //     That is MSRB Rule G-33(b)(ii)(B)(2), for a security with one coupon
+  //     period or less to redemption:
+  //       Y = [(RV + R/M) − (P + AI)] ÷ (P + AI) × (M × E ÷ DSR)
+  //     with the day basis set by owner ruling (LM-522, 28 Nov 2026): days to
+  //     maturity (DSR) are actual days from the effective settlement date
+  //     (ValuationRequestProto.settlement_convention, LM-509) to the maturity
+  //     date, and the year (M × E) is 360, the money-market basis. So
+  //     M × E ÷ DSR = 360 ÷ actual days: actual days / 360, for CORP_BOND and
+  //     AGENCY only.
+  //     Dirty price = clean_price plus accrued interest on the bond's day
+  //     count (BondDetails.day_count, else its hierarchy default).
+  //     Example: redemption 100, final coupon 1.675, dirty price 100.75922,
+  //     70 days to maturity: (101.675 / 100.75922 − 1) × 360 / 70 = 4.674%.
+  //   - STREET, TREASURY_NOTE and TREASURY_BOND (LM-579, owner ruling
+  //     18 Dec 2026): the Treasury final-period rule applies only to a
+  //     TREASURY_NOTE or TREASURY_BOND with a fixed coupon and one cash flow
+  //     left (one coupon period or less to maturity), the US Treasury
+  //     convention: simple interest over the remaining fraction of the period,
+  //       dirty = (100 + C/f) / (1 + (y/f) × DSR/E)
+  //     and, from a price,
+  //       y = ((100 + C/f) / dirty − 1) × f × E / DSR
+  //     where C is the annual coupon per 100 face, f the coupons per year,
+  //     E is the actual days in the coupon period (the last coupon date to
+  //     maturity, whatever the bond's day count), and DSR is the actual days
+  //     from the effective settlement date (settlement_convention, LM-509) to
+  //     the maturity date. Source: the knowledge library's bond-maths #price.
+  //     Accrued interest stays on the bond's day count (ACT_ACT_ICMA:
+  //     C/f × days accrued / E).
+  //     Example: TREASURY_NOTE, 9.25% semi-annual, maturity 2030-06-01,
+  //     settlement 2030-03-01, ACT_ACT_ICMA, y = 5%: E = 182, DSR = 92,
+  //     dirty = 104.625 / (1 + 0.025 × 92/182) = 103.31932, accrued
+  //     4.625 × 90/182 = 2.28709, clean 101.03223 (COMPOUNDED: 101.04010).
+  //   - Other bond types ignore it and stay COMPOUNDED, with no error: TBILL,
+  //     TIPS, TREASURY_FRN, STRIPS, SOVEREIGN_BOND, MUNI_BOND and
+  //     MORTGAGE_BACKED. So does a CORP_BOND, AGENCY, TREASURY_NOTE or
+  //     TREASURY_BOND with more than one cash flow left or a coupon that is
+  //     not fixed (e.g. a FLOAT TREASURY_NOTE).
+  // Durations and DV01 follow the yield actually used. Accrued interest and
+  // clean_price do not change. The response does not say which convention
+  // was applied.
+  YieldConventionProto yield_convention = 30;
+}
+
+// The yield convention of a bond valuation (LM-522; on BondInput since
+// LM-527). The spec, including when STREET applies and its day basis, is the
+// comment on BondInput.yield_convention. Never renumber these values.
+enum YieldConventionProto {
+  // Today's yield, compounded at the coupon frequency (MeasureProto
+  // YIELD_TO_MATURITY). The default: an unset field reads COMPOUNDED.
+  COMPOUNDED = 0;
+
+  // Simple yield in the final coupon period, on one of two day bases by
+  // product type. For CORP_BOND and AGENCY: MSRB Rule G-33(b)(ii)(B)(2),
+  // actual days over 360. For TREASURY_NOTE and TREASURY_BOND (LM-579): the
+  // Treasury final-period rule, dirty = (100 + C/f) / (1 + (y/f) × DSR/E),
+  // E the actual days in the coupon period. Every other type stays
+  // COMPOUNDED. The existing "Street/SIFMA stub convention" in measure.proto
+  // is COMPOUNDED, not this.
+  STREET = 1;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TipsInput — valuation request for a Treasury Inflation-Protected Security.
+//
+// Static security details: shared bond fields (real coupon_rate,
+// coupon_frequency, face_value, maturity_date) are read from
+// security.bond_details. TIPS-specific extras (base_cpi, index_date,
+// inflation_index_type) are read from security.tips_extension.
+//
+// Settlement date is read from ValuationRequestProto.asof_datetime.
+// When ValuationRequestProto.settlement_convention is set, the settlement date
+// is the effective settlement date it derives instead (LM-509).
+//
+// cpi (4) is the only CPI input. assumed_inflation_rate (5) is a forecast
+// of future inflation, not a CPI input.
+//
+// By design, accepts no yield input (LM-571): price this from clean_price
+// only. BondInput.yield_to_maturity has no counterpart here.
+// ═══════════════════════════════════════════════════════════════════════════
+message TipsInput {
+  // The TIPS security. Must be ProductTypeProto.TIPS with bond_details
+  // populated (coupon_type FIXED, etc.) and tips_extension populated with
+  // base_cpi set to the reference CPI index value at issuance.
+  fintekkers.models.security.SecurityProto security = 1;
+
+  // Market clean price as a percentage of face value (e.g. 99.75 = 99.75% of par).
+  // A price is required only for price-dependent measures: those whose
+  // catalog depends_on reaches CLEAN_PRICE, directly or through another
+  // measure (e.g. MARKET_VALUE, YIELD_TO_MATURITY, REAL_YIELD).
+  // REFERENCE_CPI, INDEX_RATIO and INFLATION_COMPENSATION need no price.
+  fintekkers.models.util.DecimalValueProto clean_price = 2;
+
+  // Removed in 0.5 (LM-344): use cpi (4).
+  reserved 3;
+  reserved "current_cpi";
+
+  // The CPI the index ratio is computed from: raw monthly index levels, or a
+  // reference CPI already derived for the settlement date. See
+  // MeasureProto.REFERENCE_CPI and MeasureProto.INDEX_RATIO.
+  //
+  // With readings, they must include the readings for months m-3 and m-2
+  // of settlement month m, the month of the UTC date of
+  // ValuationRequestProto.asof_datetime (asof_datetime.timestamp in UTC;
+  // time_zone is not used). A missing m-3 or m-2 makes the request invalid
+  // and it is rejected. They may also include the extra months that lot
+  // settlement dates need for MeasureProto.PROFIT_LOSS (LM-405); an extra
+  // month no date needs is allowed and ignored. A duplicate (year, month) or
+  // a month outside 1-12 is still rejected. See InflationIndexInput and
+  // MonthlyIndexReadings.
+  // With ValuationRequestProto.settlement_convention set, m is the month of
+  // the effective settlement date it derives instead (LM-509).
+  InflationIndexInput cpi = 4;
+
+  // Assumed annual inflation rate, in percent a year (3.0 = 3% a year),
+  // constant from the settlement date to maturity. Settlement date is read
+  // from ValuationRequestProto.asof_datetime.
+  // When ValuationRequestProto.settlement_convention is set, the settlement
+  // date is the effective settlement date it derives instead (LM-509).
+  // Used only for MeasureProto.PRESENT_VALUE_CASHFLOWS. The index ratio on
+  // payment date t is
+  //   ratio(t) = INDEX_RATIO at settlement x (1 + rate/100)^y,
+  // where y = days from settlement to t / 365 (ACT/365).
+  // Coupon = principal x ratio(t) x coupon rate per period.
+  // Principal at maturity = principal x max(ratio, 1), with ratio at maturity.
+  // Each row reports its ratio(t) in CashflowProto.index_ratio. Discounting
+  // of pv_amount is unchanged; see VS-159.
+  // Absent when unset. Unset is not 0%: valuation-service then uses today's
+  // INDEX_RATIO for every row, as before. See
+  // docs/adr/tips_assumed_inflation_rate.md.
+  optional fintekkers.models.util.DecimalValueProto assumed_inflation_rate = 5;
+
+  // Inputs for ADJUSTED_COST_BASIS; see CostBasisInput.
+  CostBasisInput cost_basis = 20;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CostBasisInput — the inputs for MeasureProto.ADJUSTED_COST_BASIS (LM-364).
+//
+// Carried as cost_basis (20) on BondInput, TipsInput, FrnInput and MbsInput,
+// never on the root of ValuationRequestProto. See
+// docs/adr/amortisation_elections.md. The opt-in per-lot breakdown
+// (include_lot_breakdown, LM-574): docs/adr/per_lot_cost_basis.md.
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Inputs for ADJUSTED_COST_BASIS, reused by every typed input that supports it.
+message CostBasisInput {
+  fintekkers.models.portfolio.AmortisationElectionsProto elections = 1;  // copied from the portfolio; unset = every default
+  repeated fintekkers.models.position.TaxLotProto lots = 2;              // the holding's open lots
+
+  // Opt-in per-lot breakdown of ADJUSTED_COST_BASIS (LM-574).
+  // false (the default): ValuationResponseProto.lot_cost_basis stays empty,
+  // and the request serializes exactly as before.
+  // true: valuation-service adds one LotCostBasisProto per open lot.
+  // Products: Bond (TREASURY_NOTE, TREASURY_BOND, SOVEREIGN_BOND, CORP_BOND,
+  // AGENCY, MUNI_BOND, TBILL, STRIPS), TIPS, and FRN (TREASURY_FRN; SOFR and
+  // FED_FUNDS FRNs). MbsInput.cost_basis lots are accepted (LM-590): the MBS
+  // engine (VS-71) computes ADJUSTED_COST_BASIS for them on the
+  // factor-adjusted face; until it ships the breakdown is empty for MBS.
+  // See docs/adr/per_lot_cost_basis.md and
+  // docs/adr/mbs_pool_history_and_prepayment.md.
+  bool include_lot_breakdown = 3;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// InflationIndexInput — the inflation index a TIPS is linked to, and its CPI.
+//
+// Either the raw monthly readings (valuation-service derives the reference
+// CPI for the settlement date, ValuationRequestProto.asof_datetime) or the
+// reference CPI itself. There is no source field: index names the index, and
+// where a reading came from is price-service's concern. See
+// docs/adr/inflation_index_input.md.
+// When ValuationRequestProto.settlement_convention is set, the settlement date
+// is the effective settlement date it derives instead (LM-509).
+// ═══════════════════════════════════════════════════════════════════════════
+message InflationIndexInput {
+  // The index security, with index_details.index_type set (e.g. CPI_U).
+  // Should match security.tips_extension.inflation_index_type on the TIPS.
+  fintekkers.models.security.SecurityProto index = 1;
+
+  oneof cpi {
+    // Raw monthly index levels. Must include the readings for months m-3
+    // and m-2 of settlement month m, the month of the UTC date of
+    // ValuationRequestProto.asof_datetime (asof_datetime.timestamp in UTC;
+    // time_zone is not used); a missing m-3 or m-2 makes the request invalid
+    // and it is rejected. May also include the extra months that lot
+    // settlement dates need for MeasureProto.PROFIT_LOSS (LM-405); an extra
+    // month no date needs is allowed and ignored. A duplicate (year, month)
+    // or a month outside 1-12 is still rejected.
+    // With ValuationRequestProto.settlement_convention set, m is the month of
+    // the effective settlement date it derives instead (LM-509).
+    MonthlyIndexReadings readings = 2;
+
+    // Reference CPI for the settlement date, already derived
+    // (e.g. 310.32600). Used as-is: not rounded, not re-derived.
+    fintekkers.models.util.DecimalValueProto reference_cpi = 3;
+  }
+}
+
+// A set of monthly index levels. A wrapper because a oneof cannot hold a
+// repeated field directly.
+message MonthlyIndexReadings {
+  // When used as InflationIndexInput.readings, must include the readings
+  // for months m-3 and m-2 of settlement month m, the month of the UTC date
+  // of ValuationRequestProto.asof_datetime (asof_datetime.timestamp in UTC;
+  // time_zone is not used); a missing m-3 or m-2 makes the request invalid.
+  // May also include the extra months that lot settlement dates need for
+  // MeasureProto.PROFIT_LOSS (LM-405); an extra month no date needs is
+  // allowed and ignored. A month outside 1-12 is invalid.
+  // With ValuationRequestProto.settlement_convention set, m is the month of
+  // the effective settlement date it derives instead (LM-509).
+  //
+  // Order is not significant. Each (year, month) appears at most once; a
+  // request with a duplicate (year, month) is invalid and is rejected, even
+  // when the values agree.
+  repeated MonthlyIndexReading readings = 1;
+}
+
+// One published monthly index level, e.g. CPI-U NSA for July 2026.
+message MonthlyIndexReading {
+  // Calendar year of the reading (e.g. 2026).
+  int32 year = 1;
+
+  // Calendar month of the reading, 1-12.
+  int32 month = 2;
+
+  // Index level in index points as published (e.g. 321.500). Not a rate.
+  fintekkers.models.util.DecimalValueProto value = 3;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FrnInput — valuation request for a Floating Rate Note.
+//
+// Static security details: shared bond fields (coupon_frequency, face_value,
+// dated_date, maturity_date) are read from security.bond_details; FRN-specific
+// extras (spread, reference_rate_index, reset_frequency) are read from
+// security.frn_extension. None are repeated on this message.
+//
+// fixings (11) carries published reference-rate fixings.
+//
+// Settlement date is read from ValuationRequestProto.asof_datetime.
+// When ValuationRequestProto.settlement_convention is set, the settlement date
+// is the effective settlement date it derives instead (LM-509).
+//
+// By design, accepts no yield input (LM-571): price this from clean_price
+// only. BondInput.yield_to_maturity has no counterpart here.
+// ═══════════════════════════════════════════════════════════════════════════
+message FrnInput {
+  // The FRN security. Must have bond_details and frn_extension populated.
+  // Intended for coupon_type FLOAT; a FIXED coupon belongs on BondInput.
+  fintekkers.models.security.SecurityProto security = 1;
+
+  // Market clean price as a percentage of face value (e.g. 99.75 = 99.75% of par).
+  fintekkers.models.util.DecimalValueProto clean_price = 2;
+
+  // Yield curve for projecting floating coupons and discounting cashflows.
+  // curve.index must match security.frn_extension.reference_rate_index.
+  // A single curve is used for both projection and discounting (single-curve framework).
+  // This is appropriate for RFR-based FRNs (SOFR, SONIA, ESTR, TONA).
+  // When curve is supplied, its meaning is unchanged by the rules below.
+  //
+  // A curve measure is a measure that projects or discounts the FRN's
+  // cashflows. A measure documented as "no curve is used" is not a curve
+  // measure.
+  //
+  // curve may be absent for a curve measure when fixings is present.
+  // valuation-service then builds a flat-forward curve from the latest
+  // fixing (see fixings). This is an approximation: one rate for every tenor.
+  //
+  // Flat-curve rate. r is a continuously-compounded zero rate per annum,
+  // as a decimal fraction (0.0436 = 4.36%), with time on Actual/365.
+  // T_BILL_13_WEEK: r = ln(1 + mmy*d/360) / (d/365), where
+  //   d   = the bill's days: Actual days from bill_issue_date to
+  //         bill_maturity_date of the latest fixing.
+  //   mmy = that fixing's money-market yield on Actual/360, as a decimal
+  //         fraction (0.0432 = 4.32%). valuation-service derives the
+  //         money-market yield, in percent, from ReferenceRateFixingProto.rate;
+  //         divide by 100 for mmy. rate itself stays percent, bank-discount
+  //         basis.
+  // Example: mmy = 0.0432, d = 91 gives r = 0.0436 (rounded).
+  // If the latest T_BILL_13_WEEK fixing lacks bill_issue_date or
+  // bill_maturity_date, d is undefined and, when curve is absent, the
+  // request is invalid for a curve measure.
+  // Every other index still requires curve until its flat-curve rate is
+  // defined here. Without curve, such a request is invalid for a curve
+  // measure.
+  YieldCurveInput curve = 10;
+
+  // Published fixings of the FRN's reference rate, one per fixing date.
+  // Each fixing.index must equal security.frn_extension.reference_rate_index.
+  // Order is not significant. A duplicate fixing_date makes the input invalid.
+  //
+  // The latest fixing is the one with the greatest fixing_date on or before
+  // the UTC date of ValuationRequestProto.asof_datetime (a fixing on that
+  // date counts). When curve is absent, it builds the flat-forward curve
+  // (see curve). When curve is absent and no fixing_date is on or before
+  // that date, the request is invalid for a curve measure.
+  // When ValuationRequestProto.settlement_convention is set, that date is the
+  // effective settlement date it derives instead (LM-509).
+  //
+  // A curve measure with neither curve nor fixings is invalid.
+  repeated ReferenceRateFixingProto fixings = 11;
+
+  // Inputs for ADJUSTED_COST_BASIS; see CostBasisInput.
+  CostBasisInput cost_basis = 20;
+}
+
+// One published fixing of a floating-rate benchmark, e.g. the 13-week
+// T-bill rate set at the 2026-10-19 auction.
+message ReferenceRateFixingProto {
+  // The benchmark. Same enum as FrnExtensionProto.reference_rate_index
+  // (IndexTypeProto), and must equal it on the FRN being valued.
+  fintekkers.models.security.index.IndexTypeProto index = 1;
+
+  // The date the rate was fixed: the auction date for T_BILL_13_WEEK,
+  // the business day the rate applies to for SOFR.
+  // FED_FUNDS: the business day the rate applies to, as for SOFR.
+  fintekkers.models.util.LocalDateProto fixing_date = 2;
+
+  // The index rate exactly as its source publishes it, in percent per annum.
+  // SOFR: the rate as the New York Fed publishes it: 4.32 = 4.32%.
+  // FED_FUNDS: the effective rate in percent, as the New York Fed
+  // publishes it: 4.33 = 4.33%.
+  // T_BILL_13_WEEK: the auction's high discount rate as Treasury
+  // publishes it, in percent on a bank-discount basis: 4.215 = 4.215%.
+  // Same value and unit as IssuanceProto.high_discount_rate.
+  // Neither is a decimal fraction, nor yet the rate the FRN accrues on.
+  // For T_BILL_13_WEEK valuation-service converts it to the money-market
+  // yield using bill_maturity_date; for SOFR it converts it from percent.
+  // For FED_FUNDS it converts it from percent too, as for SOFR; it is not a
+  // decimal fraction either.
+  fintekkers.models.util.DecimalValueProto rate = 3;
+
+  // T_BILL_13_WEEK only: the maturity date of the bill whose auction set
+  // this fixing. valuation-service uses it for the bill's actual days to
+  // maturity when it converts rate. Unset for SOFR and FED_FUNDS.
+  fintekkers.models.util.LocalDateProto bill_maturity_date = 4;
+
+  // T_BILL_13_WEEK only: the issue date of the auction chosen for this
+  // fixing, copied from that issuance's IssuanceProto.auction_issue_date.
+  // A reopened bill uses the reopening's own issue date, not the original
+  // auction's. valuation-service counts the bill's days to maturity from
+  // here to bill_maturity_date. Unset for SOFR and FED_FUNDS.
+  fintekkers.models.util.LocalDateProto bill_issue_date = 5;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MbsInput — valuation request for a mortgage-backed security (LM-408).
+//
+// Static pool data (wac, wam, current_factor, original_face_value, ...) is
+// read from security.bond_details and security.mbs_extension.
+//
+// The valuation terms (LM-590) are fields 10-15: the pool's month-by-month
+// history, the prepayment assumption, and four scalar terms
+// (pass_through_rate, payment_delay_days, program, model_yield). They live
+// here, not on the security, because they are what this valuation runs on:
+// the caller states them per request, and valuation reads them from here
+// only. Three overlap the security's mbs_extension, which keeps its fields
+// and their meaning unchanged:
+//   - pass_through_rate (12) is a PERCENTAGE (4.5 = 4.5%), like coupon_rate.
+//     mbs_extension.pass_through_rate (5) is a decimal fraction (0.045).
+//   - prepayment (11) replaces mbs_extension.psa_speed (9) for valuation.
+//   - program (14) is the same MbsProgramProto as mbs_extension.program (10).
+// Valuation uses the MbsInput value; the mbs_extension value is security
+// master data and a mismatch is ignored, never an error or a fallback.
+// mbs_extension.wac (3) stays a decimal fraction (0.045 = 4.5%).
+//
+// history (MBS_POOL_HISTORY) and prepayment (PREPAYMENT_ASSUMPTION) are
+// required (hierarchy.json valuation_input_types). No hidden defaults: a
+// missing history, factor, speed, term or price fails with INVALID_ARGUMENT
+// naming the field; nothing falls back to bullet pricing.
+//
+// The PSA speed override and the model yield (LM-597) are these fields:
+// prepayment (11) with convention PSA and source USER, and model_yield (15).
+// LM-597 adds no MbsInput field. The PSA speed valuation ran at comes back as
+// ValuationResponseProto.psa_speed_used (90), a percent (150 = 150% PSA).
+// See docs/adr/mbs_prepayment_inputs.md.
+//
+// G8 (valuation-service known gap 8, tracked as VS-71): MORTGAGE_BACKED is
+// valued as a bullet fixed-rate bond (no amortisation or prepayment), because
+// it descends from BOND. The mbs input type gives MBS its own route, but it still
+// uses the bond engine, so the numbers are unchanged until a real MBS engine
+// replaces it. Until then WEIGHTED_AVERAGE_LIFE is absent from the response,
+// never a bullet value, and fields 10-15 are carried but not yet read.
+//
+// Fields 16-19 are kept free for later prepayment and curve inputs. Do not
+// use them for anything else.
+//
+// See docs/adr/mbs_pool_history_and_prepayment.md.
+//
+// Settlement date is read from ValuationRequestProto.asof_datetime.
+// When ValuationRequestProto.settlement_convention is set, the settlement date
+// is the effective settlement date it derives instead (LM-509).
+// See docs/adr/product_input_engine_input_types.md.
+//
+// By design, accepts no yield_to_maturity input (LM-571):
+// BondInput.yield_to_maturity has no counterpart here. model_yield (15,
+// LM-590) is a different input: a monthly-compounded cash-flow yield in
+// percent, not a YIELD_TO_MATURITY input.
+// ═══════════════════════════════════════════════════════════════════════════
+message MbsInput {
+  // The MBS security: ProductTypeProto.MORTGAGE_BACKED with bond_details and
+  // mbs_extension populated.
+  fintekkers.models.security.SecurityProto security = 1;
+
+  // Market clean price as a percentage of current face: the original face
+  // times mbs_extension.current_factor, not the original face
+  // (e.g. 101.5 = 101.5% of current face).
+  // clean_price drives the price measures. model_yield (15) is used only
+  // when clean_price is unset; with neither set the request is invalid.
+  fintekkers.models.util.DecimalValueProto clean_price = 2;
+
+  // The pool's month-by-month history, one PoolMonthProto per factor month.
+  // Order is not significant. At least one month is required
+  // (MBS_POOL_HISTORY); every month needs month and factor.
+  repeated PoolMonthProto history = 10;
+
+  // The prepayment speed valuation projects the pool at (PREPAYMENT_ASSUMPTION).
+  // Required. Overrides mbs_extension.psa_speed (9) for valuation; field 9
+  // keeps its meaning. An UNKNOWN convention or an unset speed is invalid.
+  // PSA speed override (LM-597): convention PSA, source USER. A PSA speed is
+  // a percent of the PSA benchmark: 150 = 150% PSA, not 1.5. The PSA speed
+  // valuation ran at comes back as ValuationResponseProto.psa_speed_used,
+  // and WAL at it as the WEIGHTED_AVERAGE_LIFE measure (LM-595), in years.
+  PrepaymentAssumptionProto prepayment = 11;
+
+  // Pass-through coupon paid to investors, as a PERCENTAGE like coupon_rate:
+  // 4.5 = 4.5%. Not a decimal fraction, unlike mbs_extension.pass_through_rate
+  // (5). Required.
+  fintekkers.models.util.DecimalValueProto pass_through_rate = 12;
+
+  // Days from the end of the accrual month to the payment date, e.g. 24 for
+  // a UMBS 30-year pool (the 25th of the next month). Required: unset is
+  // invalid, never 0. Usually the program's payment_delay_days from
+  // hierarchy.json mbs_program_conventions.
+  optional int32 payment_delay_days = 13;
+
+  // The agency MBS program (LM-588's MbsProgramProto). Required:
+  // UNKNOWN_MBS_PROGRAM is invalid.
+  fintekkers.models.security.MbsProgramProto program = 14;
+
+  // Model cash-flow yield, as a PERCENTAGE like coupon_rate: 5.1 = 5.1%,
+  // monthly compounded. Used only when clean_price is unset.
+  fintekkers.models.util.DecimalValueProto model_yield = 15;
+
+  // Inputs for ADJUSTED_COST_BASIS; see CostBasisInput. MBS lots are
+  // accepted (LM-590).
+  CostBasisInput cost_basis = 20;
+}
+
+// One month of an agency MBS pool's history (LM-590), e.g. the factor and
+// prepayment speed the agency published for September 2026.
+message PoolMonthProto {
+  // The factor month: the first day of the month (2026-09-01).
+  fintekkers.models.util.LocalDateProto month = 1;
+
+  // Pool factor: the fraction of original face still outstanding, a decimal
+  // fraction like mbs_extension.current_factor (0.91 = 91%). Required.
+  fintekkers.models.util.DecimalValueProto factor = 2;
+
+  // One-month conditional prepayment rate, annualised, as a PERCENTAGE:
+  // 6 = 6% CPR. Not a decimal fraction. Unset when not published.
+  fintekkers.models.util.DecimalValueProto cpr = 3;
+
+  // Weighted-average loan age at the month, in months.
+  int32 wala = 4;
+}
+
+// A prepayment speed and where it came from (LM-590). PSA is the
+// user-facing convention; CPR is accepted, and SMM is internal and never on
+// the wire.
+//
+// A DERIVED PSA speed is cprToPsa's result over history (every language has
+// the helper):
+//   PSA = 100 × avgCPR / (6 × min(WALA, 30) / 30)
+// where avgCPR is the mean cpr of the latest 3 months and WALA is the latest
+// month's wala. Only the latest WALA is used, not each month's own ramp
+// point, so at WALA 28-30 the result differs slightly from averaging each
+// month's PSA. Rounded to 6 decimal places, half-even. Fewer than 3 months,
+// a missing or negative cpr in those months, a duplicate month, or a WALA of
+// 0 or less is a typed input error naming history.
+// See docs/adr/mbs_pool_history_and_prepayment.md.
+message PrepaymentAssumptionProto {
+  // PSA or CPR. UNKNOWN_PREPAYMENT_CONVENTION is invalid.
+  PrepaymentConventionProto convention = 1;
+
+  // PSA: 100 = 100% PSA. CPR: a PERCENTAGE, 6 = 6% CPR. Required.
+  fintekkers.models.util.DecimalValueProto speed = 2;
+
+  // DERIVED: speed is cprToPsa over MbsInput.history, computed by the caller
+  // before building the input; the builder never derives it. USER: speed
+  // was chosen by the user. UNKNOWN_PREPAYMENT_SOURCE is invalid.
+  PrepaymentSourceProto source = 3;
+}
+
+// The unit of PrepaymentAssumptionProto.speed (LM-590). Never renumber.
+enum PrepaymentConventionProto {
+  // Not a convention. Invalid: a typed input error, never a default.
+  UNKNOWN_PREPAYMENT_CONVENTION = 0;
+
+  // Public Securities Association ramp: 100 PSA is 0.2% CPR in month 1,
+  // rising 0.2% a month to 6% CPR at month 30 and flat after.
+  PSA = 1;
+
+  // Constant prepayment rate, annualised, as a percentage.
+  CPR = 2;
+}
+
+// Where PrepaymentAssumptionProto.speed came from (LM-590). Never renumber.
+enum PrepaymentSourceProto {
+  // Not a source. Invalid: a typed input error, never a default.
+  UNKNOWN_PREPAYMENT_SOURCE = 0;
+
+  // Derived from the pool's history by cprToPsa.
+  DERIVED = 1;
+
+  // Chosen by the user.
+  USER = 2;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// EquityInput — valuation request for an equity or fund priced per share
+// (LM-408). Unit-priced: market value is unit_price x quantity, no accrual.
+// See docs/adr/product_input_engine_input_types.md.
+// ═══════════════════════════════════════════════════════════════════════════
+message EquityInput {
+  // The equity security (e.g. COMMON_STOCK, ETF).
+  fintekkers.models.security.SecurityProto security = 1;
+
+  // Market price per share, in the security's currency (e.g. 187.25 = 187.25
+  // per share). Not a percentage of face.
+  fintekkers.models.util.DecimalValueProto unit_price = 2;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CashInput — valuation request for cash or a money-market fund (LM-408).
+// Unit-priced: market value is unit_price x quantity, no accrual.
+// See docs/adr/product_input_engine_input_types.md.
+// ═══════════════════════════════════════════════════════════════════════════
+message CashInput {
+  // The cash or money-market fund security (e.g. CURRENCY, MONEY_MARKET_FUND).
+  fintekkers.models.security.SecurityProto security = 1;
+
+  // NAV per unit, in the security's currency (e.g. 1.00 for cash or a stable
+  // NAV fund). Not a percentage of face.
+  fintekkers.models.util.DecimalValueProto unit_price = 2;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// YieldCurveInput — a term structure of continuously compounded zero rates.
+//
+// Used to project forward rates for floating coupons and to compute
+// discount factors for present-valuing cashflows.
+// ═══════════════════════════════════════════════════════════════════════════
+message YieldCurveInput {
+  // The benchmark this curve represents (e.g. SOFR, SONIA).
+  // Must match the FRN security's reference_rate_index. valuation-service
+  // rejects a mismatch with INVALID_ARGUMENT. An unset index
+  // (UNKNOWN_INDEX_TYPE) is accepted.
+  fintekkers.models.security.index.IndexTypeProto index = 1;
+
+  // As-of date for the curve, typically today or the most recent business day.
+  fintekkers.models.util.LocalDateProto reference_date = 2;
+
+  // Term structure points, must be sorted by tenor strictly ascending.
+  repeated CurvePoint points = 3;
+}
+
+// A single point on a yield curve.
+message CurvePoint {
+  // Time from reference_date in years (e.g. 0.25, 0.5, 1.0, 2.0, 5.0, 10.0).
+  fintekkers.models.util.DecimalValueProto tenor = 1;
+
+  // Continuously compounded zero rate as a decimal (e.g. 0.0425 = 4.25%).
+  // Not a percentage — 4.25 would be interpreted as 425%.
+  fintekkers.models.util.DecimalValueProto rate = 2;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SecurityBasedCurveInput — a benchmark curve specified as a set of benchmark
+// securities and their observed market clean prices.
+//
+// The valuation engine bootstraps a zero-coupon spot rate curve from these
+// inputs. Callers do not supply rates directly; the engine derives them
+// internally. This is the curve Z_SPREAD, G_SPREAD and CS01 use (LM-584; see
+// docs/adr/credit_spread_measures.md):
+//
+// Prices: each point's dirty price is its clean_price plus accrued interest
+//   at reference_date on the security's day count, per 100 face.
+// Time: t is ACT/365F (Actual/365 Fixed) years from reference_date to a
+//   date: t = days / 365.
+// Zero rates: continuously compounded (CC), r(t), with discount factor
+//   exp(−r(t) × t).
+// Bills as zero points: a bill (TBILL, no coupon) has one flow, so its zero
+//   rate is direct: r(T) = −ln(P_dirty / 100) / T, T to its maturity_date.
+// Bootstrap: shortest-first. Points are solved in maturity order; each
+//   coupon point's zero rate r(T_k) is the one at which its remaining flows,
+//   discounted on the curve so far (the zeros already solved) plus the
+//   segment to T_k, sum to its dirty price.
+// Interpolation: linear in zero rate between points (linear-in-zero):
+//   r(t) = r(T_k) + (t − T_k) / (T_{k+1} − T_k) × (r(T_{k+1}) − r(T_k)).
+// Extrapolation: flat at both ends: r(t) = r(T_1) before the first point and
+//   r(T_n) after the last.
+// QuantLib reference: PiecewiseLinearZero (ZeroYield, Linear) with
+//   Actual365Fixed and Continuous compounding, bills as zero-coupon bond
+//   helpers, extrapolation flat at both ends (QuantLib's own default past the
+//   last point is linear: flat is the contract here).
+// Errors: when Z_SPREAD, G_SPREAD or CS01 is requested, each of these fails
+//   the request with INVALID_ARGUMENT naming the field:
+//   - a missing curve: names benchmark_curve;
+//   - fewer than 2 points: names benchmark_curve.points;
+//   - a duplicate maturity (two points with the same maturity_date): names
+//     benchmark_curve.points;
+//   - points not in strictly ascending maturity order: names
+//     benchmark_curve.points (see points).
+// ═══════════════════════════════════════════════════════════════════════════
+message SecurityBasedCurveInput {
+  // Which government benchmark this curve represents.
+  // Must be one of the government curve identifiers: US_TREASURY, UK_GILT,
+  // DE_BUND, JP_JGB.
+  fintekkers.models.security.index.IndexTypeProto index = 1;
+
+  // As-of date for the curve, typically today or the most recent business day.
+  // The curve's time origin: t = 0 here.
+  fintekkers.models.util.LocalDateProto reference_date = 2;
+
+  // Benchmark securities, each paired with its observed clean price. The
+  // engine processes them in order, bootstrapping the zero rate at each
+  // maturity from the previously solved shorter-dated zeros.
+  // Point order: strictly ascending by security maturity_date. Points out of
+  // order return INVALID_ARGUMENT naming benchmark_curve.points; the engine
+  // never re-sorts them. At least 2 points; no duplicate maturity.
+  repeated SecurityCurvePoint points = 3;
+}
+
+// A benchmark security and its market clean price, used as one input to the
+// bootstrap algorithm in SecurityBasedCurveInput.
+message SecurityCurvePoint {
+  // The benchmark security: a bill (TBILL, no coupon) as a zero point, or a
+  // fixed-coupon bond with maturity_date, coupon_frequency, face_value and
+  // coupon_rate populated. Both need maturity_date and face_value.
+  fintekkers.models.security.SecurityProto security = 1;
+
+  // Market clean price as a percentage of face value (e.g. 99.50 = 99.50% of par).
+  fintekkers.models.util.DecimalValueProto clean_price = 2;
+}

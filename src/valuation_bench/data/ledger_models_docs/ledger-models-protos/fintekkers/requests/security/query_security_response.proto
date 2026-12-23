@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package fintekkers.requests.security;
+
+import "fintekkers/models/security/security.proto";
+import "fintekkers/requests/security/query_security_request.proto";
+import "fintekkers/requests/util/errors/summary.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "QuerySecurityResponseProtos";
+
+message QuerySecurityResponseProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  //The input that was provided for this request.
+  QuerySecurityRequestProto query_security_input = 20;
+
+  //The security (or securities) that was matched by this request.
+  repeated fintekkers.models.security.SecurityProto security_response = 30;;
+
+  //Any errors or warnings related to this request
+  repeated fintekkers.requests.util.errors.SummaryProto errors_or_warnings = 40;
+
+  // Paging (see docs/adr/query_paging.md). Opaque token for the next page;
+  // pass it back as the request's `page_token`. Empty = last page. For
+  // streaming Search, only the final message of the stream carries it.
+  // Old clients that ignore it get exactly today's results.
+  string next_page_token = 50;
+}
+
+

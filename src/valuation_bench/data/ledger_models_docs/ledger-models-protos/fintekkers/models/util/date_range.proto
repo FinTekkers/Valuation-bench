@@ -1,0 +1,15 @@
+syntax = "proto3";
+package fintekkers.models.util;
+
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+message DateRangeProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  //Date Ranges are inclusive of the start and end dates
+  fintekkers.models.util.LocalTimestampProto start = 10;
+  fintekkers.models.util.LocalTimestampProto end = 11;
+}

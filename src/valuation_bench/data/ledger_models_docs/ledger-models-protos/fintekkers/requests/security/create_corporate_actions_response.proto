@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package fintekkers.requests.security;
+
+import "fintekkers/models/security/corporate_action/dividend.proto";
+import "fintekkers/models/security/corporate_action/split.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+import "fintekkers/requests/security/create_corporate_actions_request.proto";
+import "fintekkers/requests/util/errors/summary.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "CreateCorporateActionsResponseProtos";
+
+// The result of Security.CreateOrUpdateCorporateActions (LM-591). See
+// docs/adr/corporate_action_requests.md.
+message CreateCorporateActionsResponseProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // The request, as sent.
+  CreateCorporateActionsRequestProto corporate_actions_request = 20;
+
+  // The records as stored: uuid and as_of set. Empty when nothing was stored.
+  repeated fintekkers.models.security.corporate_action.DividendProto dividends = 30;
+  repeated fintekkers.models.security.corporate_action.SplitProto splits = 31;
+
+  // Empty when every record was stored. Otherwise the field-level errors,
+  // each naming the record and field, and nothing was stored.
+  fintekkers.requests.util.errors.SummaryProto errors_or_warnings = 40;
+}

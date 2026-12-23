@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package fintekkers.requests.security;
+
+import "fintekkers/models/security/security.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "CreateSecurityRequestProtos";
+
+//Use this request to create or update securities. Uniqueness is guaranteed via the UUID.
+//Security identifiers do not guarantee uniqueness. As an example a bond ISIN or stock ticker
+//may be re-used over time. Therefore if you send 2 requests with the same security identifier
+//you will create two securities. In order to avoid duplication you should either re-use the UUID
+//when calling the API, in which case an update will be applied. If you do not know the UUID, you
+//should first do a search operation.
+//
+//It is preferred that the client generates the UUID. This will avoid issues in the network leading
+//to duplicate securities.
+message CreateSecurityRequestProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  //A fully formed security object to be created or updated. Validations may be applied
+  //before creating. For example creating an equity security with bond fields may be invalid and
+  //therefore rejected.
+    fintekkers.models.security.SecurityProto security_input = 20;
+}
+
+

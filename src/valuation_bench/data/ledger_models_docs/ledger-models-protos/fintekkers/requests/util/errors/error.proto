@@ -1,0 +1,118 @@
+// Shared by models and requests (e.g. PositionProto.warnings); to be moved out of requests/ later.
+syntax = "proto3";
+
+package fintekkers.requests.util.errors;
+
+import "fintekkers/models/position/measure.proto";
+import "fintekkers/requests/util/errors/message.proto";
+import "fintekkers/requests/util/errors/field_violation.proto";
+
+//Error codes are defined to allow clients to programmatically
+//respond to issues. The bar for creating a new error code should
+//be that the
+enum ErrorCode {
+  UNKNOWN_ERROR = 0;
+  WARNING = 1;
+  // On ErrorProto (LM-551): the bond has callable = true but no usable call
+  // schedule. Covers an empty call_schedule and a schedule with only
+  // MAKE_WHOLE entries (make-whole calls are not yield-to-worst candidates).
+  // YIELD_TO_WORST and YIELD_TO_NEXT_CALL are absent and call_yields is
+  // empty: never a silent yield to maturity.
+  // Z_SPREAD, G_SPREAD and CS01 are absent too (LM-584).
+  CALLABLE_WITHOUT_SCHEDULE = 2;
+  // On WarningProto (LM-551): no non-make-whole call candidate is left after
+  // settlement under CallTypeProto's rules (LM-556), e.g. every call is on
+  // or before settlement, or an open window ends within the notice period.
+  // YIELD_TO_WORST and YIELD_TO_NEXT_CALL equal YIELD_TO_MATURITY and
+  // call_yields holds only the maturity entry.
+  // Z_SPREAD, G_SPREAD and CS01 use the maturity flows (LM-584).
+  NO_CALL_AFTER_SETTLEMENT = 3;
+  // LM-585 (4 to 8) and LM-621 (9): P&L warnings on positions. Each such
+  // WarningProto is in PositionProto.warnings of the position it is about
+  // (owner ruling, 21 Dec 2026, LS-131), not in the response's
+  // errors_or_warnings, and sets measure to the measure it is about (unset
+  // when it is about the whole position): one warning per position and
+  // measure. See docs/adr/pnl_contract.md.
+  //
+  // On PositionProto.warnings (LM-585): the price used is stale. The values
+  // are kept, not absent: the P&L measures are computed at that price.
+  //
+  // Threshold (LM-621): the price is stale when the PRICE field's as_of is
+  // more than N business days before the position's AS_OF field. The count
+  // is the business days d with PRICE.as_of < d <= AS_OF, where a business
+  // day is any weekday, Monday to Friday, with no holiday calendar (owner
+  // ruling, 21 Dec 2026). N by product, as hierarchy.json
+  // nodes, covering every product P&L applies_to lists:
+  //   - STOCK and every product under it (equity): N = 3.
+  //   - GOV_BOND and CREDIT_BOND and every product under them (bond, TIPS,
+  //     TREASURY_FRN): N = 5.
+  //   - CASH_INSTRUMENT and every product under it: never stale.
+  //   - Any other product: not applicable; P&L does not apply to it.
+  // A price exactly N business days back is not stale. A price whose as_of
+  // is after AS_OF is not stale either.
+  // MORTGAGE_BACKED is not in P&L applies_to yet: it gets N = 5 once LM-354
+  // adds it.
+  STALE_PRICE = 4;
+  // On PositionProto.warnings (LM-585): no price was found. The
+  // market-value-based measures (PROFIT_LOSS, PROFIT_LOSS_PERCENT) are
+  // absent, never 0, and the position has no PRICE field.
+  NO_PRICE = 5;
+  // On PositionProto.warnings (LM-585): the cost is zero.
+  // PROFIT_LOSS_PERCENT is absent (no division by zero); PROFIT_LOSS keeps
+  // its value.
+  ZERO_COST = 6;
+  // On PositionProto.warnings (LM-585): the measure is not defined
+  // in the requested view, e.g. REALIZED_PROFIT_LOSS in the TAX_LOT view.
+  // The measure is absent.
+  UNSUPPORTED_IN_VIEW = 7;
+  // On PositionProto.warnings (LM-585): a CPI-U month a TIPS
+  // measure needs is missing. That measure is absent.
+  TIPS_NO_CPI = 8;
+  // On PositionProto.warnings (LM-621): a reference-rate fixing an FRN P&L
+  // measure needs is missing (FrnInput.fixings has no fixing for a lot's
+  // purchase accrual period). That measure is absent, never 0, and measure
+  // is set to it.
+  FRN_NO_FIXING = 9;
+  // On PositionProto.warnings (LM-668): a lot a measure needs has no price
+  // or no open_date, or the position has no lots. That measure is absent,
+  // never 0, and measure is set to it.
+  LOT_INCOMPLETE = 10;
+  // On PositionProto.warnings (LM-668): the security lacks a coupon rate,
+  // coupon frequency, dated date or maturity date a measure needs. That
+  // measure is absent, never 0, and measure is set to it.
+  SECURITY_TERMS_INCOMPLETE = 11;
+
+  //TO THINK ABOUT
+}
+
+//An error is used for situations where a request cannot be processed successfully, either
+//from a technical perspective or a business perspective.
+message ErrorProto {
+  ErrorCode code = 1;
+  Message detail = 2;
+
+  //Field-level input problems behind this error, one per bad field, as returned by
+  //the ledger-models validators. Empty for errors that are not about bad input
+  //(e.g. state errors such as no lots to reduce).
+  repeated FieldViolationProto violations = 3;
+}
+
+//Warnings can have error codes, if it is useful in categorizing the severity of the warning.
+//For example a warning may be thrown if 2 securities are created with the same identifier.
+//Another example may be usage of a deprecated API.
+message WarningProto {
+  ErrorCode code = 1;
+  Message detail = 2;
+
+  //LM-585's position_warning (a PositionWarningProto naming a position by its
+  //index in the response), removed on 21 Dec 2026 before anything wrote it
+  //(owner ruling, LS-131): P&L warnings are on PositionProto.warnings of the
+  //position they are about.
+  reserved 3;
+  reserved "position_warning";
+
+  //The measure a warning on a position (PositionProto.warnings) is about.
+  //Unset when the warning is about the whole position (e.g. NO_PRICE), and
+  //on warnings not attached to a position.
+  fintekkers.models.position.MeasureProto measure = 4;
+}

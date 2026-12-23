@@ -251,9 +251,9 @@ def test_practice_tasks_run_offline_and_see_only_their_files(tmp_path, monkeypat
     cli.main(["run", "--tasks", str(TASKS), "--adapter", "x:y", "--track", "analyst", "--out", str(tmp_path / "run")])
     summary = json.loads((tmp_path / "run" / "summary.json").read_text())
     assert summary["tasks"] == len(TASK) and summary["score"] == 100.0
-    assert seen[LONG] == {"effort": None, "timeout": 3600, "max_calls": 40, "sandbox_s": 300}
+    assert seen[LONG] == {"effort": None, "kit": "plain", "timeout": 3600, "max_calls": 40, "sandbox_s": 300}
     for tid in set(TASK) - {LONG}:
-        assert seen[tid] == {"effort": None, "timeout": 1800, "max_calls": 24, "sandbox_s": 120}, tid
+        assert seen[tid] == {"effort": None, "kit": "plain", "timeout": 1800, "max_calls": 24, "sandbox_s": 120}, tid
 
 
 def test_task_files_carry_no_answers_formulas_or_fixtures():

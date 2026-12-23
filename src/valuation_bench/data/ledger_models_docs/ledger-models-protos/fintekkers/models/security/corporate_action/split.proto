@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package fintekkers.models.security.corporate_action;
+
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_date.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/uuid.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "SplitProtos";
+
+// One stock split (or reverse split) of one security (LM-591). See
+// docs/adr/split.md.
+//
+// A split restates lot quantity and per-share cost; total cost is unchanged.
+// Prices stay as traded (PriceTypeProto.ABSOLUTE, PriceSourceProto.MARKET
+// with PriceKindProto.CLOSE). Split-adjusted series come only from
+// Valuation.RunPriceSeries, served by Security.GetPriceSeries. A split is
+// this record, never a TransactionTypeProto value.
+//
+// A plain record: it carries no ratio or adjustment maths.
+message SplitProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // This record's id. Re-sending a record with the same uuid updates it.
+  fintekkers.models.util.UUIDProto uuid = 5;
+
+  // Knowledge time: when we learned this version of the record. Never an
+  // effective date; ex_date is the effective date. A query at an earlier
+  // as_of returns what was known then.
+  fintekkers.models.util.LocalTimestampProto as_of = 6;
+
+  // The security that splits. Only its UUID. Required.
+  fintekkers.models.util.UUIDProto security_id = 10;
+
+  // The first date the security trades on the post-split basis. Required.
+  fintekkers.models.util.LocalDateProto ex_date = 11;
+
+  // from_quantity old shares become to_quantity new shares. Both required
+  // and decimal, so a 3-for-2 split is exact.
+  //   10-for-1 split: from_quantity 1, to_quantity 10.
+  //   1-for-10 reverse split: from_quantity 10, to_quantity 1.
+  //   3-for-2 split: from_quantity 2, to_quantity 3.
+  fintekkers.models.util.DecimalValueProto from_quantity = 12;
+  fintekkers.models.util.DecimalValueProto to_quantity = 13;
+
+  // Cash per whole post-split share, paid for fractions, in the security's
+  // settlement currency (SecurityProto.settlement_currency of security_id).
+  // Unset means no cash in lieu was paid. Never 0 for "none".
+  fintekkers.models.util.DecimalValueProto cash_in_lieu = 14;
+}

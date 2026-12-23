@@ -6,6 +6,7 @@ namespaces (`sudo -n unshare -n -p -f -m -i -u --kill-child`). It is run as a sc
 
     /task         the task folder, read-only (an empty folder when there is none)
     <venv>        the chosen venv, read-only, at its own absolute path
+    <docs-at>     the kit's docs folder, read-only, when the kit has one (--docs, --docs-at)
     /usr          the system Python and tools, read-only (plus the merged-usr /bin, /lib links)
     /tmp          the only writable place: the task's scratch folder, or a fresh tmpfs
     /dev          null, zero, random and urandom only
@@ -84,7 +85,21 @@ def _check_venv(venv: str) -> None:
         raise SetupError(f"venv {venv}: its base Python ({home}) must be the system Python under /usr")
 
 
-def build(root: str, task: str | None, scratch: str | None, venv: str, uid: int) -> None:
+def _inside(path: str, other: str) -> bool:
+    return path == other or path.startswith(other.rstrip("/") + "/")
+
+
+def _check_docs(docs: str, docs_at: str | None, venv: str) -> None:
+    _real_dir(docs, "docs folder")
+    if (not docs_at or not os.path.isabs(docs_at) or os.path.normpath(docs_at) != docs_at
+            or docs_at == "/" or any(_inside(docs_at, r) or _inside(r, docs_at) for r in RESERVED)
+            or _inside(docs_at, venv) or _inside(venv, docs_at)):
+        raise SetupError(f"docs path {docs_at} must be a normalised absolute path apart from the "
+                         f"venv and {', '.join(RESERVED)}")
+
+
+def build(root: str, task: str | None, scratch: str | None, venv: str, uid: int,
+          docs: str | None = None, docs_at: str | None = None) -> None:
     """Mount the new root at `root` and pivot into it."""
     _real_dir(root, "root", uid)
     if task:
@@ -92,6 +107,8 @@ def build(root: str, task: str | None, scratch: str | None, venv: str, uid: int)
     if scratch:
         _real_dir(scratch, "scratch folder", uid)
     _check_venv(venv)
+    if docs:
+        _check_docs(docs, docs_at, venv)
     r = Path(root)
     _mount("-t", "tmpfs", "-o", "mode=0755,size=16m,nosuid,nodev", "tmpfs", root)
     for name in USR_LINKS:
@@ -105,6 +122,9 @@ def build(root: str, task: str | None, scratch: str | None, venv: str, uid: int)
     _bind("/usr", r / "usr")
     (r / venv.lstrip("/")).mkdir(parents=True, mode=0o755)
     _bind(venv, r / venv.lstrip("/"))
+    if docs and docs_at:
+        (r / docs_at.lstrip("/")).mkdir(parents=True, mode=0o755)
+        _bind(docs, r / docs_at.lstrip("/"))
     if task:
         _bind(task, r / "task")
     if scratch:
@@ -134,6 +154,8 @@ def main(argv: list[str]) -> NoReturn:
     ap.add_argument("--task")
     ap.add_argument("--scratch")
     ap.add_argument("--venv", required=True)
+    ap.add_argument("--docs")
+    ap.add_argument("--docs-at")
     ap.add_argument("--uid", type=int, required=True)
     ap.add_argument("--gid", type=int, required=True)
     ap.add_argument("--timeout", type=int, required=True)
@@ -146,7 +168,7 @@ def main(argv: list[str]) -> NoReturn:
             raise SetupError("task code must not run as root")
         if a.timeout < 1:
             raise SetupError("timeout must be at least 1 second")
-        build(a.root, a.task, a.scratch, a.venv, a.uid)
+        build(a.root, a.task, a.scratch, a.venv, a.uid, a.docs, a.docs_at)
         for exe in ("/usr/bin/setpriv", "/usr/bin/timeout", py):
             if not os.access(exe, os.X_OK):
                 raise SetupError(f"{exe} is missing or not executable inside the sandbox")

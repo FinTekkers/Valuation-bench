@@ -6,8 +6,12 @@ Content, in this order:
 1. **Header.** Eyebrow "AI benchmark · Method"; H1 "How the Valuation Bench works". Lede: "A score is the share of tasks a model gets right, in one of two ways of working: closed-book or as an analyst. This page explains the tracks, the tasks and how answers are checked."
 2. **Tracks.** Two blocks:
    - Closed-book: "The model answers in text only: no code, no tools, no lookups. It has to know the method and do the arithmetic itself."
-   - Analyst: "The model may run Python with numpy in a sandbox: no internet, no finance libraries and at most a fixed number of runs. On data tasks it also gets the raw files. Earlier results called this track tool-use."
+   - Analyst: "The model may run Python in a sandbox, with one of two kits: no internet, no FinTekkers services and at most a fixed number of runs. On data tasks it also gets the raw files. Earlier results called this track tool-use."
    - Then one paragraph: comparing the two shows the kind of mistake (wrong closed-book but right as an analyst = arithmetic; wrong in both = method or convention); tasks with data files are scored on the analyst track only.
+   - **Kits.** Two blocks, then one paragraph:
+     - Plain: "Python with numpy only. No finance libraries."
+     - Ledger-models: "Python with numpy and the FinTekkers ledger-models package, the open data models behind FinTekkers, with their proto comments and design records. Each run installs the newest release."
+     - "Both kits get the same task: the same files, question, limits and tolerances. Only the sandbox and its description differ. Each row records its kit and package version; rows from before kits existed used the plain kit. Compare kits only between rows with the same test set and task count."
 3. **Areas and levels, by track.** A sentence ("Both tracks get the same tasks at every level, across bonds, equities, rates and FX, and options. The analyst track also gets data tasks: raw files to turn into a report."), then a table with columns Level | What it tests | Closed-book | Analyst:
    - Single-step | One calculation from clean inputs | Accrued interest and T-bill yields; ETF look-through and total return; FX cross rates; an option price and put-call parity | Same tasks
    - Multi-step | Several calculations chained together | Bond price, yield, duration and DV01; VaR, expected shortfall and time- vs money-weighted returns; curve bootstrapping, SOFR compounding and two-way FX crosses; option greeks, implied volatility and strategies | Same tasks
@@ -20,6 +24,7 @@ Content, in this order:
    - **Treasury floating rate notes**: Give accrued interest and the next interest payment when the index changes inside the period. (Market conventions)
    - **Corporate bonds, including callable**: A bond trades far above its call price just before its first call date: give the yield to each call date and the yield to worst. (Market conventions)
    - **Bond portfolios and accounts**: From the Federal Reserve's raw SOMA holdings file, prices and CPI, produce a position report: market value, accrued interest, DV01 and duration. (Messy data)
+   - **Fed P&L**: From the Fed's SOMA holdings at the start and end of a period, with prices and CPI, split the change in market value into price effect, accrued income, inflation accretion, coupons, runoff and purchases. (Messy data)
    - **Common stock**: Clean a messy vendor price and dividend table, then give the total return with dividends reinvested. (Messy data)
    - **ETFs and equity portfolios**: Give a portfolio's look-through exposure to one stock, held directly, through ETFs and through ETFs inside ETFs. (Single-step)
    - **FX spot and crosses**: Give a two-way NZD/CAD cross a client would get dealing through USD on two dealer quotes. (Multi-step)

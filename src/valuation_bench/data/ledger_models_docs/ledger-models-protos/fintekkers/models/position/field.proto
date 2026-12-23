@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package fintekkers.models.position;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "FieldProtos";
+/* 
+FieldProto. You can look at the Java implementation of Field.java to understand the meaning
+of each field.
+*/
+
+enum FieldProto {
+  UNKNOWN_FIELD = 0;
+  ID=1; //(UUID.class)
+  AS_OF=2; //ZonedDateTime
+
+  // Attribute fields. Likely to be fields that one would pivot on.
+  EFFECTIVE_DATE = 10; //LocalDate.class, packed as fintekkers.models.util.LocalDateProto
+  // STRATEGY: grouping, STRATEGY_VIEW and a position's fields carry the
+  // StrategyAllocationProto. As a filter value (LM-654) it is a strategy UUID
+  // or a strategy name (a string):
+  // - EQUALS matches a row when ANY strategy in its allocation has that UUID,
+  //   or exactly that strategy_name (case-sensitive; not the parent path). A
+  //   string that parses as a UUID matches by UUID or by name.
+  // - Strategy names are not unique: a name filter matches EVERY strategy with
+  //   that name, never one picked arbitrarily.
+  // - NOT_EQUALS keeps a row only when NO strategy in its allocation matches.
+  // - A row with no allocation is dropped for both operators; an empty
+  //   allocation fails EQUALS and passes NOT_EQUALS.
+  // - Only EQUALS and NOT_EQUALS are allowed; any other operator is an input
+  //   error (INVALID_ARGUMENT).
+  STRATEGY = 11; //common.model.strategy.Strategy.class
+  SECURITY = 12; //common.model.security.Security.class
+  SECURITY_DESCRIPTION=61;
+  SECURITY_ISSUER_NAME = 62;
+  CASH_IMPACT_SECURITY = 13; //common.model.security.Security.class
+
+  //Security Fields
+  ASSET_CLASS = 50; //  AssetClass(String.class), //FixedIncome, Equity, etc
+  PRODUCT_CLASS = 51; // ProductClass(String.class), //Bond, CashEquity, etc
+  PRODUCT_TYPE = 52; // ProductType (String.class), //TBILL, BOND, etc
+  SECURITY_ID = 53;
+  IDENTIFIER = 54;
+  TENOR = 55; // 1M
+
+  // ISSUE_DATE / MATURITY_DATE: absent (entry with no value, or no entry)
+  // when the security has no such date. Never 1900-01-01 or 2999-12-31.
+  ISSUE_DATE=58;
+  MATURITY_DATE = 56;
+  ADJUSTED_TENOR = 57;
+
+  //Portfolio fields
+  PORTFOLIO = 14; //common.model.portfolio.Portfolio.class
+  PORTFOLIO_ID=15; //UUID
+  PORTFOLIO_NAME=60;
+
+  //Miscellaneous
+  // PRICE: when requested in a position's fields
+  // (QueryPositionRequestProto.fields), the market PriceProto used to value
+  // the position (LM-621). Output only: set by the service, never read from
+  // the request. Its own as_of is the price date; AS_OF stays the
+  // position's as-of date. A price whose as_of is too far before AS_OF is
+  // STALE_PRICE (see ErrorCode); no price means no PRICE field (NO_PRICE).
+  PRICE = 16; //common.model.price.Price.class
+  PRICE_ID = 17; //UUID
+  IS_CANCELLED = 18; //Boolean.class
+  POSITION_STATUS = 19; //PositionStatus.class
+
+  //Transaction only
+  TRADE_DATE = 30; // TradeDate(LocalDate.class),
+  SETTLEMENT_DATE = 31; //  SettlementDate(LocalDate.class),
+  TRANSACTION_TYPE = 32; // BUY, SELL, MATURATION, etc (TransactionType.class)
+  SETTLEMENT_STATUS = 33; // SettlementStatusProto: PENDING until cash settles, then SETTLED
+  // TRADE_NAME: String, the transaction's trade_name (LM-654). An unnamed
+  // trade has "". Exact, case-sensitive match. Only EQUALS and NOT_EQUALS
+  // are allowed; any other operator is an input error (INVALID_ARGUMENT).
+  TRADE_NAME = 34;
+
+  //Tax Lot only
+  TAX_LOT_OPEN_DATE = 40; //  TaxLotOpenDate(LocalDate.class),
+  TAX_LOT_CLOSE_DATE = 41; //  TaxLotCloseDate(LocalDate.class),
+
+}

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package fintekkers.models.util.lock;
+
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/endpoint.proto";
+import "fintekkers/models/util/lock/node_partition.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+message NodeState {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  //Placeholder, will change
+  fintekkers.models.util.lock.NodePartition partition = 5;
+
+  //The end point that serves responses for this partition
+  fintekkers.models.util.Endpoint end_point = 6;
+
+  //The last time the node for this partition was seen, meaning the 
+  //latest heartbeat
+  fintekkers.models.util.LocalTimestampProto last_seen = 7;
+
+  //Whether the lock is expired or not (owned by the lock-service)
+  bool is_expired = 8;
+}

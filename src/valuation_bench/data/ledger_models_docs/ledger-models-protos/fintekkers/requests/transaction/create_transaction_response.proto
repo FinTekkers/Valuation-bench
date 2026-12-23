@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package fintekkers.requests.transaction;
+
+import "fintekkers/models/transaction/transaction.proto";
+import "fintekkers/requests/transaction/create_transaction_request.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "CreateTransactionResponseProtos";
+
+message CreateTransactionResponseProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  transaction.CreateTransactionRequestProto create_transaction_request = 20;
+
+  fintekkers.models.transaction.TransactionProto transaction_response = 30;
+}
+
+

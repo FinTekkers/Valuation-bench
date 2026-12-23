@@ -5,3 +5,5 @@ __pycache__/
 .ruff_cache/
 runs/
 .sandbox/
+.sandbox-ledger-models/
+.sandbox-ledger-models.lock

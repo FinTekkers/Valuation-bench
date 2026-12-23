@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package fintekkers.models.transaction;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "TransactionTypeProtos";
+
+enum TransactionTypeProto {
+  UNKNOWN=0;
+  BUY=1;
+  SELL=2;
+  DEPOSIT=3; // A cash receipt: cash comes in. Direction +1.
+  WITHDRAWAL=4; // A cash payout: cash goes out. Direction -1.
+  MATURATION=5;
+  MATURATION_OFFSET=6;
+
+  // Partial / scheduled principal repayment from issuer to holder.
+  // Covers: MBS pass-through paydowns, amortizing bond sinking-fund
+  // payments, PE return of capital, perpetual bond partial calls.
+  //
+  // Distinct from SELL (no counterparty trade, no P&L event, no
+  // tax-lot realization) and from MATURATION (partial, not terminal,
+  // security continues to exist with reduced face).
+  //
+  // PRINCIPAL_PAYDOWN is the security leg: face falls by quantity.
+  // PRINCIPAL_PAYDOWN_OFFSET is the cash inflow child of a
+  // PRINCIPAL_PAYDOWN: exactly one, on a cash security, quantity equal
+  // to the paydown's (the face returned at par). Unlike
+  // MATURATION_OFFSET it is not a second security leg and has no cash
+  // child of its own. TransactionRules.validate checks this shape.
+  //
+  // See docs/adr/principal_paydown_pattern.md.
+  PRINCIPAL_PAYDOWN=7;
+  PRINCIPAL_PAYDOWN_OFFSET=8;
+
+  // A fee paid: a cash payout, so its direction is -1. Booked on the cash
+  // security, like DEPOSIT and WITHDRAWAL, so it has no cash child.
+  // See docs/adr/cash_settlement_lifecycle.md.
+  FEE=9;
+}

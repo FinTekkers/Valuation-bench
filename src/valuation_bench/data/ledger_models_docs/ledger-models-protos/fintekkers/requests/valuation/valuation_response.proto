@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+package fintekkers.requests.valuation;
+
+import "fintekkers/models/position/position_util.proto";
+import "fintekkers/models/security/bond/call_schedule.proto";
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_date.proto";
+import "fintekkers/models/valuation/cashflow.proto";
+import "fintekkers/requests/valuation/valuation_request.proto";
+import "fintekkers/requests/util/errors/summary.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "ValuationResponseProtos";
+
+// One redemption candidate of a callable bond and its yield (LM-551):
+// an entry of ValuationResponseProto.call_yields. See
+// docs/adr/call_yields_response.md. Wrappers only carry the entries;
+// valuation-service (VS-199) selects the candidates and solves the yields.
+message CallYieldProto {
+  // The call candidate's date, or the bond's maturity_date on the last entry.
+  fintekkers.models.util.LocalDateProto redemption_date = 1;
+  // Clean redemption price per 100 face: 103.5 = 103.5% of face. 100 on the
+  // maturity entry.
+  fintekkers.models.util.DecimalValueProto price = 2;
+  // The call entry's type (bond/call_schedule.proto). UNKNOWN_CALL_TYPE on
+  // the maturity entry. Never MAKE_WHOLE: make-whole calls are not
+  // candidates.
+  fintekkers.models.security.bond.CallTypeProto call_type = 3;
+  // The yield to redemption_date at price: YIELD_TO_MATURITY's formula and
+  // units (decimal, 0-1 scale; 0.0553459 = 5.53459%). Named redemption_yield
+  // because yield is a keyword in Python and Rust.
+  fintekkers.models.util.DecimalValueProto redemption_yield = 4;
+}
+
+// One open lot's cost basis (LM-574): an entry of
+// ValuationResponseProto.lot_cost_basis, filled only when
+// CostBasisInput.include_lot_breakdown is true. See
+// docs/adr/per_lot_cost_basis.md.
+message LotCostBasisProto {
+  // Zero-based position of the lot in CostBasisInput.lots, in request lot
+  // order. Closed lots (open_quantity unset or zero) are left out, so
+  // indices can have gaps.
+  uint32 lot_index = 1;
+  // The lot's acb_i from MeasureProto.ADJUSTED_COST_BASIS, in the same units
+  // (per 100 face, clean). TIPS: nominal, real_acb_i * IndexRatio(valuation
+  // date).
+  fintekkers.models.util.DecimalValueProto adjusted_cost_basis = 2;
+  // The lot's TaxLotProto.price, passed through unchanged. TIPS: the real
+  // (unadjusted) price, not nominal. Not reconciled to the
+  // UNADJUSTED_COST_BASIS measure: that passes through the input price when
+  // one is sent, and only otherwise weights the open lots' prices (LM-572).
+  fintekkers.models.util.DecimalValueProto unadjusted_cost_basis = 3;
+}
+
+message ValuationResponseProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  ValuationRequestProto valuation_request = 20;
+
+  repeated fintekkers.models.position.MeasureMapEntry measure_results = 30;
+
+  fintekkers.requests.util.errors.SummaryProto summary = 40;
+
+  // The full schedule of cashflows, populated when PRESENT_VALUE_CASHFLOWS is requested.
+  // Each entry represents a single coupon or principal payment with PV and FV amounts.
+  repeated fintekkers.models.valuation.CashflowProto cashflows = 50;
+
+  // The effective settlement date (LM-509): trade_date plus
+  // settlement_lag_business_days business days on the calendar_id calendar,
+  // from ValuationRequestProto.settlement_convention.
+  // Unset when the request has no convention.
+  fintekkers.models.util.LocalDateProto settlement_date = 60;
+
+  // The date every measure in measure_results is computed at (LM-509). It
+  // equals settlement_date today; it is a separate field for a future forward
+  // valuation, where the two may differ.
+  // Unset when the request has no convention.
+  fintekkers.models.util.LocalDateProto measure_asof_date = 61;
+
+  // Every redemption candidate of a callable bond (LM-551), in ascending
+  // redemption_date order: each non-make-whole call candidate after
+  // settlement, by CallTypeProto's rules, then maturity.
+  // Maturity is always the last entry. Call exercisable at settlement
+  // (LM-556): a FROM_DATE or PAR_CALL window open at settlement uses the
+  // notice date, settlement + 30 calendar days, unadjusted, and is left out
+  // if that date is not before the window's end; a ONE_TIME call on or
+  // before settlement is left out.
+  // Filled when YIELD_TO_WORST or YIELD_TO_NEXT_CALL is requested; empty
+  // otherwise, and empty on a CALLABLE_WITHOUT_SCHEDULE error. When no
+  // candidate is left after settlement it holds only the maturity entry
+  // (NO_CALL_AFTER_SETTLEMENT).
+  repeated CallYieldProto call_yields = 70;
+
+  // The redemption_date of the call_yields entry with the lowest
+  // redemption_yield: the date YIELD_TO_WORST is computed to (LM-551).
+  // Ties: the earliest date. Unset when call_yields is empty.
+  fintekkers.models.util.LocalDateProto yield_to_worst_date = 71;
+
+  // Per-lot breakdown of ADJUSTED_COST_BASIS (LM-574), one entry per open lot
+  // in ascending lot_index order. lot_index is zero-based in request lot
+  // order (CostBasisInput.lots). Closed lots (open_quantity unset or zero)
+  // are left out.
+  // Products: Bond (TREASURY_NOTE, TREASURY_BOND, SOVEREIGN_BOND, CORP_BOND,
+  // AGENCY, MUNI_BOND, TBILL, STRIPS), TIPS, and FRN (TREASURY_FRN; SOFR and
+  // FED_FUNDS FRNs). Ignored on MbsInput: the MBS per-lot breakdown is not
+  // specified yet (see ADJUSTED_COST_BASIS, MBS).
+  // ADJUSTED_COST_BASIS in measure_results equals the quantity-weighted sum
+  // of the entries: sum(open_quantity_i * adjusted_cost_basis_i) /
+  // sum(open_quantity_i), with open_quantity_i read from
+  // CostBasisInput.lots[lot_index].
+  // All-or-nothing: every open lot when ADJUSTED_COST_BASIS is present, never
+  // partial. Empty when include_lot_breakdown is false, for MBS, or when
+  // ADJUSTED_COST_BASIS is absent (no open lots, missing data).
+  // Join entries to lots through the request echoed in valuation_request.
+  repeated LotCostBasisProto lot_cost_basis = 80;
+
+  // PSA prepayment speed the MBS model ran at (LM-597), in percent of the
+  // PSA benchmark: 150 = 150% PSA. A percent, not a decimal fraction and not
+  // a multiplier. Clients label the model price with it.
+  // Equals MbsInput.prepayment.speed (11) when its convention is PSA, whether
+  // the source is USER (an override) or DERIVED. Never read from
+  // mbs_extension.psa_speed and never a default speed.
+  // Set whenever the MBS model runs, including when the price comes from
+  // clean_price rather than model_yield: the model price and every model
+  // measure in measure_results (e.g. WEIGHTED_AVERAGE_LIFE, LM-595, in years)
+  // are at this speed.
+  // Unset when the prepayment convention is CPR (no PSA speed ran; the
+  // request's CPR labels the price). Unset when no model price was produced:
+  // a missing history, factor, speed, term or price is INVALID_ARGUMENT, never
+  // a default or bullet pricing. Unset while MBS is on the bond engine (G8,
+  // VS-71). Always unset for products other than MBS.
+  // See docs/adr/mbs_prepayment_inputs.md.
+  fintekkers.models.util.DecimalValueProto psa_speed_used = 90;
+}
+
+

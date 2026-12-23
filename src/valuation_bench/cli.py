@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
-from . import __version__, adapters, fingerprint
+from . import __version__, adapters, fingerprint, kits, sandbox
 from .grade import grade
 from .prompt import render
 
@@ -121,6 +121,19 @@ def task_workdir(tasks_dir: Path, task: dict) -> str | None:
     return str(dst)
 
 
+def resume_guard(done: dict[str, dict], kit: str, version: str | None = None,
+                 check_version: bool = True) -> None:
+    """Refuse to resume a run whose earlier replies used another kit or package version, so one
+    summary never mixes them. Replies from before kits existed ran `plain` with no version."""
+    for tid, r in done.items():
+        if kits.kit_of(r) != kit:
+            raise SystemExit(f"cannot resume: {tid} was answered with kit {kits.kit_of(r)}, not {kit}; "
+                             "use a new --out")
+        if check_version and r.get("ledger_models_version") != version:
+            raise SystemExit(f"cannot resume: {tid} was answered with {kits.LEDGER_MODELS_DIST} "
+                             f"{r.get('ledger_models_version')}, this run has {version}; use a new --out")
+
+
 def cmd_run(a) -> None:
     a.track = track_of(a.track)
     tasks = {k: t for k, t in load_dir(a.tasks).items() if a.track in task_tracks(t)}
@@ -136,6 +149,13 @@ def cmd_run(a) -> None:
         for line in replies_path.read_text().splitlines():
             r = json.loads(line)
             done[r["id"]] = r
+    resume_guard(done, a.kit, check_version=False)  # before any install
+    try:  # on the host, before any task code; the closed-book track has no sandbox
+        version = sandbox.prepare(kits.get(a.kit)) if a.track == "analyst" else None
+    except sandbox.KitUnavailable as exc:
+        raise SystemExit(f"kit {a.kit}: {exc}") from exc
+    resume_guard(done, a.kit, version)
+    kit_meta = {"kit": a.kit, "ledger_models_version": version}
 
     stop = {"why": None}
     # A task with no answer twice (timed out, or past the output-token cap) is the model's result, not infrastructure.
@@ -147,11 +167,11 @@ def cmd_run(a) -> None:
             return done[tid]
         if stop["why"]:
             return None
-        prompt = render(_public(tasks[tid]), a.track)
+        prompt = render(_public(tasks[tid]), a.track, a.kit)
         workdir = task_workdir(a.tasks, tasks[tid])
         try:
             reply, meta = adapters.run(a.adapter, prompt, a.track, effort=a.effort, workdir=workdir,
-                                       **run_limits(tasks[tid]))
+                                       kit=a.kit, **run_limits(tasks[tid]))
         except adapters.LimitHit as exc:
             stop["why"] = f"usage limit: {exc}"
             return None
@@ -163,7 +183,8 @@ def cmd_run(a) -> None:
                 print(f"{tid}: {why} ({timeouts[tid]}/{MAX_TIMEOUTS}); retried on the next run", flush=True)
                 return None
             reply, meta = "", {"error": f"no answer after {timeouts[tid]} attempts: {why}"}
-            rec = {"id": tid, "track": a.track, "adapter": a.adapter, "reply": reply, "meta": meta}
+            rec = {"id": tid, "track": a.track, "adapter": a.adapter, **kit_meta, "reply": reply,
+                   "meta": meta}
             with replies_path.open("a") as f:
                 f.write(json.dumps(rec) + "\n")
             return rec
@@ -173,7 +194,7 @@ def cmd_run(a) -> None:
         except Exception as exc:  # noqa: BLE001 — an API error (e.g. HTTP) is also infrastructure
             print(f"{tid}: {type(exc).__name__}: {exc}", flush=True)
             return None
-        rec = {"id": tid, "track": a.track, "adapter": a.adapter, "reply": reply, "meta": meta}
+        rec = {"id": tid, "track": a.track, "adapter": a.adapter, **kit_meta, "reply": reply, "meta": meta}
         with replies_path.open("a") as f:
             f.write(json.dumps(rec) + "\n")
         return rec
@@ -191,7 +212,7 @@ def cmd_run(a) -> None:
         rows.append({**asdict(g), "meta": rec["meta"]})
     s = write_results(out, rows, tasks, {"model": a.adapter, "track": a.track, "set": a.set,
                                          "reasoning": a.effort or "default",
-                                         "run_date": dt.date.today().isoformat()},
+                                         "run_date": dt.date.today().isoformat(), **kit_meta},
                       tasks_dir=a.tasks)
     print(json.dumps(s, indent=2))
 
@@ -208,7 +229,7 @@ def cmd_prompts(a) -> None:
         for track in [track_of(x) for x in a.track] if a.track else TRACKS:
             if track not in task_tracks(t):
                 continue
-            print(json.dumps({"id": tid, "track": track, "prompt": render(_public(t), track)}))
+            print(json.dumps({"id": tid, "track": track, "prompt": render(_public(t), track, a.kit)}))
 
 
 def cmd_grade(a) -> None:
@@ -225,7 +246,9 @@ def cmd_grade(a) -> None:
         rows.append({**asdict(grade(answers[tid], "")), "meta": {"error": "no reply"}})
     s = write_results(a.out, rows, tasks, {"model": model, "track": track, "set": a.set,
                                            "reasoning": a.reasoning,
-                                           "run_date": dt.date.today().isoformat(), "submitted": True},
+                                           "run_date": dt.date.today().isoformat(), "kit": a.kit,
+                                           "ledger_models_version": a.ledger_models_version,
+                                           "submitted": True},
                       tasks_dir=a.tasks)
     print(json.dumps(s, indent=2))
 
@@ -234,6 +257,7 @@ def cmd_leaderboard(a) -> None:
     rows = [json.loads(p.read_text()) for p in sorted(a.runs) if p.name == "summary.json"]
     names = json.loads(a.names.read_text()) if a.names else {}
     for r in rows:  # display name and maker for the page, keyed by adapter (e.g. "claude-cli:opus")
+        # No setdefault("kit"): an old row stays as written and reads as plain (kits.kit_of).
         r.setdefault("reasoning", "default")
         r.update({k: v for k, v in names.get(r["model"], {}).items() if k in ("name", "maker")})
     rows = [r for r in rows if r.get("set") == "test" or a.include_dev]
@@ -258,6 +282,8 @@ def main(argv=None) -> None:
     r.add_argument("--adapter", required=True, help="claude-cli:sonnet | anthropic:<model> | openai:<model>")
     r.add_argument("--track", choices=[*TRACKS, *TRACK_ALIASES], required=True)
     r.add_argument("--effort", choices=adapters.EFFORTS, help="reasoning level; omit for the provider default")
+    r.add_argument("--kit", choices=list(kits.KITS), default=kits.DEFAULT,
+                   help="the analyst sandbox: plain (numpy only) or ledger-models (numpy and fintekkers)")
     r.add_argument("--set", choices=["dev", "test"], default="dev")
     r.add_argument("--jobs", type=int, default=2)
     r.add_argument("--limit", type=int)
@@ -266,6 +292,7 @@ def main(argv=None) -> None:
     x = sub.add_parser("prompts")
     x.add_argument("--tasks", type=Path, required=True)
     x.add_argument("--track", action="append", choices=[*TRACKS, *TRACK_ALIASES])
+    x.add_argument("--kit", choices=list(kits.KITS), default=kits.DEFAULT)
     x.set_defaults(fn=cmd_prompts)
     g = sub.add_parser("grade")
     g.add_argument("--tasks", type=Path, required=True)
@@ -274,6 +301,10 @@ def main(argv=None) -> None:
     g.add_argument("--model", required=True)
     g.add_argument("--reasoning", default="default", help="the reasoning level the replies were produced with")
     g.add_argument("--set", choices=["dev", "test"], default="dev")
+    g.add_argument("--kit", choices=list(kits.KITS), default=kits.DEFAULT,
+                   help="the kit the replies were produced with")
+    g.add_argument("--ledger-models-version", help=f"the {kits.LEDGER_MODELS_DIST} version they used "
+                   "(ledger-models kit only)")
     g.add_argument("--out", type=Path, required=True)
     g.set_defaults(fn=cmd_grade)
     lb = sub.add_parser("leaderboard")
@@ -284,6 +315,13 @@ def main(argv=None) -> None:
     lb.add_argument("--out", type=Path, default=Path("results/leaderboard.json"))
     lb.set_defaults(fn=cmd_leaderboard)
     a = p.parse_args(argv)
+    if a.cmd == "run" and a.kit != kits.DEFAULT and track_of(a.track) != "analyst":
+        r.error(f"--kit {a.kit} needs --track analyst: the closed-book track has no sandbox")
+    if a.cmd == "grade":
+        if a.kit == kits.DEFAULT and a.ledger_models_version:
+            g.error("--ledger-models-version is only for --kit ledger-models")
+        if a.kit != kits.DEFAULT and not a.ledger_models_version:
+            g.error(f"--kit {a.kit} needs --ledger-models-version")
     a.fn(a)
 
 
