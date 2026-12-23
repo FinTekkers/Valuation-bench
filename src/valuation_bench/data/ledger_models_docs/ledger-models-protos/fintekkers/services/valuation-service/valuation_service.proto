@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package fintekkers.services.valuation_service;
+import "fintekkers/requests/valuation/valuation_request.proto";
+import "fintekkers/requests/valuation/valuation_response.proto";
+import "fintekkers/requests/valuation/curve_request.proto";
+import "fintekkers/requests/valuation/curve_response.proto";
+import "fintekkers/requests/valuation/price_series_input.proto";
+import "fintekkers/requests/price/price_series_response.proto";
+
+option java_generic_services = true;
+option py_generic_services = true;
+
+service Valuation {
+    rpc RunValuation (fintekkers.requests.valuation.ValuationRequestProto)
+        returns (fintekkers.requests.valuation.ValuationResponseProto);
+
+    rpc RunCurve (fintekkers.requests.valuation.CurveRequestProto)
+        returns (fintekkers.requests.valuation.CurveResponseProto);
+
+    // LM-592: price series. See docs/adr/price_series.md. Unary and
+    // stateless: computes RAW, PRICE_RETURN and TOTAL_RETURN from the closes,
+    // dividends and splits in the input, by the formulas on
+    // PriceSeriesResponseProto. The only place that maths runs.
+    rpc RunPriceSeries (fintekkers.requests.valuation.PriceSeriesInputProto)
+        returns (fintekkers.requests.price.PriceSeriesResponseProto);
+}

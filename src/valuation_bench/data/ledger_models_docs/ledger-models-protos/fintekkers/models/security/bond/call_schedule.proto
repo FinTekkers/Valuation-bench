@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package fintekkers.models.security.bond;
+
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_date.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "CallScheduleProtos";
+
+// A bond's call schedule (LM-550): BondDetailsProto.call_schedule, one entry
+// per call provision. These comments are the spec for every reader that
+// prices a call (yield to call and yield to worst: VS-199, MDI-189). Readers
+// must match them; wrappers only store and return the entries.
+//
+// Street convention:
+// - A call is priced as a bullet: the bond redeems at the entry's price on
+//   the call date, with no coupons after that date.
+// - ONE_TIME is callable on start_date only. A ONE_TIME entry whose
+//   start_date is on or before settlement is ignored.
+// - FROM_DATE and PAR_CALL open a window: callable on any date from
+//   start_date up to the next entry's start_date, or up to the bond's
+//   maturity_date for the last entry. A window whose end is on or before
+//   settlement is ignored.
+// - Call exercisable at settlement (LM-556): a FROM_DATE or PAR_CALL window
+//   whose start_date is on or before settlement uses the notice date, at that
+//   entry's price. The notice date is settlement + 30 calendar days,
+//   unadjusted (never rolled to a business day). The window is ignored if the
+//   notice date is not before the window's end. A window opening after
+//   settlement uses its start_date, as before. The 30 days is a fixed
+//   convention: bond-specific notice periods are not modelled.
+// - MAKE_WHOLE is excluded from worst: readers never use a MAKE_WHOLE entry
+//   as a yield-to-worst candidate.
+// - Writers list entries in ascending start_date order. Wrappers do not sort,
+//   validate or derive anything from the entries, and nothing derives
+//   BondDetailsProto.call_date from call_schedule, or the reverse.
+enum CallTypeProto {
+  // Unset. proto3 needs a zero value; no reader treats it as a call type.
+  UNKNOWN_CALL_TYPE = 0;
+  // Callable on start_date only, at price.
+  ONE_TIME = 1;
+  // Callable on any date from start_date until the next entry's start_date
+  // (or maturity_date for the last entry), at price. Step-down schedules are
+  // one FROM_DATE entry per step, e.g. 104.625, then 102.313, then 100.
+  FROM_DATE = 2;
+  // A FROM_DATE window whose price is par. By convention price = 100;
+  // wrappers do not enforce it.
+  PAR_CALL = 3;
+  // Callable from start_date at the make-whole price: the present value of
+  // the remaining coupons and principal, discounted at the reference
+  // Treasury yield + make_whole_spread_bps. The remaining flows run to the
+  // first PAR_CALL entry's start_date, or to maturity_date if there is no
+  // PAR_CALL entry. Excluded from worst.
+  MAKE_WHOLE = 4;
+}
+
+message CallScheduleEntryProto {
+  // First date the call can be exercised. For ONE_TIME, the only date.
+  fintekkers.models.util.LocalDateProto start_date = 1;
+  // Clean call price per 100 face: 104.625 = 104.625% of face. On a
+  // MAKE_WHOLE entry, price is the floor of the make-whole price, usually
+  // 100: the call price is max(price, make-whole PV).
+  fintekkers.models.util.DecimalValueProto price = 2;
+  CallTypeProto type = 3;
+  // MAKE_WHOLE only: the spread over the reference Treasury, in basis
+  // points: 50 = T+50 bps. Unset on every other type.
+  optional fintekkers.models.util.DecimalValueProto make_whole_spread_bps = 4;
+}

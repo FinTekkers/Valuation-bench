@@ -1,0 +1,125 @@
+syntax = "proto3";
+
+package fintekkers.models.security.corporate_action;
+
+import "fintekkers/models/security/security.proto";
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_date.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/uuid.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "DividendProtos";
+
+// The kind of cash dividend (LM-591). See docs/adr/dividend.md.
+enum DividendTypeProto {
+  // Unset. Never written by a service; a reader treats it as unknown.
+  UNKNOWN_DIVIDEND_TYPE = 0;
+  // An ordinary, recurring dividend.
+  REGULAR = 1;
+  // A one-off distribution outside the regular schedule.
+  SPECIAL = 2;
+}
+
+// One cash dividend declared on one security (LM-591). See
+// docs/adr/dividend.md.
+//
+// A plain record: it carries no adjustment maths. Prices stay as traded
+// (PriceTypeProto.ABSOLUTE, PriceSourceProto.MARKET with PriceKindProto.CLOSE).
+// Total-return and split-adjusted series come only from
+// Valuation.RunPriceSeries, served by Security.GetPriceSeries.
+//
+// Absent means unknown, never 0 or a default date.
+message DividendProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // This record's id. Re-sending a record with the same uuid updates it.
+  fintekkers.models.util.UUIDProto uuid = 5;
+
+  // Knowledge time: when we learned this version of the record. Never an
+  // effective date; ex_date, record_date and pay_date are the effective
+  // dates. A query at an earlier as_of returns what was known then.
+  fintekkers.models.util.LocalTimestampProto as_of = 6;
+
+  // The security that pays the dividend. Only its UUID. Required.
+  fintekkers.models.util.UUIDProto security_id = 10;
+
+  // The first date the security trades without the dividend. Required.
+  fintekkers.models.util.LocalDateProto ex_date = 11;
+
+  // The date holders of record are fixed. Unset means unknown.
+  fintekkers.models.util.LocalDateProto record_date = 12;
+
+  // The date the cash is paid. Unset means unknown: not yet announced. Never
+  // a default date.
+  fintekkers.models.util.LocalDateProto pay_date = 13;
+
+  // The cash per share: gross, before any withholding tax, per pre-split
+  // share as of ex_date, in settlement_currency. "Pre-split" means per share
+  // outstanding on ex_date: a split after ex_date never restates it. Never
+  // split- or currency-adjusted. Required.
+  fintekkers.models.util.DecimalValueProto amount = 14;
+
+  // The currency amount is paid in: a cash security link (is_link = true),
+  // as SecurityProto.settlement_currency. Required.
+  fintekkers.models.security.SecurityProto settlement_currency = 15;
+
+  // REGULAR or SPECIAL. Required: never UNKNOWN_DIVIDEND_TYPE on write.
+  DividendTypeProto dividend_type = 16;
+
+  // The tax character of amount (LM-676), split by type: each split's
+  // amount_per_share is in the same units as amount (gross, per share
+  // outstanding on ex_date, in settlement_currency). Optional.
+  // Empty means unknown: the tax character is not yet published. Never read
+  // as all ORDINARY.
+  // When present, the splits sum exactly to amount (numeric equality of the
+  // decimals; scale is ignored, so 0.3 + 0.20 equals 0.50). Checked by the
+  // DividendRules validator in every language.
+  // The split never changes amount or total return: DIVIDEND_INCOME counts
+  // the whole amount, return of capital included. A RETURN_OF_CAPITAL split
+  // changes only the tax measures (see MeasureProto.ADJUSTED_COST_BASIS).
+  repeated DividendTaxSplitProto tax_splits = 17;
+}
+
+// The tax character of one part of a dividend (LM-676). See
+// docs/adr/dividend.md.
+enum DividendTaxTypeProto {
+  // Unset. Never written by a service; a reader treats it as unknown.
+  UNKNOWN_DIVIDEND_TAX_TYPE = 0;
+  // A qualified dividend.
+  QUALIFIED = 1;
+  // An ordinary (non-qualified) dividend.
+  ORDINARY = 2;
+  // Return of capital: lowers the holder's tax basis, never below zero (see
+  // MeasureProto.ADJUSTED_COST_BASIS). Still cash: counted in
+  // DIVIDEND_INCOME.
+  RETURN_OF_CAPITAL = 3;
+  // A capital gain distribution.
+  CAPITAL_GAIN = 4;
+}
+
+// Whether a tax split is the payer's estimate or its final figure (LM-676).
+enum DividendTaxSplitStatusProto {
+  // Unset. Never written by a service; a reader treats it as unknown.
+  UNKNOWN_TAX_SPLIT_STATUS = 0;
+  // An estimate, published at or before pay_date. A later version of the
+  // record (a newer as_of) may replace it.
+  ESTIMATED = 1;
+  // The final figure, as reported after the tax year.
+  FINAL = 2;
+}
+
+// One part of a dividend's amount, by tax character (LM-676).
+message DividendTaxSplitProto {
+  DividendTaxTypeProto tax_type = 1;
+
+  // This part, per share: the same units as DividendProto.amount. Required
+  // on every split.
+  fintekkers.models.util.DecimalValueProto amount_per_share = 2;
+
+  DividendTaxSplitStatusProto status = 3;
+}

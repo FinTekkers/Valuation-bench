@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package fintekkers.models.security;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "IdentifierTypeProtos";
+
+enum IdentifierTypeProto {
+  UNKNOWN_IDENTIFIER_TYPE=0;
+  EXCH_TICKER=1;
+  ISIN=2;
+  CUSIP=3;
+  OSI=4;
+  FIGI=5;
+  SERIES_ID=6;
+  // Identifier for index securities (e.g. 'US Treasury Curve', 'S&P 500',
+  // 'CDX.NA.IG'). Used when productType is one of the *_INDEX leaves and
+  // there's no exchange-listed ticker or ISIN that uniquely identifies
+  // the index. Added per second-brain#268.
+  INDEX_NAME=7;
+
+  CASH=50;
+}

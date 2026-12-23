@@ -1,0 +1,1782 @@
+syntax = "proto3";
+
+package fintekkers.models.position;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "MeasureProtos";
+
+// Absent versus zero: a measure that is missing from a position (no
+// MeasureMapEntry for it, or an entry with no measure_decimal_value) means
+// "not computable" for that position, e.g. a price or input it needs was
+// unavailable. It is distinct from a computed 0, which is a real value and is
+// always sent as "0".
+//
+// Serializers in every language must omit a measure they could not compute and
+// never zero-fill it; deserializers must read an absent measure back as
+// absent/null, never as 0.
+enum MeasureProto {
+  // Placeholder for unset or unrecognized measure values.
+  // Should never be requested in a valuation call.
+  UNKNOWN_MEASURE = 0;
+
+  // The signed quantity of a position (e.g. number of shares, or total face value of bonds held).
+  // This is an input measure provided on the PositionProto, not a computed output.
+  //
+  // Formula: N/A — user-supplied input.
+  // Applicability: All security types (Bond, TIPS, FRN, Equity, Cash).
+  // Units: Units of the security (shares for equity, face-value dollars for bonds).
+  DIRECTED_QUANTITY = 1;
+
+  // The current dollar value of a position at the given market price. For
+  // bonds, TIPS and FRNs it is the full (dirty) value of the position: the
+  // clean value plus ACCRUED_INTEREST (LM-519, owner ruling of 28 Nov 2026).
+  // Equity and cash have no accrued interest; their formula is unchanged.
+  //
+  // Formula (Equity and Cash):
+  //   MarketValue = (price * face_value / 100) * (directed_quantity / face_value)
+  //               = price / 100 * directed_quantity
+  //   Where price is quoted as a percentage of par (e.g. 95 means 95% of face).
+  //
+  // Example (no accrued interest): face=1000, price=95, qty=20000 → MV = 95/100 * 20000 = 19,000.
+  //
+  // Formula (Bond and FRN): clean value plus accrued interest.
+  //   MarketValue = clean_price / 100 * directed_quantity + ACCRUED_INTEREST
+  //   Where clean_price is the market clean price per 100 face (CLEAN_PRICE)
+  //   and ACCRUED_INTEREST is the position's accrued interest in dollars, on
+  //   the bond's day count (BondDetails.day_count, else its hierarchy default),
+  //   at the settlement date ACCRUED_INTEREST uses (LM-509). Zero-coupon
+  //   bonds accrue 0, so their full value equals their clean value.
+  //
+  // Formula (TIPS): the real clean price is scaled by the index ratio, plus
+  //   the inflation-adjusted accrued interest.
+  //   MarketValue = (clean_price / 100 * face_value * index_ratio) * (directed_quantity / face_value)
+  //                 + ACCRUED_INTEREST
+  //               = clean_price / 100 * index_ratio * directed_quantity + ACCRUED_INTEREST
+  //   Where index_ratio is INDEX_RATIO: rounded to 5 decimals per 31 CFR 356
+  //   Appendix B, and unfloored. The deflation floor does not apply to market
+  //   value: it applies only to the principal row at maturity in
+  //   PRESENT_VALUE_CASHFLOWS. ACCRUED_INTEREST is the TIPS
+  //   accrued: the real accrued scaled by the same index ratio.
+  //
+  // Rounding (Bond, TIPS, FRN; a project rule, not Appendix B text): the
+  //   clean part and ACCRUED_INTEREST are each rounded to cents, then added.
+  //   So the TIPS result equals the PROFIT_LOSS (TIPS) market side.
+  //
+  // Example (Bond): CRWV 9.25% 2030, 1,000,000 face at 81.375, settle 2026-11-30:
+  //   813,750 + 45,993.06 = 859,743.06.
+  //   Clean part: 81.375 / 100 * 1,000,000 = 813,750.
+  //   ACCRUED_INTEREST: 30/360 US, coupons Jun 1 and Dec 1, from 2026-06-01:
+  //     179 of the period's 180 days, 0.0925 / 2 * 179 / 180 * 1,000,000
+  //     = 45,993.0555... → 45,993.06.
+  // Example (TIPS): price=97.5, index_ratio=1.2, qty=20000, settling on a
+  //   coupon date (ACCRUED_INTEREST 0) → MV = 97.5/100 * 1.2 * 20000 + 0 = 23,400.
+  //
+  // P&L: PROFIT_LOSS is full market value − full cost, so accrued interest is
+  //   on both sides for bonds, TIPS and FRNs (see PROFIT_LOSS).
+  //
+  // Model assumptions: None — this is a direct mark-to-market calculation.
+  // Applicability: Bond, TIPS, FRN, Equity (price=share price, face_value=1), Cash.
+  // Units: Dollars (or settlement currency).
+  MARKET_VALUE = 2;
+
+  // The original purchase price of the security, before any adjustments for
+  // amortization, accretion, or corporate actions.
+  //
+  // Formula: Returns the input price as-is (quoted as % of par for bonds).
+  //   A split (LM-591, docs/adr/split.md) arrives already applied: the
+  //   input price is the per-share cost restated for the split. The measure
+  //   does no split maths.
+  //   The input price is UNADJUSTED_COST_BASIS in
+  //   ValuationRequestProto.position_input.
+  // From the open lots (LM-572): when cost_basis.lots is sent and no input
+  //   price is, the value is the quantity-weighted price of the open lots:
+  //     UnadjustedCostBasis = sum(open_quantity_i*price_i)/sum(open_quantity_i)
+  //   where open_quantity_i and price_i are TaxLotProto.open_quantity and
+  //   .price of open lot i. It is computed by the shared weighted-average
+  //   helper (docs/adr/measure_semantics_and_purchase_price.md) at 12 dp,
+  //   half-even. Lots with open_quantity <= 0 add nothing.
+  //   cost_basis is on BondInput (incl. TBILL, STRIPS), TipsInput, FrnInput
+  //   and MbsInput. Equities and cash have no lots: only the input price
+  //   applies to them.
+  //   MBS lots (MORTGAGE_BACKED, LM-596): open_quantity is the lot's original
+  //   face (see TaxLotProto) and price is its purchase price per 100 face, so
+  //   the fallback is the original-face-weighted purchase price.
+  // Precedence: when lots and an input price are both sent, the input price
+  //   wins. Every request that succeeds today keeps its result.
+  // Still fails:
+  //   Neither lots nor an input price: fails as today.
+  //   No open lot with open_quantity > 0 (e.g. every open lot is at zero, so
+  //   they sum to zero quantity): the helper returns empty, and the valuation
+  //   request turns that into a typed input error, never a divide-by-zero.
+  //   Lots of +100 and -100 also sum to zero, but give the +100 lot's price.
+  // Scope: this rule applies to valuation requests.
+  //
+  // Model assumptions: pass-through of the input price when it is sent.
+  //   It is a per-100 clean price, not the full cost: it carries no accrued
+  //   interest. PROFIT_LOSS for Bond, TIPS and FRN does not use it; it uses
+  //   the full cost from the lots (LM-519). Equity and cash still use it.
+  // Position views (LM-585): in the TAX_LOT view it is the lot's clean price
+  //   (TaxLotProto.price). In the TRANSACTION view it is the quantity-weighted
+  //   average over the open lots, as in "From the open lots" above.
+  // Applicability: Bond, TIPS, FRN, MBS, Equity, Cash.
+  // Units: Quoted price, per product (% of par for bonds; dollar price for
+  //   equities).
+  UNADJUSTED_COST_BASIS = 3;
+
+  // Tax amortised cost, per 100 face, quantity-weighted over the open lots
+  // (LM-364; implemented under VS-110). See docs/adr/amortisation_elections.md.
+  //
+  // Inputs: cost_basis (CostBasisInput) on BondInput, TipsInput or FrnInput:
+  //   lots, the holding's open TaxLotProto lots, and elections, the
+  //   portfolio's AmortisationElectionsProto (unset = every default).
+  //   TBILL and STRIPS: BondInput.cost_basis.
+  //   Equities: UNADJUSTED_COST_BASIS from ValuationRequestProto.position_input
+  //   instead; see Equities below.
+  //   MBS: MbsInput.cost_basis and MbsInput.history; see MBS below.
+  //
+  // Formula, for each open lot i:
+  //   acb_i = the lot's amortised cost per 100 face at the valuation date:
+  //           price_i, adjusted by the OID, premium and market-discount rules below.
+  //   AdjustedCostBasis = sum(open_quantity_i * acb_i) / sum(open_quantity_i)
+  //
+  // OID: always accreted (mandatory, whatever the elections) at constant yield
+  //   from the issue price (IssuanceProto.price_for_single_price_auction,
+  //   MDI-82), reduced by any acquisition premium.
+  // Premium (IRC §171): amortised at constant yield if elected
+  //   (bond_premium; the default is PREMIUM_ELECTED).
+  // Market discount: accreted only with INCLUDE_CURRENTLY, ratably or at
+  //   constant yield per market_discount_accrual (the default is RATABLE);
+  //   otherwise (AT_DISPOSITION, the default) left until disposition.
+  // De minimis: OID and market discount below 0.25% × complete years to
+  //   maturity are treated as zero.
+  // Accrual start: from each lot's open_date plus the product's settlement lag
+  //   for that trade date. The lag depends on the product and the trade date
+  //   (TaxLotProto.open_date):
+  //     Treasuries: T+1 business day at every trade date.
+  //     Corporate, municipal and equity products: T+2 business days for trade
+  //       dates before 2024-05-28, T+1 on or after.
+  //   SEC Release 34-96930 (88 FR 13872) amended Rule 15c6-1 from T+2 to T+1,
+  //     compliance date 2024-05-28; municipal securities moved on the same
+  //     date under MSRB rules. Example: a corporate traded Friday 2024-05-24
+  //     settled T+2 on Wednesday 2024-05-29 (after Memorial Day), the same
+  //     day as a T+1 trade on Tuesday 2024-05-28. valuation-service owns the
+  //     lag; lots carry no settlement field.
+  // Missing issue price (LM-573): a fixed-coupon lot with
+  //   IssuanceProto.price_for_single_price_auction unset.
+  //   Clean price per 100 (TaxLotProto.price) at or above 100: no issue price
+  //     is needed. The lot takes the §171 premium path above (premium is 0 at
+  //     exactly 100).
+  //   Why OID cannot apply: under §1272(c)(1), §1272 does not apply to a
+  //     holder who bought at a premium, and under §1272(a)(7) acquisition
+  //     premium offsets the OID. A purchase at or above the stated redemption
+  //     price (100) leaves no OID to accrete.
+  //   Below 100: an unset issue price makes the request invalid, as today.
+  //   Unset in practice: multiple-price auctions, reopenings, corporates and
+  //     munis (see IssuanceProto).
+  //   TBILL and STRIPS never read an issue price: their rules below use the
+  //     lot price.
+  //   Accrual within a period: unchanged, per the Premium and Market discount
+  //     lines above.
+  // TIPS: amortise in real terms, then multiply by the index ratio
+  //   (INDEX_RATIO) at the valuation date, giving a figure per 100 original
+  //   face in nominal dollars:
+  //     AdjustedCostBasis = sum(open_quantity_i * real_acb_i) / sum(open_quantity_i)
+  //                         * IndexRatio(valuation date)
+  //   real_acb_i: lot i's amortised cost per 100 real face. It starts from the
+  //     lot's real purchase price (TaxLotProto.price) and accrues at constant
+  //     yield on real principal.
+  //   open_quantity_i: the lot's original (unadjusted) face.
+  //   Accrual start: as above, on real principal. valuation-service owns the
+  //     settlement lag; lots carry no settlement field.
+  //   Elections: premium and market discount accrue or not per the elections,
+  //     as in the fixed-rate rules above.
+  //   IndexRatio(valuation date): INDEX_RATIO for the UTC date of
+  //     ValuationRequestProto.asof_datetime. It uses only the m-3 and m-2
+  //     readings in TipsInput.cpi. Extra lot months there serve PROFIT_LOSS
+  //     and are ignored here.
+  //     When ValuationRequestProto.settlement_convention is set, the valuation
+  //     date is the date it derives instead (LM-509).
+  //   Rounding: the index ratio is INDEX_RATIO, rounded to 5 decimals per
+  //     31 CFR 356 Appendix B. real_acb_i, the weighted average and the
+  //     result are not rounded further.
+  //   Deflation floor: not applied. It applies only to the principal row at
+  //     maturity in PRESENT_VALUE_CASHFLOWS, never to the basis.
+  //   Missing issue price: by design, unchanged by LM-573. Each lot starts
+  //     from its real purchase price.
+  //   Example: lots of 10000 at real_acb 99.00 and 5000 at 101.50, index
+  //     ratio 1.2 -> (10000*99.00 + 5000*101.50) / 15000 * 1.2 = 119.80.
+  // FRN: use the equivalent fixed rate from the fixing at settlement.
+  // Treasury FRN (frn_extension.reference_rate_index T_BILL_13_WEEK, LM-383):
+  //   Inputs: FrnInput.cost_basis (lots and elections) and FrnInput.fixings.
+  //   Per lot: amortise each lot as the equivalent fixed-rate instrument,
+  //     using the same constant-yield, elections and de minimis rules as the
+  //     fixed-rate bonds above.
+  //   Coupon: the lot's equivalent fixed coupon, as a decimal fraction, is
+  //       coupon_i = max(MMY(fixing_i) + spread / 10000, 0)
+  //     fixing_i: the fixing in effect at the lot's accrual start, under the
+  //       Treasury fixing rule (31 CFR 356.20(c) and 31 CFR 356 Appendix B
+  //       §C.1 and §C.3, as for ACCRUED_INTEREST):
+  //       - Effective day: an auction's rate applies from the calendar day
+  //         after the auction, so fixing_i is the FrnInput.fixings entry with
+  //         the latest fixing_date strictly before the accrual start.
+  //       - Lockout: an auction in the two business days before an interest
+  //         payment date is excluded from that period's rate.
+  //       - Zero floor: the rate, index plus spread, is floored at 0.
+  //     spread: frn_extension.spread, in basis points.
+  //   OID: the fixing in effect on bond_details.issue_date (the latest
+  //     fixing_date strictly before it, with the same lockout and zero floor)
+  //     sets the issue-date OID schedule.
+  //   Resets: later coupon resets do not change a lot's schedule.
+  //   Conversion: fixings.rate is the published high discount rate in
+  //     percent (see ReferenceRateFixingProto.rate). valuation-service
+  //     converts it to the money-market yield, on a 360-day basis
+  //     (actual/360), rounded to 9 decimals (31 CFR 356 Appendix B §C.1):
+  //       MMY = 360 * d / (360 - d * t)
+  //     d = rate / 100.
+  //     t = bill_maturity_date - bill_issue_date, in days, both from the same
+  //       fixing. bill_issue_date is the chosen auction's own issue date, so
+  //       a reopened bill counts from the reopening.
+  //     Example: rate 4.215, t 91 -> d = 0.04215,
+  //       MMY = 360 * 0.04215 / (360 - 0.04215 * 91) = 0.042603927
+  //       (9 decimals), about 4.2604%.
+  //   Missing data: no fixing strictly before a needed date (a lot's accrual
+  //     start, or the issue date) makes the request invalid.
+  //   Missing issue price: by design, unchanged by LM-573.
+  // SOFR and FED_FUNDS FRNs (frn_extension.reference_rate_index SOFR or
+  //   FED_FUNDS, LM-536): a CORP_BOND or AGENCY with frn_extension.
+  //   Inputs: FrnInput.cost_basis (lots and elections) and FrnInput.fixings.
+  //   Per lot: as for the Treasury FRN above, with this coupon:
+  //       coupon_i = rate(fixing_i) / 100 + spread / 10000
+  //     on an actual/360 basis. No MMY conversion: rate is already the
+  //     published percent per annum (see ReferenceRateFixingProto.rate).
+  //     fixing_i: the daily fixing in effect at the lot's accrual start, i.e.
+  //       the FrnInput.fixings entry with the latest fixing_date on or before it.
+  //     spread: frn_extension.spread, in basis points.
+  //   OID, resets and missing data: as for the Treasury FRN above, but with
+  //     the latest fixing_date on or before the date, and no lockout or zero
+  //     floor (the Treasury fixing rule is for T_BILL_13_WEEK only).
+  //   Model simplification: a real SOFR or Fed Funds note accrues on the
+  //     daily rates compounded (or averaged) in arrears over each period.
+  //     This measure uses the single fixing at the lot's accrual start instead.
+  // TBILL (IRC §§1281–1283, LM-536):
+  //   Inputs: BondInput.cost_basis (lots and elections).
+  //   Acquisition discount, per 100 face: 100 - price_i (§1283(a)).
+  //   Acquisition: the lot's open_date plus the settlement lag.
+  //   d_held_i: days from the lot's acquisition to the valuation date.
+  //   d_total_i: days from the lot's acquisition to maturity.
+  //   Ratable, the default (§1283(b)(1)), with short_term_discount_accrual
+  //   unset or RATABLE:
+  //     acb_i = price_i + (100 - price_i) * d_held_i / d_total_i
+  //   Constant yield, the §1283(b)(2) election, with
+  //   short_term_discount_accrual = CONSTANT_YIELD, compounding daily:
+  //     acb_i = price_i * (100 / price_i) ^ (d_held_i / d_total_i)
+  //   Not applied: the OID, premium, market-discount and de minimis rules
+  //     above. bond_premium, market_discount_inclusion and
+  //     market_discount_accrual are not read.
+  //   §1281 scope: only some holders (e.g. accrual-method taxpayers and
+  //     dealers) must include the discount currently; others may defer it to
+  //     disposition. This measure always reports the accrued basis.
+  //   Why a separate election: market_discount_accrual is the §1276(b)(2)
+  //     election for bond market discount, and takes effect only with
+  //     INCLUDE_CURRENTLY. §1283(b)(2) is a different statute that needs no
+  //     inclusion election. A shared field would let a bond election silently
+  //     change T-bill basis.
+  // STRIPS (IRC §1286, LM-536):
+  //   Inputs: BondInput.cost_basis (lots and elections).
+  //   Per lot: under §1286 the lot is an OID bond issued on its purchase date
+  //     at its purchase price. OID = 100 - price_i, accreted at constant
+  //     yield from price_i to 100 at maturity. The issue-price OID rule above
+  //     (IssuanceProto) is not used.
+  //   De minimis: the rule above applies (Treas. Reg. §1.1286-1(a)).
+  //   Not applied: the premium and market-discount elections.
+  // Equities (COMMON_STOCK, PREFERRED_STOCK, ADR, ETF; LM-536):
+  //   AdjustedCostBasis = UNADJUSTED_COST_BASIS, read from
+  //   ValuationRequestProto.position_input. EquityInput has no cost-basis field.
+  //   CostBasisInput and the elections are not read for equities.
+  //   UNADJUSTED_COST_BASIS absent: the measure is absent, with a warning,
+  //   never 0.
+  //   Owner ruling, 29 Oct 2026.
+  //   Splits (LM-591, docs/adr/split.md): a split restates lot quantity and
+  //   per-share cost; total cost is unchanged. Equity ADJUSTED_COST_BASIS
+  //   still equals UNADJUSTED_COST_BASIS across a split: both are the
+  //   restated per-share cost, and the measure does no split maths.
+  //   Spin-offs are still open.
+  //   Return of capital (LM-676; owner ruling, 23 Dec 2026;
+  //   docs/adr/dividend.md): a RETURN_OF_CAPITAL tax split on a dividend
+  //   (DividendProto.tax_splits) lowers basis by its amount_per_share for
+  //   each share held, never below zero:
+  //     AdjustedCostBasis = max(UNADJUSTED_COST_BASIS
+  //                             - sum of return of capital per share, 0)
+  //   The excess (return of capital above the remaining basis) is a taxable
+  //   gain, is already counted as cash in DIVIDEND_INCOME, and is not added
+  //   to REALIZED_PROFIT_LOSS. UNADJUSTED_COST_BASIS is unchanged.
+  //   Return of capital changes only the tax measures: this one and,
+  //   through it, TAX_PROFIT_LOSS. PROFIT_LOSS and REALIZED_PROFIT_LOSS keep
+  //   the original trade cost, so total return is the same with or without
+  //   a tax split.
+  // MBS (MORTGAGE_BACKED, LM-596; docs/adr/mbs_cost_basis.md):
+  //   Status: contract only. valuation-service does not compute it yet
+  //     (VS-71); until it does, the measure is absent for MBS, never 0.
+  //   Inputs: MbsInput.cost_basis (lots and elections) and MbsInput.history.
+  //   Lots: open_quantity_i is the lot's original face, not its current face
+  //     (see TaxLotProto); price_i is its purchase price per 100 face.
+  //   1. Per 100 remaining face: acb_i is per 100 of the lot's remaining face,
+  //      open_quantity_i × the factor at the valuation date. That factor is
+  //      mbs_extension.current_factor, as for MbsInput.clean_price, never a
+  //      MbsInput.history month; history is read only for the speed at
+  //      purchase (rule 2).
+  //   2. Constant yield: solved at the lot's purchase price (price_i) and
+  //      purchase date (open_date plus the settlement lag), with the pool
+  //      projected at the speed derived from the factor history up to
+  //      purchase: cprToPsa (see PrepaymentAssumptionProto) over the
+  //      MbsInput.history months dated before the purchase date. The purchase
+  //      speed is derived per request; it is never stored on the lot.
+  //   3. Amortisation: the premium or discount (price_i against 100) is
+  //      amortised pro rata to principal repaid: each paydown releases the
+  //      same share of the unamortised premium or discount as the share of
+  //      remaining face it repays.
+  //   4. Catch-up: when actual paydowns differ from the purchase speed, the
+  //      retrospective catch-up is booked in the current period, the period
+  //      of the valuation date. Earlier periods are never restated.
+  //   5. Full paydown: basis is 0 at full paydown (current_factor 0). This is
+  //      a rule, not a value read off the weighted formula.
+  //   6. Invalid: fewer than 3 monthly factors before purchase, i.e. fewer
+  //      than 3 MbsInput.history months dated before the lot's purchase date
+  //      with factor set, is a typed input error naming history. A month with
+  //      factor unset does not count toward the 3.
+  //   Aggregation: the weighted formula above weights by open_quantity_i
+  //     (original face) and averages acb_i (per 100 remaining face). Every
+  //     lot in one pool shares current_factor, so this equals weighting by
+  //     remaining face; the units are not mixed.
+  // No lots: the measure is absent, with a "no open lots" warning, never 0.
+  //
+  // Scope: tax basis only. Book (GAAP/IFRS) cost is out of scope.
+  // Applicability: TREASURY_NOTE, TREASURY_BOND, SOVEREIGN_BOND, CORP_BOND,
+  //   AGENCY, MUNI_BOND, TIPS, TREASURY_FRN, TBILL, STRIPS, COMMON_STOCK,
+  //   PREFERRED_STOCK, ADR, ETF. SOFR and FED_FUNDS FRNs are CORP_BOND or
+  //   AGENCY with frn_extension.
+  //   MORTGAGE_BACKED: contract only until valuation-service implements it
+  //   (see MBS above).
+  // Units: Price per 100 face (% of par). TIPS: per 100 original face, in
+  //   nominal dollars.
+  //   Equities: price per share in the security's currency, as
+  //   UNADJUSTED_COST_BASIS.
+  //   MBS: per 100 remaining face.
+  ADJUSTED_COST_BASIS = 4;
+
+  // Annual coupon income as a percentage of the current market price.
+  //
+  // Formula (coupon-bearing bonds):
+  //   CurrentYield = (coupon_rate * face_value) / (price * face_value / 100)
+  //   For TIPS, coupon and price are both on the real (unadjusted) basis: face_value,
+  //   not the inflation-adjusted principal, and the quoted real price. This equals the
+  //   adjusted coupon over the adjusted price (the index ratio cancels), so the same
+  //   price gives the same current yield at any index ratio.
+  //
+  // Formula (zero-coupon bonds):
+  //   CurrentYield = (face_value / dollar_price)^(1 / years_to_maturity) - 1
+  //   This is the annualized investment yield from discount to par.
+  //
+  // Model assumptions: Assumes coupon income is constant (no reinvestment assumption).
+  //   For TIPS, coupon and price are on one real (unadjusted) basis, so CPI does not move it.
+  //   Day count: Actual/365 for years-to-maturity calculation.
+  // Applicability: Bond, TIPS. (Equity dividend yield not yet supported.)
+  // Units: Decimal (0-1 scale; e.g. 0.0526 = 5.26%).
+  CURRENT_YIELD = 5;
+
+  // The annualized rate of return assuming the bond is held to maturity and all
+  // coupons are reinvested at the same rate. This is the internal rate of return
+  // that equates the present value of all future cashflows to the current price.
+  //
+  // Formula:
+  //   Solve for y (annual) such that:
+  //   dirty price × face / 100 = Σ_{k=1}^{N} CF_k / (1 + y/f)^(k−1+w)
+  //   Where dirty price = clean price + accrued per 100 face on
+  //   the bond's day count (BondDetails.day_count, else its hierarchy default),
+  //   CF_k = the k-th remaining coupon (plus the principal F, face or
+  //   inflation-adjusted, at k = N), f = coupon frequency, N = number of
+  //   remaining flows, w = DSC/E (see the stub convention below).
+  //   For TIPS the left side is also scaled by index_ratio (see REAL_YIELD).
+  //
+  // Formula (zero-coupon bonds: TBILL, STRIPS) (LM-580):
+  //   YTM = (F/P)^(365/t) − 1
+  //   Where F = face (par), P = price (no accrued on a zero, so clean = dirty),
+  //   t = days from settlement to maturity. Annual compounding, as the
+  //   DISCOUNT_YIELD comment says.
+  //   For the bill quoting conventions see BOND_EQUIVALENT_YIELD and
+  //   DISCOUNT_YIELD.
+  //
+  // Solver: Newton-Raphson iteration (ytm_solver.rs) with the linear approximation
+  //   YTM ≈ (annual_coupon + (F - P) / years) / ((F + P) / 2)
+  //   as the initial guess. Converges to the exact YTM where PV = price.
+  //
+  // Model assumptions:
+  //   - Coupon reinvestment at the YTM rate (standard bond math assumption).
+  //   - For TIPS: returns the same value as REAL_YIELD (the real yield), and adds
+  //     this warning to the response summary:
+  //     "YIELD_TO_MATURITY for TIPS is the real yield (same as REAL_YIELD); a nominal
+  //     yield needs an inflation forecast". There is no nominal TIPS yield without
+  //     an inflation forecast.
+  //   - Street/SIFMA stub convention: w = DSC/E, the stub fraction to the next
+  //     coupon (DSC = days from settlement to the next coupon, E = days in the
+  //     coupon period); flow k falls at k−1+w periods; the yield is solved so
+  //     the discounted flows equal the dirty price (clean + accrued on
+  //     the bond's day count (BondDetails.day_count, else its hierarchy default)).
+  //     The price input is the clean price.
+  //   - Day count: the bond's day count (BondDetails.day_count, else its hierarchy default)
+  //     for accrued and for w.
+  //
+  // Applicability: Bond, TIPS. Not meaningful for FRN (use DISCOUNT_MARGIN) or Equity.
+  // Units: Decimal (0-1 scale; e.g. 0.06 = 6.00% annual).
+  YIELD_TO_MATURITY = 7;
+
+  // The weighted average time (in years) to receive all cashflows from a bond,
+  // where each cashflow's weight is its proportion of the bond's total present value.
+  //
+  // Formula:
+  //   D = Σ_{k=1}^{N} t_k × PV_k / Σ PV_k, with t_k = (k−1+w)/f
+  //   Where PV_k = CF_k / (1 + y/f)^(k−1+w), f = coupon frequency, y = YTM.
+  //   For TIPS, r = REAL_YIELD and cashflow_t is the inflation-adjusted cash flow.
+  //
+  // Model assumptions:
+  //   - Uses the bond's YTM (from Newton-Raphson solver) as the discount rate.
+  //   - Flat yield curve (single rate for all maturities).
+  //   - Street/SIFMA stub convention: w = DSC/E, the stub fraction to the next
+  //     coupon (DSC = days from settlement to the next coupon, E = days in the
+  //     coupon period); flow k falls at k−1+w periods; the yield is solved so
+  //     the discounted flows equal the dirty price (clean + accrued on
+  //     the bond's day count (BondDetails.day_count, else its hierarchy default)).
+  //     The price input is the clean price.
+  //
+  // Applicability: Bond, TIPS. Not typically used for FRN (spread duration is the
+  //   relevant risk measure). Not applicable to Equity or Cash.
+  // Units: Years (e.g. 4.41 = 4.41 years).
+  MACAULAY_DURATION = 8;
+
+  // The theoretical price of a bond computed as the sum of all future cashflows
+  // (coupons + principal) discounted at the bond's yield to maturity.
+  //
+  // Formula:
+  //   PV = Σ_{k=1}^{N} CF_k / (1 + y/f)^(k−1+w) / (face_value / 100)
+  //     − accrued per 100 face on the bond's day count (BondDetails.day_count, else its hierarchy default)
+  //   That is the dirty PV minus accrued, quoted as % of par.
+  //
+  // The YTM used for discounting is computed via Newton-Raphson from the input price,
+  // which guarantees the invariant:
+  //   price == PRESENT_VALUE for the clean input price, and
+  //   sum(cashflow_pvs) == dirty price × face / 100
+  //
+  // Model assumptions:
+  //   - Same as YIELD_TO_MATURITY (the discount rate is derived from the input price).
+  //   - Street/SIFMA stub convention: w = DSC/E, the stub fraction to the next
+  //     coupon (DSC = days from settlement to the next coupon, E = days in the
+  //     coupon period); flow k falls at k−1+w periods; the yield is solved so
+  //     the discounted flows equal the dirty price (clean + accrued on
+  //     the bond's day count (BondDetails.day_count, else its hierarchy default)).
+  //     The price input is the clean price.
+  //   - For TIPS: the inflation-adjusted cash flows are discounted at REAL_YIELD,
+  //     consistent with the scaled price clean_price × index_ratio (so the
+  //     invariant reads clean_price × index_ratio == present_value).
+  //
+  // Applicability: Bond, TIPS. For FRN, PV uses the discount margin framework instead.
+  // Units: Quoted price (% of par; e.g. 95.00 = $95 per $100 face).
+  PRESENT_VALUE = 9;
+
+  // The yield of a TIPS bond in real (inflation-adjusted) terms. This is the return
+  // an investor earns above the rate of inflation.
+  //
+  // Formula (TIPS):
+  //   Solve for r (annual) such that:
+  //   (clean + real accrued on ACT/ACT ICMA, the Treasury rule) × index_ratio × face / 100 = Σ_{k=1}^{N} CF_k / (1 + r/f)^(k−1+w)
+  //   Where clean + real accrued on ACT/ACT ICMA (the Treasury rule for TIPS) is
+  //   the dirty real price per 100 real face,
+  //   CF_k = the k-th remaining inflation-adjusted coupon (plus the
+  //   inflation-adjusted principal at k = N), f = coupon frequency, N = number of
+  //   remaining flows, w = DSC/E (see the stub convention below).
+  //   The dirty real price is scaled by the same index ratio as the cash flows, so
+  //   the result is the true real yield and does not change with CPI.
+  //
+  // Model assumptions:
+  //   - Same solver and conventions as YIELD_TO_MATURITY.
+  //   - Street/SIFMA stub convention: w = DSC/E, the stub fraction to the next
+  //     coupon (DSC = days from settlement to the next coupon, E = days in the
+  //     coupon period); flow k falls at k−1+w periods; the real yield is solved so
+  //     the discounted inflation-adjusted flows equal the dirty real price
+  //     (clean + real accrued on ACT/ACT ICMA, the Treasury rule) × index_ratio.
+  //     The price input is the clean price.
+  //   - Real accrued: accrued on ACT/ACT ICMA, the Treasury rule for TIPS, on the
+  //     real coupon per 100 real face, scaled by index_ratio together with the
+  //     clean price.
+  //   - PRESENT_VALUE, MACAULAY_DURATION, MODIFIED_DURATION and CONVEXITY for TIPS
+  //     are computed at this real yield on the inflation-adjusted cash flows.
+  //   - No deflation floor: the yield is solved in real terms on the unfloored
+  //     index ratio, so the principal at k = N is face × index_ratio and the
+  //     yield does not change with CPI (31 CFR 356 Appendix B III, and market
+  //     practice). The par floor at maturity is a separate deflation option
+  //     (FEDS 2011-58) and is not part of the yield.
+  //
+  // Applicability: TIPS only. For nominal bonds, returns the same value as YTM.
+  // Units: Decimal (0-1 scale; e.g. 0.02 = 2.00% real annual yield).
+  REAL_YIELD = 10;
+
+  // The inflation-adjusted principal of a TIPS bond, reflecting the cumulative
+  // change in the Consumer Price Index (CPI) since the bond's issuance.
+  //
+  // Formula:
+  //   index_ratio = INDEX_RATIO = reference_cpi / base_cpi
+  //   adjusted_principal = face_value * index_ratio
+  //   No deflation floor: an index ratio below 1 gives a principal below face
+  //   (31 CFR 356 Appendix B II.B). INDEX_RATIO and MARKET_VALUE are unfloored
+  //   too.
+  //
+  // Model assumptions:
+  //   - Uses base_cpi from security.tips_extension and the reference CPI from
+  //     TipsInput.cpi (see REFERENCE_CPI).
+  //   - Coupons use this unfloored principal: each coupon is
+  //     face_value * index_ratio * the real coupon rate per period
+  //     (31 CFR 356 Appendix B II.B).
+  //   - The par floor applies only to the principal row at maturity in
+  //     PRESENT_VALUE_CASHFLOWS: Treasury pays no less than par at maturity
+  //     (31 CFR 356.30(b)). It never applies to this measure.
+  //
+  // Applicability: TIPS only.
+  // Units: Dollars (e.g. 103.36 for face=100 with 3.36% cumulative inflation).
+  INFLATION_ADJUSTED_PRINCIPAL = 11;
+
+  // Requests the full schedule of future cashflows for a bond or TIPS.
+  // When this measure is included in the request, the ValuationResponseProto will
+  // populate the `cashflows` repeated field with one CashflowProto per payment period.
+  //
+  // Each CashflowProto contains:
+  //   - cashflow_date: the payment date
+  //   - fv_amount: the undiscounted (future) value of the cashflow
+  //   - pv_amount: the cashflow discounted to settlement at the bond's YTM
+  //   - coupon_rate: the annualized coupon rate for this period (constant for
+  //     fixed-rate bonds; reference_rate + spread for FRNs)
+  //
+  // Invariant: sum(pv_amounts) == dirty price × face / 100, so it matches
+  //   PRESENT_VALUE plus accrued (price == PRESENT_VALUE for the clean input price).
+  //
+  // Model assumptions: Same as PRESENT_VALUE.
+  //   - Street/SIFMA stub convention: w = DSC/E, the stub fraction to the next
+  //     coupon (DSC = days from settlement to the next coupon, E = days in the
+  //     coupon period); flow k falls at k−1+w periods; the yield is solved so
+  //     the discounted flows equal the dirty price (clean + accrued on
+  //     the bond's day count (BondDetails.day_count, else its hierarchy default)).
+  //     The price input is the clean price.
+  //   - Coupon schedule: each coupon row's cashflow_date follows the
+  //     BondDetailsProto coupon schedule rule (security.proto): maturity_date
+  //     minus k regular periods, each computed from maturity_date, and the last
+  //     day of the month when maturity_date is a month end (offering
+  //     announcement; 31 CFR 356 Appendix B I.A.1). Business-day rolling of
+  //     payment dates is unchanged.
+  //   - TIPS deflation floor: the principal row at maturity is
+  //     principal x max(ratio, 1), with ratio at maturity (31 CFR 356.30(b)).
+  //     Coupon rows are unfloored: principal x ratio(t) x coupon rate per period.
+  // Applicability: Bond, TIPS, FRN.
+  // Units: fv_amount and pv_amount in dollars; coupon_rate as percentage.
+  PRESENT_VALUE_CASHFLOWS = 12;
+
+  // The discount margin of a Floating Rate Note (FRN) — the spread over the
+  // reference rate at which the market discounts the FRN's projected cashflows
+  // to arrive at its current price. This is the FRN analogue of YTM.
+  //
+  // Formula:
+  //   Solve for DM such that:
+  //   price = Sum_{t=1}^{N} [(R + QM)/m * FV / (1 + (R + DM)/m)^t]
+  //         + FV / (1 + (R + DM)/m)^N
+  //   Where R = reference rate, QM = quoted margin (fixed spread), FV = face value,
+  //   m = payment frequency, N = number of remaining periods.
+  //
+  // Solver: Newton-Raphson — same solver as YTM (ytm_solver.rs). Solve for the
+  //   periodic discount rate, then extract DM = (solved_rate * m) - R.
+  //
+  // Model assumptions:
+  //   - Flat forward rates: all future reference rate fixings are assumed equal to
+  //     the current observation of R. This is the standard FRN simplification.
+  //   - When DM = QM, price = par (100) on a reset date.
+  //   - When DM > QM, price < par (discount); when DM < QM, price > par (premium).
+  //
+  // Applicability: FRN only. For fixed-rate bonds, use YIELD_TO_MATURITY.
+  // Units: Decimal (0-1 scale; e.g. 0.0075 = 75 basis points).
+  DISCOUNT_MARGIN = 13;
+
+  // The sensitivity of an FRN's price to a 1 basis point change in the discount
+  // margin. This is the primary risk measure for FRNs, analogous to modified
+  // duration for fixed-rate bonds but measuring spread risk rather than rate risk.
+  //
+  // Formula (numerical differentiation):
+  //   SpreadDuration = -(1/P) * dP/dDM
+  //                  ≈ (P_down - P_up) / (2 * 0.0001 * P_base)
+  //   Where P_down and P_up are the FRN prices when DM is bumped down and up by 1bp.
+  //
+  // For a 2-year quarterly FRN at par, spread duration ≈ 1.90 years.
+  // This is approximately equal to the weighted average time to maturity.
+  //
+  // Model assumptions:
+  //   - Same flat-forward assumption as DISCOUNT_MARGIN.
+  //   - Uses a symmetric 1bp bump for numerical differentiation.
+  //   - Interest rate duration of an FRN is near-zero (≈ time to next reset);
+  //     spread duration captures the economically significant risk.
+  //
+  // Applicability: FRN only. For fixed-rate bonds, use MACAULAY_DURATION.
+  // Units: Years (e.g. 1.90 = a 1bp spread widening causes ~1.90bp price decline).
+  SPREAD_DURATION = 14;
+
+  // The par yield at a given maturity point on the yield curve. The par yield is
+  // the coupon rate at which a bond would trade at par (price = 100) for a given
+  // maturity. This is the most commonly quoted yield curve.
+  //
+  // Formula:
+  //   For each maturity point, the par yield is the coupon rate c such that:
+  //   100 = Sum_{t=1}^{N} [c/m / (1 + r_t)^t] + 100 / (1 + r_N)^N
+  //   Where r_t are spot rates, m = coupon frequency, N = number of periods.
+  //
+  //   In practice, for on-the-run bonds, par yield ≈ YTM when the bond trades
+  //   near par. The par yield curve is bootstrapped from observed bond prices.
+  //
+  // Model assumptions:
+  //   - Coupon frequency matches the market convention (semiannual for US Treasuries).
+  //   - Interpolation between observed maturities uses the method specified in
+  //     the CurveRequestProto (linear by default).
+  //
+  // Applicability: Bond, TIPS (real par yield curve).
+  //   Not applicable to FRN, Equity, or Cash.
+  // Units: Decimal (0-1 scale; e.g. 0.045 = 4.50% annual).
+  PAR_YIELD = 15;
+
+  // The spot (zero-coupon) yield at a given maturity. The spot rate is the yield
+  // on a zero-coupon bond maturing at that point — it represents the pure time
+  // value of money with no reinvestment assumption.
+  //
+  // Formula:
+  //   Bootstrapped from the par yield curve:
+  //   P = 100 / (1 + s_N)^N  →  s_N = (100 / P)^(1/N) - 1
+  //   Where s_N is the N-period spot rate, P is the zero-coupon bond price
+  //   implied by stripping coupons from the par curve.
+  //
+  //   For the first period, spot rate = par yield. For subsequent periods,
+  //   the bootstrap solves:
+  //   100 = Sum_{t=1}^{N-1} [c/m / (1 + s_t)^t] + (100 + c/m) / (1 + s_N)^N
+  //   for s_N, using previously computed spot rates s_1..s_{N-1}.
+  //
+  // Model assumptions:
+  //   - Requires a complete par yield curve as input (no gaps).
+  //   - Bootstrap assumes exact coupon dates (no day-count adjustments).
+  //
+  // Applicability: Derived from Bond par curve. Used for discounting cashflows
+  //   and computing forward rates.
+  // Units: Decimal (0-1 scale; e.g. 0.046 = 4.60% annual).
+  SPOT_YIELD = 16;
+
+  // The forward yield between two future dates, implied by the spot curve.
+  // The forward rate f(t1, t2) is the rate agreed today for borrowing/lending
+  // between future times t1 and t2.
+  //
+  // Formula:
+  //   f(t1, t2) = [(1 + s_{t2})^{t2} / (1 + s_{t1})^{t1}]^{1/(t2 - t1)} - 1
+  //   Where s_t are spot rates for maturities t1 and t2.
+  //
+  //   For example, the 1-year forward rate 1 year from now (1y1y) is:
+  //   f(1,2) = [(1 + s_2)^2 / (1 + s_1)]^1 - 1
+  //
+  // Model assumptions:
+  //   - Derived from the spot curve (which is bootstrapped from par).
+  //   - Assumes no arbitrage between spot and forward rates.
+  //   - The forward period is defined by adjacent tenor points in the
+  //     CurveRequestProto.
+  //
+  // Applicability: Derived from Bond spot curve. Used for rate expectations
+  //   and forward-starting instrument pricing.
+  // Units: Decimal (0-1 scale; e.g. 0.048 = 4.80% annual forward rate).
+  FORWARD_YIELD = 17;
+
+  // The profit or loss on a position relative to its cost basis.
+  // Basic P&L against what was paid. Tax P&L against the adjusted basis is
+  //   TAX_PROFIT_LOSS. Accrued interest is included on both sides.
+  //
+  // Rule (LM-519): PROFIT_LOSS = full market value − full cost. Full cost
+  //   includes the accrued interest paid at purchase. Coupon income is booked
+  //   as child cash (LM-493 decision 5) and is never part of PROFIT_LOSS.
+  //
+  // Views (LM-621): the full cost by view.
+  //   - TAX_LOT view: the lot's full cost. ProfitLoss = the lot's full
+  //     market value − the lot's full cost.
+  //   - TRANSACTION view: Σ full cost of the open lots. ProfitLoss = the
+  //     position's full market value − Σ full cost of its open lots. That
+  //     sum equals the average full cost (weighted by open quantity) × the
+  //     open quantity, so the TRANSACTION value is the sum of its TAX_LOT
+  //     values.
+  //   - Zero open quantity (a fully closed position, TRANSACTION view): 0, a
+  //     computed value (no market value, no open cost), not absent; the
+  //     "no lots" absent case below does not apply to it. Its realised P&L
+  //     is REALIZED_PROFIT_LOSS.
+  //
+  // Calculator (LM-621): one definition, computed by ledger-service.
+  //   valuation-service's calculation is deprecated: it stays, and the
+  //   catalog's computed_by stays valuation-service, until LM-622 moves it.
+  //   When the value cannot be computed the measure is absent with a typed
+  //   warning (below), never 0 or a dummy value.
+  //
+  // Formula (Equity and Cash):
+  //   ProfitLoss = MarketValue - (UnadjustedCostBasis / d * DirectedQuantity)
+  //   Where d = 1 for dollar-quoted securities (equities, cash). They have no
+  //   accrued interest, so MarketValue and this cost are both full.
+  //
+  // Example (equity): MV=5,500, UCB=50 (dollars per share), qty=100 →
+  //   ProfitLoss = 5500 - (50 / 1 * 100) = 5500 - 5000 = 500.
+  //
+  // Absent (Equity and Cash): the measure is absent, never 0, when
+  //   MarketValue, UnadjustedCostBasis or DirectedQuantity is unavailable.
+  //
+  // Formula (Bond and FRN): full market value minus full cost, from the
+  //   open lots (LM-519):
+  //     MarketSide = MARKET_VALUE: clean_price / 100 * directed_quantity + ACCRUED_INTEREST
+  //     CostSide   = sum over the open lots i in cost_basis.lots of
+  //                  (price_i / 100 * face_i + AccruedInterest(S_i, face_i))
+  //     ProfitLoss = MarketSide - CostSide
+  //   cost_basis: BondInput.cost_basis or FrnInput.cost_basis.
+  //   price_i: the lot's clean purchase price per 100 face (TaxLotProto.price).
+  //   face_i: the open lot's remaining quantity (TaxLotProto.open_quantity).
+  //   S_i: the lot's settlement date, TaxLotProto.open_date plus the product's
+  //     settlement lag for that trade date: T+1 business day for Treasuries at
+  //     every trade date; T+2 for corporate, municipal and equity products
+  //     traded before 2024-05-28 and T+1 on or after (SEC Release 34-96930,
+  //     88 FR 13872, amended Rule 15c6-1; munis under MSRB rules from the same
+  //     date), as in ADJUSTED_COST_BASIS. valuation-service owns the lag;
+  //     lots carry no settlement field.
+  //   AccruedInterest(S_i, face_i): the accrued interest paid at purchase:
+  //     ACCRUED_INTEREST for face_i settling on S_i, on the bond's day count
+  //     (BondDetails.day_count, else its hierarchy default). FRN: from the
+  //     FrnInput.fixings for the lot's accrual period.
+  //   UnadjustedCostBasis is not used: it is a clean price, and a clean cost
+  //     against the full market value would put accrued interest into P&L.
+  //
+  // Formula (TIPS): the same rule, nominal, with both sides index-adjusted
+  //   (LM-405, LM-519):
+  //     MarketSide = clean_price / 100 * IndexRatio(valuation date) * directed_quantity
+  //                  + ACCRUED_INTEREST
+  //     CostSide   = sum over the open lots i in TipsInput.cost_basis.lots of
+  //                  (price_i / 100 * IndexRatio(S_i) * face_i + AccruedInterest(S_i, face_i))
+  //     ProfitLoss = MarketSide - CostSide
+  //   MarketSide: the real clean price (TipsInput.clean_price) scaled by
+  //     INDEX_RATIO for the valuation date, plus the TIPS ACCRUED_INTEREST.
+  //     It equals MARKET_VALUE for TIPS.
+  //   price_i: the lot's real purchase price per 100 face (TaxLotProto.price).
+  //   face_i: the open lot's remaining quantity (TaxLotProto.open_quantity),
+  //     in original (unadjusted) face units.
+  //   S_i: the lot's settlement date, TaxLotProto.open_date plus the product's
+  //     settlement lag: T+1 business day for Treasuries, TIPS included, at
+  //     every trade date (the 2024-05-28 move to T+1 under SEC Release
+  //     34-96930 did not change it). valuation-service owns the lag; lots
+  //     carry no settlement field.
+  //   IndexRatio(S_i): REFERENCE_CPI's daily interpolation with S_i as the
+  //     settlement date, from the CPI-U readings for months L-3 and L-2 of
+  //     S_i's month L in TipsInput.cpi.readings, divided by base_cpi, and
+  //     rounded as REFERENCE_CPI and INDEX_RATIO are.
+  //   AccruedInterest(S_i, face_i): the inflation-adjusted accrued interest
+  //     paid at purchase: the real accrued on ACT/ACT ICMA for face_i at S_i,
+  //     scaled by IndexRatio(S_i). It reuses the lot's L-3 and L-2 CPI-U
+  //     months, so it adds no absent case.
+  //   Accrued interest is included on both sides.
+  //
+  // Absent (Bond, FRN and TIPS): the measure is absent, never 0, never the
+  //   clean-cost fallback and, for TIPS, never the real-price fallback (the
+  //   UnadjustedCostBasis formula above), when:
+  //   - there are no lots (cost_basis unset or its lots empty);
+  //   - a lot has no open_date;
+  //   - FRN: a needed fixing is missing: FrnInput.fixings has no fixing for
+  //     a lot's purchase accrual period (warning FRN_NO_FIXING, LM-621);
+  //   - TIPS: a needed CPI-U month is missing: L-3 or L-2 of any lot's settlement
+  //     month. TipsInput.cpi with reference_cpi carries no lot months, so the
+  //     measure is absent then. (A missing m-3 or m-2 of the valuation month
+  //     makes the whole request invalid; see TipsInput.cpi.)
+  //
+  // Rounding (Bond, FRN and TIPS; project rule, not Appendix B text): on each
+  //   side the clean part (CostSide: after the sum over lots) and the accrued
+  //   (CostSide: after the sum) are each rounded to cents, then added, and
+  //   ProfitLoss is the difference of the rounded sides. TIPS also follows
+  //   31 CFR 356 Appendix B: each reference CPI and each index ratio is
+  //   rounded to 5 decimals (half up).
+  //
+  // Example (TIPS): 912810RL4, 0.750% due 2045-02-15, base_cpi 235.48150,
+  //   coupons Feb 15 and Aug 15, accrued on ACT/ACT ICMA.
+  //   Lot: face 100,000, real price 68.1875, open_date 2026-07-27, settling
+  //     2026-07-28. CPI-U April 2026 333.020, May 2026 335.123 →
+  //     RefCPI = 333.020 + 27/31 * (335.123 - 333.020) = 334.85165,
+  //     IndexRatio = 334.85165 / 235.48150 = 1.42199,
+  //     clean cost = 68.1875 / 100 * 1.42199 * 100,000 = 96,961.94,
+  //     accrued paid = 0.0075 / 2 * 163 / 181 * 1.42199 * 100,000 = 480.22
+  //       (2026-02-15 to 2026-07-28: 163 of the period's 181 days),
+  //     CostSide = 96,961.94 + 480.22 = 97,442.16.
+  //   Valuation 2026-10-28, clean_price 67.625. CPI-U July 2026 333.918,
+  //     August 2026 334.980 →
+  //     RefCPI = 333.918 + 27/31 * (334.980 - 333.918) = 334.84297,
+  //     IndexRatio = 334.84297 / 235.48150 = 1.42195,
+  //     clean value = 67.625 / 100 * 1.42195 * 100,000 = 96,159.37,
+  //     accrued = 0.0075 / 2 * 74 / 184 * 1.42195 * 100,000 = 214.45
+  //       (2026-08-15 to 2026-10-28: 74 of the period's 184 days),
+  //     MarketSide = 96,159.37 + 214.45 = 96,373.82.
+  //   ProfitLoss = 96,373.82 - 97,442.16 = -1,068.34.
+  //
+  // Warnings (LM-585), on position responses: unrealised P&L. NO_PRICE makes
+  //   the measure absent; STALE_PRICE keeps the value, computed at the price
+  //   in the position's PRICE field. STALE_PRICE's business-day threshold by
+  //   product (LM-621) is in ErrorCode.STALE_PRICE. FRN_NO_FIXING and
+  //   TIPS_NO_CPI make the measure absent. Each warning is a WarningProto in
+  //   the position's warnings, with measure set to this measure. See
+  //   docs/adr/pnl_contract.md.
+  //
+  // Applicability: All security types.
+  // Units: Dollars (or settlement currency).
+  PROFIT_LOSS = 18;
+
+  // The profit or loss as a percentage of the original cost basis.
+  //
+  // Rule (LM-519): PROFIT_LOSS = full market value − full cost. Full cost
+  //   includes the accrued interest paid at purchase. Coupon income is booked
+  //   as child cash (LM-493 decision 5) and is never part of PROFIT_LOSS. The
+  //   denominator is that full cost.
+  //
+  // Views (LM-621): supported in both views, with PROFIT_LOSS's full cost
+  //   by view as the denominator.
+  //   - TAX_LOT view: ProfitLoss / the lot's full cost.
+  //   - TRANSACTION view: ProfitLoss / Σ full cost of the open lots (equal to
+  //     the average full cost, weighted by open quantity, × the open
+  //     quantity).
+  //   - Zero open quantity (a fully closed position): the cost is zero, so
+  //     the measure is absent with ZERO_COST.
+  //
+  // Calculator (LM-621): one definition, computed by ledger-service.
+  //   valuation-service's calculation is deprecated: it stays, and the
+  //   catalog's computed_by stays valuation-service, until LM-622 moves it.
+  //   When the value cannot be computed the measure is absent with a typed
+  //   warning (below), never 0 or a dummy value.
+  //
+  // Formula (Equity and Cash):
+  //   ProfitLossPercent = ProfitLoss / (UnadjustedCostBasis / d * DirectedQuantity)
+  //   Where d = 1 for dollar-quoted securities (equities, cash).
+  //
+  // Absent (Equity and Cash): the measure is absent, never 0, when
+  //   MarketValue, UnadjustedCostBasis or DirectedQuantity is unavailable.
+  //
+  // Formula (Bond and TIPS): the full cost is the denominator (LM-519):
+  //     ProfitLossPercent = ProfitLoss / CostSide
+  //   ProfitLoss and CostSide are PROFIT_LOSS (Bond, FRN and TIPS): full
+  //   market value − full cost, where CostSide includes the accrued interest
+  //   paid at purchase. For TIPS both are nominal, with the market side at
+  //   INDEX_RATIO for the valuation date and each open lot's real price and
+  //   accrued at the index ratio for its settlement date
+  //   (TaxLotProto.open_date plus the product's settlement lag). Accrued
+  //   interest is included on both sides. TREASURY_FRN is not in applies_to
+  //   (LM-427).
+  //
+  // Absent (Bond and TIPS): the measure is absent, never 0, never the
+  //   clean-cost fallback and, for TIPS, never the real-price fallback (the
+  //   UnadjustedCostBasis formula above), when:
+  //   - there are no lots (cost_basis unset or its lots empty);
+  //   - a lot has no open_date;
+  //   - TIPS: a needed CPI-U month is missing (see PROFIT_LOSS).
+  //
+  // Rounding (Bond and TIPS): ProfitLoss and CostSide are rounded as in
+  //   PROFIT_LOSS: each clean part and each accrued to cents, then added (a
+  //   project rule); for TIPS, 31 CFR 356 Appendix B, reference CPI and index
+  //   ratio to 5 decimals. The ratio is not rounded further.
+  //
+  // Example (TIPS): 912810RL4 (see PROFIT_LOSS): cost 97,442.16,
+  //   market 96,373.82, P&L -1,068.34 →
+  //   ProfitLossPercent = -1,068.34 / 97,442.16 = -0.0109638 (rounded here only).
+  //
+  // Warnings (LM-585), on position responses: NO_PRICE and ZERO_COST (the
+  //   cost is zero) make the measure absent; STALE_PRICE keeps the value,
+  //   computed at the price in the position's PRICE field. STALE_PRICE's
+  //   business-day threshold by product (LM-621) is in ErrorCode.STALE_PRICE.
+  //   TIPS_NO_CPI makes the measure absent. Each warning is a
+  //   WarningProto in the position's warnings, with measure set to this
+  //   measure. See docs/adr/pnl_contract.md.
+  //
+  // Applicability: All security types.
+  // Units: Decimal (0-1 scale; e.g. 0.05 = 5.00% gain).
+  PROFIT_LOSS_PERCENT = 19;
+
+  // The coupon interest accrued from the last coupon date up to (but not
+  // including) the settlement date, per the security's day count. Earned but not
+  // yet received.
+  //
+  // Fixed-coupon bonds:
+  //   AccruedInterest = (coupon_rate / coupon_frequency) * (days_since_last_coupon / days_in_period)
+  //                     * directed_quantity
+  //   Day count: the security's (Actual/Actual (ICMA) for US Treasuries).
+  //   Coupon dates: the last and next coupon dates come from the
+  //   BondDetailsProto coupon schedule rule (security.proto): maturity_date
+  //   minus k regular periods, each computed from maturity_date, and the last
+  //   day of the month when maturity_date is a month end (offering
+  //   announcement; 31 CFR 356 Appendix B I.A.1, e.g. "February 29 to
+  //   August 31 (in a leap year)"). Business-day rolling of payment dates is
+  //   unchanged.
+  //
+  // TIPS: the fixed-coupon formula scaled by the index ratio at settlement,
+  // as 31 CFR 356 requires:
+  //   AccruedInterest = (coupon_rate / coupon_frequency) * (days_since_last_coupon / days_in_period)
+  //                     * index_ratio * directed_quantity
+  //   Day count: Actual/Actual (ICMA).
+  //   where index_ratio is INDEX_RATIO at settlement: reference_cpi / base_cpi,
+  //   rounded per 31 CFR 356 Appendix B (see INDEX_RATIO), and not floored.
+  //   The CPI inputs are the ones MARKET_VALUE (TIPS) uses: TipsInput.cpi and
+  //   the security's tips_extension.base_cpi. A TIPS request missing them
+  //   returns an error, never an unscaled figure. This is an exception to the
+  //   absent rule at the top of this file: an unscaled figure would be
+  //   silently wrong.
+  //
+  //   Not scaled: nominal fixed-coupon bonds, zero-coupon bonds and FRNs are
+  //   not scaled by the index ratio; their accrual is unchanged from today.
+  //
+  //   Example (TIPS): 91282CPU9, 1.875% coupon, paid Jan 15 and Jul 15
+  //   (coupon_frequency 2). Settlement 2026-11-06. Index ratio 1.03192.
+  //   Accrual start 2026-07-15. Period end 2027-01-15.
+  //   Days accrued: 114 (2026-07-15 to 2026-11-06). Days in period: 184.
+  //   (Actual/Actual ICMA fraction = days_since_last_coupon / days_in_period.)
+  //   coupon_rate / frequency × Actual/Actual ICMA fraction
+  //     × index ratio at settlement × directed_quantity
+  //     = 0.01875 / 2 × 114 / 184 × 1.03192 × 1,000 = 5.99383...
+  //     → $5.99 per $1,000 face (rounded here only).
+  //
+  // Treasury FRNs: the sum, over each day d from the last coupon date to
+  // settlement, of that day's rate / 360 on face, under Treasury's rule
+  // (31 CFR 356.20(c) and 31 CFR 356 Appendix B §C.1 and §C.3):
+  //   AccruedInterest = Σ_{each day d} max(index_fixing_d + spread, 0) / 360 * directed_quantity
+  //   where directed_quantity is the position's face.
+  //   Effective day: an auction's rate applies from the calendar day after
+  //     the auction, so index_fixing_d comes from the most recent 13-week bill
+  //     auction strictly before day d (fixing_date < d).
+  //   Index: the auction's high discount rate converted to a money-market
+  //     yield (actual/360), rounded to 9 decimals (see ADJUSTED_COST_BASIS,
+  //     Treasury FRN conversion).
+  //   Zero floor: each day's rate, index_fixing_d + spread, has a minimum of
+  //     0%: a day whose sum is negative accrues nothing.
+  //   Lockout: an auction in the two business days before an interest
+  //     payment date is excluded from that period's rate; days after it, up
+  //     to that payment date, keep the fixing of the auction before it.
+  //   The fixings are the ones supplied in the request; no curve is used.
+  //
+  // Applicability: Bond, TIPS, FRN (coupon-bearing securities).
+  //   Returns null/zero for Equity, Cash, and zero-coupon bonds.
+  // Units: Dollars (absolute dollar amount for the position).
+  ACCRUED_INTEREST = 20;
+
+  // The second derivative of a bond's price with respect to yield, normalised by price.
+  // Convexity measures how the duration of a bond changes as yield changes — a bond
+  // with higher convexity gains more in price when yields fall and loses less when
+  // yields rise, compared to a bond with lower convexity of equal duration.
+  //
+  // Formula:
+  //   Convexity = (1/P_dirty) × Σ_{k=1}^{N} PV_k × (k−1+w)(k+w)/(f²(1+y/f)²)
+  //   Where PV_k = CF_k / (1 + y/f)^(k−1+w), P_dirty = dirty price × face / 100
+  //   (the dollar dirty price), f = coupon frequency (periods per year).
+  //
+  // Model assumptions:
+  //   - Same as MACAULAY_DURATION (flat yield curve, YTM-based discounting).
+  //   - For TIPS: y = REAL_YIELD and CF_t are the inflation-adjusted cash flows.
+  //   - For FRN: uses flat-forwards effective YTM (same model as PRESENT_VALUE).
+  //   - Street/SIFMA stub convention: w = DSC/E, the stub fraction to the next
+  //     coupon (DSC = days from settlement to the next coupon, E = days in the
+  //     coupon period); flow k falls at k−1+w periods; the yield is solved so
+  //     the discounted flows equal the dirty price (clean + accrued on
+  //     the bond's day count (BondDetails.day_count, else its hierarchy default)).
+  //     The price input is the clean price.
+  //
+  // MBS (effective, LM-595):
+  //   An effective convexity: a central-difference reprice of the projected
+  //   schedule, never the closed form above.
+  //   P(y) = Σ_{k=1}^{N} CF_k / (1 + y/12)^(k − 1 + w)
+  //   Where CF_k = the projected principal plus interest of month k, per 100
+  //   face, and w is the stub fraction to the first payment (as in
+  //   WEIGHTED_AVERAGE_LIFE). Compounding is the pool's own payment
+  //   frequency: monthly (12 per year) for agency pass-throughs.
+  //   y = the monthly-compounded yield that solves P(y) = the pool's full
+  //   price.
+  //   P_base = P(y), P_up = P(y + 0.0001), P_down = P(y − 0.0001): full
+  //   (dirty) prices per 100 face, from a symmetric 1bp bump.
+  //   The prepayment speed is held fixed (v1): the schedule is not
+  //   re-projected at the bumped yields.
+  //   Convexity = (P_down + P_up − 2 × P_base) / (0.0001² × P_base)
+  //   Units: years². Sign: positive when price falls as yield rises, the same
+  //   convention as Bond.
+  //   Example (golden pool A at par: CF 10.5, 20.45, 30.35, 15.2, 15.125,
+  //   10.05; w = 1; y = 6%): Convexity = 0.11354 years².
+  //
+  // Applicability: Bond, TIPS, FRN, MBS. UNIMPLEMENTED for Equity and Cash.
+  // Units: Years² (e.g. 20.5 = 20.5 years²).
+  CONVEXITY = 21;
+
+  // The full (invoice) price of a bond including accrued interest, expressed as a
+  // percentage of face value.
+  //
+  // Formula:
+  //   DirtyPrice = CLEAN_PRICE + accrued_interest_per_bond / face_value * 100
+  //   where CLEAN_PRICE is the supplied market clean price and
+  //   accrued_interest_per_bond is ACCRUED_INTEREST for one bond of face_value,
+  //   as of the settlement date.
+  //   The result is a percentage of par, per bond, and is never scaled by quantity.
+  //
+  // Applicability: Bond, TIPS, FRN. UNIMPLEMENTED for Equity and Cash.
+  // Units: Percentage of par (e.g. 99.5 = 99.5% of par).
+  DIRTY_PRICE = 22;
+
+  // The market clean price per 100 of face (excluding accrued interest), as
+  // supplied in the request — e.g. the FedInvest end-of-day price via price-service.
+  //
+  // An input, never computed: valuation-service returns UNIMPLEMENTED for it.
+  //
+  // LM-571 amends LM-400 for BondInput only:
+  //   - With clean_price, unchanged: an input, and UNIMPLEMENTED as above.
+  //   - With BondInput.yield_to_maturity and no clean_price: the solved clean
+  //     price, from the yield (same units as YIELD_TO_MATURITY) under
+  //     BondInput.yield_convention (30), which governs both directions.
+  //     CLEAN_PRICE, DIRTY_PRICE, ACCRUED_INTEREST and the risk measures
+  //     (MACAULAY_DURATION, MODIFIED_DURATION, DV01, CONVEXITY) use that
+  //     solved price, as does every other price-dependent measure.
+  //     ACCRUED_INTEREST itself is computed as before: it does not depend on
+  //     price.
+  //   - Both clean_price and yield_to_maturity set: INVALID_ARGUMENT. Neither
+  //     one wins.
+  //   TipsInput, FrnInput and MbsInput accept no yield_to_maturity (by design).
+  //
+  // Units: Percentage of par (e.g. 98.75 = 98.75% of par).
+  CLEAN_PRICE = 23;
+
+  // Modified Duration = MacaulayDuration / (1 + ytm/coupon_frequency).
+  //
+  // Measures the percentage price change of a bond for a 1% (100bp) change in yield.
+  // Unlike Macaulay Duration (which is expressed in years), Modified Duration is a
+  // direct measure of price sensitivity: a bond with ModifiedDuration=5 will move
+  // approximately 5% in price for a 100bp parallel shift in yield.
+  //
+  // Formula:
+  //   ModifiedDuration = MacaulayDuration / (1 + ytm/n)
+  //   where ytm = yield to maturity (annual), n = coupon periods per year.
+  //   For TIPS, ytm = REAL_YIELD (on the inflation-adjusted cash flows).
+  //
+  // Formula (zero-coupon bonds: TBILL, STRIPS and other no-coupon bonds)
+  // (LM-580, owner ruling 18 Dec 2026):
+  //   The compounding is simple, not (1 + YTM): do not divide Macaulay
+  //   duration by (1 + YIELD_TO_MATURITY).
+  //   ModifiedDuration = (t/365) × (P/F) = (t/365) / (1 + i × t/365)
+  //   Where i = (F/P − 1) × 365/t is the simple (bond-equivalent) yield,
+  //   F = face (par), P = price, t = days from settlement to maturity.
+  //   This is the money-market basis bills are quoted on, and matches
+  //   BOND_EQUIVALENT_YIELD for bills of up to a half-year.
+  //
+  // Model assumptions:
+  //   - Street/SIFMA stub convention: w = DSC/E, the stub fraction to the next
+  //     coupon (DSC = days from settlement to the next coupon, E = days in the
+  //     coupon period); flow k falls at k−1+w periods; the yield is solved so
+  //     the discounted flows equal the dirty price (clean + accrued on
+  //     the bond's day count (BondDetails.day_count, else its hierarchy default)).
+  //     The price input is the clean price.
+  //   - Zero-coupon bonds: sensitivity to the simple (bond-equivalent) yield i,
+  //     not to the annually compounded YIELD_TO_MATURITY.
+  //
+  // MBS (effective, LM-595):
+  //   An effective duration: a central-difference reprice of the projected
+  //   schedule, never MacaulayDuration / (1 + ytm/n).
+  //   P(y) = Σ_{k=1}^{N} CF_k / (1 + y/12)^(k − 1 + w)
+  //   Where CF_k = the projected principal plus interest of month k, per 100
+  //   face, and w is the stub fraction to the first payment (as in
+  //   WEIGHTED_AVERAGE_LIFE). Compounding is the pool's own payment
+  //   frequency: monthly (12 per year) for agency pass-throughs.
+  //   y = the monthly-compounded yield that solves P(y) = the pool's full
+  //   price.
+  //   P_base = P(y), P_up = P(y + 0.0001), P_down = P(y − 0.0001): full
+  //   (dirty) prices per 100 face, from a symmetric 1bp bump.
+  //   The prepayment speed is held fixed (v1): the schedule is not
+  //   re-projected at the bumped yields.
+  //   ModifiedDuration = (P_down − P_up) / (2 × 0.0001 × P_base)
+  //   Units: years. Sign: positive when price falls as yield rises, the same
+  //   convention as Bond.
+  //   Example (golden pool A at par: CF 10.5, 20.45, 30.35, 15.2, 15.125,
+  //   10.05; w = 1; y = 6%): ModifiedDuration = 0.275724 years.
+  //
+  // Applicability: Bond, TIPS, FRN, MBS. UNIMPLEMENTED for Equity and Cash.
+  // Units: Years (dimensionally equivalent to years, interpreted as % per 100bp).
+  MODIFIED_DURATION = 24;
+
+  // DV01 (Dollar Value of 01) = the dollar P&L impact of a 1bp (0.01%) yield increase.
+  //
+  // Formula:
+  //   DV01 = ModifiedDuration × dirty price × face × 0.0001
+  //   Where dirty price is per unit of face (the % of par dirty price / 100) and
+  //   face is the position's face.
+  //
+  // For ModifiedDuration=5, dirty price 100.50 and face $1,000,000:
+  //   DV01 = 5 × 1.005 × 1,000,000 × 0.0001 = $502.50 per bp
+  //
+  // Model assumptions:
+  //   - Street/SIFMA stub convention: w = DSC/E, the stub fraction to the next
+  //     coupon (DSC = days from settlement to the next coupon, E = days in the
+  //     coupon period); flow k falls at k−1+w periods; the yield is solved so
+  //     the discounted flows equal the dirty price (clean + accrued on
+  //     the bond's day count (BondDetails.day_count, else its hierarchy default)).
+  //     The price input is the clean price.
+  //   - Zero-coupon bonds (TBILL, STRIPS and other no-coupon bonds) (LM-580):
+  //     per 1 bp of the simple (bond-equivalent) yield
+  //     i = (F/P − 1) × 365/t, not of the annually compounded
+  //     YIELD_TO_MATURITY. ModifiedDuration is the zero-coupon form in
+  //     MODIFIED_DURATION, (t/365) / (1 + i × t/365).
+  //
+  // MBS (effective, LM-595):
+  //   An effective DV01: a central-difference reprice of the projected
+  //   schedule, never ModifiedDuration × dirty price.
+  //   P(y) = Σ_{k=1}^{N} CF_k / (1 + y/12)^(k − 1 + w)
+  //   Where CF_k = the projected principal plus interest of month k, per 100
+  //   face, and w is the stub fraction to the first payment (as in
+  //   WEIGHTED_AVERAGE_LIFE). Compounding is the pool's own payment
+  //   frequency: monthly (12 per year) for agency pass-throughs.
+  //   y = the monthly-compounded yield that solves P(y) = the pool's full
+  //   price.
+  //   P_base = P(y), P_up = P(y + 0.0001), P_down = P(y − 0.0001): full
+  //   (dirty) prices per 100 face, from a symmetric 1bp bump.
+  //   The prepayment speed is held fixed (v1): the schedule is not
+  //   re-projected at the bumped yields.
+  //   DV01 = (P_down − P_up) / 2 × face / 100
+  //   Face basis: face is the position's face, as for Bond, so the result is
+  //   dollars per basis point for the whole position. At face 100 it is the
+  //   per-100-face value.
+  //   Units: dollars per basis point. Sign: positive when price falls as yield
+  //   rises, the same convention as Bond.
+  //   Example (golden pool A at par: CF 10.5, 20.45, 30.35, 15.2, 15.125,
+  //   10.05; w = 1; y = 6%; face 100): DV01 = 0.002757 dollars per bp.
+  //
+  // Applicability: Bond, TIPS, FRN, MBS. UNIMPLEMENTED for Equity and Cash.
+  // Units: Dollars per basis point.
+  DV01 = 25;
+
+  // U.S. Treasury Bill discount-basis yield. The market convention used by
+  // TreasuryDirect auction results ("High discount rate"), Bloomberg TBILL
+  // screens, and most short-tenor money-market quotes.
+  //
+  // Formula:
+  //   DiscountYield = (F - P) / F × 360 / days_to_maturity
+  //   Where F = face value (par), P = dollar price, day count is Actual/360.
+  //
+  // Example: 13W TBill 912797TW7 priced at 99.082, days_to_maturity=91:
+  //   DiscountYield = (100 - 99.082) / 100 × 360 / 91 = 0.0363 = 3.63%
+  //
+  // Distinct from YIELD_TO_MATURITY which uses the annual-compound convention
+  // (F/P)^(1/years) - 1; the two differ by 5-14bp at typical TBill tenors.
+  // The U.S. Treasury publishes BOTH conventions for each auction plus
+  // BOND_EQUIVALENT_YIELD; the industry-standard wire format for TBills is
+  // DiscountYield. See #209.
+  //
+  // Model assumptions:
+  //   - Simple (non-compounded) discount basis — standard U.S. money-market.
+  //   - 360-day year (Actual/360 day count).
+  //   - Assumes the security has a defined maturity_date and face_value;
+  //     null for instruments where days_to_maturity is undefined.
+  //
+  // Applicability: Zero-coupon short-tenor securities — Tbill, principal-only
+  //   Strips with <1yr remaining. Returns null/error for other product types.
+  // Units: Decimal (0-1 scale; e.g. 0.0363 = 3.63%).
+  DISCOUNT_YIELD = 26;
+
+  // Bond-Equivalent Yield (BEY) for U.S. Treasury Bills — also known as the
+  // "investment rate" published alongside DISCOUNT_YIELD on TreasuryDirect.
+  // The conventional way to compare TBill returns to coupon-bearing bond
+  // yields (which conventionally use a 365-day year).
+  //
+  // Formula (31 CFR 356 Appendix B, VI.D):
+  //   Bills of not more than one half-year to maturity:
+  //     BondEquivalentYield = (F - P) / P × y / r
+  //   Bills of more than one half-year to maturity:
+  //     BondEquivalentYield = (-b + sqrt(b² - 4ac)) / (2a)
+  //     where a = r / (2y) - 0.25, b = r / y, c = (P - F) / P
+  //   Where F = face value (par), P = dollar price,
+  //   r = days from settlement to maturity,
+  //   y = 365, or 366 when the year following the issue date contains
+  //   29 February.
+  //
+  // Example: 13W TBill 912797TW7 priced at 99.082, r = 91, y = 365:
+  //   BEY = (100 - 99.082) / 99.082 × 365 / 91 = 0.0371 = 3.71%
+  //
+  // Distinct from DISCOUNT_YIELD which uses 360-day simple discount; BEY's
+  // dividing-by-P (not F) makes it directly comparable to YTM on a
+  // coupon-bearing Treasury Note of equivalent tenor. The Treasury calls
+  // this the "investment rate" on auction results. See #209.
+  //
+  // Model assumptions:
+  //   - Two regimes: the simple form for bills of not more than one
+  //     half-year to maturity; the quadratic (which allows for a
+  //     semiannual coupon) for bills of more than one half-year.
+  //   - y = 365, or 366 when the year following the issue date contains
+  //     29 February. y is set from the issue date, not the settlement date.
+  //   - Same applicability constraints as DISCOUNT_YIELD.
+  //
+  // Applicability: Zero-coupon short-tenor securities — Tbill, principal-only
+  //   Strips with <1yr remaining. Returns null/error for other product types.
+  // Units: Decimal (0-1 scale; e.g. 0.0371 = 3.71%).
+  BOND_EQUIVALENT_YIELD = 27;
+
+  // The reference CPI of a TIPS for the settlement date (the UTC date of
+  // ValuationRequestProto.asof_datetime), the numerator of INDEX_RATIO.
+  // When ValuationRequestProto.settlement_convention is set, the settlement
+  // date is the effective settlement date it derives instead (LM-509).
+  //
+  // Formula:
+  //   With TipsInput.cpi.reference_cpi: the value as given.
+  //   With TipsInput.cpi.readings:
+  //     RefCPI = CPI(m-3) + (d - 1) / days_in_month * (CPI(m-2) - CPI(m-3))
+  //   Where m is the settlement month, the month of the UTC date of
+  //   ValuationRequestProto.asof_datetime (asof_datetime.timestamp in UTC;
+  //   time_zone is not used), d the settlement day of month,
+  //   days_in_month the number of days in month m, and CPI(m-k) the reading
+  //   for the month k months before m.
+  //   With ValuationRequestProto.settlement_convention set, m and d come from
+  //   the effective settlement date it derives instead (LM-509).
+  //
+  // Example: settlement 2026-07-16, CPI(April)=320.0, CPI(May)=321.5 →
+  //   RefCPI = 320.0 + 15/31 * (321.5 - 320.0) = 320.72580645... → 320.72581.
+  //
+  // Model assumptions:
+  //   - Rounding: with readings, RefCPI is rounded to 5 decimals (half up)
+  //     per 31 CFR 356 Appendix B. A given reference_cpi is used as-is.
+  //   - With readings, months m-3 and m-2 are required: the request is
+  //     rejected when either is missing. Extra months (e.g. those lot
+  //     settlement dates need for PROFIT_LOSS) are allowed and ignored here.
+  //     A duplicate (year, month) or a month outside 1-12 is rejected.
+  //   - The measure is absent when no CPI is given.
+  //   - Unpublished CPI-U month (31 CFR 356 Appendix B). Exception to the
+  //     m-3 / m-2 rule above: a month is unreported when it is absent by
+  //     the last day of the following month. Such a month is filled with
+  //       CPI(last) x (CPI(last) / CPI(last - 12))^(k / 12)
+  //     where CPI(last) is the last reported month and k is the months
+  //     since the last reported month. The fallback index is rounded to 3
+  //     decimals (the BLS CPI-U precision); RefCPI is then computed and
+  //     rounded from it as for a published month. A response that uses it
+  //     carries a warning naming the filled month and saying the Appendix B
+  //     fallback was used. A missing formula input (e.g. CPI(last - 12)) or
+  //     a month still inside its window is an error naming the month.
+  //     Callers must send CPI(last - 12) in MonthlyIndexReadings. Once
+  //     used, the fallback for a month is kept even if that month is
+  //     reported later; the later figure is only a formula input for later
+  //     months.
+  //     Example: CPI-U for 2025-10 was never published. CPI(2025-09) =
+  //     324.800, CPI(2024-09) = 315.301, k = 1 →
+  //     324.800 x (324.800 / 315.301)^(1 / 12) = 325.60438... → 325.604,
+  //     the figure Treasury announced on 2025-11-26.
+  //
+  // Applicability: TIPS only.
+  // Units: Index points (e.g. 310.326).
+  REFERENCE_CPI = 28;
+
+  // The index ratio of a TIPS for the settlement date.
+  //
+  // Formula:
+  //   IndexRatio = REFERENCE_CPI / security.tips_extension.base_cpi
+  //
+  // Example: RefCPI=312.0, base_cpi=260.0 → IndexRatio = 1.2.
+  //
+  // Model assumptions:
+  //   - Rounding: computed from the rounded REFERENCE_CPI and rounded to
+  //     5 decimals (half up) per 31 CFR 356 Appendix B. Every measure that
+  //     uses the index ratio (MARKET_VALUE, ADJUSTED_COST_BASIS,
+  //     INFLATION_ADJUSTED_PRINCIPAL, REAL_YIELD, PRESENT_VALUE, PROFIT_LOSS)
+  //     uses this rounded ratio.
+  //   - Unfloored: a ratio below 1 is returned as is. The deflation floor
+  //     applies only to the principal row at maturity in
+  //     PRESENT_VALUE_CASHFLOWS.
+  //   - The measure is absent when REFERENCE_CPI or base_cpi is absent.
+  //   - Unpublished CPI-U month (31 CFR 356 Appendix B): uses the
+  //     REFERENCE_CPI fallback. A month is unreported when it is absent by
+  //     the last day of the following month, and is filled with
+  //       CPI(last) x (CPI(last) / CPI(last - 12))^(k / 12)
+  //     where CPI(last) is the last reported month and k is the months
+  //     since the last reported month. The fallback index is rounded to 3
+  //     decimals; the ratio is then computed from the resulting RefCPI and
+  //     rounded as above. A response that uses it carries a warning naming
+  //     the filled month and saying the Appendix B fallback was used. A
+  //     missing formula input (e.g. CPI(last - 12)) or a month still inside
+  //     its window is an error naming the month. Callers must send
+  //     CPI(last - 12) in MonthlyIndexReadings.
+  //
+  // Applicability: TIPS only.
+  // Units: Dimensionless ratio (e.g. 1.2 = 20% cumulative inflation since base).
+  INDEX_RATIO = 29;
+
+  // The inflation compensation of a TIPS position: the dollar inflation
+  // accrual on its original face at the as-of date.
+  //
+  // Formula:
+  //   InflationCompensation = face × (INDEX_RATIO − 1)
+  //   Where face is the position's original, unadjusted face, i.e.
+  //   DIRECTED_QUANTITY, and INDEX_RATIO is the index ratio for the as-of
+  //   date (the UTC date of ValuationRequestProto.asof_datetime).
+  //   With ValuationRequestProto.settlement_convention set, the as-of date is
+  //   the effective settlement date it derives instead (LM-509).
+  //
+  // Example: face 10.0B, INDEX_RATIO 1.381 →
+  //   InflationCompensation = 10.0B × (1.381 − 1) = 3.81B.
+  // Negative example (deflation since base): face 10.0B, INDEX_RATIO 0.98 →
+  //   InflationCompensation = 10.0B × (0.98 − 1) = −0.2B.
+  //
+  // Model assumptions:
+  //   - Face is signed: DIRECTED_QUANTITY is negative for a short position,
+  //     so a short position gives the opposite sign.
+  //   - Uses INDEX_RATIO as is: rounded to 5 decimals per 31 CFR 356
+  //     Appendix B, unfloored.
+  //   - No deflation floor: the result may be negative. The floor applies only
+  //     to the principal row at maturity in PRESENT_VALUE_CASHFLOWS.
+  //   - The measure is absent, never 0, for every input type other than
+  //     TIPS, and absent when INDEX_RATIO is absent.
+  //   - No price is needed: it does not depend on TipsInput.clean_price.
+  //
+  // Applicability: TIPS only.
+  // Units: Dollars, nominal (e.g. 3.81B for the example above).
+  INFLATION_COMPENSATION = 30;
+
+  // 31 removed (LM-514): a per-1,000,000-face figure is DV01 (25) at 1,000,000 face.
+  reserved 31;
+  reserved "DV01_PER_MILLION";
+
+  // Tax P&L against the adjusted basis: the unrealised gain or loss for tax
+  // if the position were sold at the valuation date (LM-540). For basic P&L
+  // against what was paid, see PROFIT_LOSS. See
+  // docs/adr/tax_profit_loss_measure.md.
+  //
+  // Formula, over the open lots i:
+  //   MarketSide    = sum_i (clean_price / d * face_i [* IndexRatio for TIPS])
+  //   CostSide      = sum_i (acb_i / d * face_i)
+  //   TaxProfitLoss = MarketSide - CostSide
+  //   clean_price: the market clean price (TipsInput.clean_price is real).
+  //   face_i: the open lot's remaining quantity (TaxLotProto.open_quantity);
+  //     TIPS: original (unadjusted) face.
+  //   acb_i: the lot's adjusted basis, the per-lot term that
+  //     ADJUSTED_COST_BASIS quantity-weights (TIPS: nominal, already at
+  //     IndexRatio for the valuation date). Equities: UNADJUSTED_COST_BASIS.
+  //   IndexRatio: INDEX_RATIO for the valuation date.
+  //   d = 100 for bonds (prices per 100 face), 1 for equities (per share).
+  //
+  // Accrued interest is excluded on both sides: both are clean values.
+  //   Purchased accrued offsets the first coupon as income, not basis.
+  // Equities: equal to PROFIT_LOSS, because their ADJUSTED_COST_BASIS equals
+  //   UNADJUSTED_COST_BASIS.
+  //
+  // Inputs, absent cases and applicability: exactly those of
+  //   ADJUSTED_COST_BASIS (the lots in CostBasisInput and the portfolio's
+  //   amortisation elections, CPI-U months for TIPS, fixings for FRNs, the
+  //   security terms), plus the market clean price. Wherever
+  //   ADJUSTED_COST_BASIS is absent (e.g. no lots, a missing CPI-U month or
+  //   fixing) this measure is absent with an issue, never 0.
+  //
+  // Rounding (project rule, as PROFIT_LOSS): each side is rounded to cents
+  //   after the sum over lots, and TaxProfitLoss is the difference of the
+  //   rounded sides. TIPS uses INDEX_RATIO as rounded to 5 decimals (31 CFR
+  //   356 Appendix B).
+  //
+  // Example: a discount bond bought at 90, now 95 clean, ACB 93.
+  //   PROFIT_LOSS reflects 95 - 90 (plus the accrued effect: full values).
+  //   TAX_PROFIT_LOSS = 95 - 93 = +2 per 100; on 100,000 face,
+  //   95,000.00 - 93,000.00 = +2,000.00.
+  //
+  // Scope: unrealised only. Realised gains on actual sales are out of scope.
+  // Applicability: as ADJUSTED_COST_BASIS.
+  // Units: Dollars (or settlement currency), signed like PROFIT_LOSS.
+  TAX_PROFIT_LOSS = 32;
+
+  // Yield to worst (LM-551): the lowest yield over every redemption candidate
+  // of a callable bond. See docs/adr/call_yields_response.md. ledger-models
+  // only carries the result; valuation-service (VS-199) computes it.
+  //
+  // Candidates: each non-make-whole call candidate after settlement, plus
+  //   maturity. Candidate dates follow CallTypeProto's rules
+  //   (bond/call_schedule.proto): a ONE_TIME entry on or before settlement is
+  //   ignored, and a FROM_DATE or PAR_CALL window open at settlement uses the
+  //   notice date, settlement + 30 calendar days, unadjusted (LM-556).
+  //   MAKE_WHOLE is excluded from worst: a MAKE_WHOLE entry is never a
+  //   candidate.
+  // Formula: each candidate's yield is YIELD_TO_MATURITY's formula with N
+  //   running to the candidate's redemption date and the principal F equal
+  //   to its redemption price (100 at maturity). YieldToWorst is the lowest
+  //   redemption_yield in ValuationResponseProto.call_yields; its date is
+  //   ValuationResponseProto.yield_to_worst_date (ties: the earliest date).
+  //
+  // No call left after settlement (no non-make-whole call candidate is left
+  //   after settlement under CallTypeProto's rules): the measure equals
+  //   YIELD_TO_MATURITY, call_yields holds
+  //   only the maturity entry, yield_to_worst_date is maturity_date, and
+  //   summary.warnings gets NO_CALL_AFTER_SETTLEMENT.
+  // Callable with an empty or make-whole-only call_schedule: the measure is
+  //   absent and summary.errors gets CALLABLE_WITHOUT_SCHEDULE. Never a
+  //   silent yield to maturity.
+  // Not callable (BondDetailsProto.callable false): equals YIELD_TO_MATURITY;
+  //   call_yields holds only the maturity entry. No warning.
+  //
+  // Example: 7% semi-annual bond due 2030-06-15, settlement 2026-12-15,
+  //   clean 104, ONE_TIME calls 2027-12-15 at 103.5, 2028-12-15 at 101.75 and
+  //   2029-12-15 at 100. Yields 6.257405%, 5.694154%, 5.53459% and 5.722651%
+  //   (maturity). YIELD_TO_WORST = 0.0553459, yield_to_worst_date 2029-12-15.
+  //
+  // Applicability: CREDIT_BOND and its children.
+  // Units: Decimal (0-1 scale; e.g. 0.06 = 6.00% annual), compounded at the
+  //   coupon frequency, as YIELD_TO_MATURITY.
+  YIELD_TO_WORST = 33;
+
+  // Yield to next call (LM-551): the yield to the first non-make-whole call
+  // after settlement. See docs/adr/call_yields_response.md. ledger-models
+  // only carries the result; valuation-service (VS-199) computes it.
+  //
+  // Next call: the earliest non-make-whole call candidate after settlement,
+  //   by CallTypeProto's rules (bond/call_schedule.proto). A FROM_DATE or
+  //   PAR_CALL window open at settlement uses the notice date, settlement + 30
+  //   calendar days, unadjusted (LM-556). A MAKE_WHOLE entry is never the next
+  //   call.
+  // Formula: YIELD_TO_MATURITY's formula with N running to the next call
+  //   date and the principal F equal to that call's price. It equals the
+  //   redemption_yield of the first entry in ValuationResponseProto.call_yields.
+  //
+  // No call left after settlement (no non-make-whole call candidate is left
+  //   after settlement under CallTypeProto's rules): the measure equals
+  //   YIELD_TO_MATURITY, call_yields holds
+  //   only the maturity entry, and summary.warnings gets
+  //   NO_CALL_AFTER_SETTLEMENT.
+  // Callable with an empty or make-whole-only call_schedule: the measure is
+  //   absent and summary.errors gets CALLABLE_WITHOUT_SCHEDULE. Never a
+  //   silent yield to maturity.
+  // Not callable (BondDetailsProto.callable false): equals YIELD_TO_MATURITY.
+  //   No warning.
+  //
+  // Example: the YIELD_TO_WORST bond above. The next call is 2027-12-15 at
+  //   103.5: YIELD_TO_NEXT_CALL = 0.06257405.
+  //
+  // Applicability: CREDIT_BOND and its children.
+  // Units: Decimal (0-1 scale; e.g. 0.06 = 6.00% annual), compounded at the
+  //   coupon frequency, as YIELD_TO_MATURITY.
+  YIELD_TO_NEXT_CALL = 34;
+
+  // Realised P&L (LM-585): the gain or loss on the sales of a position, as
+  // opposed to PROFIT_LOSS, which is the unrealised P&L on what is still
+  // held. See docs/adr/pnl_contract.md. ledger-models only carries the
+  // result; ledger-service computes it.
+  //
+  // Formula: clean FIFO. Each sale is matched against the position's lots
+  //   first in, first out, and
+  //     RealizedProfitLoss = sum over the matched sales j of
+  //                          (sale_price_j / d - lot_price_j / d) * matched_quantity_j
+  //   sale_price_j: the sale's clean price; lot_price_j: the matched lot's
+  //     clean purchase price (TaxLotProto.price); matched_quantity_j: the
+  //     quantity the sale closes from that lot.
+  //   d = 100 for bonds (prices per 100 face), 1 for equities (per share).
+  // Clean, unlike PROFIT_LOSS: accrued interest is on neither side. Accrued
+  //   paid or received on a trade is income, not part of this measure.
+  //   PROFIT_LOSS for Bond, TIPS and FRN uses the full cost from the lots
+  //   (LM-519); this difference is deliberate.
+  // TIPS: includes the inflation accretion on the matched principal: each
+  //   side is scaled by IndexRatio at its own settlement date (the lot's and
+  //   the sale's), as PROFIT_LOSS scales the lots.
+  // No sales: 0, a computed value, not absent.
+  // Fully closed position (quantity 0 because sales relieved all its lots):
+  //   reports its realised P&L in the TRANSACTION view, by the formula above.
+  //   The measure is never absent there (LM-623).
+  // TAX_LOT view: absent, with a WarningProto in the position's warnings
+  //   whose code is UNSUPPORTED_IN_VIEW and whose measure is this measure.
+  //   Defined in the TRANSACTION view only.
+  //
+  // Applicability: as PROFIT_LOSS.
+  // Units: Dollars (or settlement currency), signed like PROFIT_LOSS.
+  REALIZED_PROFIT_LOSS = 35;
+
+  // Z-spread (LM-584): the constant spread over the Treasury zero curve that
+  // reprices the bond's workout flows to its dirty price. See
+  // docs/adr/credit_spread_measures.md. ledger-models only carries the
+  // result; valuation-service computes it.
+  //
+  // Formula: solve for the constant z such that
+  //   DIRTY_PRICE = Σ_i CF_i × exp(−(r(t_i) + z) × t_i) / exp(−(r(t_s) + z) × t_s)
+  //   Where CF_i = the i-th remaining flow after settlement per 100 face
+  //   (coupons, plus the redemption price at the workout date), r(t) = the
+  //   curve's continuously compounded zero rate at t, and DIRTY_PRICE is per
+  //   100 face (% of par), so both sides are per 100 face.
+  // Time base: t is ACT/365F years from SecurityBasedCurveInput.reference_date;
+  //   t_i to the flow's payment date and t_s to the settlement date. Flows are
+  //   discounted to reference_date and then divided by the settlement
+  //   discount factor, so the price is as of settlement. When reference_date
+  //   equals settlement, t_s = 0 and the divisor is 1.
+  // Units: Decimal (0-1 scale; e.g. 0.0125 = 125bp), a continuously
+  //   compounded rate on ACT/365F, as the curve's zero rates.
+  // Sign: positive when the bond is cheaper than the Treasury curve (it
+  //   yields more than Treasuries); negative when it is richer.
+  // QuantLib reference: PiecewiseLinearZero curve with Actual365Fixed,
+  //   Continuous compounding and flat extrapolation; the spread from
+  //   BondFunctions::zSpread (Continuous, Actual365Fixed) on the workout flows.
+  // Curve: BondInput.benchmark_curve (SecurityBasedCurveInput), built as that
+  //   message's comment specifies. When this measure is requested, a missing
+  //   or invalid curve fails the request with INVALID_ARGUMENT naming the
+  //   field.
+  // Callable rule (as YIELD_TO_WORST): use the YTW workout flows, the flows to
+  //   ValuationResponseProto.yield_to_worst_date with the principal equal to
+  //   that candidate's redemption price.
+  //   No call left after settlement: the maturity flows, and summary.warnings
+  //   gets NO_CALL_AFTER_SETTLEMENT.
+  //   Callable with an empty or make-whole-only call_schedule: the measure is
+  //   absent and summary.errors gets CALLABLE_WITHOUT_SCHEDULE. Never a
+  //   silent fallback to the maturity flows.
+  //   Not callable (BondDetailsProto.callable false): the maturity flows. No
+  //   warning.
+  //
+  // Applicability: CORP_BOND, MUNI_BOND and AGENCY. CONVERTIBLE_BOND and COCO
+  //   are unsupported in v1.
+  Z_SPREAD = 36;
+
+  // G-spread (LM-584): the bond's yield to worst over the Treasury curve's
+  // zero rate at the workout date. See docs/adr/credit_spread_measures.md.
+  // ledger-models only carries the result; valuation-service computes it.
+  //
+  // Formula:
+  //   GSpread = YIELD_TO_WORST − r_f(T_w)
+  //   r_f(T_w) = f × (exp(r(T_w) / f) − 1)
+  //   Where T_w = ACT/365F years from SecurityBasedCurveInput.reference_date
+  //   to the workout date (ValuationResponseProto.yield_to_worst_date),
+  //   r(T_w) = the curve's continuously compounded zero rate at T_w, and
+  //   f = the bond's coupon frequency, so r_f is the zero rate converted to
+  //   the compounding YIELD_TO_WORST is quoted at.
+  //   Zero-coupon bonds: f = 1 (annual compounding), as YIELD_TO_MATURITY's
+  //   zero-coupon form: r_f(T_w) = exp(r(T_w)) − 1.
+  // Units: Decimal (0-1 scale; e.g. 0.0125 = 125bp), compounded at the
+  //   coupon frequency (annual for zero-coupon bonds), as YIELD_TO_WORST.
+  // Sign: positive when the bond yields more than the Treasury curve;
+  //   negative when it yields less.
+  // QuantLib reference: PiecewiseLinearZero curve with Actual365Fixed,
+  //   Continuous compounding and flat extrapolation;
+  //   r_f(T_w) = YieldTermStructure::zeroRate(workout date, Actual365Fixed,
+  //   Compounded, f); YIELD_TO_WORST from BondFunctions::yield on the
+  //   workout flows.
+  // Curve: BondInput.benchmark_curve (SecurityBasedCurveInput), built as that
+  //   message's comment specifies. When this measure is requested, a missing
+  //   or invalid curve fails the request with INVALID_ARGUMENT naming the
+  //   field.
+  // Callable rule (as YIELD_TO_WORST): use the YTW workout flows, the flows to
+  //   ValuationResponseProto.yield_to_worst_date with the principal equal to
+  //   that candidate's redemption price; T_w is that date.
+  //   No call left after settlement: the maturity flows (T_w at maturity_date),
+  //   and summary.warnings gets NO_CALL_AFTER_SETTLEMENT.
+  //   Callable with an empty or make-whole-only call_schedule: the measure is
+  //   absent and summary.errors gets CALLABLE_WITHOUT_SCHEDULE. Never a
+  //   silent fallback to the maturity flows.
+  //   Not callable (BondDetailsProto.callable false): the maturity flows (T_w
+  //   at maturity_date). No warning.
+  //
+  // Applicability: CORP_BOND, MUNI_BOND and AGENCY. CONVERTIBLE_BOND and COCO
+  //   are unsupported in v1.
+  G_SPREAD = 37;
+
+  // CS01 (LM-584): the dollar change in the position's value for a 1bp
+  // change in Z_SPREAD. The credit-spread analogue of DV01. See
+  // docs/adr/credit_spread_measures.md. ledger-models only carries the
+  // result; valuation-service computes it.
+  //
+  // Formula: a symmetric 1bp bump of Z_SPREAD, the curve held fixed:
+  //   CS01 = (PV(z − 0.0001) − PV(z + 0.0001)) / 2 × face
+  //   Where z = Z_SPREAD, PV(s) = the right side of Z_SPREAD's formula at
+  //   spread s, per unit of face (the per-100 value / 100), and face is the
+  //   position's face, as in DV01. The workout flows are those Z_SPREAD
+  //   priced; the bump never changes the workout date.
+  // Example: PV(z − 1bp) = 1.00512, PV(z + 1bp) = 1.00488 per unit of face,
+  //   face $1,000,000: CS01 = (1.00512 − 1.00488) / 2 × 1,000,000 = $120 per bp.
+  // Units: Dollars per basis point, as DV01.
+  // Sign: positive for a long position (the value falls as the spread
+  //   widens), as DV01.
+  // QuantLib reference: PiecewiseLinearZero curve with Actual365Fixed,
+  //   Continuous compounding and flat extrapolation; reprice the workout flows
+  //   with CashFlows::npv on a ZeroSpreadedTermStructure (Continuous) at
+  //   z − 1bp and z + 1bp, where z comes from BondFunctions::zSpread.
+  // Curve: BondInput.benchmark_curve (SecurityBasedCurveInput), built as that
+  //   message's comment specifies. When this measure is requested, a missing
+  //   or invalid curve fails the request with INVALID_ARGUMENT naming the
+  //   field.
+  // Callable rule (as YIELD_TO_WORST): use the YTW workout flows, the flows to
+  //   ValuationResponseProto.yield_to_worst_date with the principal equal to
+  //   that candidate's redemption price.
+  //   No call left after settlement: the maturity flows, and summary.warnings
+  //   gets NO_CALL_AFTER_SETTLEMENT.
+  //   Callable with an empty or make-whole-only call_schedule: the measure is
+  //   absent and summary.errors gets CALLABLE_WITHOUT_SCHEDULE. Never a
+  //   silent fallback to the maturity flows.
+  //   Not callable (BondDetailsProto.callable false): the maturity flows. No
+  //   warning.
+  //
+  // Applicability: CORP_BOND, MUNI_BOND and AGENCY. CONVERTIBLE_BOND and COCO
+  //   are unsupported in v1.
+  CS01 = 38;
+
+  // WEIGHTED_AVERAGE_LIFE (LM-590): the principal-weighted average time, in
+  // years, until an agency MBS pool's principal is returned. See
+  // docs/adr/mbs_pool_history_and_prepayment.md. ledger-models only carries
+  // the result.
+  //
+  // Formula (LM-595): WAL = Σ_{k=1}^{N} t_k × P_k / Σ_{k=1}^{N} P_k
+  //   Where P_k = the principal paid in month k (scheduled plus prepaid),
+  //   from the projected prepaying schedule at MbsInput.prepayment, and
+  //   t_k = (w + k − 1) / 12 years: payment k falls k − 1 whole months after
+  //   the first payment.
+  //   w = the fraction of a month from settlement to the first payment date,
+  //   on the pool's day count (e.g. 15 of 30 days gives w = 0.5; settling on
+  //   a payment cycle date a month before the first payment gives w = 1).
+  //   w is measured to the delayed first payment date: the payment date
+  //   includes MbsInput.payment_delay_days.
+  //   Price-independent: no yield or price enters. Only the projected
+  //   principal and its timing do.
+  // Example (golden pool A): principal 10, 20, 30, 15, 15, 10 paid in months
+  //   1 to 6, w = 1:
+  //   WAL = (1 × 10 + 2 × 20 + 3 × 30 + 4 × 15 + 5 × 15 + 6 × 10) / 12 / 100
+  //       = 335 / 1200 = 0.279167 years.
+  // Units: years.
+  // Inputs: MbsInput.history, MbsInput.prepayment and the MbsInput terms
+  //   (pass_through_rate, payment_delay_days, program). A missing one fails
+  //   the request with INVALID_ARGUMENT naming the field. Never a fallback to
+  //   bullet maturity: until the MBS engine ships, the measure is absent.
+  //
+  // Applicability: MBS (MORTGAGE_BACKED).
+  WEIGHTED_AVERAGE_LIFE = 39;
+
+  // Maturity P&L (LM-668): the gain or loss on the lots a position held to
+  // maturity, i.e. lots closed by a TransactionTypeProto.MATURATION. Par
+  // minus clean cost. See docs/adr/maturity_and_coupon_income_measures.md.
+  // ledger-models only carries the result; ledger-service computes it.
+  //
+  // Formula: clean, lot by lot.
+  //     MaturityProfitLoss = sum over the lots j closed by MATURATION of
+  //                          (100 / 100 - lot_price_j / 100) * matured_quantity_j
+  //   100: the redemption price, par, per 100 face.
+  //   lot_price_j: the lot's clean purchase price per 100 face
+  //     (TaxLotProto.price), as in REALIZED_PROFIT_LOSS.
+  //   matured_quantity_j: the face of lot j the maturity closes.
+  // TIPS: principal is redeemed at par times the index ratio, floored at par
+  //   (the deflation floor, as in PRESENT_VALUE_CASHFLOWS), and the cost is
+  //   scaled by the index ratio at the lot's settlement date:
+  //     sum over j of (100 * max(IndexRatio(maturity), 1)
+  //                    - lot_price_j * IndexRatio(S_j)) / 100 * matured_quantity_j
+  //   S_j: the lot's settlement date, as in PROFIT_LOSS.
+  // Clean: accrued interest is on neither side. Accrued interest paid at
+  //   purchase is netted in COUPON_INCOME when the lot matures.
+  // Sign: positive when par exceeds cost (a lot bought at a discount),
+  //   negative when cost exceeds par (a lot bought at a premium).
+  // Example: a bill bought at 99, face 1,000,000, held to maturity:
+  //   (100 / 100 - 99 / 100) * 1,000,000 = +10,000. REALIZED_PROFIT_LOSS is 0:
+  //   there was no sale.
+  // No matured lots: 0, a computed value, not absent.
+  // Missing input: the measure is unset, never 0, with a WarningProto in the
+  //   position's warnings whose measure is this measure:
+  //   - a matured lot has no price or no open_date: LOT_INCOMPLETE;
+  //   - TIPS: a CPI-U month an index ratio needs is missing: TIPS_NO_CPI.
+  // TAX_LOT view: absent, with the warning UNSUPPORTED_IN_VIEW, as
+  //   REALIZED_PROFIT_LOSS. Defined in the TRANSACTION view only.
+  // Never folded into PROFIT_LOSS or REALIZED_PROFIT_LOSS: a maturity is not
+  //   a sale, and a matured lot is no longer held.
+  //
+  // Applicability: GOV_BOND and CREDIT_BOND (TBILL, STRIPS, TIPS and
+  //   TREASURY_FRN included).
+  // Units: Dollars (or settlement currency).
+  MATURITY_PROFIT_LOSS = 40;
+
+  // Coupon income (LM-668): the coupons a position has earned, cumulative
+  // from its first trade to the as-of date, including lots since closed. See
+  // docs/adr/maturity_and_coupon_income_measures.md. ledger-models only
+  // carries the result; ledger-service computes it.
+  //
+  // Formula:
+  //     CouponIncome = sum over the lots i, over the coupon dates c with
+  //                    S_i < c <= min(C_i, as_of), of
+  //                      face_held_i(c) * coupon_per_unit(c) * IR(c)
+  //                  - sum over the lots i closed by a sale or a maturity of
+  //                      AccruedInterest(S_i, closed_quantity_i)
+  //                  + sum over the sales k of
+  //                      AccruedInterest(S_k, sold_quantity_k)
+  //   face_held_i(c): lot i's directed settled face on the day before c.
+  //   coupon_per_unit(c): the coupon rate / coupon frequency (e.g. 4% paid
+  //     semiannually: 0.02); FRN: the rate set by the actual fixing for that
+  //     period, from FrnInput.fixings.
+  //   IR(c): INDEX_RATIO on coupon date c for TIPS; 1 for every other
+  //     product.
+  //   S_i: lot i's settlement date, as in PROFIT_LOSS (open_date plus the
+  //     product's settlement lag).
+  //   C_i: the settlement date of the sale or maturity that closes the lot
+  //     (a maturity settles on the maturity date); for a lot still held,
+  //     as_of alone bounds the window.
+  //   Coupon ownership follows settled face: the holder at settlement on the
+  //     day before c receives coupon c. A purchase settling on c does not
+  //     receive it; a sale or maturity settling on c does.
+  //   AccruedInterest(S_i, q): the accrued interest paid at purchase for face
+  //     q settling on S_i, exactly as in PROFIT_LOSS (same day count; TIPS:
+  //     scaled by IndexRatio(S_i)). AccruedInterest(S_k, q_k): the accrued
+  //     interest received at sale k, on the same definition.
+  // Why the accrued terms: PROFIT_LOSS is full market value minus full cost,
+  //   so while a lot is held it already carries the accrued interest paid at
+  //   purchase. REALIZED_PROFIT_LOSS and MATURITY_PROFIT_LOSS are clean, so
+  //   when a sale or maturity closes the lot, that accrued paid comes off
+  //   here and any accrued received at sale goes on. Then
+  //   COUPON_INCOME + PROFIT_LOSS + REALIZED_PROFIT_LOSS + MATURITY_PROFIT_LOSS
+  //   is the position's total return, held or closed.
+  // Sign: positive for a long position, negative for a short; it follows
+  //   face_held (directed quantity).
+  // Example: a 4% semiannual note, face 1,000,000, held from one coupon date
+  //   to the next: 1,000,000 * 0.04 / 2 = 20,000. The same note bought at 100
+  //   halfway through a coupon period, paying 10,000 accrued: on the next
+  //   coupon date, held, CouponIncome = 20,000 (PROFIT_LOSS -10,000); if it
+  //   matures that day, CouponIncome = 20,000 - 10,000 = 10,000
+  //   (MATURITY_PROFIT_LOSS 0). Either way the parts add up to 10,000.
+  // Bill and STRIPS: 0, a true value, with no warning: they pay no coupon.
+  // Rounding: each coupon and each accrued term is rounded to cents, then
+  //   summed.
+  // Missing input: the measure is unset, never 0, with a WarningProto in the
+  //   position's warnings whose measure is this measure:
+  //   - the security has no coupon rate, coupon frequency, dated date or
+  //     maturity date: SECURITY_TERMS_INCOMPLETE;
+  //   - there are no lots, or a lot has no open_date: LOT_INCOMPLETE;
+  //   - FRN: a fixing for a coupon period or a purchase accrual period is
+  //     missing: FRN_NO_FIXING;
+  //   - TIPS: a CPI-U month an index ratio needs is missing: TIPS_NO_CPI.
+  // TAX_LOT view: absent, with the warning UNSUPPORTED_IN_VIEW, as
+  //   REALIZED_PROFIT_LOSS. Defined in the TRANSACTION view only.
+  // Never part of PROFIT_LOSS (LM-493 decision 5) or REALIZED_PROFIT_LOSS.
+  //
+  // Applicability: GOV_BOND and CREDIT_BOND (TBILL, STRIPS, TIPS and
+  //   TREASURY_FRN included).
+  // Units: Dollars (or settlement currency), signed by position.
+  COUPON_INCOME = 41;
+
+  // Dividend income (LM-676): every cash dividend a position has been
+  // credited, cumulative from its first trade to the as-of date, including
+  // lots since closed. See docs/adr/dividend.md. ledger-models only carries
+  // the result; ledger-service computes it.
+  //
+  // Formula:
+  //     DividendIncome = sum over the dividend credits d of amount_d
+  //   A dividend credit is a DEPOSIT transaction with
+  //     TransactionProto.dividend_id set, one per portfolio holding on the
+  //     dividend's record_date: shares held × DividendProto.amount.
+  //   Both PENDING (owed: before pay_date) and SETTLED (paid) credits count;
+  //     a cancelled credit (is_cancelled) never counts.
+  // Gross: before withholding tax, as DividendProto.amount.
+  // Return of capital: DIVIDEND_INCOME includes return of capital. It counts
+  //   every cash dividend credited, whatever its tax split
+  //   (DividendProto.tax_splits): a RETURN_OF_CAPITAL split is still cash
+  //   received. The tax split never changes this measure or total return
+  //   (owner ruling, 23 Dec 2026); return of capital changes only
+  //   ADJUSTED_COST_BASIS and, through it, TAX_PROFIT_LOSS.
+  // Total return:
+  //   total return = PROFIT_LOSS + REALIZED_PROFIT_LOSS + MATURITY_PROFIT_LOSS
+  //                  + COUPON_INCOME + DIVIDEND_INCOME
+  //   PROFIT_LOSS and REALIZED_PROFIT_LOSS keep the original trade cost, so
+  //   leaving return of capital out of this measure would lose that cash
+  //   from total return.
+  // Sign: positive for a long position, negative for a short (a short owes
+  //   the dividend); it follows directed quantity.
+  // No dividend credits: 0, a computed value, not absent.
+  // TAX_LOT view: absent, with the warning UNSUPPORTED_IN_VIEW, as
+  //   COUPON_INCOME. Defined in the TRANSACTION view only.
+  // Never part of PROFIT_LOSS or REALIZED_PROFIT_LOSS.
+  //
+  // Applicability: COMMON_STOCK, PREFERRED_STOCK, ADR and ETF (STOCK).
+  // Units: Dollars (or settlement currency), signed by position.
+  DIVIDEND_INCOME = 42;
+}

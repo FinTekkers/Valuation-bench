@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package fintekkers.models.security;
+
+option java_multiple_files = true;
+option java_outer_classname = "SecurityMetricTypeProtos";
+
+// A per-security metric observed on a date, such as a fund's shares
+// outstanding (LM-484). Each value's comment is the spec for its units. See
+// SecurityMetricSeriesProto and docs/adr/security_metric_series.md.
+//
+// "The security's currency" below means the currency named by the
+// SecurityProto.settlement_currency of the security that
+// SecurityMetricSeriesProto.security_id identifies. The series does not carry
+// it: resolve the security through SecurityService.
+enum SecurityMetricTypeProto {
+  // Not a metric. Invalid on write; a reader treats it as unknown.
+  UNKNOWN_SECURITY_METRIC = 0;
+
+  // Units: a whole-number count of shares, never in thousands or millions
+  // (15204137000, not 15204.137). The value has no fractional part; a
+  // writer sends a decimal with scale 0.
+  SHARES_OUTSTANDING = 1;
+
+  // Units: currency per share, in the security's currency. The net asset
+  // value of one share at the close of observation_date.
+  NAV_PER_SHARE = 2;
+
+  // Units: a currency amount, in the security's currency, in whole currency
+  // units (never in thousands or millions). The fund's total net assets at
+  // the close of observation_date.
+  TOTAL_NET_ASSETS = 3;
+
+  // Units: a percentage of net assets per year (0.0945 = 0.0945% a year, the
+  // convention TipsInput.assumed_inflation_rate uses). The fund's net annual
+  // expense ratio as charged to holders, after any fee waiver or expense
+  // reimbursement. observation_date is the date the ratio takes effect, so a
+  // series is sparse (one point per change) and GetLatest returns the ratio
+  // in force on the requested date.
+  EXPENSE_RATIO = 4;
+
+  // Agency MBS pool-month readings (LM-588). Each is a month-start reading:
+  // the value the agency published for the pool month that contains
+  // observation_date, in force from the first day of that month. A series
+  // has one point per pool month, dated the first of the month. See
+  // docs/adr/mbs_program_conventions.md.
+
+  // Units: a fraction from 0 to 1 (0.8734 = 87.34% of original principal
+  // remains), never a percentage. A month-start reading: the pool factor in
+  // force on the first day of the pool month that contains observation_date.
+  POOL_FACTOR = 5;
+
+  // Units: a percentage a year (4.5 = 4.5%), not a fraction. Weighted-average
+  // coupon of the pool's loans. A month-start reading, as POOL_FACTOR. Not the
+  // same unit as MbsExtensionProto.wac, which is a fraction (0.045 = 4.5%).
+  POOL_WAC = 6;
+
+  // Units: whole months. Weighted-average remaining maturity of the pool's
+  // loans. A month-start reading, as POOL_FACTOR.
+  POOL_WAM = 7;
+
+  // Units: whole months. Weighted-average loan age of the pool's loans. A
+  // month-start reading, as POOL_FACTOR.
+  POOL_WALA = 8;
+
+  // Units: a percentage a year (6.2 = 6.2% CPR), not a fraction. One-month
+  // conditional prepayment rate, annualised. A month-start reading, as
+  // POOL_FACTOR: the rate from the factor published for the pool month that
+  // contains observation_date.
+  POOL_CPR_1M = 9;
+}

@@ -206,5 +206,5 @@ def test_task_limits_reach_the_adapter_through_cli_run(monkeypatch, tmp_path):
     monkeypatch.setattr(adapters, "run", record)
     cli.main(["run", "--tasks", str(tdir), "--answers", str(adir), "--adapter", "x:y", "--track", "analyst",
               "--out", str(tmp_path / "run")])
-    assert seen["long"] == {"effort": None, "timeout": 3600, "max_calls": 40, "sandbox_s": 300}
-    assert seen["dev"] == {"effort": None}  # no limits: adapters.run's own defaults (12 calls, 900 s, 60 s)
+    assert seen["long"] == {"effort": None, "kit": "plain", "timeout": 3600, "max_calls": 40, "sandbox_s": 300}
+    assert seen["dev"] == {"effort": None, "kit": "plain"}  # no limits: adapters.run's defaults (12 calls, 900 s, 60 s)

@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package fintekkers.requests.valuation;
+
+import "fintekkers/models/price/price_series.proto";
+import "fintekkers/models/security/corporate_action/dividend.proto";
+import "fintekkers/models/security/corporate_action/split.proto";
+import "fintekkers/models/util/local_date.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/uuid.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PriceSeriesInputProtos";
+
+// Input for Valuation.RunPriceSeries (LM-592): the request fields plus every
+// raw close, dividend and split the series needs. Valuation is stateless and
+// reads nothing else. See docs/adr/price_series.md; the formulas are on
+// PriceSeriesResponseProto.
+//
+// Fields 10-14 mirror PriceSeriesRequestProto with the same tags.
+//
+// INVALID_ARGUMENT when security_id is unset, start_date or end_date is
+// unset, start_date is after end_date, bases is empty or contains
+// UNKNOWN_PRICE_SERIES_BASIS, or a close, dividend or split has no date.
+message PriceSeriesInputProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // The security. Only its UUID. Required.
+  fintekkers.models.util.UUIDProto security_id = 10;
+
+  // First date of the series, inclusive. Required.
+  fintekkers.models.util.LocalDateProto start_date = 11;
+
+  // Last date of the series, inclusive. Required.
+  fintekkers.models.util.LocalDateProto end_date = 12;
+
+  // The series to return, at least one. A repeated basis is returned once.
+  repeated fintekkers.models.price.PriceSeriesBasisProto bases = 13;
+
+  // Echoed back only: the knowledge time the caller read the closes,
+  // dividends and splits at. Valuation is stateless and does not use it.
+  fintekkers.models.util.LocalTimestampProto as_of = 14;
+
+  // The raw traded closes P_t from start_date to end_date, at most one per
+  // date (PriceTypeProto.ABSOLUTE, PriceSourceProto.MARKET with
+  // PriceKindProto.CLOSE), never adjusted.
+  repeated fintekkers.models.price.PriceSeriesPointProto closes = 20;
+
+  // The security's dividends with ex_date from start_date to end_date.
+  repeated fintekkers.models.security.corporate_action.DividendProto dividends = 21;
+
+  // The security's splits with ex_date from start_date to end_date.
+  // Back-adjustment needs no later split: the series ends at end_date.
+  repeated fintekkers.models.security.corporate_action.SplitProto splits = 22;
+}

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package fintekkers.requests.security;
+
+import "google/protobuf/any.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "GetFieldValuesResponseProtos";
+
+message GetFieldValuesResponseProto {
+    fintekkers.models.util.ObjectTypeProto object_type = 1;
+    fintekkers.models.util.VersionProto version = 2;
+    
+    repeated google.protobuf.Any values = 10;
+} 

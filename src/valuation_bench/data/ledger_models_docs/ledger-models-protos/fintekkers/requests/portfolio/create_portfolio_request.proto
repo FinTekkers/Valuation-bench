@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package fintekkers.requests.portfolio;
+
+import "fintekkers/models/portfolio/portfolio.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+option java_multiple_files = true;
+
+option java_outer_classname = "CreatePortfolioRequestProtos";
+
+message CreatePortfolioRequestProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  fintekkers.models.portfolio.PortfolioProto create_portfolio_input = 20;
+}
+
+

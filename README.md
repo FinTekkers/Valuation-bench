@@ -24,6 +24,27 @@ same tasks can be paired (see [docs/testing-other-models.md](docs/testing-other-
 The private test set needs its own `set.key` and `set.version`, kept in the
 private repository and never published.
 
+## Kits
+
+The analyst track runs with one of two kits, chosen per run with
+`valuation-bench run --track analyst --kit plain|ledger-models` (default `plain`):
+
+- `plain`: Python with numpy only (`.sandbox/`).
+- `ledger-models`: numpy plus the newest `fintekkers-ledger-models` release at or
+  above the declared minimum (`.sandbox-ledger-models/`), with its proto comments
+  and ADRs read-only at `/ledger-models-docs` inside the sandbox.
+
+Both kits get the same task; only the sandbox and its wording differ. A
+`ledger-models` run upgrades its venv from PyPI at the start, on the host, so the
+host needs network for that step; the sandbox itself never has any. Each
+`summary.json` and leaderboard row records `kit` and `ledger_models_version`
+(`null` for `plain`); rows without `kit` ran `plain`. A run does not resume onto
+another kit or package version. `prompts` and `grade` take `--kit` too.
+
+The docs bundle in `src/valuation_bench/data/ledger_models_docs/` is copied from
+a ledger-models release with
+`python scripts/sync_ledger_models_docs.py --src <checkout> --tag <tag>`.
+
 ## Testing a model
 
 See [docs/testing-other-models.md](docs/testing-other-models.md): built-in adapters for

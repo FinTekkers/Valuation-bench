@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package fintekkers.models.util;
+
+option java_multiple_files = true;
+option java_outer_classname = "CurrencyProtos";
+
+// A currency, identified by its ISO 4217 alpha code (e.g. "USD", "GBP", "EUR").
+// This is a lightweight alternative to embedding a full CASH_INSTRUMENT SecurityProto
+// when only the currency code is needed.
+message CurrencyProto {
+  string iso_code = 1;  // ISO 4217 alpha-3, e.g. "USD", "GBP"
+}

@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package fintekkers.models.security.index;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "IndexTypeProtos";
+
+enum IndexTypeProto {
+  UNKNOWN_INDEX_TYPE = 0;
+  CPI_U = 1;    // Consumer Price Index - All Urban Consumers. https://www.bls.gov/cpi/
+  CPI_W = 2;    // Consumer Price Index - Urban Wage Earners and Clerical Workers. https://www.bls.gov/cpi/
+  CORE_CPI = 3; // CPI less food and energy. https://www.bls.gov/cpi/
+  PCE = 4;      // Personal Consumption Expenditures. https://www.bea.gov/data/personal-consumption-expenditures-price-index
+  HICP = 5;     // Harmonised Index of Consumer Prices (EU). https://ec.europa.eu/eurostat/web/hicp
+
+  // Floating rate benchmarks (Risk-Free Rates and related)
+  SOFR = 10;         // Secured Overnight Financing Rate — primary USD benchmark post-LIBOR. https://www.newyorkfed.org/markets/reference-rates/sofr
+  T_BILL_13_WEEK = 11; // 13-week Treasury bill auction high rate. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/
+  FED_FUNDS = 12;    // Federal Funds effective rate. https://www.newyorkfed.org/markets/reference-rates/effr
+  SONIA = 13;        // Sterling Overnight Index Average — primary GBP benchmark post-LIBOR. https://www.bankofengland.co.uk/markets/sonia-benchmark
+  ESTR = 14;         // Euro Short-Term Rate — primary EUR benchmark post-LIBOR. https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/index.en.html
+  TONA = 15;         // Tokyo Overnight Average Rate — primary JPY benchmark post-LIBOR. https://www.boj.or.jp/en/statistics/market/short/mutan/index.htm
+
+  // Government bond benchmark curves (used for Z-spread bootstrapping)
+  US_TREASURY = 20;  // US Treasury on-the-run curve. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/
+  UK_GILT     = 21;  // UK Gilt curve. https://www.dmo.gov.uk/data/gilt-market/
+  DE_BUND     = 22;  // German Bund curve. https://www.bundesbank.de/en/statistics/money-and-capital-markets/yields-and-interest-rates
+  JP_JGB      = 23;  // Japanese Government Bond curve. https://www.mof.go.jp/english/jgbs/
+}

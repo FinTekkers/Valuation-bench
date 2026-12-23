@@ -1,0 +1,5 @@
+repo: https://github.com/FinTekkers/ledger-models
+tag: v1.1.146
+commit: 0892f2a17c5a5343421d57b8f7e23a58ba439ace
+protos: ledger-models-protos/**/*.proto
+adrs: docs/adr/**/*.md

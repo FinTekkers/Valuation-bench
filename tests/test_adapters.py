@@ -131,7 +131,7 @@ def test_an_api_error_before_the_deadline_is_not_a_timeout(monkeypatch):
 def launched(monkeypatch):
     """sandbox.run's subprocess limit, without starting a sandbox."""
     seen = []
-    monkeypatch.setattr(sandbox, "ensure", lambda: None)
+    monkeypatch.setattr(sandbox, "ensure", lambda *a, **k: None)
 
     def fake_run(cmd, **kw):
         seen.append((cmd, kw["timeout"]))
@@ -150,3 +150,32 @@ def test_sandbox_reads_vb_sandbox_s_at_call_time(monkeypatch, launched):
     assert [t for _, t in launched] == [60 + sandbox.GRACE, 123 + sandbox.GRACE, 60 + sandbox.GRACE]
     cmd = launched[1][0]
     assert cmd[cmd.index("--timeout") + 1] == "122"
+
+
+@pytest.mark.parametrize("kit", ["plain", "ledger-models"])
+def test_claude_cli_passes_the_kit_to_vbpy(cli_calls, kit):
+    adapters.run("claude-cli:sonnet", "p", "analyst", kit=kit)
+    _, kw = cli_calls[0]
+    assert kw["env"]["VB_KIT"] == kit
+    assert "weighted_average_purchase_price" not in kw["input"]
+
+
+@pytest.mark.parametrize("kind", ["anthropic", "openai"])
+@pytest.mark.parametrize("kit", ["plain", "ledger-models"])
+def test_api_adapters_describe_and_run_the_kit(monkeypatch, kind, kit):
+    from valuation_bench import kits
+
+    bodies, kits_run = [], []
+    if kind == "anthropic":
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+        reply = {"content": [{"type": "text", "text": "done"}]}
+    else:
+        monkeypatch.setenv("OPENAI_API_KEY", "test")
+        reply = {"choices": [{"message": {"role": "assistant", "content": "done"}}]}
+    monkeypatch.setattr(adapters, "_post", lambda url, headers, body, timeout=600: bodies.append(body) or reply)
+    monkeypatch.setattr(sandbox, "run", lambda code, **k: kits_run.append(k["kit"]) or "out")
+    adapters.run(f"{kind}:m", "p", "analyst", kit=kit)
+    tool = bodies[0]["tools"][0]
+    desc = tool["description"] if kind == "anthropic" else tool["function"]["description"]
+    assert desc == kits.get(kit).tool_desc
+    assert adapters._tool("1", None, kit=kit) == "out" and kits_run == [kits.get(kit)]

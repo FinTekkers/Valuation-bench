@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package fintekkers.models.price;
+
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/uuid.proto";
+
+import "fintekkers/models/security/security.proto";
+import "fintekkers/models/price/price_type.proto";
+import "fintekkers/models/price/price_source.proto";
+import "fintekkers/models/price/price_kind.proto";
+import "fintekkers/models/price/trade_size.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PriceProtos";
+
+message PriceProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  //Primary Key
+  fintekkers.models.util.UUIDProto uuid = 5;
+  // The time the price applies to. For a TRADE_REPORT, the full execution
+  // timestamp, stored as given (LM-673).
+  fintekkers.models.util.LocalTimestampProto as_of = 6;
+
+  // When true, only uuid is populated — resolve full entity via PriceService.GetByIds.
+  // See docs/adr/is_link_pattern.md.
+  bool is_link = 7;
+
+  util.LocalTimestampProto valid_from = 8;
+  util.LocalTimestampProto valid_to = 9;
+
+  // LM-508: a PriceProto carries a price, a bid, an ask or any mix of them.
+  // All three are in price_type units. A side is set when present with a
+  // non-empty unscaled_value; zero is valid. A price is valid when at least
+  // one of price, bid or ask is set, and, when bid and ask are both set,
+  // ask >= bid. A single price is read in this order: price if set; else
+  // (bid + ask) / 2, exact in decimal, when both are set; else the one side
+  // that is set. The wrappers' getPrice / get_price / try_price follow this
+  // order and say which they returned (PRICE, DERIVED_MID, BID or ASK). See
+  // docs/adr/price_bid_ask_mid.md.
+  // LM-632: resolvedPriceDecimal (and getPrice) is for pricer and trade
+  // inputs. marketPriceDecimal is for market prices, such as curves: it
+  // reads (bid + ask) / 2, exact, when both are set; else the one side that
+  // is set; else price; else no value, never 0 or 100.
+
+  // The price. For a quote: the mid (bid/ask midpoint) when published.
+  // For a trade (our own transaction, price_source TRADE, or a reported
+  // market trade): the executed price. For a close or end-of-day value:
+  // that value. Optional; in price_type units. Named `price` before
+  // LM-508 and again from LM-531; the number and type never changed.
+  fintekkers.models.util.DecimalValueProto price = 10;
+  fintekkers.models.security.SecurityProto security = 11;
+  // The unit of price, bid and ask.
+  PriceTypeProto price_type = 12;
+  PriceSourceProto price_source = 13;
+  // The bid: the price a buyer quotes. Optional.
+  fintekkers.models.util.DecimalValueProto bid = 14;
+  // The ask (offer): the price a seller quotes. Optional; when bid is also
+  // set, ask >= bid.
+  fintekkers.models.util.DecimalValueProto ask = 15;
+
+  // LM-532: open, close or intraday. Independent of price_source: an iFAST
+  // end-of-day quote is QUOTE + CLOSE; a TRACE print is TRADE_REPORT +
+  // INTRADAY. Unset (UNKNOWN_PRICE_KIND) for prices stored before LM-532.
+  // See docs/adr/price_kind_and_trade_reports.md.
+  PriceKindProto price_kind = 16;
+
+  // LM-532: trade field 17 is set only when price_source is TRADE_REPORT
+  // (a trade reported to a market or regulator). The models validators
+  // report it set on another source.
+  // The reported size, with a flag for capped sizes such as TRACE "1MM+".
+  TradeSizeProto trade_size = 17;
+  // LM-673 (owner, 23 Dec 2026): trade_time removed; as_of is the execution
+  // time. Never reuse the number or the name.
+  reserved 18;
+  reserved "trade_time";
+
+  /*
+  TODO: Price types:
+  1/ Absolute prices, such as equity prices; futures; fixed rate quotes; etc
+  2/ Spread prices, such as bond spreads.
+    In the case of spread prices we have to consider whether the security conveys the spread instruments, or whether
+    its embedded in the price. Using interest rate sawps as an example. In the US the short end of the USD curve is
+    3 month futures. MAR/JUN/SEP/DEC, and the 6 month rate is based on spot, so the 6 month spread is the spread
+    from the 3 month point in 6 months to the 6 month rate. TODO: Check that is correct.
+        In this case, each point on the curve should be its own security, with its own price. Concepts such as
+        curves would have to be aware of the points in the curve.
+
+  Price unit: local currency; %; bps; anyhing else?
+
+
+    */
+}

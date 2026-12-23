@@ -1,0 +1,285 @@
+syntax = "proto3";
+
+package fintekkers.models.security;
+
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_date.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/uuid.proto";
+
+import "fintekkers/models/security/identifier/identifier.proto";
+import "fintekkers/models/security/bond/agency.proto";
+import "fintekkers/models/security/bond/issuance.proto";
+import "fintekkers/models/security/bond/call_schedule.proto";
+import "fintekkers/models/security/product_type.proto";
+import "fintekkers/models/security/instrument_type.proto";
+import "fintekkers/models/security/security_quantity_type.proto";
+import "fintekkers/models/security/coupon_frequency.proto";
+import "fintekkers/models/security/coupon_type.proto";
+import "fintekkers/models/security/day_count_convention.proto";
+import "fintekkers/models/security/mbs_program.proto";
+import "fintekkers/models/security/index/index_type.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "SecurityProtos";
+
+message SecurityProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  //Primary Key
+  fintekkers.models.util.UUIDProto uuid = 5;
+  fintekkers.models.util.LocalTimestampProto as_of = 6;
+
+  // When true, this message is a lightweight reference — only uuid is populated.
+  // The caller must resolve the full entity by calling SecurityService.GetByIds
+  // with this UUID. Used when embedding a SecurityProto inside another message
+  // (e.g. PriceProto.security, TransactionProto.security) to avoid duplicating
+  // the full security data. See docs/adr/is_link_pattern.md for details.
+  bool is_link = 7;
+
+  util.LocalTimestampProto valid_from = 8;
+  util.LocalTimestampProto valid_to = 9;
+
+  ProductTypeProto product_type = 10;
+
+  // Orthogonal to product_type — see instrument_type.proto.
+  // CASH (positionable), DERIVATIVE (value derives from underlying),
+  // REFERENCE_INDEX (observational only).
+  InstrumentTypeProto instrument_type = 16;
+
+  // Multi-leg strategy package legs — each leg is itself a Security
+  // referenced by UUID using the is_link=true pattern (see
+  // docs/adr/is_link_pattern.md). See hierarchy-examples.md for the
+  // pattern: butterflies, calendar spreads, iron condors, etc. are not
+  // productTypes; they're a Security whose product_type is the
+  // underlying vanilla type with `legs` populated.
+  //
+  // Each leg MUST have is_link=true with uuid and as_of populated.
+  // Resolve full legs via SecurityService.GetByIds.
+  //
+  // WIRE COMPATIBLE with the prior SecurityIdProto type at this tag:
+  // SecurityIdProto carried uuid at tag 1, identical to SecurityProto.
+  // Legacy persisted bytes parse correctly under the new type.
+  repeated SecurityProto legs = 17;
+
+  // Tag 15 previously carried `deleted_at`, a separate soft-delete marker
+  // (second-brain#188). It drifted from the `valid_to` SQL column, causing
+  // P0 incident second-brain#314. The dual encoding has been collapsed:
+  // soft-delete is now encoded on `valid_to` (tag 9) with a time-based
+  // check (`Security.isDeleted(asOf)`). See
+  // /specs/soft-delete-validto-collapse.md (Phase A, second-brain#316).
+  // proto3 ignores unknown fields, so persisted blobs that still carry a
+  // `deleted_at` value parse without error; the field is dropped silently.
+  reserved 15;
+
+  //Biz fields
+  string asset_class = 11;
+  string issuer_name = 12;
+  SecurityProto settlement_currency = 13;
+  SecurityQuantityTypeProto quantity_type = 14;
+
+  string description = 41;
+
+  // All known identifiers for this security. The primary identifier (used as
+  // the human-readable ID) is the first entry. Secondary identifiers follow.
+  // For Gilts, entry 0 will be {type=ISIN, value="GB..."}; for US Treasuries,
+  // entry 0 will be {type=CUSIP, value="912828..."}.
+  repeated security.IdentifierProto identifiers = 42;
+
+  // Bond-shape details. Populated for any product_type descending from BOND
+  // in hierarchy.json (TBILL, TREASURY_NOTE, TREASURY_BOND, TIPS,
+  // TREASURY_FRN, STRIPS, SOVEREIGN_BOND, CORP_BOND, MUNI_BOND, ...).
+  // Single canonical home for the 8 shared bond fields. Null for non-bonds.
+  BondDetailsProto bond_details = 200;
+
+  // TIPS-specific extras. Populated when product_type == TIPS.
+  // Co-exists with bond_details (does NOT replace it).
+  TipsExtensionProto tips_extension = 201;
+
+  // FRN-specific extras. Populated when product_type == TREASURY_FRN.
+  // Co-exists with bond_details (does NOT replace it).
+  FrnExtensionProto frn_extension = 202;
+
+  // Non-bond product details. These ARE mutually exclusive — Cash, Equity,
+  // Index, FxSpot have no shared shape — so a oneof fits.
+  oneof non_bond_details {
+    IndexDetailsProto index_details = 203;
+    EquityDetailsProto equity_details = 204;
+    CashDetailsProto cash_details = 205;
+    FxSpotDetailsProto fx_spot_details = 206;
+  }
+
+  // Agency MBS pass-through extras. Populated when
+  // product_type == MORTGAGE_BACKED. Co-exists with bond_details
+  // (does NOT replace it) — pool-level coupon / face / maturity
+  // are still on bond_details.
+  MbsExtensionProto mbs_extension = 207;
+}
+
+// Bond security details: fixed-rate coupon bonds (US Treasuries, corporates, etc.)
+//
+// Coupon schedule (LM-569): the interest dates are fixed by the offering and
+// anchored on maturity_date. Coupon date k (k = 0 is maturity_date) is
+// maturity_date minus k regular periods of 12 / coupon_frequency months
+// (6 for SEMIANNUALLY). Each date is computed from maturity_date directly,
+// never stepped from the previous coupon date, so a short month (February)
+// never carries over to the other coupon dates.
+// - End-of-month rule: when maturity_date is the last day of its month, every
+//   coupon date is the last day of its month. Example: 91282CNV9 matures
+//   2027-08-31; its offering announcement gives "Interest Payment Dates: Last
+//   calendar day of February and August", so it pays 2026-02-28, 2026-08-31,
+//   2027-02-28 and 2027-08-31. 31 CFR 356 Appendix B I.A.1 counts such
+//   half-years, e.g. "February 29 to August 31 (in a leap year)".
+// - Otherwise the date keeps maturity_date's day of month, or the month's
+//   last day when that month is shorter (a 2027-08-30 maturity gives
+//   2027-02-28, then 2026-08-30).
+// - Business-day rolling of payment dates is unchanged: these are the
+//   scheduled dates, which accrual periods (ACCRUED_INTEREST) and cashflow
+//   dates (PRESENT_VALUE_CASHFLOWS) are built from.
+message BondDetailsProto {
+  // Annual coupon rate in percentage form: 6.0 = 6%, 0.625 = 0.625%.
+  // Not a decimal fraction: valuation-service rejects values in (0, 0.1)
+  // as decimal-fraction mistakes (send 5.0 for 5%, not 0.05).
+  // A TBILL pays no coupon: when product_type == TBILL, coupon_rate must be
+  // unset or 0. Writers enforce this through the security validators
+  // (Java SecurityRules.validate, see docs/adr/tbill_coupon_validation.md);
+  // stored rows that break it still deserialize.
+  fintekkers.models.util.DecimalValueProto coupon_rate = 1;
+  CouponTypeProto coupon_type = 2;
+  CouponFrequencyProto coupon_frequency = 3;
+  fintekkers.models.util.LocalDateProto dated_date = 4;
+  fintekkers.models.util.DecimalValueProto face_value = 5;
+  // issue_date / maturity_date: any security type may set them, not only
+  // bonds. Unset means unknown or not applicable; there is no placeholder
+  // date (no 1900-01-01 or 2999-12-31). Readers report an unset date as
+  // absent (LM-441). maturity_date anchors the coupon schedule (see the
+  // coupon schedule rule above BondDetailsProto).
+  // For an equity (equity_details set), issue-date readers use
+  // equity_details.first_trade_date instead and never read this field (LM-633).
+  fintekkers.models.util.LocalDateProto issue_date = 6;
+  fintekkers.models.util.LocalDateProto maturity_date = 7;
+  repeated fintekkers.models.security.bond.IssuanceProto issuance_info = 8;
+  // callable: true when the issuer may redeem the bond before maturity_date.
+  // Default false. Example: Treasury bonds issued 1979-84, such as 912810CK2
+  // (10 3/8% Bonds of 2004-2009).
+  bool callable = 9;
+  // call_date: deprecated by LM-550; use call_schedule. It means the first
+  // PAR_CALL date. Bonds stored before LM-550 keep the old meaning: the first
+  // date the issuer may redeem the bond at par. It is NOT the maturity date
+  // and does not change maturity_date, which stays the legal final maturity
+  // (912810CK2: call_date 2004-11-15, maturity_date 2009-11-15). Set only
+  // when callable is true; unset otherwise, with no placeholder date
+  // (LM-441). Nothing derives call_date from call_schedule, or the reverse:
+  // readers must not assume the two agree. An exercised call is booked as
+  // transactions (a SELL to zero on the call date), not by editing this
+  // security. See docs/adr/callable_bonds.md.
+  fintekkers.models.util.LocalDateProto call_date = 10 [deprecated = true];
+  // day_count: how this bond counts days and year fractions for accrued
+  // interest and coupon-period fractions (DayCountConventionProto defines
+  // each convention). Unset means the product default: the entry for the
+  // security's product_type in hierarchy.json default_day_count, the deepest
+  // node on its parent chain winning (TREASURY_NOTE / TREASURY_BOND / TIPS /
+  // STRIPS -> ACT_ACT_ICMA, TBILL -> ACT_360, CORP_BOND -> THIRTY_360_US).
+  // An explicit UNKNOWN_DAY_COUNT resolves like unset. A product with no
+  // entry resolves to UNKNOWN_DAY_COUNT: services never guess a convention.
+  // The wrapper getters (Java Security.getDayCount, Python
+  // Security.get_day_count, JS getDayCount, Rust SecurityWrapper::day_count)
+  // apply this rule. See docs/adr/day_count_convention.md.
+  optional DayCountConventionProto day_count = 11;
+  // call_schedule: every call provision, in ascending start_date order
+  // (LM-550). Empty for a bond that is not callable and for bonds stored
+  // before LM-550. Each entry is a start date, a clean price per 100 face, a
+  // CallTypeProto and, for MAKE_WHOLE, a spread. A call is priced as a bullet
+  // at the call price; MAKE_WHOLE is excluded from worst. The full street
+  // convention, including the open-window rule at settlement, is on
+  // CallTypeProto in bond/call_schedule.proto. Not derived from call_date.
+  repeated fintekkers.models.security.bond.CallScheduleEntryProto call_schedule = 12;
+}
+
+// TIPS (Treasury Inflation-Protected Securities) extras.
+// Carries ONLY the TIPS-specific fields; shared bond fields live in
+// SecurityProto.bond_details. Populated when product_type == TIPS.
+message TipsExtensionProto {
+  fintekkers.models.util.DecimalValueProto base_cpi = 1; //Reference CPI at bond issuance (e.g. 256.394)
+  fintekkers.models.util.LocalDateProto index_date = 2;  //The date the base CPI was observed
+  fintekkers.models.security.index.IndexTypeProto inflation_index_type = 3; //Which inflation index (e.g. CPI_U)
+}
+
+// Floating Rate Note (FRN) extras.
+// Carries ONLY the FRN-specific fields; shared bond fields live in
+// SecurityProto.bond_details. Populated when product_type == TREASURY_FRN.
+message FrnExtensionProto {
+  fintekkers.models.util.DecimalValueProto spread = 1;                       //Fixed spread over the reference rate, in basis points
+  fintekkers.models.security.index.IndexTypeProto reference_rate_index = 2;  //Which floating rate benchmark (e.g. SOFR)
+  CouponFrequencyProto reset_frequency = 3;                                  //How often the floating coupon rate resets
+}
+
+// Agency MBS pass-through extras (FNMA / FHLMC / GNMA).
+// Carries pool-level fields beyond what BondDetailsProto already covers
+// (coupon, face value, maturity date). Populated when
+// product_type == MORTGAGE_BACKED.
+message MbsExtensionProto {
+  string pool_number = 1;                                              // Agency pool identifier (e.g. "FN AS1234")
+  fintekkers.models.security.bond.AgencyProto agency = 2;              // Issuing agency
+  fintekkers.models.util.DecimalValueProto wac = 3;                    // Weighted-average coupon (decimal fraction; 0.045 = 4.5%)
+  int32 wam = 4;                                                       // Weighted-average maturity, in months
+  fintekkers.models.util.DecimalValueProto pass_through_rate = 5;      // Pass-through coupon paid to investors (decimal fraction)
+  fintekkers.models.util.DecimalValueProto current_factor = 6;         // Current pool factor (fraction of original principal remaining)
+  fintekkers.models.util.DecimalValueProto original_face_value = 7;    // Original face / par at issuance
+  fintekkers.models.util.DecimalValueProto current_upb = 8;            // Current unpaid principal balance
+  fintekkers.models.util.DecimalValueProto psa_speed = 9;              // Prepayment speed assumption (PSA model multiplier)
+
+  // The agency MBS program of the pool (LM-588). It picks the payment delay,
+  // record date and day count from hierarchy.json mbs_program_conventions.
+  // Required: unset (UNKNOWN_MBS_PROGRAM) or a value with no table row is a
+  // typed input error. agency is never a fallback: UMBS has two issuers, and
+  // GNMA I and GNMA II have different delays. See
+  // docs/adr/mbs_program_conventions.md.
+  MbsProgramProto program = 10;
+}
+
+// Index security details (e.g. CPI-U, SOFR index, S&P 500).
+message IndexDetailsProto {
+  fintekkers.models.security.index.IndexTypeProto index_type = 1;
+
+  // Populated when QuerySecurityRequestProto.lookthrough=true. Server-side
+  // resolver computes constituents for the request asOf. Each constituent
+  // is a SecurityProto with is_link=true (uuid + as_of populated; resolve
+  // full security via SecurityService.GetByIds).
+  // See docs/adr/is_link_pattern.md.
+  repeated SecurityProto constituents = 2;
+}
+
+// Equity security details. Minimal for now — placeholder for future fields
+// (e.g. shares_outstanding, dividend_yield, sector).
+message EquityDetailsProto {
+  // first_trade_date: the IPO date. If the stock never had an IPO (direct
+  // listing, spin-off), it is the first date it traded on an exchange.
+  // Example: AAPL 1980-12-12. Unset means unknown: there is no placeholder
+  // date (no 1970-01-01). A security is an equity when equity_details is set
+  // (not merely product_type COMMON_STOCK); its issue-date readers (Java
+  // getIssueDate / getField(ISSUE_DATE), JS getIssueDate, Python
+  // get_issue_date, Rust issue_date) return this field and never
+  // bond_details.issue_date (LM-633).
+  fintekkers.models.util.LocalDateProto first_trade_date = 1;
+}
+
+// Cash security details.
+message CashDetailsProto {
+  string cash_id = 1; //e.g. "USD", "EUR", "GBP"
+}
+
+// FX spot pair details.
+// Represents a spot foreign exchange rate between two currencies.
+// The pair is expressed as: price = units of quote_currency per 1 unit of base_currency.
+// Example: USD/GBP with convention UNITS_OF_QUOTE_PER_BASE means the price is
+// "how many GBP you receive for 1 USD" (e.g. 0.79).
+message FxSpotDetailsProto {
+  SecurityProto base_currency = 1;  //The currency being bought/sold (e.g. USD cash security). Must be a CashDetailsProto with is_link=true.
+  SecurityProto quote_currency = 2; //The currency in which the price is expressed (e.g. GBP cash security). Must be a CashDetailsProto with is_link=true.
+  string convention = 3;            //Quoting convention — always "UNITS_OF_QUOTE_PER_BASE" for spot FX (ISO standard)
+}

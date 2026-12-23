@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package fintekkers.models.price;
+
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/util/local_date.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PriceSeriesProtos";
+
+// Which price series of a security (LM-592). See docs/adr/price_series.md.
+// The formulas for each basis are on PriceSeriesResponseProto
+// (fintekkers/requests/price/price_series_response.proto).
+enum PriceSeriesBasisProto {
+  // Unset. Never valid in a request: the server rejects it with
+  // INVALID_ARGUMENT.
+  UNKNOWN_PRICE_SERIES_BASIS = 0;
+  // The traded closes as stored, unadjusted.
+  RAW = 1;
+  // The closes back-adjusted for splits.
+  PRICE_RETURN = 2;
+  // The closes back-adjusted for splits, with dividends reinvested.
+  TOTAL_RETURN = 3;
+}
+
+// One basis of one security's price series. Points ascend by date, at most
+// one per date. It carries no security_id or as_of of its own: the
+// enclosing PriceSeriesResponseProto has them.
+message PriceSeriesProto {
+  PriceSeriesBasisProto basis = 1;
+  repeated PriceSeriesPointProto points = 2;
+}
+
+// One point in a PriceSeriesProto: a date and a value only. The same compact
+// shape as SecurityMetricPointProto (docs/adr/security_metric_series.md),
+// kept as its own type: a price-series point is derived, never a stored
+// observation (docs/adr/price_series.md).
+message PriceSeriesPointProto {
+  // The business date of the close. Required.
+  fintekkers.models.util.LocalDateProto date = 1;
+
+  // The value on date, in the security's price currency per share. Required:
+  // a date with no value has no point, never a 0 or unset value.
+  fintekkers.models.util.DecimalValueProto value = 2;
+}

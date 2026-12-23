@@ -9,7 +9,8 @@
                        unprivileged user namespaces, and disabling it would allow network access.
 
 Every adapter sees the same prompt (prompt.render) and, for the analyst track, the same
-single tool: run Python in the sandbox.
+single tool: run Python in the sandbox of the run's kit (kits.py). The kit changes only the
+sandbox venv and the tool's wording, never the limits.
 
 Limits (a task may set its own, task["limits"]; cli.run_limits): `timeout` seconds for the whole
 run (every adapter: the CLI subprocess, or a deadline across the API tool loop), `max_calls`
@@ -26,11 +27,11 @@ import time
 import urllib.request
 from pathlib import Path
 
-from . import sandbox
+from . import kits, sandbox
 
 SYSTEM = ("You are being evaluated on financial valuation. Answer precisely. "
           "Always finish with the required fenced json answers block.")
-TOOL_DESC = "Run Python 3 code (numpy available, no internet, no finance libraries). Returns stdout/stderr."
+TOOL_DESC = kits.PLAIN.tool_desc
 VBPY = Path(__file__).resolve().parents[2] / "scripts" / "vbpy"
 MAX_TOOL_TURNS = 12
 SANDBOX_S = 60
@@ -55,11 +56,17 @@ class LimitHit(InfraError):
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 
+def tool_desc(kit: str = kits.DEFAULT) -> str:
+    return kits.get(kit).tool_desc
+
+
 def run(adapter: str, prompt: str, track: str, timeout: int = 900, effort: str | None = None,
         workdir: str | None = None, max_calls: int = MAX_TOOL_TURNS,
-        sandbox_s: int = SANDBOX_S) -> tuple[str, dict]:
+        sandbox_s: int = SANDBOX_S, kit: str = kits.DEFAULT) -> tuple[str, dict]:
     """`effort` is the reasoning level (None = the provider's default); it is recorded per run.
-    A run past `timeout` seconds raises subprocess.TimeoutExpired, whichever the adapter."""
+    A run past `timeout` seconds raises subprocess.TimeoutExpired, whichever the adapter.
+    `kit` names the analyst track's sandbox kit (kits.KITS)."""
+    kits.get(kit)  # an unknown kit fails before any model call
     kind, _, model = adapter.partition(":")
     if effort and kind not in ("claude-cli", "muse"):
         raise ValueError(f"--effort is supported for claude-cli and muse adapters, not {kind}")
@@ -74,10 +81,10 @@ def run(adapter: str, prompt: str, track: str, timeout: int = 900, effort: str |
         workdir = tempfile.mkdtemp(prefix="vb-task-")
     try:
         if kind == "claude-cli":
-            return _claude_cli(model, prompt, track, timeout, effort, workdir, max_calls, sandbox_s)
+            return _claude_cli(model, prompt, track, timeout, effort, workdir, max_calls, sandbox_s, kit)
         if kind == "anthropic":
-            return _anthropic(model, prompt, track, workdir, timeout, max_calls, sandbox_s)
-        return _openai(model, prompt, track, workdir, timeout, max_calls, sandbox_s)
+            return _anthropic(model, prompt, track, workdir, timeout, max_calls, sandbox_s, kit)
+        return _openai(model, prompt, track, workdir, timeout, max_calls, sandbox_s, kit)
     finally:
         sandbox.clear_scratch(workdir)
         if own:
@@ -107,25 +114,27 @@ class Deadline:
             raise
 
 
-def _tool(code: str, workdir: str | None, sandbox_s: int = SANDBOX_S, deadline: Deadline | None = None) -> str:
+def _tool(code: str, workdir: str | None, sandbox_s: int = SANDBOX_S, deadline: Deadline | None = None,
+          kit: str = kits.DEFAULT) -> str:
     """One sandboxed tool call; a sandbox that cannot be set up is infrastructure, never graded."""
     if deadline:
         sandbox_s = max(1, min(sandbox_s, int(deadline.left())))
     try:
-        return sandbox.run(code, timeout=sandbox_s, cwd=workdir)
+        return sandbox.run(code, timeout=sandbox_s, cwd=workdir, kit=kits.get(kit))
     except sandbox.SandboxUnavailable as exc:
         raise InfraError(f"sandbox blocked: {exc}") from exc
 
 
 def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str | None = None,
                 workdir: str | None = None, max_calls: int = MAX_TOOL_TURNS,
-                sandbox_s: int = SANDBOX_S) -> tuple[str, dict]:
+                sandbox_s: int = SANDBOX_S, kit: str = kits.DEFAULT) -> tuple[str, dict]:
     cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--no-session-persistence",
            "--system-prompt", SYSTEM]
     if effort:
         cmd += ["--effort", effort]
+    # vbpy runs in the CLI's child process, so the kit reaches it through that child's env only.
     env = {**os.environ, "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "VB_SANDBOX_S": str(sandbox_s),
-           **({"VB_WORKDIR": workdir} if workdir else {})}
+           "VB_KIT": kit, **({"VB_WORKDIR": workdir} if workdir else {})}
     if sandbox_s > SANDBOX_S:  # the CLI's Bash tool stops a command after 120 s by default
         ms = str((sandbox_s + 60) * 1000)
         env.update(BASH_DEFAULT_TIMEOUT_MS=ms, BASH_MAX_TIMEOUT_MS=ms)
@@ -133,7 +142,7 @@ def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str |
         cmd += ["--tools", ""]
     else:
         try:
-            sandbox.check()
+            sandbox.check(kit=kits.get(kit))
         except sandbox.SandboxUnavailable as exc:
             raise InfraError(f"sandbox blocked: {exc}") from exc
         prompt += (f"\n\nTo run Python, use the Bash tool with exactly: `{VBPY} <<'PY'` then your code "
@@ -168,11 +177,12 @@ def _post(url: str, headers: dict, body: dict, timeout: float = 600) -> dict:
 
 
 def _anthropic(model: str, prompt: str, track: str, workdir: str | None = None, timeout: int = 900,
-               max_calls: int = MAX_TOOL_TURNS, sandbox_s: int = SANDBOX_S) -> tuple[str, dict]:
+               max_calls: int = MAX_TOOL_TURNS, sandbox_s: int = SANDBOX_S,
+               kit: str = kits.DEFAULT) -> tuple[str, dict]:
     deadline = Deadline(timeout, f"anthropic:{model}")
     key = os.environ["ANTHROPIC_API_KEY"]
     headers = {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
-    tools = [{"name": "run_python", "description": TOOL_DESC,
+    tools = [{"name": "run_python", "description": tool_desc(kit),
               "input_schema": {"type": "object", "properties": {"code": {"type": "string"}}, "required": ["code"]}}]
     msgs = [{"role": "user", "content": prompt}]
     usage = {"input_tokens": 0, "output_tokens": 0}
@@ -189,17 +199,18 @@ def _anthropic(model: str, prompt: str, track: str, workdir: str | None = None, 
             return "".join(c.get("text", "") for c in r["content"]), {"model": model, **usage}
         msgs.append({"role": "user", "content": [
             {"type": "tool_result", "tool_use_id": c["id"],
-             "content": _tool(c["input"].get("code", ""), workdir, sandbox_s, deadline)}
+             "content": _tool(c["input"].get("code", ""), workdir, sandbox_s, deadline, kit)}
             for c in calls]})
     return "", {"model": model, "error": "tool turn limit", **usage}
 
 
 def _openai(model: str, prompt: str, track: str, workdir: str | None = None, timeout: int = 900,
-            max_calls: int = MAX_TOOL_TURNS, sandbox_s: int = SANDBOX_S) -> tuple[str, dict]:
+            max_calls: int = MAX_TOOL_TURNS, sandbox_s: int = SANDBOX_S,
+            kit: str = kits.DEFAULT) -> tuple[str, dict]:
     deadline = Deadline(timeout, f"openai:{model}")
     base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     headers = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}", "Content-Type": "application/json"}
-    tools = [{"type": "function", "function": {"name": "run_python", "description": TOOL_DESC, "parameters": {
+    tools = [{"type": "function", "function": {"name": "run_python", "description": tool_desc(kit), "parameters": {
         "type": "object", "properties": {"code": {"type": "string"}}, "required": ["code"]}}}]
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
     usage = {"input_tokens": 0, "output_tokens": 0}
@@ -218,7 +229,7 @@ def _openai(model: str, prompt: str, track: str, workdir: str | None = None, tim
             return m.get("content") or "", {"model": model, **usage}
         for c in calls:
             code = json.loads(c["function"].get("arguments") or "{}").get("code", "")
-            msgs.append({"role": "tool", "tool_call_id": c["id"], "content": _tool(code, workdir, sandbox_s, deadline)})
+            msgs.append({"role": "tool", "tool_call_id": c["id"], "content": _tool(code, workdir, sandbox_s, deadline, kit)})
     return "", {"model": model, "error": "tool turn limit", **usage}
 
 

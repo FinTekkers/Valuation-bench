@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package fintekkers.requests.security;
+
+import "fintekkers/models/security/corporate_action/dividend.proto";
+import "fintekkers/models/security/corporate_action/split.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+import "fintekkers/requests/security/query_corporate_actions_request.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "QueryCorporateActionsResponseProtos";
+
+// One page of Security.SearchCorporateActions (LM-591). See
+// docs/adr/corporate_action_requests.md.
+message QueryCorporateActionsResponseProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // The request, as sent.
+  QueryCorporateActionsRequestProto query_request = 20;
+
+  // The matching records, each as known at the request's as_of. Empty lists
+  // mean nothing matched.
+  repeated fintekkers.models.security.corporate_action.DividendProto dividends = 30;
+  repeated fintekkers.models.security.corporate_action.SplitProto splits = 31;
+
+  // Paging (see docs/adr/query_paging.md). Opaque token for the next page;
+  // pass it back as the request's `page_token`. Empty = last page.
+  string next_page_token = 50;
+}

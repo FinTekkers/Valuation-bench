@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package fintekkers.models.price;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PriceKindProtos";
+
+// LM-532: when in the day a price applies. Kind is independent of source
+// (PriceSourceProto): an iFAST end-of-day quote is QUOTE + CLOSE; a TRACE
+// print is TRADE_REPORT + INTRADAY. getClosePrice returns the CLOSE price for
+// a UTC day. See docs/adr/price_kind_and_trade_reports.md.
+//
+// Not to be confused with the wrappers' PriceKind (PRICE, DERIVED_MID, BID,
+// ASK), which says which side of a price was read.
+enum PriceKindProto {
+  UNKNOWN_PRICE_KIND = 0; // Unset: prices stored before LM-532.
+  OPEN = 1;               // The day's opening price.
+  CLOSE = 2;              // The day's close or end-of-day price.
+  INTRADAY = 3;           // A price during the day, neither open nor close.
+}

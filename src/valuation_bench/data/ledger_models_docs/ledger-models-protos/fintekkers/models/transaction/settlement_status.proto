@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package fintekkers.models.transaction;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "SettlementStatusProtos";
+
+// Whether a transaction's cash has moved (LM-644). It is
+// TransactionProto.settlement_status = 17.
+//
+// UNSPECIFIED is what every transaction written before LM-644 decodes to. It
+// reads and counts exactly as rows do today: nothing treats it as pending or
+// as settled.
+//
+// Lifecycle. The allowed moves are pending -> settled -> cancelled.
+// PENDING may move to SETTLED; PENDING or SETTLED may be cancelled.
+// Cancelled is TransactionProto.is_cancelled = true, not a value of this enum.
+// Nothing moves back to PENDING, and nothing leaves cancelled.
+//
+// settlement_date follows the status: while PENDING it holds the estimated
+// payout date, and once SETTLED it holds the actual payout date.
+//
+// PositionStatusProto is not reused: it says how certain a transaction is
+// (HYPOTHETICAL, INTENDED, EXECUTED), not whether its cash has settled.
+//
+// See docs/adr/cash_settlement_lifecycle.md.
+enum SettlementStatusProto {
+  UNSPECIFIED = 0;
+  PENDING = 1; // The cash has not moved yet. settlement_date is the estimate.
+  SETTLED = 2; // The cash has moved. settlement_date is the actual payout date.
+}

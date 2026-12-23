@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package fintekkers.models.price;
+
+import "fintekkers/models/util/decimal_value.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "TradeSizeProtos";
+
+// LM-532: the size of a reported market trade (PriceProto.trade_size). Set
+// only when price_source is TRADE_REPORT.
+message TradeSizeProto {
+  // Face amount for bonds; quantity (units) otherwise. When is_capped is
+  // true this is a floor, not the exact size.
+  fintekkers.models.util.DecimalValueProto quantity = 1;
+  // True when the reported size is capped, e.g. TRACE "1MM+": the trade was
+  // at least quantity.
+  bool is_capped = 2;
+}

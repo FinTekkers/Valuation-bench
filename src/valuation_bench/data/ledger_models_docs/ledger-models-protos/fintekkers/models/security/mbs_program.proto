@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package fintekkers.models.security;
+
+option java_multiple_files = true;
+
+option java_outer_classname = "MbsProgramProtos";
+
+// The agency MBS program of a pass-through pool (LM-588), set on
+// MbsExtensionProto.program. Each program has its own payment delay, record
+// date rule and day count, read from the mbs_program_conventions section of
+// hierarchy.json; no language hard-codes them. A program is not an agency:
+// UMBS is issued by Fannie Mae or Freddie Mac, and GNMA I and GNMA II have
+// different delays, so AgencyProto cannot pick the conventions. v1 covers
+// pass-throughs only: no CMO, IO/PO or TBA values. See
+// docs/adr/mbs_program_conventions.md.
+enum MbsProgramProto {
+  // Not a program. Invalid on read: a typed input error, never a default.
+  UNKNOWN_MBS_PROGRAM = 0;
+
+  // Uniform MBS, issued by Fannie Mae or Freddie Mac.
+  UMBS = 1;
+
+  // Fannie Mae legacy pass-through.
+  FNMA = 2;
+
+  // Freddie Mac Gold PC.
+  FHLMC_GOLD = 3;
+
+  // Ginnie Mae I.
+  GNMA_I = 4;
+
+  // Ginnie Mae II.
+  GNMA_II = 5;
+}

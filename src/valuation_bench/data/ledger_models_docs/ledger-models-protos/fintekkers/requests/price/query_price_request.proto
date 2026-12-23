@@ -1,0 +1,165 @@
+syntax = "proto3";
+
+package fintekkers.requests.price;
+
+import "fintekkers/models/util/uuid.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/position/position_filter.proto";
+import "fintekkers/models/util/date_range.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+import "fintekkers/models/price/price_source.proto";
+import "fintekkers/models/price/price_kind.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "QueryPriceRequestProtos";
+
+// How QueryPriceRequestProto.frequency downsamples prices. Each bucket is
+// half-open, `[bucket start, next bucket start)`, with boundaries in UTC. The
+// server returns the latest price per security per bucket. See the
+// `frequency` field for the full rule.
+enum PriceFrequencyProto {
+    // No downsampling: every price in the time range is returned.
+    PRICE_FREQUENCY_UNSPECIFIED = 0;
+    // One bucket per ISO week, starting Monday 00:00 UTC.
+    PRICE_FREQUENCY_WEEKLY = 10;
+    // One bucket per UTC day, starting 00:00 UTC.
+    PRICE_FREQUENCY_DAILY = 20;
+    // One bucket per UTC hour, starting at :00 minutes.
+    PRICE_FREQUENCY_HOURLY = 30;
+    // One bucket per UTC minute, starting at :00 seconds.
+    PRICE_FREQUENCY_MINUTE = 40;
+
+    // PRICE_FREQUENCY_SECOND = 50;
+    // PRICE_FREQUENCY_MILLISECOND = 60;
+    // PRICE_FREQUENCY_MICROSECOND = 70;
+    // PRICE_FREQUENCY_NANOSECOND = 80;
+
+    // No downsampling: every price in the time range is returned.
+    PRICE_FREQUENCY_EVERY_TICK = 90;
+}
+
+// The time window QueryPriceRequestProto.horizon selects. Every window ends
+// at the anchor: the request's `as_of` if set, else the server's now. Both
+// ends of the window are inclusive.
+//
+// Fixed-day horizons step back a whole number of 24-hour periods from the
+// anchor instant. Calendar horizons step back in calendar months or years on
+// the anchor's date in UTC (not in `as_of.time_zone`), keeping the anchor's
+// time of day. When the target month has no such day (e.g. 31 March back one
+// month, or 29 February back one year) the start clamps to that month's last
+// day.
+enum PriceHorizonProto {
+    // No horizon filter: the window ends at the anchor (`as_of`, else now),
+    // inclusive, and has no lower bound. Labelled calendar only nominally,
+    // since no calendar step applies.
+    PRICE_HORIZON_UNSPECIFIED = 0;
+    // fixed-day: from anchor - 24h to the anchor (`as_of`, else now),
+    // inclusive at both ends.
+    PRICE_HORIZON_1_DAY = 1;
+    // fixed-day: from anchor - 5 x 24h to the anchor (`as_of`, else now),
+    // inclusive at both ends.
+    PRICE_HORIZON_5_DAYS = 2;
+    // fixed-day: from anchor - 7 x 24h to the anchor (`as_of`, else now),
+    // inclusive at both ends.
+    PRICE_HORIZON_1_WEEK = 3;
+    // calendar: from the same UTC day-of-month one month before the anchor
+    // (`as_of`, else now) to the anchor, clamped to month end, inclusive at
+    // both ends.
+    PRICE_HORIZON_1_MONTH = 4;
+    // calendar: from the same UTC day-of-month six months before the anchor
+    // (`as_of`, else now) to the anchor, clamped to month end, inclusive at
+    // both ends.
+    PRICE_HORIZON_6_MONTHS = 5;
+    // calendar: from the same UTC date one year before the anchor (`as_of`,
+    // else now) to the anchor; 29 February clamps to 28 February. Inclusive
+    // at both ends.
+    PRICE_HORIZON_1_YEAR = 6;
+    // calendar: from the same UTC date five years before the anchor (`as_of`,
+    // else now) to the anchor; 29 February clamps to 28 February. Inclusive
+    // at both ends.
+    PRICE_HORIZON_5_YEAR = 7;
+    // calendar: no lower bound; every price up to the anchor (`as_of`, else
+    // now), inclusive.
+    PRICE_HORIZON_MAX = 8;
+    // calendar: from 1 January 00:00 UTC of the anchor's UTC year to the
+    // anchor (`as_of`, else now), inclusive at both ends.
+    PRICE_HORIZON_YEAR_TO_DATE = 9;
+}
+
+message QueryPriceRequestProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // Price IDs (PriceProto.uuid), never security IDs.
+  // Search: when non-empty, only prices with these IDs match. This is
+  // ANDed with every other filter (search_price_input, as_of, horizon or
+  // date_range, frequency), as in transaction Search.
+  // To get prices for given securities, leave uuIds empty and put a
+  // SECURITY_ID filter in search_price_input.
+  // GetByIds: takes price IDs in this field.
+  repeated fintekkers.models.util.UUIDProto uuIds = 21;
+
+  fintekkers.models.position.PositionFilterProto search_price_input = 22;
+  fintekkers.models.util.LocalTimestampProto as_of = 23;
+
+  // Optional downsampling, applied after the `horizon` or `date_range`
+  // filter. The server returns the latest price per security per bucket.
+  // Bucket boundaries are UTC, whatever `as_of.time_zone` says. Buckets are
+  // half-open, `[bucket start, next bucket start)`, unlike horizon windows,
+  // which are inclusive at both ends. Buckets per value:
+  // - PRICE_FREQUENCY_UNSPECIFIED: no bucketing; every price is returned.
+  // - PRICE_FREQUENCY_WEEKLY: ISO week starting Monday 00:00 UTC.
+  // - PRICE_FREQUENCY_DAILY: calendar day starting 00:00 UTC.
+  // - PRICE_FREQUENCY_HOURLY: hour starting at :00 minutes, UTC.
+  // - PRICE_FREQUENCY_MINUTE: minute starting at :00 seconds, UTC.
+  // - PRICE_FREQUENCY_EVERY_TICK: no bucketing; every price is returned.
+  PriceFrequencyProto frequency = 24;
+
+  // `horizon` windows are defined on PriceHorizonProto.
+  oneof time_range{
+     PriceHorizonProto horizon = 25;
+     fintekkers.models.util.DateRangeProto date_range = 26;
+  }
+
+  // Paging (see docs/adr/query_paging.md). Max records returned in this
+  // response: the page size the client asks for. Unset or 0 = no client page
+  // cap; the server keeps today's behaviour for this RPC. The server may cap
+  // `limit` and return fewer items; fewer items does not mean last page, only
+  // an empty `next_page_token` does. For streaming Search, `limit` caps the
+  // total items across the whole stream. Clients that set neither `limit` nor
+  // `page_token` get exactly today's results.
+  //
+  // Maximum number of price records the server may return. If unset or < 1
+  // the server applies a default cap (typically 1000) and surfaces a warning
+  // in QueryPriceResponseProto.errors_or_warnings. Servers may also enforce
+  // a hard ceiling above which `limit` is clamped silently.
+  int32 limit = 27;
+
+  // Paging (see docs/adr/query_paging.md). Opaque token copied from a
+  // previous response's `next_page_token`. Unset or empty = first page.
+  // Clients must not parse or build tokens; send the other request fields
+  // unchanged across pages. Clients that set neither `limit` nor
+  // `page_token` get exactly today's results.
+  string page_token = 51;
+
+  // LM-532: source filter. Empty = no filter on source, except that
+  // TRADE_REPORT prices are excluded: with price_sources empty, TRADE_REPORT
+  // prices are excluded. Readers get quotes and evaluated / market prices
+  // unless they ask for trades by naming TRADE_REPORT here. When non-empty,
+  // only prices with one of these sources match. UNKNOWN_PRICE_SOURCE and
+  // MARKET match each other: an unset source reads as MARKET, so naming
+  // either matches unset and MARKET prices alike.
+  // Until PSR-60, servers ignore this field and the wrappers filter on the
+  // client. See docs/adr/price_kind_and_trade_reports.md.
+  repeated fintekkers.models.price.PriceSourceProto price_sources = 28;
+
+  // LM-532: kind filter (open, close, intraday). Empty = no filter on kind.
+  // When non-empty, only prices with one of these kinds match;
+  // UNKNOWN_PRICE_KIND matches prices with no kind. Until PSR-60, servers
+  // ignore this field.
+  repeated fintekkers.models.price.PriceKindProto price_kinds = 29;
+}
+
+

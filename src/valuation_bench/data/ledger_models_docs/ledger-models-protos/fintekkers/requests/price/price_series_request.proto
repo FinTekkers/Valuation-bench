@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package fintekkers.requests.price;
+
+import "fintekkers/models/price/price_series.proto";
+import "fintekkers/models/util/local_date.proto";
+import "fintekkers/models/util/local_timestamp.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/uuid.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PriceSeriesRequestProtos";
+
+// Request for Security.GetPriceSeries (LM-592): one security's price series
+// over a date range, one series per requested basis. See
+// docs/adr/price_series.md; the formulas are on PriceSeriesResponseProto.
+//
+// INVALID_ARGUMENT when security_id is unset, start_date or end_date is
+// unset, start_date is after end_date, or bases is empty or contains
+// UNKNOWN_PRICE_SERIES_BASIS. NOT_FOUND when security_id is unknown.
+message PriceSeriesRequestProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // The security. Only its UUID. Required.
+  fintekkers.models.util.UUIDProto security_id = 10;
+
+  // First date of the series, inclusive. Required.
+  fintekkers.models.util.LocalDateProto start_date = 11;
+
+  // Last date of the series, inclusive. Required. PRICE_RETURN and
+  // TOTAL_RETURN are back-adjusted to this date.
+  fintekkers.models.util.LocalDateProto end_date = 12;
+
+  // The series to return, at least one. A repeated basis is returned once.
+  repeated fintekkers.models.price.PriceSeriesBasisProto bases = 13;
+
+  // Knowledge time for the closes, dividends and splits read. Unset means
+  // latest knowledge.
+  fintekkers.models.util.LocalTimestampProto as_of = 14;
+}

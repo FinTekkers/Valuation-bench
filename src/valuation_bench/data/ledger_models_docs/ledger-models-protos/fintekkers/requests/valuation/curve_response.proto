@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package fintekkers.requests.valuation;
+
+import "fintekkers/models/util/decimal_value.proto";
+import "fintekkers/models/position/measure.proto";
+import "fintekkers/requests/valuation/curve_request.proto";
+import "fintekkers/requests/util/errors/summary.proto";
+import "fintekkers/models/util/object_type.proto";
+import "fintekkers/models/util/version.proto";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "CurveResponseProtos";
+
+// A single point on the yield curve: a tenor and its corresponding yield.
+// Par and spot points carry `tenor`. Forward points carry the forward period
+// in `from_tenor` / `to_tenor` (LM-313, docs/adr/forward_curve_tenor_range.md).
+message CurvePointProto {
+  // The tenor in years (e.g. 0.25 = 3 months, 2.0 = 2 years, 10.0 = 10 years).
+  // This is the point tenor for PAR_YIELD and SPOT_YIELD points. On
+  // FORWARD_YIELD points readers must not parse it: read from_tenor / to_tenor.
+  // A from-to label such as "1-2" was written in the decimal string form
+  // before LM-313; LM-318 deleted that form.
+  fintekkers.models.util.DecimalValueProto tenor = 1;
+
+  // The yield at this tenor point (decimal, 0-1 scale; e.g. 0.045 = 4.50%).
+  fintekkers.models.util.DecimalValueProto yield = 2;
+
+  // Start of the forward period, in decimal years from the as-of date
+  // (e.g. 0 = today, 1.0 = one year out). Set only on FORWARD_YIELD points;
+  // unset on PAR_YIELD and SPOT_YIELD points. 0 is a valid value (the first
+  // period), so test presence of the message, not a non-zero value.
+  fintekkers.models.util.DecimalValueProto from_tenor = 3;
+
+  // End of the forward period, in decimal years from the as-of date. Set only
+  // on FORWARD_YIELD points, always together with from_tenor, and greater than
+  // it. The yield is the forward rate from from_tenor to to_tenor. When
+  // CurveRequestProto.forward_term_years is T (1 when unset), to_tenor =
+  // from_tenor + T.
+  fintekkers.models.util.DecimalValueProto to_tenor = 4;
+}
+
+// The computed yield curve for a single curve type (par, spot, or forward).
+message CurveResultProto {
+  // Which curve type this result represents (PAR_YIELD, SPOT_YIELD, or FORWARD_YIELD).
+  fintekkers.models.position.MeasureProto curve_type = 1;
+
+  // The curve points: par and spot points ordered by ascending tenor, forward
+  // points by ascending from_tenor.
+  repeated CurvePointProto points = 2;
+}
+
+// Response from a curve construction request.
+message CurveResponseProto {
+  fintekkers.models.util.ObjectTypeProto object_type = 1;
+  fintekkers.models.util.VersionProto version = 2;
+
+  // The original request, echoed back for correlation.
+  CurveRequestProto curve_request = 10;
+
+  // One result per requested curve_type. For example, if the request asked for
+  // both PAR_YIELD and SPOT_YIELD, this will contain two CurveResultProto entries.
+  repeated CurveResultProto curve_results = 20;
+
+  // Errors and warnings. Examples:
+  //   Warning: "Tenor gap between 7Y and 20Y — interpolation may be unreliable"
+  //   Error: "Insufficient inputs: need at least 2 bonds to bootstrap a curve"
+  fintekkers.requests.util.errors.SummaryProto summary = 30;
+}

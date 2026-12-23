@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package fintekkers.services.transaction_service;
+import "fintekkers/requests/transaction/create_transaction_request.proto";
+import "fintekkers/requests/transaction/create_transaction_response.proto";
+import "fintekkers/requests/transaction/query_transaction_request.proto";
+import "fintekkers/requests/transaction/query_transaction_response.proto";
+
+import "fintekkers/requests/util/errors/summary.proto";
+import "fintekkers/requests/util/delete_request.proto";
+import "fintekkers/requests/security/get_field_values_request.proto";
+import "fintekkers/requests/security/get_field_values_response.proto";
+import "google/protobuf/empty.proto";
+
+option java_generic_services = true;
+option py_generic_services = true;
+
+service Transaction {
+    rpc CreateOrUpdate  (fintekkers.requests.transaction.CreateTransactionRequestProto) returns  (fintekkers.requests.transaction.CreateTransactionResponseProto);
+
+    rpc GetByIds  (fintekkers.requests.transaction.QueryTransactionRequestProto) returns  (fintekkers.requests.transaction.QueryTransactionResponseProto);
+    rpc Search  (fintekkers.requests.transaction.QueryTransactionRequestProto) returns  (stream fintekkers.requests.transaction.QueryTransactionResponseProto);
+    rpc ListIds  (fintekkers.requests.transaction.QueryTransactionRequestProto) returns  (fintekkers.requests.transaction.QueryTransactionResponseProto);
+
+    rpc Delete  (fintekkers.requests.util.DeleteRequestProto) returns  (fintekkers.requests.util.DeleteResponseProto);
+
+    rpc ValidateCreateOrUpdate  (fintekkers.requests.transaction.CreateTransactionRequestProto) returns (fintekkers.requests.util.errors.SummaryProto);
+    rpc ValidateQueryRequest  (fintekkers.requests.transaction.QueryTransactionRequestProto) returns (fintekkers.requests.util.errors.SummaryProto);
+
+    rpc GetFields   (google.protobuf.Empty) returns   (fintekkers.requests.security.GetFieldValuesResponseProto);
+    rpc GetFieldValues   (fintekkers.requests.security.GetFieldValuesRequestProto) returns   (fintekkers.requests.security.GetFieldValuesResponseProto);
+}
