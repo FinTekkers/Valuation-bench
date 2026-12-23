@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -54,15 +56,33 @@ def run(adapter: str, prompt: str, track: str, timeout: int = 900, effort: str |
     kind, _, model = adapter.partition(":")
     if effort and kind not in ("claude-cli", "muse"):
         raise ValueError(f"--effort is supported for claude-cli and muse adapters, not {kind}")
-    if kind == "claude-cli":
-        return _claude_cli(model, prompt, track, timeout, effort, workdir)
-    if kind == "anthropic":
-        return _anthropic(model, prompt, track, workdir)
-    if kind == "openai":
-        return _openai(model, prompt, track, workdir)
     if kind == "muse":
         return _muse(model, prompt, track, timeout, effort)
-    raise ValueError(f"unknown adapter {adapter!r}")
+    if kind not in ("claude-cli", "anthropic", "openai"):
+        raise ValueError(f"unknown adapter {adapter!r}")
+    # The task's sandbox scratch lasts across its tool calls and is removed after the last one.
+    # A task with no data files gets an empty folder, so it has a scratch folder too.
+    own = track == "analyst" and not workdir
+    if own:
+        workdir = tempfile.mkdtemp(prefix="vb-task-")
+    try:
+        if kind == "claude-cli":
+            return _claude_cli(model, prompt, track, timeout, effort, workdir)
+        if kind == "anthropic":
+            return _anthropic(model, prompt, track, workdir)
+        return _openai(model, prompt, track, workdir)
+    finally:
+        sandbox.clear_scratch(workdir)
+        if own:
+            shutil.rmtree(workdir, ignore_errors=True)
+
+
+def _tool(code: str, workdir: str | None) -> str:
+    """One sandboxed tool call; a sandbox that cannot be set up is infrastructure, never graded."""
+    try:
+        return sandbox.run(code, cwd=workdir)
+    except sandbox.SandboxUnavailable as exc:
+        raise InfraError(f"sandbox blocked: {exc}") from exc
 
 
 def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str | None = None,
@@ -74,6 +94,10 @@ def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str |
     if track == "closed-book":
         cmd += ["--tools", ""]
     else:
+        try:
+            sandbox.check()
+        except sandbox.SandboxUnavailable as exc:
+            raise InfraError(f"sandbox blocked: {exc}") from exc
         prompt += (f"\n\nTo run Python, use the Bash tool with exactly: `{VBPY} <<'PY'` then your code "
                    "then `PY` on its own line. No other commands are allowed.")
         cmd += ["--tools", "Bash", "--allowedTools", f"Bash({VBPY}:*)", "--max-turns", str(MAX_TOOL_TURNS * 2)]
@@ -125,7 +149,7 @@ def _anthropic(model: str, prompt: str, track: str, workdir: str | None = None) 
         if not calls:
             return "".join(c.get("text", "") for c in r["content"]), {"model": model, **usage}
         msgs.append({"role": "user", "content": [
-            {"type": "tool_result", "tool_use_id": c["id"], "content": sandbox.run(c["input"].get("code", ""), cwd=workdir)}
+            {"type": "tool_result", "tool_use_id": c["id"], "content": _tool(c["input"].get("code", ""), workdir)}
             for c in calls]})
     return "", {"model": model, "error": "tool turn limit", **usage}
 
@@ -152,7 +176,7 @@ def _openai(model: str, prompt: str, track: str, workdir: str | None = None) -> 
             return m.get("content") or "", {"model": model, **usage}
         for c in calls:
             code = json.loads(c["function"].get("arguments") or "{}").get("code", "")
-            msgs.append({"role": "tool", "tool_call_id": c["id"], "content": sandbox.run(code, cwd=workdir)})
+            msgs.append({"role": "tool", "tool_call_id": c["id"], "content": _tool(code, workdir)})
     return "", {"model": model, "error": "tool turn limit", **usage}
 
 

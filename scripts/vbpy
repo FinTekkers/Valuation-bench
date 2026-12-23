@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
-# Run Python in the Valuation Bench sandbox (numpy only, no network).
+# Run Python in the Valuation Bench sandbox (numpy only; see valuation_bench/sandbox.py for the rules).
+# Exits 2 with "sandbox blocked: <reason>" when a sandbox rule cannot be put in place.
 # Usage: vbpy <<'PY' ... PY     or     vbpy -c "print(1)"     or     vbpy file.py
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [ "${1:-}" = "-c" ]; then CODE="$2"; elif [ -n "${1:-}" ]; then CODE="$(cat "$1")"; else CODE="$(cat)"; fi
-exec "$HERE/.venv/bin/python" -c 'import sys; from valuation_bench.sandbox import run; print(run(sys.argv[1]))' "$CODE"
+exec "$HERE/.venv/bin/python" -c '
+import sys
+from valuation_bench.sandbox import SandboxUnavailable, run
+try:
+    print(run(sys.argv[1]))
+except SandboxUnavailable as exc:
+    print(f"sandbox blocked: {exc}", file=sys.stderr)
+    sys.exit(2)
+' "$CODE"
