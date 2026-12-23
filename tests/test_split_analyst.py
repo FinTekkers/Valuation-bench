@@ -261,10 +261,13 @@ def test_total_return_reinvests_the_dividend_at_the_pay_date_close():
 
 def test_fintekkers_values_a_lot_booked_before_the_split_at_its_booked_quantity():
     """valuation-service has no split model: 100 NVDA booked at 950.00 before the split and valued
-    at a post-split close of 131.88 gives MARKET_VALUE 13,188 and PROFIT_LOSS -81,812 with no
+    at a post-split close of 131.88 gives MARKET_VALUE 13,188 and a P&L of -81,812 with no
     warning; the same lot split-adjusted (1,000 at 95.00) gives 131,880 and +36,880."""
-    req = {"symbol": "NVDA", "date": "2024-06-14", "price": "131.88", "measures": [S.MV, S.PL, S.UCB]}
-    booked = S.vs_equity({**req, "quantity": "100", "avg_cost": "950.00"})
-    adjusted = S.vs_equity({**req, "quantity": "1000", "avg_cost": "95.00"})
-    assert booked["measures"] == {S.MV: 13188.0, S.PL: -81812.0, S.UCB: 950.0} and booked["warnings"] == []
-    assert adjusted["measures"] == {S.MV: 131880.0, S.PL: 36880.0, S.UCB: 95.0}
+    req = {"symbol": "NVDA", "date": "2024-06-14", "price": "131.88", "measures": [S.MV, S.UCB]}
+    booked_req = {**req, "quantity": "100", "avg_cost": "950.00"}
+    adjusted_req = {**req, "quantity": "1000", "avg_cost": "95.00"}
+    booked, adjusted = S.vs_equity(booked_req), S.vs_equity(adjusted_req)
+    assert booked["measures"] == {S.MV: 13188.0, S.UCB: 950.0} and booked["warnings"] == []
+    assert adjusted["measures"] == {S.MV: 131880.0, S.UCB: 95.0}
+    assert S.unrealized_pnl(booked_req, booked) == -81812.0
+    assert S.unrealized_pnl(adjusted_req, adjusted) == 36880.0

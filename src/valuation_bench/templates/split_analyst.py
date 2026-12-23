@@ -65,10 +65,10 @@ no SPLIT or DIVIDEND transaction type; ledger-service builds lots from BUY/SELL 
 valuation-service values an equity as quantity x price with UNADJUSTED_COST_BASIS =
 ADJUSTED_COST_BASIS = the caller's average cost (LM-536) and EquityInput carries no lots. A lot
 booked before the split is valued after it at its pre-split quantity and price with no warning
-(e.g. 100 NVDA at 950 against a 131.88 close: MARKET_VALUE 13,188, PROFIT_LOSS -81,812). So
+(e.g. 100 NVDA at 950 against a 131.88 close: MARKET_VALUE 13,188, so a P&L of -81,812). So
 ``answers`` applies the split with our own event engine (post-split units, exact fractions) and
-takes MARKET_VALUE and PROFIT_LOSS from valuation-service for the split-adjusted position
-(quantity and average cost already adjusted); ``check`` works in as-booked (pre-split) units,
+takes MARKET_VALUE from valuation-service for the split-adjusted position (quantity and average
+cost already adjusted) and unrealized P&L as that value less the cost; ``check`` works in as-booked (pre-split) units,
 converts post-split rows back by the ratio, prices the fractional share in old shares at the old
 close, counts dividend shares from the trade rows, and gets the returns by simulating an actual
 holding of one as-traded share (split shares received, dividends bought back at the pay-date
@@ -460,7 +460,7 @@ def check_report(sp: Split, trades, closes: dict[date, Bar], R: date, start: dat
 
 # ------------------------------------------------------------------ valuation-service
 
-MV, PL, UCB = "MARKET_VALUE", "PROFIT_LOSS", "UNADJUSTED_COST_BASIS"
+MV, UCB = "MARKET_VALUE", "UNADJUSTED_COST_BASIS"
 
 
 def vs_equity(req: dict) -> dict:
@@ -505,6 +505,13 @@ def vs_equity(req: dict) -> dict:
     if m == "record":
         fk._save(key, reply)
     return reply
+
+
+def unrealized_pnl(req: dict, reply: dict) -> float:
+    """The service's MARKET_VALUE less the cost sent to it. valuation-service returns no P&L since
+    VS-241 (it comes from ledger-service positions)."""
+    cost = Decimal(req["quantity"]) * Decimal(req["avg_cost"])
+    return float(Decimal(str(fk.measure(reply, MV))) - cost)
 
 
 def dec(x: Fraction, places: int = 12) -> str:
@@ -598,10 +605,10 @@ def build(rng: random.Random, iid: str) -> Instance:
     shares = sum(lot.qty for lot in bk["lots"])
     avg = sum(lot.qty * lot.price for lot in bk["lots"]) / shares
     req = {"symbol": sp.symbol, "date": R.isoformat(), "quantity": dec(shares, 0), "avg_cost": dec(avg),
-           "price": str(by_day[R].close), "measures": [MV, PL, UCB]}
+           "price": str(by_day[R].close), "measures": [MV, UCB]}
     reply = vs_equity(req)
     answers["market_value"] = fk.measure(reply, MV)
-    answers["unrealized_pnl"] = fk.measure(reply, PL)
+    answers["unrealized_pnl"] = unrealized_pnl(req, reply)
 
     open_oids = [lot.oid for lot in bk["lots"]]
     money_tol, px_tol = ab(0.01), ab(0.0001)
@@ -685,7 +692,7 @@ def build(rng: random.Random, iid: str) -> Instance:
         (f"answers: own event engine (exact fractions, FIFO, split applied to every lot open at the ex-date "
         f"{sp.ex}: shares x {r}, cost per share / {r}; GE fractional share removed from the latest lot and "
         "paid at the prior close x 8; dividends on the shares held at the previous close; returns on "
-        f"split-adjusted closes); market_value and unrealized_pnl: {VS} COMMON_STOCK {MV} and {PL} for "
+        f"split-adjusted closes); market_value and unrealized_pnl: {VS} COMMON_STOCK {MV}, less cost, for "
         f"the split-adjusted position (DIRECTED_QUANTITY and {UCB}; FinTekkers has no split model, so the "
         "split is applied before the call); split and dividend terms from the issuer's filings; "
         "as-traded prices from Yahoo chart data with later splits reversed"),
