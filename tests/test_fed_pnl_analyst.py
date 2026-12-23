@@ -101,7 +101,7 @@ def test_frn_and_mbs_rows_are_left_out():
             {"cusip": "E", "securityType": "TIPS"}]
     assert [r["cusip"] for r in F.keep_treasuries(rows)] == ["A", "D", "E"]
     assert all(r["securityType"] != "FRNs" for t in TASK for line in gzip.decompress(
-        (TASKS / "files" / t / F.F_HOLDINGS).read_bytes()).splitlines()[:3] for r in json.loads(line)["soma"]["holdings"])
+        (TASKS / "files" / t / F.F_HOLDINGS).read_bytes()).splitlines() for r in json.loads(line)["soma"]["holdings"])
     assert "Floating rate notes and mortgage-backed securities are left out" in TASK[LONG]["question"]
 
 
@@ -252,6 +252,8 @@ def test_practice_tasks_run_offline_and_see_only_their_files(tmp_path, monkeypat
     summary = json.loads((tmp_path / "run" / "summary.json").read_text())
     assert summary["tasks"] == len(TASK) and summary["score"] == 100.0
     assert seen[LONG] == {"effort": None, "timeout": 3600, "max_calls": 40, "sandbox_s": 300}
+    for tid in set(TASK) - {LONG}:
+        assert seen[tid] == {"effort": None, "timeout": 1800, "max_calls": 24, "sandbox_s": 120}, tid
 
 
 def test_task_files_carry_no_answers_formulas_or_fixtures():
@@ -313,3 +315,55 @@ def test_generate_leaves_the_template_out_of_dev_and_test(which, suite, tmp_path
 def test_the_v02_dev_set_keeps_its_templates(monkeypatch):
     shipped = {json.loads(p.read_text())["template"] for p in (ROOT / "tasks" / "dev-v0.2").glob("*.json")}
     assert set(generate.v02_templates()) == shipped
+
+
+# dev-v0.2 tasks whose shipped draw was a redraw: the first draw was rejected when the set was built
+# (the live valuation-service of the day) but is accepted offline, on main as on this branch.
+REDRAWN_WHEN_SHIPPED = ("bonds-treasury-odd-coupon-hard-2027-002", "bonds-treasury-term-sheet-hard-2027-001",
+                        "bonds-treasury-term-sheet-hard-2027-002")
+
+
+def test_the_v02_dev_set_regenerates_byte_identical(tmp_path, monkeypatch, no_network):
+    """`generate dev --suite v0.2` with the shipped seed rewrites tasks/dev-v0.2 and answers/dev-v0.2
+    byte for byte. Templates whose answers come from valuation-service are built from the recorded
+    replies; one with no recorded reply is left out by name, never silently. A JSON file may differ
+    only in the last digits of a float, a near-zero residue by under 1e-5 (numpy and QuantLib builds round
+    differently; main does too)."""
+    from valuation_bench import fintekkers
+    monkeypatch.setenv("VB_FINTEKKERS", "replay")
+    real, unrecorded = generate.generate, set()
+
+    def offline(t, seed, i):
+        try:
+            return real(t, seed, i)
+        except fintekkers.NotRecorded:
+            unrecorded.add(t.name)
+            return _fake_instance(f"unrecorded.{t.name}-{i}")
+
+    monkeypatch.setattr(generate, "generate", offline)
+    out, answers = tmp_path / "tasks" / "dev-v0.2", tmp_path / "answers" / "dev-v0.2"
+    generate.main(["dev", "--seed", "2027", "--per-template", "3", "--suite", "v0.2", "--out", str(out),
+                   "--answers", str(answers)])
+    skip = tuple(n.replace(".", "-") + "-2027-" for n in unrecorded) + REDRAWN_WHEN_SHIPPED
+    assert len(unrecorded) < len(generate.v02_templates()) // 2, sorted(unrecorded)
+    for shipped, again in ((ROOT / "tasks" / "dev-v0.2", out), (ROOT / "answers" / "dev-v0.2", answers)):
+        def files(d):
+            return sorted(p.relative_to(d) for p in d.rglob("*") if p.is_file()
+                          and not any(part.startswith(skip + ("unrecorded-",)) for part in p.relative_to(d).parts))
+        mine = files(shipped)
+        assert mine and mine == files(again)
+        for rel in mine:
+            a, b = (shipped / rel).read_bytes(), (again / rel).read_bytes()
+            if hashlib.sha256(a).digest() != hashlib.sha256(b).digest() and not (
+                    rel.suffix == ".json" and same_but_float_noise(json.loads(a), json.loads(b))):
+                pytest.fail(f"dev-v0.2 {rel} differs when regenerated", pytrace=False)
+
+
+def same_but_float_noise(a, b) -> bool:
+    if isinstance(a, float) or isinstance(b, float):
+        return isinstance(a, (int, float)) and isinstance(b, (int, float)) and a == pytest.approx(b, rel=1e-12, abs=1e-5)
+    if isinstance(a, dict) and isinstance(b, dict):
+        return list(a) == list(b) and all(same_but_float_noise(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(map(same_but_float_noise, a, b))
+    return type(a) is type(b) and a == b
