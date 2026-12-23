@@ -1,65 +1,57 @@
 {
- "0599553f1bd2ac925a1644d5": {
-  "measures": {
-   "MARKET_VALUE": 131880.0,
-   "UNADJUSTED_COST_BASIS": 95.0,
-   "PROFIT_LOSS": 36880.0
-  },
-  "warnings": []
- },
- "37b1a0bf8efdd8862f2c53c2": {
-  "measures": {
-   "MARKET_VALUE": 32538.06,
-   "UNADJUSTED_COST_BASIS": 104.023619631902,
-   "PROFIT_LOSS": -1373.640000000052
-  },
-  "warnings": []
- },
- "426c18bb92230559186d9f96": {
-  "measures": {
-   "MARKET_VALUE": 13188.0,
-   "UNADJUSTED_COST_BASIS": 950.0,
-   "PROFIT_LOSS": -81812.0
-  },
-  "warnings": []
- },
- "48f93f4058e3faa1c717f946": {
-  "measures": {
-   "MARKET_VALUE": 91296.01,
-   "UNADJUSTED_COST_BASIS": 122.07868970013,
-   "PROFIT_LOSS": -2338.34499999971
-  },
-  "warnings": []
- },
- "94ae7496b98391b231604183": {
+ "040bfb12507a72dbd6ed53af": {
   "measures": {
    "MARKET_VALUE": 78867.52,
-   "UNADJUSTED_COST_BASIS": 104.909054404145,
-   "PROFIT_LOSS": -2122.26999999994
+   "UNADJUSTED_COST_BASIS": 104.909054404145
   },
   "warnings": []
  },
- "b1e94596a11177044b86c892": {
-  "measures": {
-   "MARKET_VALUE": 139313.44,
-   "UNADJUSTED_COST_BASIS": 119.734335260116,
-   "PROFIT_LOSS": -5684.840000000476
-  },
-  "warnings": []
- },
- "d1160496eebfb1c6ff2b9375": {
-  "measures": {
-   "MARKET_VALUE": 273260.0,
-   "UNADJUSTED_COST_BASIS": 112.806463368221,
-   "PROFIT_LOSS": 36140.81399999946
-  },
-  "warnings": []
- },
- "eeed711450fd89c8ec46b768": {
+ "2d9c8d491ba01c488f4a9cf2": {
   "measures": {
    "MARKET_VALUE": 189283.25,
-   "UNADJUSTED_COST_BASIS": 109.03326452684,
-   "PROFIT_LOSS": -7739.85899999988
+   "UNADJUSTED_COST_BASIS": 109.03326452684
+  },
+  "warnings": []
+ },
+ "449cd9e2aae33c02b4f4302d": {
+  "measures": {
+   "MARKET_VALUE": 13188.0,
+   "UNADJUSTED_COST_BASIS": 950.0
+  },
+  "warnings": []
+ },
+ "94e72c19ac276894dc600fe5": {
+  "measures": {
+   "MARKET_VALUE": 131880.0,
+   "UNADJUSTED_COST_BASIS": 95.0
+  },
+  "warnings": []
+ },
+ "966dd215547a3656399019be": {
+  "measures": {
+   "MARKET_VALUE": 32538.06,
+   "UNADJUSTED_COST_BASIS": 104.023619631902
+  },
+  "warnings": []
+ },
+ "9cd67a38399683e0d5dd2da6": {
+  "measures": {
+   "MARKET_VALUE": 139313.44,
+   "UNADJUSTED_COST_BASIS": 119.734335260116
+  },
+  "warnings": []
+ },
+ "d5d150125a7dd38d4081738a": {
+  "measures": {
+   "MARKET_VALUE": 273260.0,
+   "UNADJUSTED_COST_BASIS": 112.806463368221
+  },
+  "warnings": []
+ },
+ "d7dedca4e455f321ee6ee248": {
+  "measures": {
+   "MARKET_VALUE": 91296.01,
+   "UNADJUSTED_COST_BASIS": 122.07868970013
   },
   "warnings": []
  }
