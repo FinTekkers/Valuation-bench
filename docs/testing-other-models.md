@@ -55,6 +55,20 @@ Examples of `OPENAI_BASE_URL`:
 and the misses grouped by diagnosis (e.g. which convention the model used
 instead of the right one). `results.jsonl` has every output.
 
+When the task directory has a `set.key` (32 random bytes) and a `set.version`
+(one line, e.g. `0.2`), `summary.json` also gets a `task_set`: an
+HMAC-SHA256 hex digest, under that key, of the set version and the sorted ids
+of the tasks scored. It never depends on the adapter, model, reasoning level,
+date or score, so two rows on the leaderboard were scored on the same tasks
+when their `task_set` **and** `track` both match (on a set where every task is
+on both tracks, the two tracks share a `task_set`). A set with no `set.key`
+writes no `task_set`. `tasks/dev-v0.2` ships its key; `tasks/dev` has none.
+`set.version` should agree with the `--test-set` given to `leaderboard`;
+nothing checks that. A `--limit` run gets its own `task_set`. On a set with
+analyst-only tasks, a closed-book `grade` differs from a closed-book `run`:
+`grade` scores every task in the set, counting unanswered ones as zero,
+while `run` skips the analyst-only ones.
+
 A run resumes where it stopped if you rerun the same command.
 
 ## Option 2: any other model or agent
