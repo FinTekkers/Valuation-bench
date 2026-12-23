@@ -53,9 +53,34 @@ The analyst sandbox (`src/valuation_bench/sandbox.py`) enforces these rules on e
 - **Privileges:** `no_new_privs` is set, all capabilities are dropped and `sudo` fails.
 - **Fail closed:** if any rule cannot be put in place the code does not run, and the call is an
   infrastructure error, never a graded reply.
-- **Limits:** 60 seconds per call, 12 tool calls per task, 900 seconds per CLI run.
+- **Limits:** 60 seconds per call, 12 tool calls per task, 900 seconds per run. A task may set its
+  own in an optional `limits` object (`sandbox_s`, `max_calls`, `timeout_s`); every adapter enforces
+  `timeout_s`, the API adapters with a deadline across their tool loop.
 
 A sandbox venv must be built from the system Python under `/usr` and live outside `/tmp`.
+
+## The Fed P&L analyst task
+
+`bonds.fed-pnl-analyst` (`src/valuation_bench/templates/fed_pnl_analyst.py`): the profit and loss of
+the Federal Reserve's SOMA Treasury bills, notes and bonds and TIPS over a window, from raw public files
+only: the NY Fed's weekly SOMA holdings and outright operation results, FiscalData auctions (SOMA's
+add-ons at auction), FedInvest prices on the window ends and BLS CPI-U. FRNs and mortgage-backed
+securities are left out. The model reports the market value at both ends, the total result and its four
+parts (interest, maturities, sales, change in market value). The question defines each part in words,
+with weighted-average cost per CUSIP and the order of the prices a holding costs.
+
+- **Data:** frozen as published under `src/valuation_bench/data/fed_pnl/` by
+  `scripts/freeze_fed_pnl.py`; tasks ship their window's cut and run offline.
+- **Two calculations:** an event replay and a cash identity on the weekly holdings files with a
+  closed-form average cost. Both give every part and agree within a tenth of tolerance.
+- **Comparisons (tests only):** each year 2011-2025 is checked against FinTekkers' `/free/soma-pnl`
+  totals (totals only: its ledger keeps FIFO lots) and against the Fed's audited statements (interest
+  income, realised gains and the change in unrealised gains on Treasury securities), in `tests/fixtures/`.
+- **Mistakes named:** `bill-discount-as-price`, `missed-inflation-accretion`,
+  `missed-coupons-or-maturities`, `par-as-cost`.
+- **Practice only:** one 2011-2025 task and four shorter windows ship in `tasks/practice-fed-pnl/`;
+  their windows are listed in `data/fed_pnl/practice_windows.json`, and a scored draw never uses one.
+  The template is left out of generated dev and test sets.
 
 ## Scoring
 
@@ -68,6 +93,7 @@ A sandbox venv must be built from the system Python under `/usr` and live outsid
 ## Sets
 
 - Public dev set (~100 tasks, with answers): this repository.
+- Public practice set: the Fed P&L analyst windows, answers kept beside the tasks.
 - Private test set (~400 tasks): `FinTekkers/valuation-bench-private`.
   Answers never leave it. Refreshed quarterly.
 

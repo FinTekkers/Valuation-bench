@@ -132,6 +132,25 @@
         }
       },
       "description": "Raw data files, stored at tasks/<set>/files/<id>/<name>, copied into the analyst sandbox's working directory."
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeout_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sandbox_s": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "Per-task run limits: tool calls, seconds per run and seconds per sandbox call. Absent: 12 calls, 900 s, 60 s."
     }
   }
 }

@@ -11,8 +11,10 @@ def test_schema_is_valid():
     Draft202012Validator.check_schema(SCHEMA)
 
 
-def test_every_dev_task_matches_the_schema():
+def test_every_shipped_task_matches_the_schema():
     validator = Draft202012Validator(SCHEMA)
-    for path in sorted((ROOT / "tasks").glob("dev*/*.json")):
+    paths = sorted((ROOT / "tasks").glob("*/*.json"))
+    assert {p.parent.name for p in paths} >= {"dev", "dev-v0.2", "practice-fed-pnl"}
+    for path in paths:
         errors = sorted(validator.iter_errors(json.loads(path.read_text())), key=str)
         assert not errors, f"{path.name}: {errors[0].message}"

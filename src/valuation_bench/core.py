@@ -87,6 +87,7 @@ class Instance:
     sources: list[str] = field(default_factory=list)  # how the answers were computed
     tracks: list[str] = field(default_factory=list)  # empty: both tracks; data tasks: ["analyst"]
     files: list[DataFile] = field(default_factory=list)  # raw data files (analyst track)
+    limits: dict | None = None  # run limits (max_calls, timeout_s, sandbox_s); None: the defaults
 
     def task_json(self, with_answers: bool) -> dict:
         outs = []
@@ -112,6 +113,8 @@ class Instance:
         if self.files:
             d["files"] = [{"name": f.name, **({"description": f.description} if f.description else {}),
                            "sha256": hashlib.sha256(f.data).hexdigest()} for f in self.files]
+        if self.limits:
+            d["limits"] = dict(self.limits)
         return d
 
     def answer_json(self) -> dict:

@@ -1,5 +1,8 @@
 """The analyst track's Python sandbox: numpy only, time-limited, and walled off from the host.
 
+Each call is limited to 60 seconds unless the caller passes its own `timeout` or (for `vbpy`)
+$VB_SANDBOX_S holds the task's limit.
+
 `vbpy` (scripts/vbpy) and the API adapters run task code through run(). The code runs with the
 sandbox venv's interpreter (numpy and nothing else, so finance libraries such as QuantLib are
 unavailable by construction) under these rules, set up by sandbox_init.py:
@@ -61,10 +64,26 @@ def clear_scratch(cwd: str | os.PathLike | None) -> None:
         shutil.rmtree(scratch_dir(cwd), ignore_errors=True)
 
 
-def run(code: str, timeout: int = 60, cwd: str | None = None, venv: Path | None = None) -> str:
+class _Default(int):
+    """The default call limit, told apart from an explicit `timeout=60`."""
+
+
+DEFAULT_S = _Default(60)
+
+
+def call_limit(timeout: int) -> int:
+    """`timeout` if given; for the default, $VB_SANDBOX_S (a task's own limit, which the CLI
+    adapter passes to vbpy) read at call time, else 60."""
+    if type(timeout) is _Default:
+        return int(os.environ.get("VB_SANDBOX_S") or timeout)
+    return timeout
+
+
+def run(code: str, timeout: int = DEFAULT_S, cwd: str | None = None, venv: Path | None = None) -> str:
     """Run `code` in the sandbox with `cwd` (the task's data files; default $VB_WORKDIR) as its
     working directory; return stdout/stderr. Raises SandboxUnavailable, never runs the code
     with a rule missing."""
+    timeout = call_limit(timeout)
     cwd = cwd or os.environ.get("VB_WORKDIR") or None
     if venv is None:
         try:

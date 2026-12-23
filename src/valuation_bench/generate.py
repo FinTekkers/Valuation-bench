@@ -3,9 +3,12 @@
     python -m valuation_bench.generate dev  --seed 1 --per-template 4 --out tasks/dev
     python -m valuation_bench.generate test --seed <secret> --per-template 16 \
         --out ../valuation-bench-private/tasks/test --answers ../valuation-bench-private/answers
+    python -m valuation_bench.generate practice --out tasks/practice-fed-pnl --answers answers/practice-fed-pnl
 
 The dev set embeds answers in each task file (and writes answers/ beside it);
-the test set writes tasks without answers plus separate answer records.
+the test set writes tasks without answers plus separate answer records. The practice set is the
+Fed P&L analyst task on its published practice windows: tasks without answers, answers beside
+them. Its template (PRACTICE_ONLY) is left out of the dev and test sets.
 """
 from __future__ import annotations
 
@@ -14,6 +17,10 @@ from pathlib import Path
 
 from .core import REGISTRY, generate, write_files, write_json
 from .templates import load_all
+
+# Templates that ship only as published practice windows, never in a generated dev or test set
+# (adding one to a scored set is an owner call).
+PRACTICE_ONLY = ("bonds.fed-pnl-analyst",)
 
 # The v0.2 set: the hard and chained bond templates, a floor of v0.1 bond templates, the analyst
 # data tasks (raw files in, a report out), and every v0.1 equities, rates-fx and options template
@@ -27,14 +34,17 @@ def v02_templates() -> list[str]:
     equities, rates-fx and options template (owner, 18 Dec: v0.2 keeps all areas)."""
     load_all()
     return sorted(n for n in REGISTRY
-                  if n.endswith(("-hard", "-chained", "-analyst")) or n in V02_FLOOR
-                  or REGISTRY[n].area in ("equities", "rates-fx", "options"))
+                  if n not in PRACTICE_ONLY and (n.endswith(("-hard", "-chained", "-analyst")) or n in V02_FLOOR
+                                                 or REGISTRY[n].area in ("equities", "rates-fx", "options")))
 
 
-def build(seed: int, per_template: int, areas: list[str] | None = None, templates: list[str] | None = None):
+def build(seed: int, per_template: int, areas: list[str] | None = None, templates: list[str] | None = None,
+          exclude: tuple[str, ...] = PRACTICE_ONLY):
     load_all()
     for name in sorted(REGISTRY):
         t = REGISTRY[name]
+        if name in exclude:
+            continue
         if areas and t.area not in areas:
             continue
         if templates is not None and name not in templates:
@@ -45,8 +55,8 @@ def build(seed: int, per_template: int, areas: list[str] | None = None, template
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("set", choices=["dev", "test"])
-    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("set", choices=["dev", "test", "practice"])
+    p.add_argument("--seed", type=int, help="required for dev and test")
     p.add_argument("--per-template", type=int, default=4)
     p.add_argument("--area", action="append")
     p.add_argument("--suite", choices=["all", "v0.2"], default="all", help="v0.2: the v0.2 template set")
@@ -54,8 +64,15 @@ def main(argv=None) -> None:
     p.add_argument("--answers", type=Path)
     a = p.parse_args(argv)
     answers_dir = a.answers or a.out.parent / "answers" / a.out.name
+    if a.set == "practice":
+        from .templates import fed_pnl_analyst
+        insts = fed_pnl_analyst.practice_instances()
+    elif a.seed is None:
+        p.error(f"--seed is required for the {a.set} set")
+    else:
+        insts = build(a.seed, a.per_template, a.area, v02_templates() if a.suite == "v0.2" else None)
     n = 0
-    for inst in build(a.seed, a.per_template, a.area, v02_templates() if a.suite == "v0.2" else None):
+    for inst in insts:
         write_json(a.out / f"{inst.id}.json", inst.task_json(with_answers=a.set == "dev"))
         write_json(answers_dir / f"{inst.id}.json", inst.answer_json())
         write_files(a.out, inst)

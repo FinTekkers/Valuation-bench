@@ -1,0 +1,10 @@
+{
+  "description": "The Fed P&L analyst task's public practice windows (bonds.fed-pnl-analyst). Each ships as tasks/practice-fed-pnl/<id>.json; a scored draw never uses one of these windows. Every start and end is a SOMA weekly as-of date with its own FedInvest prices.",
+  "windows": [
+    {"id": "fed-pnl-2011-2025", "start": "2010-12-29", "end": "2025-12-31", "label": "2011 to 2025"},
+    {"id": "fed-pnl-2011-09-to-2012-06", "start": "2011-09-28", "end": "2012-06-27", "label": "Operation Twist sales"},
+    {"id": "fed-pnl-2013-05-to-2014-04", "start": "2013-05-29", "end": "2014-04-30", "label": "Taper"},
+    {"id": "fed-pnl-2020-03-to-2020-09", "start": "2020-03-25", "end": "2020-09-30", "label": "COVID buying"},
+    {"id": "fed-pnl-2022-06-to-2023-05", "start": "2022-06-29", "end": "2023-05-31", "label": "QT run-off"}
+  ]
+}
