@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
-from . import __version__, adapters
+from . import __version__, adapters, fingerprint
 from .grade import grade
 from .prompt import render
 
@@ -84,12 +84,17 @@ def summarise(results: list[dict], tasks: dict, meta: dict) -> dict:
             "cost_usd": round(sum(costs), 4)}
 
 
-def write_results(out: Path, rows: list[dict], tasks: dict, meta: dict) -> dict:
+def write_results(out: Path, rows: list[dict], tasks: dict, meta: dict,
+                  tasks_dir: Path | None = None) -> dict:
+    # Before anything is written, so a bad set.key leaves no half-written run.
+    task_set = fingerprint.task_set(tasks_dir, [r["id"] for r in rows]) if tasks_dir else None
     out.mkdir(parents=True, exist_ok=True)
     with (out / "results.jsonl").open("w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     summary = summarise(rows, tasks, meta)
+    if task_set is not None:
+        summary["task_set"] = task_set
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
@@ -122,6 +127,7 @@ def cmd_run(a) -> None:
     if a.limit:
         tasks = dict(list(tasks.items())[: a.limit])
     answers = answers_for(tasks, a.answers, a.tasks)
+    fingerprint.task_set(a.tasks, tasks)  # a bad set.key fails here, before any model call
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
     replies_path = out / "replies.jsonl"
@@ -185,7 +191,8 @@ def cmd_run(a) -> None:
         rows.append({**asdict(g), "meta": rec["meta"]})
     s = write_results(out, rows, tasks, {"model": a.adapter, "track": a.track, "set": a.set,
                                          "reasoning": a.effort or "default",
-                                         "run_date": dt.date.today().isoformat()})
+                                         "run_date": dt.date.today().isoformat()},
+                      tasks_dir=a.tasks)
     print(json.dumps(s, indent=2))
 
 
@@ -218,7 +225,8 @@ def cmd_grade(a) -> None:
         rows.append({**asdict(grade(answers[tid], "")), "meta": {"error": "no reply"}})
     s = write_results(a.out, rows, tasks, {"model": model, "track": track, "set": a.set,
                                            "reasoning": a.reasoning,
-                                           "run_date": dt.date.today().isoformat(), "submitted": True})
+                                           "run_date": dt.date.today().isoformat(), "submitted": True},
+                      tasks_dir=a.tasks)
     print(json.dumps(s, indent=2))
 
 
