@@ -24,7 +24,7 @@ Content, in this order:
    - **Treasury floating rate notes**: Give accrued interest and the next interest payment when the index changes inside the period. (Market conventions)
    - **Corporate bonds, including callable**: A bond trades far above its call price just before its first call date: give the yield to each call date and the yield to worst. (Market conventions)
    - **Bond portfolios and accounts**: From the Federal Reserve's raw SOMA holdings file, prices and CPI, produce a position report: market value, accrued interest, DV01 and duration. (Messy data)
-   - **Fed P&L**: From the Fed's SOMA holdings at the start and end of a period, with prices and CPI, split the change in market value into price effect, accrued income, inflation accretion, coupons, runoff and purchases. (Messy data)
+   - **Fed P&L**: From the Fed's raw records of its Treasury holdings, purchases, sales and auctions, with prices and CPI, work out what the portfolio made or lost over a period, split into interest, maturities, sales and change in market value. (Messy data)
    - **Common stock**: Clean a messy vendor price and dividend table, then give the total return with dividends reinvested. (Messy data)
    - **ETFs and equity portfolios**: Give a portfolio's look-through exposure to one stock, held directly, through ETFs and through ETFs inside ETFs. (Single-step)
    - **FX spot and crosses**: Give a two-way NZD/CAD cross a client would get dealing through USD on two dealer quotes. (Multi-step)
