@@ -10,6 +10,9 @@ Status: being built. See [docs/design.md](docs/design.md).
 
 - `schema/task.schema.json`: the task format.
 - `tasks/dev/`: the public dev set, with answers.
+- `tasks/practice-fed-pnl/`: the Fed P&L analyst practice tasks (answers in
+  `answers/practice-fed-pnl/`): the Federal Reserve's Treasury portfolio profit
+  and loss for 2011 to 2025 and four shorter windows, from raw public files.
 - `src/valuation_bench/`: the grader and the run harness.
 
 The scored test set and its answers live in a private repository and are

@@ -1,0 +1,136 @@
+{
+  "id": "fed-pnl-2013-05-to-2014-04",
+  "area": "bonds",
+  "level": 4,
+  "template": "bonds.fed-pnl-analyst",
+  "instrument": {
+    "portfolio": "Federal Reserve SOMA: Treasury bills, notes and bonds and TIPS (FRNs and mortgage-backed securities left out)",
+    "holdings_file": "soma_tsy_holdings_weekly.jsonl.gz",
+    "weekly_files": 49,
+    "operations_file": "nyfed_tsy_operations.json.gz",
+    "auctions_file": "fiscaldata_auctions.json.gz"
+  },
+  "market": {
+    "start_date": "2013-05-29",
+    "end_date": "2014-04-30",
+    "price_files": [
+      "fedinvest_securityprice_2013-05-29.csv",
+      "fedinvest_securityprice_2014-04-30.csv"
+    ],
+    "price_column": "end of day",
+    "cpi_file": "bls_cpi_u_CUUR0000SA0.json"
+  },
+  "question": "You cover the Federal Reserve's System Open Market Account (SOMA). Work out the profit and loss of its Treasury bills, notes and bonds and TIPS from 2013-05-29 to 2014-04-30, from the raw files only. Floating rate notes and mortgage-backed securities are left out: the files hold no FRN rows, operations or auctions. The book on 2013-05-29 is the holdings file's rows for that date. After that it changes only through NY Fed outright purchases and sales (on their settlement dates), SOMA's add-ons at Treasury auctions (the auction record's SOMA accepted amount, on the issue date) and maturities; the weekly holdings rows let you check the book (a row that differs from the events by less than 1,000 dollars of par is rounding in the feed: follow the events). Value a holding at FedInvest's end of day price for the date, a clean price per 100 (a TIPS's real price), plus accrued interest, both on inflation-adjusted principal for a TIPS: its par times Treasury's index ratio for the date (with Treasury's rule for a CPI month BLS never published). Coupons are semiannual on the schedule back from maturity, paid on their scheduled dates, and accrue by actual days in the coupon period; a TIPS's coupon is paid on its inflation-adjusted principal and its principal at maturity is the larger of that and par. Report market_value_start and market_value_end, the book's market value on each date, and total_result: the change in market value plus everything the book received (coupons, principal repaid at maturity, sale proceeds with their accrued interest) less everything it paid (purchases and auction add-ons, with their accrued interest). Split the total into four parts that add up to it. interest: the coupons received, plus accrued interest held at the end less that held at the start, plus accrued interest received in sales less accrued interest paid in purchases, plus TIPS inflation accretion (par times the rise in the index ratio while held). maturities: the principal repaid at maturity less the cost of the holdings that matured. sales: the sale proceeds without accrued interest less the cost of the holdings sold. change_in_market_value: the book's market value without accrued interest at the end less its cost at the end. Keep a weighted-average cost per CUSIP, without accrued interest (accrued interest paid belongs to interest). The price each holding costs, in this order: the NY Fed operation's weighted average accepted price for a purchase or sale (a bill operation quotes a discount rate: its price is the one that rate gives on the settlement date; where the results show no price, FedInvest's end of day price on the operation date); the auction price for an add-on (a TIPS's unadjusted price); and for the book already held on 2013-05-29, FedInvest's end of day price on that date. A TIPS's cost is on inflation-adjusted principal: its real price times the index ratio on the date it is bought, rising by par times the rise in the index ratio while held (the same accretion as in interest). A sale or a maturity takes out the CUSIP's average cost at the time. Events on the same date go in this order: coupons, maturities, auction add-ons, purchases, sales.",
+  "outputs": [
+    {
+      "name": "market_value_start",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0001,
+        "floor": 5000000.0
+      },
+      "description": "market value of the book on the start date"
+    },
+    {
+      "name": "market_value_end",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0001,
+        "floor": 5000000.0
+      },
+      "description": "market value of the book on the end date"
+    },
+    {
+      "name": "total_result",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0001,
+        "floor": 5000000.0
+      },
+      "description": "profit (positive) or loss over the window"
+    },
+    {
+      "name": "interest",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0001,
+        "floor": 5000000.0
+      },
+      "description": "interest, as defined"
+    },
+    {
+      "name": "maturities",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0001,
+        "floor": 5000000.0
+      },
+      "description": "result on maturities, as defined"
+    },
+    {
+      "name": "sales",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0001,
+        "floor": 5000000.0
+      },
+      "description": "result on sales, as defined"
+    },
+    {
+      "name": "change_in_market_value",
+      "unit": "USD",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.0001,
+        "floor": 5000000.0
+      },
+      "description": "end market value excluding accrued interest less end cost"
+    }
+  ],
+  "tracks": [
+    "analyst"
+  ],
+  "files": [
+    {
+      "name": "soma_tsy_holdings_weekly.jsonl.gz",
+      "description": "NY Fed SOMA Treasury holdings for every weekly as-of date from 2013-05-29 to 2014-04-30: one reply of the NY Fed Markets API's SOMA Treasury holdings by as-of date per line, as served, with the FRN rows taken out (gzip)",
+      "sha256": "19eac7077750bbe71e10cff9de410a521d2c2a8a021f14b313e8785e15626255"
+    },
+    {
+      "name": "nyfed_tsy_operations.json.gz",
+      "description": "NY Fed Markets API Treasury outright operation results (purchases and sales, with each security's accepted par and prices) settling after 2013-05-29 and on or before 2014-04-30, as served, FRN and agency debt operations taken out (gzip)",
+      "sha256": "0b992529f7ae9e8bade541a4eee90bbf46aa8443082db6c58c6c578c0e254354"
+    },
+    {
+      "name": "fiscaldata_auctions.json.gz",
+      "description": "FiscalData Treasury auctions (auctions_query) rows, unchanged: every auction to 2014-04-30 of each security in the holdings or operations files, and every auction issued in the window with SOMA add-ons (FRNs taken out) (gzip)",
+      "sha256": "f22723a1cd3d406eb39fdd42dd234f9f1fa495e3271cd01ff745e6a8dfe7c7db"
+    },
+    {
+      "name": "fedinvest_securityprice_2013-05-29.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2013-05-29 (securityprice.csv as downloaded; no header: CUSIP, security type, rate, maturity date, call date, buy, sell, end of day)",
+      "sha256": "d88673425bb1bd47efce977cb6f4668cc1b19e8516a50f124310aab6c6d9c8a3"
+    },
+    {
+      "name": "fedinvest_securityprice_2014-04-30.csv",
+      "description": "TreasuryDirect FedInvest security prices for 2014-04-30 (as above)",
+      "sha256": "e1a3457e5ccf43b99840698b8cd2b4226e8b1a43541e0142eaae6c266949d2c5"
+    },
+    {
+      "name": "bls_cpi_u_CUUR0000SA0.json",
+      "description": "BLS Public Data API CPI-U, U.S. city average, all items, not seasonally adjusted (series CUUR0000SA0): every month from 2009 that BLS had published by 2014-04-30, newest first",
+      "sha256": "d6b26372a4571bef85aba33daa0f622543a6f3ff9e3ec22a017cec134edb2d58"
+    }
+  ],
+  "limits": {
+    "max_calls": 24,
+    "timeout_s": 1800,
+    "sandbox_s": 120
+  }
+}

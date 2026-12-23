@@ -99,6 +99,16 @@ def write_results(out: Path, rows: list[dict], tasks: dict, meta: dict,
     return summary
 
 
+LIMIT_KEYS = {"timeout_s": "timeout", "max_calls": "max_calls", "sandbox_s": "sandbox_s"}
+
+
+def run_limits(task: dict) -> dict:
+    """adapters.run keyword arguments for the task's own `limits`; the adapters' defaults
+    (900 s, 12 calls, 60 s per sandbox call) for any it does not set."""
+    limits = task.get("limits") or {}
+    return {arg: limits[key] for key, arg in LIMIT_KEYS.items() if key in limits}
+
+
 def task_workdir(tasks_dir: Path, task: dict) -> str | None:
     """A fresh copy of the task's data files (tasks/<set>/files/<id>/), or None if it has none."""
     if not task.get("files"):
@@ -140,7 +150,8 @@ def cmd_run(a) -> None:
         prompt = render(_public(tasks[tid]), a.track)
         workdir = task_workdir(a.tasks, tasks[tid])
         try:
-            reply, meta = adapters.run(a.adapter, prompt, a.track, effort=a.effort, workdir=workdir)
+            reply, meta = adapters.run(a.adapter, prompt, a.track, effort=a.effort, workdir=workdir,
+                                       **run_limits(tasks[tid]))
         except adapters.LimitHit as exc:
             stop["why"] = f"usage limit: {exc}"
             return None

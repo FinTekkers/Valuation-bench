@@ -1,0 +1,22 @@
+{
+ "source": "https://www.fintekkers.org/free/soma-pnl (its __data.json), captured 2026-12-23: FinTekkers ledger-service Position/Search on the 'Federal Reserve SOMA Holdings' portfolio as of 31 December 2010-2025",
+ "scope": "Treasury bills, notes, bonds and TIPS; FRNs, agency MBS and cash left out, as the page does. Each year's total only: the change in the sum of COUPON_INCOME, MATURITY_PROFIT_LOSS, REALIZED_PROFIT_LOSS and PROFIT_LOSS from one 31 December to the next. The ledger keeps FIFO lots, so its parts are not comparable with a weighted-average split; only totals are.",
+ "unit": "USD",
+ "totals": {
+  "2011": 164577539088.41,
+  "2012": 58244400864.52,
+  "2013": -131730905175.59,
+  "2014": 220985942030.1,
+  "2015": 18487654944.49,
+  "2016": 41842208089.19,
+  "2017": 78095167984.41,
+  "2018": 10481199439.76,
+  "2019": 161762516940.67,
+  "2020": 224336214829.97,
+  "2021": -71883001497.34,
+  "2022": -692414154133.37,
+  "2023": 192997641067.97,
+  "2024": 32291234819.31,
+  "2025": 223779432706.66
+ }
+}

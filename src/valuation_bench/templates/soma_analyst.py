@@ -121,9 +121,14 @@ def fedinvest_text(w: date) -> str:
     return _read(f"fedinvest_{iso(w)}.csv.gz").decode("latin-1")
 
 
+def price_table(text: str) -> dict[str, list[str]]:
+    """FedInvest securityprice.csv rows by CUSIP (no header; SELL and EOD are column indexes)."""
+    return {r.split(",")[0]: r.split(",") for r in text.splitlines() if r.strip()}
+
+
 @cache
 def prices(w: date) -> dict[str, list[str]]:
-    return {r.split(",")[0]: r.split(",") for r in fedinvest_text(w).splitlines() if r.strip()}
+    return price_table(fedinvest_text(w))
 
 
 def _cpi_lines() -> list[str]:
@@ -245,13 +250,16 @@ def frn_period(maturity: date, d: date) -> tuple[date, date]:
     return cds[0], cds[1]
 
 
-def own_line(w: date, row: dict, conv: Conv = Conv(), need_md: bool = True) -> dict:
+def own_line(w: date, row: dict, conv: Conv = Conv(), need_md: bool = True, px: dict | None = None,
+             cpis: dict | None = None, base_cpi: float | None = None) -> dict:
     """Clean price, accrued per 100, index ratio, market value, accrued, modified duration and
-    inflation compensation for one feed row, from the raw files."""
+    inflation compensation for one feed row, from the raw files. Another template's own files
+    may stand in: `px` a price table (price_table), `cpis` CPI-U by (year, month) and
+    `base_cpi` a TIPS's reference CPI on its dated date."""
     k, par = kind(row), float(row["parValue"])
     mat = date.fromisoformat(row["maturityDate"])
     settle = add_business_days(w, conv.settle_lag, SIFMA) if conv.settle_lag else w
-    clean = float(prices(w)[row["cusip"]][conv.col])
+    clean = float((prices(w) if px is None else px)[row["cusip"]][conv.col])
     a100, ratio, md = 0.0, 1.0, None
     if k == "bill":
         t = (mat - settle).days
@@ -268,8 +276,9 @@ def own_line(w: date, row: dict, conv: Conv = Conv(), need_md: bool = True) -> d
             if conv.fed_ic:
                 ratio = 1 + float(row["inflationCompensation"]) / par
             else:
-                base = float(tips_records()[row["cusip"]]["ref_cpi_on_dated_date"])
-                ratio = index_ratio(settle + timedelta(conv.ratio_lag), cpi(), base)
+                base = (float(tips_records()[row["cusip"]]["ref_cpi_on_dated_date"]) if base_cpi is None
+                        else base_cpi)
+                ratio = index_ratio(settle + timedelta(conv.ratio_lag), cpi() if cpis is None else cpis, base)
     if k == "frn" and not conv.frn_accrued:
         a100 = 0.0
     if not conv.dirty:

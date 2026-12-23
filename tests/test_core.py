@@ -172,3 +172,39 @@ def test_data_tasks_run_only_on_the_analyst_track_with_their_files(monkeypatch, 
     summary = _json.loads((tmp_path / "an" / "summary.json").read_text())
     assert summary["tasks"] == 2 and summary["track"] == "analyst"  # old name accepted, recorded as analyst
     assert seen[("analyst", True)] == "cusip,par\nX,100\n"
+
+
+def test_task_limits_reach_the_adapter_through_cli_run(monkeypatch, tmp_path):
+    import json as _json
+    import shutil
+    from pathlib import Path
+
+    from jsonschema import Draft202012Validator
+
+    from valuation_bench import adapters, cli
+
+    root = Path(__file__).resolve().parent.parent
+    long_id, dev_id = "fed-pnl-2011-2025", "bonds-accrued-interest-2027-000"
+    long_task = _json.loads((root / "tasks" / "practice-fed-pnl" / f"{long_id}.json").read_text())
+    schema = _json.loads((root / "schema" / "task.schema.json").read_text())
+    assert not list(Draft202012Validator(schema).iter_errors(long_task))
+    tdir, adir = tmp_path / "tasks" / "mixed", tmp_path / "answers-mixed"
+    shutil.copytree(root / "tasks" / "practice-fed-pnl" / "files" / long_id, tdir / "files" / long_id)
+    adir.mkdir()
+    for d, tid in (("practice-fed-pnl", long_id), ("dev-v0.2", dev_id)):
+        shutil.copy(root / "tasks" / d / f"{tid}.json", tdir / f"{tid}.json")
+        shutil.copy(root / "answers" / d / f"{tid}.json", adir / f"{tid}.json")
+    import inspect
+    defaults = {k: v.default for k, v in inspect.signature(adapters.run).parameters.items()}
+    assert (defaults["timeout"], defaults["max_calls"], defaults["sandbox_s"]) == (900, 12, 60)
+    seen = {}
+
+    def record(adapter, prompt, track, workdir=None, **kw):
+        seen["long" if "SOMA" in prompt else "dev"] = kw
+        return "no answer", {}
+
+    monkeypatch.setattr(adapters, "run", record)
+    cli.main(["run", "--tasks", str(tdir), "--answers", str(adir), "--adapter", "x:y", "--track", "analyst",
+              "--out", str(tmp_path / "run")])
+    assert seen["long"] == {"effort": None, "timeout": 3600, "max_calls": 40, "sandbox_s": 300}
+    assert seen["dev"] == {"effort": None}  # no limits: adapters.run's own defaults (12 calls, 900 s, 60 s)

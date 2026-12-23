@@ -1,0 +1,92 @@
+{
+  "id": "fed-pnl-2022-06-to-2023-05",
+  "answers": {
+    "market_value_start": 5548886202740.803,
+    "market_value_end": 4791103044362.649,
+    "total_result": -28913992078.597534,
+    "interest": 117316076575.10872,
+    "maturities": 11017081364.664581,
+    "sales": -989933.3359936215,
+    "change_in_market_value": -157246160085.0371
+  },
+  "check": {
+    "market_value_start": 5548886202740.803,
+    "market_value_end": 4791103044362.649,
+    "total_result": -28913992078.597656,
+    "interest": 117316076575.10873,
+    "maturities": 11017081364.664574,
+    "sales": -989933.335993618,
+    "change_in_market_value": -157246160085.04102
+  },
+  "variants": {
+    "bill-discount-as-price": {
+      "total_result": -28844211232.461132,
+      "change_in_market_value": -157176379238.89844
+    },
+    "missed-inflation-accretion": {
+      "interest": 96783770824.29272,
+      "maturities": 11687419811.616585,
+      "change_in_market_value": -137384192781.17383
+    },
+    "missed-coupons-or-maturities": {
+      "total_result": -1847229600731.2183,
+      "interest": 11650236963.423729,
+      "maturities": -1701632687676.2688
+    },
+    "par-as-cost": {
+      "total_result": -254247253927.0495,
+      "maturities": -1.9073486328125e-06,
+      "change_in_market_value": -371557527362.1582
+    }
+  },
+  "sources": [
+    "answers: event replay from the raw files (weighted-average cost per CUSIP and a cash ledger; market values by soma_analyst.own_line: act/act ICMA accrual, Treasury index ratios)",
+    "check: cash identity on the weekly holdings files (each week's par change matched to the events), QuantLib coupon schedules and accrued interest, exact-fraction index ratios, closed-form weighted-average cost"
+  ],
+  "tolerances": {
+    "market_value_start": {
+      "kind": "relative",
+      "value": 0.0001,
+      "floor": 5000000.0
+    },
+    "market_value_end": {
+      "kind": "relative",
+      "value": 0.0001,
+      "floor": 5000000.0
+    },
+    "total_result": {
+      "kind": "relative",
+      "value": 0.0001,
+      "floor": 5000000.0
+    },
+    "interest": {
+      "kind": "relative",
+      "value": 0.0001,
+      "floor": 5000000.0
+    },
+    "maturities": {
+      "kind": "relative",
+      "value": 0.0001,
+      "floor": 5000000.0
+    },
+    "sales": {
+      "kind": "relative",
+      "value": 0.0001,
+      "floor": 5000000.0
+    },
+    "change_in_market_value": {
+      "kind": "relative",
+      "value": 0.0001,
+      "floor": 5000000.0
+    }
+  },
+  "units": {
+    "market_value_start": "USD",
+    "market_value_end": "USD",
+    "total_result": "USD",
+    "interest": "USD",
+    "maturities": "USD",
+    "sales": "USD",
+    "change_in_market_value": "USD"
+  }
+}

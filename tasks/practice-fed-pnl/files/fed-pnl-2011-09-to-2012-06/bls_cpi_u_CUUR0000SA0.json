@@ -1,0 +1,382 @@
+{
+ "status": "REQUEST_SUCCEEDED",
+ "message": [],
+ "Results": {
+  "series": [
+   {
+    "seriesID": "CUUR0000SA0",
+    "data": [
+     {
+      "year": "2012",
+      "period": "M05",
+      "periodName": "May",
+      "value": "229.815",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2012",
+      "period": "M04",
+      "periodName": "April",
+      "value": "230.085",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2012",
+      "period": "M03",
+      "periodName": "March",
+      "value": "229.392",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2012",
+      "period": "M02",
+      "periodName": "February",
+      "value": "227.663",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2012",
+      "period": "M01",
+      "periodName": "January",
+      "value": "226.665",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M12",
+      "periodName": "December",
+      "value": "225.672",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M11",
+      "periodName": "November",
+      "value": "226.230",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M10",
+      "periodName": "October",
+      "value": "226.421",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M09",
+      "periodName": "September",
+      "value": "226.889",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M08",
+      "periodName": "August",
+      "value": "226.545",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M07",
+      "periodName": "July",
+      "value": "225.922",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M06",
+      "periodName": "June",
+      "value": "225.722",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M05",
+      "periodName": "May",
+      "value": "225.964",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M04",
+      "periodName": "April",
+      "value": "224.906",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M03",
+      "periodName": "March",
+      "value": "223.467",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M02",
+      "periodName": "February",
+      "value": "221.309",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2011",
+      "period": "M01",
+      "periodName": "January",
+      "value": "220.223",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M12",
+      "periodName": "December",
+      "value": "219.179",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M11",
+      "periodName": "November",
+      "value": "218.803",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M10",
+      "periodName": "October",
+      "value": "218.711",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M09",
+      "periodName": "September",
+      "value": "218.439",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M08",
+      "periodName": "August",
+      "value": "218.312",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M07",
+      "periodName": "July",
+      "value": "218.011",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M06",
+      "periodName": "June",
+      "value": "217.965",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M05",
+      "periodName": "May",
+      "value": "218.178",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M04",
+      "periodName": "April",
+      "value": "218.009",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M03",
+      "periodName": "March",
+      "value": "217.631",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M02",
+      "periodName": "February",
+      "value": "216.741",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2010",
+      "period": "M01",
+      "periodName": "January",
+      "value": "216.687",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M12",
+      "periodName": "December",
+      "value": "215.949",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M11",
+      "periodName": "November",
+      "value": "216.330",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M10",
+      "periodName": "October",
+      "value": "216.177",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M09",
+      "periodName": "September",
+      "value": "215.969",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M08",
+      "periodName": "August",
+      "value": "215.834",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M07",
+      "periodName": "July",
+      "value": "215.351",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M06",
+      "periodName": "June",
+      "value": "215.693",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M05",
+      "periodName": "May",
+      "value": "213.856",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M04",
+      "periodName": "April",
+      "value": "213.240",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M03",
+      "periodName": "March",
+      "value": "212.709",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M02",
+      "periodName": "February",
+      "value": "212.193",
+      "footnotes": [
+       {}
+      ]
+     },
+     {
+      "year": "2009",
+      "period": "M01",
+      "periodName": "January",
+      "value": "211.143",
+      "footnotes": [
+       {}
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

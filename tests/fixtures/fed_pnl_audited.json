@@ -1,0 +1,557 @@
+{
+ "source": "Federal Reserve Banks, Combined Financial Statements (audited), 2011-2025",
+ "lines": {
+  "interest_income_treasury": "Combined Statements of Operations, Interest income: System Open Market Account: Treasury securities, net",
+  "treasury_gains_net": "Other items of income (loss): System Open Market Account: Treasury securities gains (losses), net (the realized gains in the SOMA note's change table)",
+  "unrealized_change": "SOMA note: change in cumulative unrealized gains (losses) on Treasury securities (fair value less amortized cost)"
+ },
+ "basis": "amortised cost; Treasury securities including FRNs. A year's total is the sum of its three lines: on any cost basis interest plus realised plus the change in unrealised gains is the same total.",
+ "unit": "USD",
+ "years": {
+  "2011": {
+   "interest_income_treasury": {
+    "value": 42257000000,
+    "how": "2011 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2011.pdf",
+      "page": 7,
+      "text": "Treasury securities, net 42,257"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 2258000000,
+    "how": "as stated",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2011.pdf",
+      "page": 7,
+      "text": "Treasury securities gains, net 2,258"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": 120339000000,
+    "how": "(1,916,546 - 1,750,277) - (1,112,882 - 1,066,952): fair value less amortized cost at 31 Dec 2011 less the same at 31 Dec 2010",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2011.pdf",
+      "page": 30,
+      "text": "Total Treasury securities 1,663,446 88,153 (1,322) 1,750,277 1,916,546"
+     },
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2011.pdf",
+      "page": 30,
+      "text": "Total Treasury securities 1,021,493 46,795 (1,336) 1,066,952 1,112,882"
+     }
+    ]
+   }
+  },
+  "2012": {
+   "interest_income_treasury": {
+    "value": 46416000000,
+    "how": "2012 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2013.pdf",
+      "page": 7,
+      "text": "Treasury securities, net 51,591 46,416"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 13255000000,
+    "how": "2012 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2013.pdf",
+      "page": 7,
+      "text": "Treasury securities gains, net - 13,255"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": -1142000000,
+    "how": "(1,974,315 - 1,809,188) - (1,916,546 - 1,750,277): Treasury fair value (Level 2 table) less amortized cost (balance at 31 Dec) for 2012, less the same for 2011",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2012.pdf",
+      "page": 34,
+      "text": "1,974,315"
+     },
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2012.pdf",
+      "page": 34,
+      "text": "1,916,546"
+     },
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2012.pdf",
+      "page": 30,
+      "text": "1,809,188"
+     },
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2011.pdf",
+      "page": 30,
+      "text": "1,750,277"
+     }
+    ]
+   }
+  },
+  "2013": {
+   "interest_income_treasury": {
+    "value": 51591000000,
+    "how": "2013 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2013.pdf",
+      "page": 7,
+      "text": "Treasury securities, net 51,591 46,416"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 0,
+    "how": "2013 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2014.pdf",
+      "page": 30,
+      "text": "Treasury securities - 158,150 - (183,225)"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": -183225000000,
+    "how": "2013 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2014.pdf",
+      "page": 30,
+      "text": "Treasury securities - 158,150 - (183,225)"
+     }
+    ]
+   }
+  },
+  "2014": {
+   "interest_income_treasury": {
+    "value": 63011000000,
+    "how": "2014 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2014.pdf",
+      "page": 7,
+      "text": "63,011"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 0,
+    "how": "2014 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2014.pdf",
+      "page": 30,
+      "text": "Treasury securities - 158,150 - (183,225)"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": 158150000000,
+    "how": "2014 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/monetarypolicy/files/BSTcombinedfinstmt2014.pdf",
+      "page": 30,
+      "text": "Treasury securities - 158,150 - (183,225)"
+     }
+    ]
+   }
+  },
+  "2015": {
+   "interest_income_treasury": {
+    "value": 63317000000,
+    "how": "2015 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2015.pdf",
+      "page": 6,
+      "text": "Treasury securities, net 63,317 63,011"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 0,
+    "how": "2015 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2015.pdf",
+      "page": 31,
+      "text": "Treasury securities $ - $ (44,819) $ - $ 158,150"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": -44819000000,
+    "how": "2015 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2015.pdf",
+      "page": 31,
+      "text": "Treasury securities $ - $ (44,819) $ - $ 158,150"
+     }
+    ]
+   }
+  },
+  "2016": {
+   "interest_income_treasury": {
+    "value": 63845000000,
+    "how": "2016 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2016.pdf",
+      "page": 6,
+      "text": "Treasury securities, net 63,845 63,317"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": -15000000,
+    "how": "2016 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2016.pdf",
+      "page": 30,
+      "text": "Treasury securities $ (15) $ (21,949) $ - $ (44,819)"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": -21949000000,
+    "how": "2016 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2016.pdf",
+      "page": 30,
+      "text": "Treasury securities $ (15) $ (21,949) $ - $ (44,819)"
+     }
+    ]
+   }
+  },
+  "2017": {
+   "interest_income_treasury": {
+    "value": 64267000000,
+    "how": "2017 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2017.pdf",
+      "page": 6,
+      "text": "Treasury securities, net 64,267 63,845"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 28000000,
+    "how": "2017 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2017.pdf",
+      "page": 30,
+      "text": "Treasury securities $ 28 $ 13,991 $ (15) $ (21,949)"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": 13991000000,
+    "how": "2017 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2017.pdf",
+      "page": 30,
+      "text": "Treasury securities $ 28 $ 13,991 $ (15) $ (21,949)"
+     }
+    ]
+   }
+  },
+  "2018": {
+   "interest_income_treasury": {
+    "value": 62807000000,
+    "how": "2018 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2018.pdf",
+      "page": 6,
+      "text": "Treasury securities, net 62,807 64,267"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 5000000,
+    "how": "2018 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2018.pdf",
+      "page": 30,
+      "text": "Treasury securities $ 5 $ (51,743) $ 28 $ 13,991"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": -51743000000,
+    "how": "2018 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2018.pdf",
+      "page": 30,
+      "text": "Treasury securities $ 5 $ (51,743) $ 28 $ 13,991"
+     }
+    ]
+   }
+  },
+  "2019": {
+   "interest_income_treasury": {
+    "value": 58532000000,
+    "how": "2019 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2019.pdf",
+      "page": 6,
+      "text": "Treasury securities, net 58,532 62,807"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 0,
+    "how": "2019 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2019.pdf",
+      "page": 30,
+      "text": "Treasury securities $ - $ 103,594 $ 5 $ (51,743)"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": 103594000000,
+    "how": "2019 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2019.pdf",
+      "page": 30,
+      "text": "Treasury securities $ - $ 103,594 $ 5 $ (51,743)"
+     }
+    ]
+   }
+  },
+  "2020": {
+   "interest_income_treasury": {
+    "value": 67539000000,
+    "how": "2020 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2020.pdf",
+      "page": 6,
+      "text": "Treasury securities, net 67,539 58,532"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 2000000,
+    "how": "2020 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2020.pdf",
+      "page": 37,
+      "text": "Treasury securities $ 2 $ 159,559 $ - $ 103,594"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": 159559000000,
+    "how": "2020 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2020.pdf",
+      "page": 37,
+      "text": "Treasury securities $ 2 $ 159,559 $ - $ 103,594"
+     }
+    ]
+   }
+  },
+  "2021": {
+   "interest_income_treasury": {
+    "value": 92610000000,
+    "how": "2021 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2021.pdf",
+      "page": 6,
+      "text": "Treasury securities, net 92,610 67,539"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": 0,
+    "how": "2021 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2021.pdf",
+      "page": 37,
+      "text": "Treasury securities $ - $ (164,056) $ 2 $ 159,559"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": -164056000000,
+    "how": "2021 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2021.pdf",
+      "page": 37,
+      "text": "Treasury securities $ - $ (164,056) $ 2 $ 159,559"
+     }
+    ]
+   }
+  },
+  "2022": {
+   "interest_income_treasury": {
+    "value": 115872000000,
+    "how": "2022 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2022.pdf",
+      "page": 7,
+      "text": "Treasury securities, net 115,872 92,610"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": -5000000,
+    "how": "2022 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2022.pdf",
+      "page": 43,
+      "text": "Treasury securities $ (5) $ (807,471) $ — $ (164,056)"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": -807471000000,
+    "how": "2022 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2022.pdf",
+      "page": 43,
+      "text": "Treasury securities $ (5) $ (807,471) $ — $ (164,056)"
+     }
+    ]
+   }
+  },
+  "2023": {
+   "interest_income_treasury": {
+    "value": 106479000000,
+    "how": "2023 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2023.pdf",
+      "page": 7,
+      "text": "Treasury securities, net 106,479 115,872"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": -32000000,
+    "how": "2023 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2023.pdf",
+      "page": 42,
+      "text": "Treasury securities $ (32) $ 87,598 $ (5) $ (807,471)"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": 87598000000,
+    "how": "2023 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2023.pdf",
+      "page": 42,
+      "text": "Treasury securities $ (32) $ 87,598 $ (5) $ (807,471)"
+     }
+    ]
+   }
+  },
+  "2024": {
+   "interest_income_treasury": {
+    "value": 100518000000,
+    "how": "2024 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2024.pdf",
+      "page": 7,
+      "text": "Treasury securities, net 100,518 106,479"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": -37000000,
+    "how": "2024 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2024.pdf",
+      "page": 41,
+      "text": "Treasury securities $ (37) $ (67,919) $ (32) $ 87,598"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": -67919000000,
+    "how": "2024 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2024.pdf",
+      "page": 41,
+      "text": "Treasury securities $ (37) $ (67,919) $ (32) $ 87,598"
+     }
+    ]
+   }
+  },
+  "2025": {
+   "interest_income_treasury": {
+    "value": 106560000000,
+    "how": "2025 column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2025.pdf",
+      "page": 7,
+      "text": "Treasury securities, net 106,560 100,518"
+     }
+    ]
+   },
+   "treasury_gains_net": {
+    "value": -42000000,
+    "how": "2025 realized gains (losses), net column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2025.pdf",
+      "page": 41,
+      "text": "Treasury securities $ (42) $ 117,902 $ (37) $ (67,919)"
+     }
+    ]
+   },
+   "unrealized_change": {
+    "value": 117902000000,
+    "how": "2025 change in cumulative unrealized gains (losses) column",
+    "sources": [
+     {
+      "pdf": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2025.pdf",
+      "page": 41,
+      "text": "Treasury securities $ (42) $ 117,902 $ (37) $ (67,919)"
+     }
+    ]
+   }
+  }
+ }
+}
