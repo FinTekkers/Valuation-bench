@@ -25,3 +25,6 @@ valuation_bench = ["data/**/*"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.pytest.ini_options]
+markers = ["sandbox: needs `sudo -n unshare` on the host; fails as blocked where it is missing"]

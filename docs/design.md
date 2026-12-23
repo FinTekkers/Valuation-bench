@@ -41,6 +41,22 @@ A task ships only when two independent computations agree on every answer.
 - **Analyst** (called tool-use in v0.1): a sandbox with Python and numpy, plus any raw data files the task provides, no finance libraries and no
   internet. The gap between the tracks is a headline result.
 
+The analyst sandbox (`src/valuation_bench/sandbox.py`) enforces these rules on every tool call, and
+`tests/sandbox/` checks each one per sandbox venv (`pytest --venv PATH` or `VB_SANDBOX_VENVS`):
+
+- **Files:** task code sees only its own task folder (read-only, as its working directory), the
+  chosen venv and the system Python. Nothing else on the host exists inside the sandbox.
+- **Scratch:** `/tmp` is the only writable place. It is the task's own, lasts across that task's
+  calls and is removed after its last one.
+- **Network:** none. `lo` is the only interface, so connections and DNS lookups fail.
+- **Processes:** a PID namespace with its own `/proc`; host processes are not visible.
+- **Privileges:** `no_new_privs` is set, all capabilities are dropped and `sudo` fails.
+- **Fail closed:** if any rule cannot be put in place the code does not run, and the call is an
+  infrastructure error, never a graded reply.
+- **Limits:** 60 seconds per call, 12 tool calls per task, 900 seconds per CLI run.
+
+A sandbox venv must be built from the system Python under `/usr` and live outside `/tmp`.
+
 ## Scoring
 
 - Each output passes or fails within its tolerance; tasks get partial credit.
