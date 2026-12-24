@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
-from . import __version__, adapters, fingerprint, kits, sandbox
+from . import __version__, adapters, fingerprint, kits
 from .grade import grade
 from .prompt import render
 
@@ -122,9 +122,10 @@ def task_workdir(tasks_dir: Path, task: dict) -> str | None:
 
 
 def resume_guard(done: dict[str, dict], kit: str, version: str | None = None,
-                 check_version: bool = True) -> None:
-    """Refuse to resume a run whose earlier replies used another kit or package version, so one
-    summary never mixes them. Replies from before kits existed ran `plain` with no version."""
+                 check_version: bool = True, image_digest: str | None = None) -> None:
+    """Refuse to resume a run whose earlier replies used another kit, package version or runner
+    image, so one summary never mixes them. Replies from before kits existed ran `plain` with no
+    version; replies from before containers have no image_digest."""
     for tid, r in done.items():
         if kits.kit_of(r) != kit:
             raise SystemExit(f"cannot resume: {tid} was answered with kit {kits.kit_of(r)}, not {kit}; "
@@ -132,6 +133,9 @@ def resume_guard(done: dict[str, dict], kit: str, version: str | None = None,
         if check_version and r.get("ledger_models_version") != version:
             raise SystemExit(f"cannot resume: {tid} was answered with {kits.LEDGER_MODELS_DIST} "
                              f"{r.get('ledger_models_version')}, this run has {version}; use a new --out")
+        if check_version and r.get("image_digest") != image_digest:
+            raise SystemExit(f"cannot resume: {tid} was answered in runner image "
+                             f"{r.get('image_digest')}, this run has {image_digest}; use a new --out")
 
 
 def cmd_run(a) -> None:
@@ -150,12 +154,13 @@ def cmd_run(a) -> None:
             r = json.loads(line)
             done[r["id"]] = r
     resume_guard(done, a.kit, check_version=False)  # before any install
-    try:  # on the host, before any task code; the closed-book track has no sandbox
-        version = sandbox.prepare(kits.get(a.kit)) if a.track == "analyst" else None
-    except sandbox.KitUnavailable as exc:
-        raise SystemExit(f"kit {a.kit}: {exc}") from exc
-    resume_guard(done, a.kit, version)
-    kit_meta = {"kit": a.kit, "ledger_models_version": version}
+    try:  # before any task: the kit's venv, and for claude-cli the containers' rules
+        prepared = adapters.prepare(a.adapter, a.kit, a.track)
+    except adapters.Unprepared as exc:
+        raise SystemExit(str(exc)) from exc
+    resume_guard(done, a.kit, prepared["ledger_models_version"],
+                 image_digest=prepared.get("image_digest"))
+    kit_meta = {"kit": a.kit, **prepared}
 
     stop = {"why": None}
     # A task with no answer twice (timed out, or past the output-token cap) is the model's result, not infrastructure.
@@ -174,6 +179,9 @@ def cmd_run(a) -> None:
                                        kit=a.kit, **run_limits(tasks[tid]))
         except adapters.LimitHit as exc:
             stop["why"] = f"usage limit: {exc}"
+            return None
+        except adapters.LoginExpired as exc:  # the next run resumes from this task
+            stop["why"] = f"login: {exc}"
             return None
         except (subprocess.TimeoutExpired, adapters.NoAnswer) as exc:
             why = "timed out" if isinstance(exc, subprocess.TimeoutExpired) else str(exc)[:120]

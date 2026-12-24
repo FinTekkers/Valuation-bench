@@ -2,10 +2,13 @@
 # Run Python in the Valuation Bench sandbox (see valuation_bench/sandbox.py for the rules).
 # $VB_KIT picks the kit (valuation_bench/kits.py): plain (numpy only, the default) or ledger-models.
 # Exits 2 with "sandbox blocked: <reason>" when a sandbox rule cannot be put in place.
-# Usage: vbpy <<'PY' ... PY     or     vbpy -c "print(1)"     or     vbpy file.py
+# The code comes on standard input only, as for the client container's /opt/vb/vbpy: any
+# argument (`-c` or a file path included) exits 2 with "vbpy: code must come on standard input".
+# Usage: vbpy <<'PY' ... PY
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if [ "${1:-}" = "-c" ]; then CODE="$2"; elif [ -n "${1:-}" ]; then CODE="$(cat "$1")"; else CODE="$(cat)"; fi
+if [ "$#" -gt 0 ]; then echo "vbpy: code must come on standard input" >&2; exit 2; fi
+CODE="$(cat)"
 exec "$HERE/.venv/bin/python" -c '
 import os, sys
 from valuation_bench import kits

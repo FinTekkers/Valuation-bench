@@ -1,0 +1,46 @@
+#!/usr/bin/python3 -I
+"""vbpy inside the client container: send Python code to the host's broker, print its output.
+
+The code comes on standard input only (`/opt/vb/vbpy <<'PY' ... PY`): any argument, `-c` and
+file paths included, is refused with exit 2. The broker (valuation_bench.containers.Broker) runs
+the code in a fresh code container and sets the kit and the time limit; this shim cannot pick
+either. Exits 2 with "sandbox blocked: <reason>" when the code could not be run.
+"""
+import json
+import socket
+import sys
+
+SOCK = "/run/vb/vb.sock"
+REFUSED = "vbpy: code must come on standard input"
+MAX_REPLY = 1 << 20
+
+
+def main(argv: list[str]) -> int:
+    if argv:
+        print(REFUSED, file=sys.stderr)
+        return 2
+    code = sys.stdin.read()
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+            s.connect(SOCK)
+            s.sendall(json.dumps({"code": code}).encode() + b"\n")
+            s.shutdown(socket.SHUT_WR)
+            buf = b""
+            while b"\n" not in buf and len(buf) <= MAX_REPLY:
+                chunk = s.recv(65536)
+                if not chunk:
+                    break
+                buf += chunk
+        reply = json.loads(buf.split(b"\n", 1)[0])
+    except (OSError, ValueError) as exc:
+        print(f"sandbox blocked: no broker ({type(exc).__name__})", file=sys.stderr)
+        return 2
+    if not reply.get("ok"):
+        print(reply.get("error") or "sandbox blocked: unknown error", file=sys.stderr)
+        return 2
+    print(reply.get("output", ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,7 +1,8 @@
 """Model adapters: each returns (reply_text, meta) for one rendered prompt.
 
-- claude-cli:<model>   the local Claude Code CLI (`claude -p`), e.g. claude-cli:sonnet.
-                       Closed-book: no tools. Tool-use: only the `vbpy` sandbox command.
+- claude-cli:<model>   the Claude Code CLI (`claude -p`), e.g. claude-cli:sonnet, run in a client
+                       container with the host's Claude login (containers.py). Closed-book: no
+                       tools. Tool-use: only the `vbpy` command, whose code runs in code containers.
 - anthropic:<model>    Anthropic Messages API (ANTHROPIC_API_KEY), own tool loop.
 - openai:<model>       any OpenAI-compatible chat API (OPENAI_BASE_URL, OPENAI_API_KEY), own tool loop.
 - muse:<model>         Meta's Muse Code CLI (`muse exec --preset empty`), e.g. muse:muse-spark-1.3.
@@ -18,6 +19,7 @@ tool calls and `sandbox_s` seconds per sandbox call. Defaults: 900 s, 12 calls, 
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import shutil
@@ -27,12 +29,16 @@ import time
 import urllib.request
 from pathlib import Path
 
-from . import kits, sandbox
+from . import containers, kits, sandbox
 
 SYSTEM = ("You are being evaluated on financial valuation. Answer precisely. "
           "Always finish with the required fenced json answers block.")
 TOOL_DESC = kits.PLAIN.tool_desc
-VBPY = Path(__file__).resolve().parents[2] / "scripts" / "vbpy"
+VBPY = Path(__file__).resolve().parents[2] / "scripts" / "vbpy"  # the host's vbpy (host sandbox)
+# The claude-cli prompt's tool note: today's wording, with the client container's vbpy path.
+CLI_TOOL_NOTE = ("\n\nTo run Python, use the Bash tool with exactly: `{vbpy} <<'PY'` then your code "
+                 "then `PY` on its own line. No other commands are allowed.")
+TOKEN_MARGIN_S = 60  # the login must outlive a task's limit by this much before the task starts
 MAX_TOOL_TURNS = 12
 SANDBOX_S = 60
 LIMIT_MARKERS = ("hit your session limit", "usage limit", "rate limit", "limit reached")
@@ -53,11 +59,39 @@ class LimitHit(InfraError):
     """The account's usage limit: stop the run and resume later."""
 
 
+class LoginExpired(InfraError):
+    """The Claude login is missing or expires before the task could finish: stop the run, refresh
+    the login on the host and resume later."""
+
+
+class Unprepared(RuntimeError):
+    """The run's sandbox could not be made ready: the run stops before its first task."""
+
+
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 
 def tool_desc(kit: str = kits.DEFAULT) -> str:
     return kits.get(kit).tool_desc
+
+
+def prepare(adapter: str, kit: str, track: str) -> dict:
+    """Make the adapter's sandbox ready before a run's first task; return what the run records
+    beside `kit` (`ledger_models_version`, and `image_digest` for claude-cli). Raises Unprepared.
+
+    claude-cli runs only in containers (containers.preflight); the other adapters use the host
+    sandbox (sandbox.prepare). The closed-book track has no sandbox, but claude-cli's client
+    still runs in its container."""
+    k = kits.get(kit)
+    try:
+        if adapter.partition(":")[0] == "claude-cli":
+            rt, version = containers.preflight(k, track)
+            return {"ledger_models_version": version, "image_digest": rt.image}
+        return {"ledger_models_version": sandbox.prepare(k) if track == "analyst" else None}
+    except containers.ContainerUnavailable as exc:
+        raise Unprepared(f"containers: {exc}") from exc
+    except sandbox.KitUnavailable as exc:
+        raise Unprepared(f"kit {kit}: {exc}") from exc
 
 
 def run(adapter: str, prompt: str, track: str, timeout: int = 900, effort: str | None = None,
@@ -128,34 +162,60 @@ def _tool(code: str, workdir: str | None, sandbox_s: int = SANDBOX_S, deadline: 
 def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str | None = None,
                 workdir: str | None = None, max_calls: int = MAX_TOOL_TURNS,
                 sandbox_s: int = SANDBOX_S, kit: str = kits.DEFAULT) -> tuple[str, dict]:
-    cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--no-session-persistence",
-           "--system-prompt", SYSTEM]
+    """`claude -p` in a client container; its vbpy calls run in code containers (containers.py).
+    Never runs on the host: a container that cannot be set up is infrastructure."""
+    k = kits.get(kit)
+    try:
+        rt = containers.require(k, track)
+    except (containers.ContainerUnavailable, sandbox.KitUnavailable) as exc:
+        raise InfraError(f"sandbox blocked: {exc}") from exc
+    try:  # read fresh for each task; nothing refreshes the login inside a container
+        token = containers.read_token(min_valid_s=timeout + TOKEN_MARGIN_S)
+    except containers.LoginUnavailable as exc:
+        raise LoginExpired(str(exc)) from exc
+    argv = ["claude", "-p", "--model", model, "--output-format", "json", "--no-session-persistence",
+            "--system-prompt", SYSTEM]
     if effort:
-        cmd += ["--effort", effort]
-    # vbpy runs in the CLI's child process, so the kit reaches it through that child's env only.
-    env = {**os.environ, "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "VB_SANDBOX_S": str(sandbox_s),
-           "VB_KIT": kit, **({"VB_WORKDIR": workdir} if workdir else {})}
+        argv += ["--effort", effort]
+    env = {"HOME": "/tmp", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1",
+           "VB_SANDBOX_S": str(sandbox_s)}
     if sandbox_s > SANDBOX_S:  # the CLI's Bash tool stops a command after 120 s by default
         ms = str((sandbox_s + 60) * 1000)
         env.update(BASH_DEFAULT_TIMEOUT_MS=ms, BASH_MAX_TIMEOUT_MS=ms)
-    if track == "closed-book":
-        cmd += ["--tools", ""]
-    else:
+    name = containers.new_name("client")
+    with contextlib.ExitStack() as stack:
+        broker = None
+        if track == "closed-book":
+            argv += ["--tools", ""]
+            task = stack.enter_context(tempfile.TemporaryDirectory(prefix="vb-empty-"))
+        else:
+            prompt += CLI_TOOL_NOTE.format(vbpy=containers.VBPY)
+            argv += ["--tools", "Bash", "--allowedTools", f"Bash({containers.VBPY}:*)",
+                     "--max-turns", str(max_calls * 2)]
+            task = workdir
+            try:
+                broker = stack.enter_context(containers.Broker(rt, k, task, sandbox_s, secret=token))
+            except containers.ContainerUnavailable as exc:
+                raise InfraError(f"sandbox blocked: {exc}") from exc
+        scratch = stack.enter_context(
+            tempfile.TemporaryDirectory(prefix="vb-client-", ignore_cleanup_errors=True))
         try:
-            sandbox.check(kit=kits.get(kit))
-        except sandbox.SandboxUnavailable as exc:
-            raise InfraError(f"sandbox blocked: {exc}") from exc
-        prompt += (f"\n\nTo run Python, use the Bash tool with exactly: `{VBPY} <<'PY'` then your code "
-                   "then `PY` on its own line. No other commands are allowed.")
-        cmd += ["--tools", "Bash", "--allowedTools", f"Bash({VBPY}:*)", "--max-turns", str(max_calls * 2)]
-    t0 = time.time()
-    p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, check=False,
-                       cwd="/tmp", env=env)
+            cmd = containers.client_cmd(rt, argv, name=name, task=Path(task), scratch=Path(scratch),
+                                        sock_dir=broker.sock_dir if broker else None, env=env,
+                                        secret_env=(containers.TOKEN_ENV,))
+            t0 = time.time()
+            p = containers.run_client(rt, cmd, name=name, input=prompt, timeout=timeout,
+                                      secrets={containers.TOKEN_ENV: token})
+        except containers.ContainerUnavailable as exc:
+            raise InfraError(containers.redact(f"sandbox blocked: {exc}", token)) from exc
+    stdout, stderr = containers.redact(p.stdout, token), containers.redact(p.stderr, token)
     meta = {"seconds": round(time.time() - t0, 1), "returncode": p.returncode}
+    if broker and broker.blocked:
+        raise InfraError(f"sandbox blocked: {broker.blocked}")
     try:
-        out = json.loads(p.stdout)
+        out = json.loads(stdout)
     except json.JSONDecodeError as exc:
-        raise InfraError(f"unparseable CLI output (rc {p.returncode}): {(p.stdout + p.stderr)[:200]}") from exc
+        raise InfraError(f"unparseable CLI output (rc {p.returncode}): {(stdout + stderr)[:200]}") from exc
     text = out.get("result") or ""
     if p.returncode != 0 or out.get("is_error"):
         if any(m in text.lower() for m in LIMIT_MARKERS):
@@ -166,8 +226,8 @@ def _claude_cli(model: str, prompt: str, track: str, timeout: int, effort: str |
     usage = out.get("usage") or {}
     meta.update(cost_usd=out.get("total_cost_usd"), turns=out.get("num_turns"),
                 input_tokens=usage.get("input_tokens"), output_tokens=usage.get("output_tokens"),
-                model=model)
-    return out.get("result") or "", meta
+                model=model, image_digest=rt.image)
+    return text, meta
 
 
 def _post(url: str, headers: dict, body: dict, timeout: float = 600) -> dict:

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Build the Valuation Bench runner image (container/Containerfile) and pin it: write its image
+# ID (sha256:...) to container/image.lock. A run accepts only the image that matches the pin.
+#
+# The ID is local to one machine: a build elsewhere gives another ID, so commit the new pin
+# from the machine that runs the bench.
+#
+# Usage: scripts/build-image             build and write the pin
+#        scripts/build-image --if-missing  build only when the pinned image is absent; never
+#                                          rewrite the pin (prints a warning if they differ)
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LOCK="$HERE/container/image.lock"
+TAG="localhost/valuation-bench-runner:latest"
+if command -v podman >/dev/null; then ENGINE=podman
+elif command -v docker >/dev/null; then ENGINE=docker
+else echo "build-image: neither podman nor docker is installed" >&2; exit 1; fi
+
+exists() {
+  if [ "$ENGINE" = podman ]; then podman image exists "$1"; else docker image inspect "$1" >/dev/null 2>&1; fi
+}
+
+PINNED="$(tr -d '[:space:]' < "$LOCK" 2>/dev/null || true)"
+if [ "${1:-}" = "--if-missing" ] && [ -n "$PINNED" ] && exists "$PINNED"; then
+  echo "build-image: pinned image $PINNED is present"
+  exit 0
+fi
+
+"$ENGINE" build -t "$TAG" -f "$HERE/container/Containerfile" "$HERE/container"
+ID="$("$ENGINE" image inspect --format '{{.Id}}' "$TAG")"
+case "$ID" in sha256:*) ;; *) ID="sha256:$ID" ;; esac
+
+if [ "${1:-}" = "--if-missing" ]; then
+  if [ "$ID" != "$PINNED" ]; then
+    echo "build-image: built $ID, but container/image.lock pins ${PINNED:-nothing};" \
+         "run scripts/build-image to pin this build" >&2
+  fi
+  exit 0
+fi
+echo "$ID" > "$LOCK"
+echo "build-image: pinned $ID in container/image.lock"

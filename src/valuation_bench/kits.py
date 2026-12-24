@@ -38,6 +38,9 @@ class Kit:
     tool_desc: str
     docs: Path | None = None  # host folder mounted read-only at DOCS_MOUNT
     dist: str | None = None  # the distribution whose installed version a run records
+    # The venv the claude-cli adapter's code containers use (containers.py): built inside the
+    # runner image, so it holds the image's Python, and mounted read-only at /opt/vb/venv.
+    ctr_venv: Path | None = None
 
 
 PLAIN = Kit(
@@ -47,6 +50,7 @@ PLAIN = Kit(
     rule=("You may run Python 3 with numpy in a sandbox (no internet, no finance "
           "libraries such as QuantLib). Use it as much as you like."),
     tool_desc="Run Python 3 code (numpy available, no internet, no finance libraries). Returns stdout/stderr.",
+    ctr_venv=ROOT / ".sandbox-ctr",
 )
 
 LEDGER_MODELS = Kit(
@@ -61,6 +65,7 @@ LEDGER_MODELS = Kit(
                f"docs in {DOCS_MOUNT}, no internet). Returns stdout/stderr."),
     docs=DATA / "ledger_models_docs",
     dist=LEDGER_MODELS_DIST,
+    ctr_venv=ROOT / ".sandbox-ctr-ledger-models",
 )
 
 KITS: dict[str, Kit] = {k.name: k for k in (PLAIN, LEDGER_MODELS)}
