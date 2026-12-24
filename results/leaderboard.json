@@ -604,6 +604,108 @@
       "cost_usd": 52.4347,
       "name": "Claude Haiku 4.5",
       "maker": "Anthropic"
+    },
+    {
+      "model": "claude-cli:opus",
+      "track": "analyst",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-24",
+      "kit": "ledger-models",
+      "ledger_models_version": "1.1.146",
+      "benchmark_version": "0.3",
+      "tasks": 6,
+      "score": 100.0,
+      "by_area": {
+        "bonds": 100.0
+      },
+      "by_level": {
+        "4": 100.0
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {},
+      "convention_misses": [],
+      "cost_usd": 2.9208,
+      "task_set": "d23231f97bdfe3ae54173cfca9b028e2831e68e3b2bbebf811c507fe78bb3ecc",
+      "name": "Claude Opus 5.5",
+      "maker": "Anthropic"
+    },
+    {
+      "model": "claude-cli:opus",
+      "track": "analyst",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-24",
+      "kit": "plain",
+      "ledger_models_version": null,
+      "benchmark_version": "0.3",
+      "tasks": 6,
+      "score": 100.0,
+      "by_area": {
+        "bonds": 100.0
+      },
+      "by_level": {
+        "4": 100.0
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {},
+      "convention_misses": [],
+      "cost_usd": 3.3416,
+      "task_set": "d23231f97bdfe3ae54173cfca9b028e2831e68e3b2bbebf811c507fe78bb3ecc",
+      "name": "Claude Opus 5.5",
+      "maker": "Anthropic"
+    },
+    {
+      "model": "claude-cli:sonnet",
+      "track": "analyst",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-24",
+      "kit": "ledger-models",
+      "ledger_models_version": "1.1.146",
+      "benchmark_version": "0.3",
+      "tasks": 6,
+      "score": 100.0,
+      "by_area": {
+        "bonds": 100.0
+      },
+      "by_level": {
+        "4": 100.0
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {},
+      "convention_misses": [],
+      "cost_usd": 2.0225,
+      "task_set": "d23231f97bdfe3ae54173cfca9b028e2831e68e3b2bbebf811c507fe78bb3ecc",
+      "name": "Claude Sonnet 5.5",
+      "maker": "Anthropic"
+    },
+    {
+      "model": "claude-cli:sonnet",
+      "track": "analyst",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-24",
+      "kit": "plain",
+      "ledger_models_version": null,
+      "benchmark_version": "0.3",
+      "tasks": 6,
+      "score": 95.24,
+      "by_area": {
+        "bonds": 95.24
+      },
+      "by_level": {
+        "4": 95.24
+      },
+      "unparsed": 0,
+      "misses_by_diagnosis": {
+        "unexplained": 2
+      },
+      "convention_misses": [],
+      "cost_usd": 2.1296,
+      "task_set": "d23231f97bdfe3ae54173cfca9b028e2831e68e3b2bbebf811c507fe78bb3ecc",
+      "name": "Claude Sonnet 5.5",
+      "maker": "Anthropic"
     }
   ]
 }

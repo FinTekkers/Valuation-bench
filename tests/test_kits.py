@@ -220,14 +220,14 @@ def test_grade_records_the_kit(tmp_path):
     assert (b["kit"], b["ledger_models_version"]) == ("ledger-models", "1.1.90")
 
 
-# Metric 5: existing leaderboard rows stay as they are and read as plain.
+# Metric 5: leaderboard rows from before kits existed stay as they are and read as plain.
 
 def test_leaderboard_rows_rebuild_unchanged_and_read_as_plain(tmp_path):
     board = json.loads((ROOT / "results" / "leaderboard.json").read_text())
-    assert board["rows"]
+    old = [r for r in board["rows"] if "kit" not in r]
+    assert len(old) == 9
     paths = []
-    for i, row in enumerate(board["rows"]):
-        assert "kit" not in row
+    for i, row in enumerate(old):
         p = tmp_path / f"r{i}" / "summary.json"
         p.parent.mkdir()
         p.write_text(json.dumps(row, indent=2) + "\n")
@@ -236,7 +236,7 @@ def test_leaderboard_rows_rebuild_unchanged_and_read_as_plain(tmp_path):
     cli.main(["leaderboard", *paths, "--include-dev", "--test-set", board["version"], "--out", str(out)])
     rebuilt = json.loads(out.read_text())["rows"]
     # The rebuild already renamed the v0.1 track "tool-use" to "analyst" before kits existed.
-    want = [{**r, "track": cli.track_of(r["track"])} for r in board["rows"]]
+    want = [{**r, "track": cli.track_of(r["track"])} for r in old]
     assert [json.dumps(r, indent=2) for r in rebuilt] == [json.dumps(r, indent=2) for r in want]
     assert all("kit" not in r and kits.kit_of(r) == "plain" for r in rebuilt)
 
