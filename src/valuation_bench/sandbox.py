@@ -172,15 +172,21 @@ def run(code: str, timeout: int = DEFAULT_S, cwd: str | None = None, venv: Path 
             p = subprocess.run(cmd, input=code, capture_output=True, text=True,
                                timeout=timeout + GRACE, check=False, cwd="/")
         except subprocess.TimeoutExpired:
-            return f"(timed out after {timeout}s)"
+            return format_output("", True, timeout)
         except OSError as exc:
             raise SandboxUnavailable(f"cannot start the sandbox: {exc}") from exc
     launcher, ready, stderr = p.stderr.partition(READY)
     if not ready:
         raise SandboxUnavailable(f"rc {p.returncode}: {launcher.strip()[-500:] or 'no output'}")
-    if p.returncode == TIMED_OUT:
+    return format_output(p.stdout + stderr, p.returncode == TIMED_OUT, timeout)
+
+
+def format_output(out: str, timed_out: bool, timeout: int) -> str:
+    """What one sandbox call returns to the model, the same for the host sandbox and the code
+    containers (containers.run_code): the last 8000 characters of stdout and stderr."""
+    if timed_out:
         return f"(timed out after {timeout}s)"
-    out = (p.stdout + stderr)[-8000:]
+    out = out[-8000:]
     return out if out.strip() else "(no output)"
 
 

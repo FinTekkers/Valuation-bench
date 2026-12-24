@@ -78,7 +78,7 @@ def test_vbpy_reads_task_file(default_venv):
     wd = task_workdir(TASKS, ANALYST[tid])
     try:
         name = ANALYST[tid]["files"][0]["name"]
-        p = subprocess.run([str(adapters.VBPY), "-c", f"print(open({name!r}).read()[:20])"],
+        p = subprocess.run([str(adapters.VBPY)], input=f"print(open({name!r}).read()[:20])",
                            capture_output=True, text=True, timeout=120, check=False,
                            env={**os.environ, "VB_WORKDIR": wd})
         assert p.returncode == 0, p.stderr[-300:]

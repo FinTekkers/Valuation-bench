@@ -45,6 +45,40 @@ The docs bundle in `src/valuation_bench/data/ledger_models_docs/` is copied from
 a ledger-models release with
 `python scripts/sync_ledger_models_docs.py --src <checkout> --tag <tag>`.
 
+## Containers (the `claude-cli` adapter)
+
+`claude-cli:<model>` runs only in containers, under Podman (or Docker where that is
+what the machine has); see `src/valuation_bench/containers.py`:
+
+- **Client container:** `claude -p` itself, one per task. It has network access, to
+  reach the model, but not the host's loopback services. It holds the task's files
+  read-only at `/task`, an empty scratch folder at `/tmp` and, on the analyst track,
+  one socket to the host. Nothing else from the host.
+- **Code container:** each `vbpy` call, fresh. No network, the task's files
+  read-only, its scratch folder as the only writable path, no privileges, the call's
+  time limit and a 4 GB memory limit. It never holds the login.
+- `vbpy` takes code on standard input only (`vbpy <<'PY' ... PY`); it refuses `-c`
+  and file paths.
+- **Login:** each task gets the host's short-lived Claude access token, read fresh
+  from `~/.claude/.credentials.json` and passed in the environment. The credentials
+  file is never mounted or copied, and nothing refreshes the login inside a
+  container. When the token would expire before a task could finish, the run stops
+  with one message: refresh the login on the host (run any `claude` command there)
+  and rerun the same command to resume from the next task.
+- **Fail closed:** before the first task a run checks the engine, the pinned image
+  and both containers' rules; if any is missing it exits non-zero. It never falls
+  back to the host. The `anthropic` and `openai` adapters keep the host sandbox.
+
+One-time setup on the machine that runs the bench: `scripts/build-image` builds
+`container/Containerfile` and writes the image ID to `container/image.lock`. A run
+accepts only that image and records its ID as `image_digest` in `summary.json`
+and each reply; a run does not resume onto another image. The pin is a local image
+ID, so it is **per machine**: on CI or any other machine the pinned image is absent,
+`tests/container/` tests that need it fail as `blocked: <reason>`, and a
+`claude-cli` run stops until `scripts/build-image` is run there and the new pin is
+committed. `scripts/checks/install.sh` builds the image when the pinned one is
+missing, but never rewrites the pin.
+
 ## Testing a model
 
 See [docs/testing-other-models.md](docs/testing-other-models.md): built-in adapters for

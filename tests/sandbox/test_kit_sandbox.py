@@ -93,14 +93,14 @@ def test_vbpy_follows_vb_kit(vb_kit, ready_kit):
     env = {k: v for k, v in os.environ.items() if k not in ("VB_KIT", "VB_WORKDIR")}
     if vb_kit:
         env["VB_KIT"] = vb_kit
-    p = subprocess.run([str(adapters.VBPY), "-c", IMPORT], capture_output=True, text=True, timeout=300,
+    p = subprocess.run([str(adapters.VBPY)], input=IMPORT, capture_output=True, text=True, timeout=300,
                        check=False, env=env, cwd=ROOT)
     assert p.returncode == 0, p.stderr[-300:]
     _assert_import(kit, json.loads(p.stdout.strip().splitlines()[-1]))
 
 
 def test_vbpy_refuses_an_unknown_kit():
-    p = subprocess.run([str(adapters.VBPY), "-c", "print('ran')"], capture_output=True, text=True,
+    p = subprocess.run([str(adapters.VBPY)], input="print('ran')", capture_output=True, text=True,
                        timeout=120, check=False, env={**os.environ, "VB_KIT": "bogus"}, cwd=ROOT)
     assert p.returncode == 2 and "ran" not in p.stdout and "unknown kit" in p.stderr
 

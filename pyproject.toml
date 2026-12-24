@@ -27,4 +27,9 @@ valuation_bench = ["data/**/*"]
 line-length = 100
 
 [tool.pytest.ini_options]
-markers = ["sandbox: needs `sudo -n unshare` on the host; fails as blocked where it is missing"]
+markers = [
+    "sandbox: needs `sudo -n unshare` on the host; fails as blocked where it is missing",
+    "container: needs Podman or Docker and the pinned runner image; fails as blocked where they are missing",
+    "e2e_live: calls the model with the host's Claude login; opt-in only (-m e2e_live)",
+]
+addopts = "-m 'not e2e_live'"

@@ -1,0 +1,25 @@
+# The Valuation Bench runner image: the `claude` CLI (client container) and the system Python
+# that kit venvs are built from (code containers). See src/valuation_bench/containers.py.
+#
+# Build with scripts/build-image, which writes the image ID to container/image.lock. A run
+# accepts only the image whose ID matches that pin.
+#
+# Never add a secret: no ENV with a token, no copied credentials. No curl or wget either: the
+# client container has network access, and the model's only allowed command is /opt/vb/vbpy.
+FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+
+ARG CLAUDE_CODE_VERSION=2.1.285
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates coreutils nodejs npm python3 python3-venv \
+    && npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+    && npm cache clean --force \
+    && apt-get purge -y --auto-remove npm \
+    && rm -rf /var/lib/apt/lists/* /root/.npm
+
+RUN mkdir -p /opt/vb/venv /task /run/vb /ledger-models-docs \
+    && ! command -v curl && ! command -v wget \
+    && claude --version
+
+COPY vbpy /opt/vb/vbpy
+RUN chmod 0755 /opt/vb/vbpy

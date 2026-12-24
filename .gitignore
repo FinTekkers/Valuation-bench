@@ -7,3 +7,7 @@ runs/
 .sandbox/
 .sandbox-ledger-models/
 .sandbox-ledger-models.lock
+.sandbox-ctr/
+.sandbox-ctr.lock
+.sandbox-ctr-ledger-models/
+.sandbox-ctr-ledger-models.lock

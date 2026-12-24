@@ -59,6 +59,18 @@ The analyst sandbox (`src/valuation_bench/sandbox.py`) enforces these rules on e
 
 A sandbox venv must be built from the system Python under `/usr` and live outside `/tmp`.
 
+The `claude-cli` adapter keeps every one of these rules but runs in containers
+(`src/valuation_bench/containers.py`, checked by `tests/container/`): the model client
+(`claude -p`) runs in a client container holding only the task's files, with network to
+reach the model, and each `vbpy` call runs in a fresh code container with no network, the
+task's files read-only, its scratch folder as the only writable path, no privileges, the
+call's time limit and a 4 GB memory limit. The client's only link to the host is one socket
+that carries code in and text out. The login reaches the client as a short-lived access
+token in its environment and never reaches the code container; code that holds the token
+is refused and the token is redacted from all output. The runner image is pinned by its
+ID in `container/image.lock` and recorded as `image_digest` in each run's summary. Closed-book
+`claude-cli` runs use the same client container with no tools.
+
 ## The Fed P&L analyst task
 
 `bonds.fed-pnl-analyst` (`src/valuation_bench/templates/fed_pnl_analyst.py`): the profit and loss of

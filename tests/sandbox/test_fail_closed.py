@@ -84,9 +84,15 @@ def _refuse(*a, **k):
 
 
 def test_claude_cli_never_starts_without_sandbox(monkeypatch):
+    from valuation_bench import containers
+
+    def refuse(*a, **k):
+        raise containers.ContainerUnavailable("test: refused")
+
     started = []
-    monkeypatch.setattr(sandbox, "check", _refuse)
+    monkeypatch.setattr(containers, "require", refuse)
     monkeypatch.setattr(adapters.subprocess, "run", lambda *a, **k: started.append(a))
+    monkeypatch.setattr(containers.subprocess, "run", lambda *a, **k: started.append(a))
     with pytest.raises(adapters.InfraError, match="sandbox blocked"):
         adapters.run("claude-cli:sonnet", "prompt", "analyst")
     assert not started
@@ -117,7 +123,7 @@ def test_vbpy_without_sandbox_exits_2(fake_sudo, tmp_path):
     venv = tmp_path / "venv"  # looks built, so vbpy does not build a real one first
     (venv / "bin").mkdir(parents=True)
     (venv / "bin" / "python").touch()
-    p = subprocess.run([str(adapters.VBPY), "-c", CODE], capture_output=True, text=True,
+    p = subprocess.run([str(adapters.VBPY)], input=CODE, capture_output=True, text=True,
                        timeout=60, check=False, env={**os.environ, "VB_SANDBOX": str(venv)})
     assert p.returncode == 2
     assert p.stderr.startswith("sandbox blocked:")

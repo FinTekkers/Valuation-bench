@@ -31,7 +31,7 @@ Linux is needed for the analyst sandbox (`unshare -n` via sudo).
 |---|---|---|
 | `anthropic:<model>` | Claude via the Anthropic API | `ANTHROPIC_API_KEY` |
 | `openai:<model>` | OpenAI, and any OpenAI-compatible API: Google Gemini (OpenAI-compatible endpoint), Mistral, DeepSeek, xAI, Together, Fireworks, Groq, OpenRouter, or a local vLLM / Ollama / llama.cpp server | `OPENAI_API_KEY`, `OPENAI_BASE_URL` |
-| `claude-cli:<model>` | Claude through a local Claude Code CLI | a logged-in `claude` |
+| `claude-cli:<model>` | Claude through a local Claude Code CLI | a logged-in `claude` on the host, Podman or Docker, and the pinned runner image (`scripts/build-image`; see the README) |
 
 ```sh
 .venv/bin/valuation-bench run --tasks tasks/dev --adapter openai:gpt-5 \

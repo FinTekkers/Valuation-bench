@@ -1,30 +1,38 @@
 """Per-task limits reach every adapter: tool calls, seconds per sandbox call and seconds per run.
 
-No model is called: subprocess.run, _post and sandbox.run are fakes.
+No model is called: subprocess.run, _post and sandbox.run are fakes, and claude-cli's container
+runtime and login are stand-ins.
 """
 import subprocess
 from types import SimpleNamespace
 
 import pytest
 
-from valuation_bench import adapters, sandbox
+from valuation_bench import adapters, containers, sandbox
 
 BASH = ("BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS")
 
 
+RT = containers.Runtime("/usr/bin/podman", "sha256:" + "0" * 64)
+
+
 @pytest.fixture
 def cli_calls(monkeypatch):
-    for k in (*BASH, "VB_SANDBOX_S"):
-        monkeypatch.delenv(k, raising=False)
-    monkeypatch.setattr(sandbox, "check", lambda *a, **k: None)
+    monkeypatch.setattr(containers, "require", lambda kit, track: RT)
+    monkeypatch.setattr(containers, "read_token", lambda min_valid_s: "test-token")
     calls = []
 
     def fake_run(cmd, **kw):
         calls.append((cmd, kw))
         return SimpleNamespace(returncode=0, stdout='{"result": "ok", "usage": {}}', stderr="")
 
-    monkeypatch.setattr(adapters.subprocess, "run", fake_run)
+    monkeypatch.setattr(containers.subprocess, "run", fake_run)
     return calls
+
+
+def ctr_env(cmd: list[str]) -> dict[str, str]:
+    """The NAME=value pairs a client container command sets with -e."""
+    return dict(cmd[i + 1].split("=", 1) for i, a in enumerate(cmd) if a == "-e" and "=" in cmd[i + 1])
 
 
 def test_claude_cli_honours_task_limits(cli_calls):
@@ -32,9 +40,9 @@ def test_claude_cli_honours_task_limits(cli_calls):
     cmd, kw = cli_calls[0]
     assert cmd[cmd.index("--max-turns") + 1] == "80"
     assert kw["timeout"] == 3600
-    assert kw["env"]["VB_SANDBOX_S"] == "300"
+    assert ctr_env(cmd)["VB_SANDBOX_S"] == "300"
     for k in BASH:  # the CLI's Bash tool would otherwise stop vbpy after 120 s
-        assert int(kw["env"][k]) >= 300 * 1000
+        assert int(ctr_env(cmd)[k]) >= 300 * 1000
 
 
 def test_claude_cli_defaults(cli_calls):
@@ -42,8 +50,10 @@ def test_claude_cli_defaults(cli_calls):
     cmd, kw = cli_calls[0]
     assert cmd[cmd.index("--max-turns") + 1] == "24"
     assert kw["timeout"] == 900
-    assert kw["env"]["VB_SANDBOX_S"] == "60"
-    assert not any(k in kw["env"] for k in BASH)  # no override: the CLI's own 120 s covers 60 s
+    assert ctr_env(cmd)["VB_SANDBOX_S"] == "60"
+    assert ctr_env(cmd)["DISABLE_AUTOUPDATER"] == "1"
+    assert not any(k in ctr_env(cmd) for k in BASH)  # no override: the CLI's own 120 s covers 60 s
+    assert "test-token" not in " ".join(cmd) and kw["env"][containers.TOKEN_ENV] == "test-token"
 
 
 def _tool_loop(monkeypatch, kind):
@@ -153,10 +163,20 @@ def test_sandbox_reads_vb_sandbox_s_at_call_time(monkeypatch, launched):
 
 
 @pytest.mark.parametrize("kit", ["plain", "ledger-models"])
-def test_claude_cli_passes_the_kit_to_vbpy(cli_calls, kit):
+def test_claude_cli_passes_the_kit_to_vbpy(cli_calls, monkeypatch, kit):
+    from valuation_bench import kits
+
+    brokers = []
+
+    class Spy(containers.Broker):
+        def __init__(self, rt, k, *a, **kw):
+            brokers.append(k)
+            super().__init__(rt, k, *a, **kw)
+
+    monkeypatch.setattr(containers, "Broker", Spy)
     adapters.run("claude-cli:sonnet", "p", "analyst", kit=kit)
     _, kw = cli_calls[0]
-    assert kw["env"]["VB_KIT"] == kit
+    assert brokers == [kits.get(kit)]  # the host's broker runs the kit; the client cannot pick it
     assert "weighted_average_purchase_price" not in kw["input"]
 
 
