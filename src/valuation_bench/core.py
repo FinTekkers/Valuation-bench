@@ -88,6 +88,7 @@ class Instance:
     tracks: list[str] = field(default_factory=list)  # empty: both tracks; data tasks: ["analyst"]
     files: list[DataFile] = field(default_factory=list)  # raw data files (analyst track)
     limits: dict | None = None  # run limits (max_calls, timeout_s, sandbox_s); None: the defaults
+    tier: int | None = None  # 1 risk of one book, 2 prices move, 3 a book with a life; None: untiered
 
     def task_json(self, with_answers: bool) -> dict:
         outs = []
@@ -115,6 +116,8 @@ class Instance:
                            "sha256": hashlib.sha256(f.data).hexdigest()} for f in self.files]
         if self.limits:
             d["limits"] = dict(self.limits)
+        if self.tier is not None:
+            d["tier"] = self.tier
         return d
 
     def answer_json(self) -> dict:

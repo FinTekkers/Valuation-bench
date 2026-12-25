@@ -4,15 +4,21 @@
     python -m valuation_bench.generate test --seed <secret> --per-template 16 \
         --out ../valuation-bench-private/tasks/test --answers ../valuation-bench-private/answers
     python -m valuation_bench.generate practice --out tasks/practice-fed-pnl --answers answers/practice-fed-pnl
+    python -m valuation_bench.generate practice --kind options --out tasks/practice-options \
+        --answers answers/practice-options
 
 The dev set embeds answers in each task file (and writes answers/ beside it);
-the test set writes tasks without answers plus separate answer records. The practice set is the
-Fed P&L analyst task on its published practice windows: tasks without answers, answers beside
-them. Its template (PRACTICE_ONLY) is left out of the dev and test sets.
+the test set writes tasks without answers plus separate answer records. A practice set is the
+Fed P&L analyst task on its published practice windows (--kind fed-pnl), or the tier 1 option
+portfolio task on the frozen practice books (--kind options): tasks without answers, answers
+beside them. The Fed P&L template (PRACTICE_ONLY) is left out of the dev and test sets; the
+option portfolio task is never drawn from a seed, and joins a test set only from the scored
+books in `--books DIR` (a directory outside the repo).
 """
 from __future__ import annotations
 
 import argparse
+import itertools
 from pathlib import Path
 
 from .core import REGISTRY, generate, write_files, write_json
@@ -62,15 +68,29 @@ def main(argv=None) -> None:
     p.add_argument("--suite", choices=["all", "v0.2"], default="all", help="v0.2: the v0.2 template set")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--answers", type=Path)
+    p.add_argument("--kind", choices=["fed-pnl", "options"], default="fed-pnl",
+                   help="practice set: the Fed P&L windows or the tier 1 option books")
+    p.add_argument("--books", type=Path,
+                   help="test set: a directory of scored option books, kept outside the repo")
     a = p.parse_args(argv)
+    if a.books and a.set != "test":
+        p.error("--books is only for the test set: scored books never go in a public set")
+    if a.books and a.area and "options" not in a.area:
+        p.error("--books holds option books: add --area options")
     answers_dir = a.answers or a.out.parent / "answers" / a.out.name
-    if a.set == "practice":
+    if a.set == "practice" and a.kind == "options":
+        from .templates import options_portfolio
+        insts = options_portfolio.practice_instances()
+    elif a.set == "practice":
         from .templates import fed_pnl_analyst
         insts = fed_pnl_analyst.practice_instances()
     elif a.seed is None:
         p.error(f"--seed is required for the {a.set} set")
     else:
         insts = build(a.seed, a.per_template, a.area, v02_templates() if a.suite == "v0.2" else None)
+        if a.books:
+            from .templates import options_portfolio
+            insts = itertools.chain(insts, options_portfolio.scored_instances(a.books, a.seed))
     n = 0
     for inst in insts:
         write_json(a.out / f"{inst.id}.json", inst.task_json(with_answers=a.set == "dev"))

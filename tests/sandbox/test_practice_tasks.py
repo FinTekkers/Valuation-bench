@@ -1,5 +1,6 @@
 """Metric 5: every analyst practice task with data files runs in the sandbox, through the same
-entry points as a live run, and gets the same full grade as outside it.
+entry points as a live run, and gets the same full grade as outside it. The option portfolio
+practice set (tasks/practice-options) runs the same way.
 
 No practice task stores a reference solution, so each runs a small script that reads every one
 of its files (printing their sha256) and prints the known answer block. The answers are read on
@@ -25,7 +26,16 @@ from valuation_bench.grade import grade
 pytestmark = pytest.mark.sandbox
 
 TASKS = ROOT / "tasks" / "dev-v0.2"  # the public practice set only, never a path from the env
-ANALYST = {tid: t for tid, t in load_dir(TASKS).items() if "analyst" in task_tracks(t) and t.get("files")}
+OPTIONS = ROOT / "tasks" / "practice-options"
+
+
+def _analyst(tasks_dir):
+    return {tid: t for tid, t in load_dir(tasks_dir).items() if "analyst" in task_tracks(t) and t.get("files")}
+
+
+ANALYST = _analyst(TASKS)
+OPTION_TASKS = _analyst(OPTIONS)
+CASES = [(TASKS, tid) for tid in sorted(ANALYST)] + [(OPTIONS, tid) for tid in sorted(OPTION_TASKS)]
 
 SCRIPT = """
 import hashlib, json
@@ -38,7 +48,8 @@ print("```json\\n" + json.dumps({"answers": ANSWERS}) + "\\n```")
 
 @pytest.fixture
 def workdir(request):
-    wd = task_workdir(TASKS, ANALYST[request.param])
+    tasks_dir, tid = request.param
+    wd = task_workdir(tasks_dir, load_dir(tasks_dir)[tid])
     yield wd
     sandbox.clear_scratch(wd)
     shutil.rmtree(wd, ignore_errors=True)
@@ -47,13 +58,15 @@ def workdir(request):
 def test_every_analyst_task_with_files_is_collected():
     assert len(ANALYST) == 24
     assert {p.name for p in (TASKS / "files").iterdir() if p.is_dir()} == set(ANALYST)
+    assert len(OPTION_TASKS) == 2
+    assert {p.name for p in (OPTIONS / "files").iterdir() if p.is_dir()} == set(OPTION_TASKS)
 
 
-@pytest.mark.parametrize("workdir", sorted(ANALYST), indirect=True)
+@pytest.mark.parametrize("workdir", CASES, indirect=True, ids=[tid for _, tid in CASES])
 def test_practice_task_grade(workdir, default_venv, request):
-    tid = request.node.callspec.params["workdir"]
-    task = ANALYST[tid]
-    record = answers_for({tid: task}, None, TASKS)[tid]
+    tasks_dir, tid = request.node.callspec.params["workdir"]
+    task = load_dir(tasks_dir)[tid]
+    record = answers_for({tid: task}, None, tasks_dir)[tid]
     names = [f["name"] for f in task["files"]]
     code = f"NAMES = {names!r}\nANSWERS = {json.dumps(record['answers'])}\n" + SCRIPT
 
@@ -61,7 +74,7 @@ def test_practice_task_grade(workdir, default_venv, request):
 
     seen = dict(line.split()[1:] for line in out.splitlines() if line.startswith("sha256 "))
     for name in names:
-        want = hashlib.sha256((TASKS / "files" / tid / name).read_bytes()).hexdigest()
+        want = hashlib.sha256((tasks_dir / "files" / tid / name).read_bytes()).hexdigest()
         if seen.get(name) != want:
             pytest.fail(f"{tid}: {name} was not read intact in the sandbox", pytrace=False)
     host_reply = "```json\n" + json.dumps({"answers": record["answers"]}) + "\n```"

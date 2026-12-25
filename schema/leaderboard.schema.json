@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FinTekkers/valuation-bench/schema/leaderboard.schema.json",
+  "title": "Valuation Bench leaderboard",
+  "description": "results/leaderboard.json, written by `valuation-bench leaderboard`. A row is a run's summary.json plus the page's name and maker; keys a summary adds (e.g. submitted, image_digest) are allowed.",
+  "type": "object",
+  "required": ["benchmark", "version", "generated", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "benchmark": {"type": "string"},
+    "version": {"type": "string"},
+    "generated": {"type": "string", "format": "date"},
+    "rows": {"type": "array", "items": {"$ref": "#/$defs/row"}}
+  },
+  "$defs": {
+    "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "row": {
+      "type": "object",
+      "required": ["model", "track", "set", "reasoning", "run_date", "benchmark_version", "tasks",
+                   "score", "by_area", "by_level", "unparsed", "misses_by_diagnosis",
+                   "convention_misses", "cost_usd", "name", "maker"],
+      "not": {"required": ["by_tier"], "description": "rows carry tiers, never the summary's by_tier"},
+      "properties": {
+        "model": {"type": "string"},
+        "track": {"type": "string"},
+        "set": {"type": "string"},
+        "reasoning": {"type": "string"},
+        "run_date": {"type": "string"},
+        "benchmark_version": {"type": "string"},
+        "tasks": {"type": "integer", "minimum": 0},
+        "score": {"$ref": "#/$defs/pct"},
+        "by_area": {"type": "object", "additionalProperties": {"$ref": "#/$defs/pct"}},
+        "by_level": {"type": "object", "additionalProperties": {"$ref": "#/$defs/pct"}},
+        "tiers": {
+          "type": "object",
+          "description": "Score per option tier, as by_level: 1 risk of one book, 2 prices move, 3 a book with a life; null for a tier the run has no task in.",
+          "required": ["1", "2", "3"],
+          "additionalProperties": false,
+          "properties": {
+            "1": {"$ref": "#/$defs/pct"},
+            "2": {"$ref": "#/$defs/pct"},
+            "3": {"$ref": "#/$defs/pct"}
+          }
+        },
+        "unparsed": {"type": "integer", "minimum": 0},
+        "misses_by_diagnosis": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "convention_misses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["area", "diagnosis", "count"],
+            "properties": {
+              "area": {"type": "string"},
+              "diagnosis": {"type": "string"},
+              "count": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "cost_usd": {"type": "number", "minimum": 0},
+        "name": {"type": "string"},
+        "maker": {"type": "string"},
+        "kit": {"type": "string"},
+        "ledger_models_version": {"type": ["string", "null"]},
+        "task_set": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

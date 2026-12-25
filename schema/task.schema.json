@@ -151,6 +151,12 @@
         }
       },
       "description": "Per-task run limits: tool calls, seconds per run and seconds per sandbox call. Absent: 12 calls, 900 s, 60 s."
+    },
+    "tier": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "Option tier: 1 risk of one book, 2 prices move, 3 a book with a life. Absent: untiered."
     }
   }
 }

@@ -69,6 +69,18 @@ def test_grade_scores_and_diagnoses():
     assert not r.parsed and r.score == 0.0
 
 
+def test_two_variants_both_named():
+    rec = _inst(10.0, 10.0).answer_json()
+    rec["variants"] = {"short_sign_lost": {"v": -10.0}, "par_as_zero": {"v": 11.0},
+                       "contracts_as_shares": {"v": -10.004}}
+    r = grade(rec, '```json\n{"answers": {"v": -10.0}}\n```').outputs[0]
+    assert not r.correct
+    assert r.diagnoses == ["short_sign_lost", "contracts_as_shares"]
+    assert r.diagnosis == "short_sign_lost"
+    r = grade(rec, '```json\n{"answers": {"v": 10.0}}\n```').outputs[0]
+    assert r.correct and r.diagnosis is None and r.diagnoses == []
+
+
 def test_cli_limit_and_errors_are_never_scored(monkeypatch, tmp_path):
     import json as _json
 
