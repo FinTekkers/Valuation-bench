@@ -58,8 +58,9 @@
     {
       "content_type": "text/xml",
       "file": "files/7a08febc994b1e7fe8e7.gz",
-      "sha256": "2b18986a6bb7b748c0e0976239cb10e725052f852e8040f70d0801fffbf28443",
-      "size": 461306,
+      "masked": "nport-identifiers",
+      "sha256": "327a789b898b756ab94f0d655879038385ef1bb415b4104802b8518de1709629",
+      "size": 458278,
       "status": 200,
       "url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204426000191/primary_doc.xml"
     },

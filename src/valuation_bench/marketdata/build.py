@@ -134,8 +134,10 @@ def norm(name: str) -> str:
 
 
 def same_security(o: dict, s: dict) -> bool:
+    """Identifiers are compared only within one filing: they are stand-ins numbered per filing
+    (`nport.mask`). Across filings only names are compared."""
     for key in ("cusip", "isin"):
-        if key in o["ref_ids"] and key in s["ids"]:
+        if o["source_url"] == s["source_url"] and key in o["ref_ids"] and key in s["ids"]:
             return o["ref_ids"][key] == s["ids"][key]
     ref = {norm(o["ref_title"]), norm(o["ref_name"])} - {""}
     return bool(ref & ({norm(s["title"]), norm(s["name"])} - {""}))

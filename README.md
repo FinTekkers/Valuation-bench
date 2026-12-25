@@ -100,7 +100,11 @@ valuation-bench marketdata build --snapshot <snapshot dir> --out <extract.json>
 
 - `fetch` finds the fund's `NPORT-P` for the date on EDGAR and saves every
   response it needs (the filing, Treasury par yields, issuers' dividend filings)
-  into the snapshot with a `manifest.json`. It sends the declared `User-Agent`
+  into the snapshot with a `manifest.json`. N-PORT filings are saved with each
+  CUSIP, ISIN and `other` identifier replaced by a stand-in (`ID-0001`, ...; the
+  same identifier gets the same one within a filing, and Treasury identifiers
+  and tickers are kept); their manifest entries say `"masked": "nport-identifiers"`,
+  so the hash is the masked file's, not the original filing's. It sends the declared `User-Agent`
   and stays under 10 requests a second; it reaches only `sec.gov` and
   `home.treasury.gov`.
 - `build` reads only the snapshot, so the same snapshot always gives the same

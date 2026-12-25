@@ -65,18 +65,19 @@ def raw(book: str, url: str) -> bytes:
 SYN_CIK, SYN_SERIES, SYN_DATE = "9999901", "S000000901", date(2024, 3, 28)
 
 
-def syn_option(title, right, strike, expiry, ref="Example Widgets Inc"):
-    return (f"<invstOrSec><name>Options Clearing Corp.</name><title>{title}</title><cusip>N/A</cusip>"
+def syn_option(title, right, strike, expiry, ref="Example Widgets Inc", ids="", ref_ids=""):
+    return (f"<invstOrSec><name>Options Clearing Corp.</name><title>{title}</title><cusip>N/A</cusip>{ids}"
             f"<balance>10</balance><units>NC</units><curCd>USD</curCd><valUSD>1234.5</valUSD>"
             f"<assetCat>DE</assetCat><issuerCat>CORP</issuerCat><derivativeInfo>"
             f"<optionSwaptionWarrantDeriv derivCat=\"OPT\"><putOrCall>{right}</putOrCall>"
             f"<writtenOrPur>Purchased</writtenOrPur><descRefInstrmnt><otherRefInst><issuerName>{ref}</issuerName>"
-            f"<issueTitle>{ref}</issueTitle></otherRefInst></descRefInstrmnt><shareNo>100</shareNo>"
+            f"<issueTitle>{ref}</issueTitle>{ref_ids}</otherRefInst></descRefInstrmnt><shareNo>100</shareNo>"
             f"<exercisePrice>{strike}</exercisePrice><exercisePriceCurCd>USD</exercisePriceCurCd>"
             f"<expDt>{expiry}</expDt></optionSwaptionWarrantDeriv></derivativeInfo></invstOrSec>")
 
 
-def syn_world(as_of=SYN_DATE, options=None, rates_on=None, cik=SYN_CIK, series=SYN_SERIES) -> dict[str, Response]:
+def syn_world(as_of=SYN_DATE, options=None, rates_on=None, cik=SYN_CIK, series=SYN_SERIES, stock_ids="",
+              extra="") -> dict[str, Response]:
     accn = f"{int(cik):010d}-24-000001"
     filing = nport.Filing(cik, accn, as_of.isoformat(), "2024-05-20")
     opts = options if options is not None else [syn_option("Example Widgets Inc, June 21, 2024, Call @ $20",
@@ -84,10 +85,11 @@ def syn_world(as_of=SYN_DATE, options=None, rates_on=None, cik=SYN_CIK, series=S
     xml = (f'<edgarSubmission xmlns="http://www.sec.gov/edgar/nport"><formData><genInfo>'
            f"<seriesName>Synthetic Practice Fund</seriesName><seriesId>{series}</seriesId>"
            f"<repPdDate>{as_of.isoformat()}</repPdDate></genInfo><invstOrSecs>"
-           "<invstOrSec><name>Example Widgets Inc</name><title>Example Widgets Inc</title><cusip>N/A</cusip>"
+           "<invstOrSec><name>Example Widgets Inc</name><title>Example Widgets Inc</title>"
+           + (stock_ids or "<cusip>N/A</cusip>") +
            "<balance>300.00</balance><units>NS</units><curCd>USD</curCd><valUSD>6543.21</valUSD>"
            "<assetCat>EC</assetCat><issuerCat>CORP</issuerCat></invstOrSec>"
-           + "".join(opts) + "</invstOrSecs></formData></edgarSubmission>")
+           + "".join(opts) + extra + "</invstOrSecs></formData></edgarSubmission>")
     day = rates_on or as_of
     csv = f'Date,"1 Mo","10 Yr"\n{day:%m/%d/%Y},5.49,4.20\n'
     subs = {"name": "Synthetic Practice Trust", "filings": {"files": [], "recent": {
@@ -193,6 +195,109 @@ def test_scanner_finds_real_identifiers_and_ignores_quantities():
              "url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/primary_doc.xml"}
     assert identifiers.find(clean) == []
     assert identifiers.is_cusip("037833100") and not identifiers.is_cusip("123456789.00")
+
+
+# ---- VB-23: recorded N-PORT filings hold stand-ins, never an equity CUSIP or ISIN ----
+
+def nport_entries():
+    for book in sorted(PRACTICE):
+        for r in json.loads((FIXTURES / book / "snapshot/manifest.json").read_text())["responses"]:
+            if nport.is_filing_xml(r["url"]):
+                yield book, r
+
+
+def id_hits_outside_treasuries(xml: bytes) -> list[str]:
+    """Every element text or attribute value that `identifiers` calls a CUSIP or ISIN, outside a
+    US Treasury holding."""
+    root = ET.fromstring(xml)
+    ust = {id(e) for i in root.iter(f"{NS}invstOrSec") if i.findtext(f"{NS}issuerCat") == "UST"
+           for e in i.iter()}
+    return [v for e in root.iter() if id(e) not in ust
+            for v in [(e.text or "").strip(), *e.attrib.values()] if identifiers.is_cusip(v) or identifiers.is_isin(v)]
+
+
+def test_recorded_nport_files_hold_no_equity_cusip_or_isin():
+    entries = list(nport_entries())
+    assert len(entries) == 4
+    for book, r in entries:
+        assert r["masked"] == "nport-identifiers", r["url"]
+        xml = gzip.decompress((FIXTURES / book / "snapshot" / r["file"]).read_bytes())
+        assert id_hits_outside_treasuries(xml) == [], r["url"]
+        assert b"ID-0001" in xml and nport.mask(xml) == (xml, 0)
+
+
+def with_check_digit(base: str, check) -> str:
+    """A made-up identifier: `base` plus the one digit `check` accepts. No real security's."""
+    return next(base + d for d in "0123456789" if check(base + d))
+
+
+def test_fetch_masks_identifiers_and_option_still_matches_its_stock(tmp_path):
+    cusip = with_check_digit("ZZ9W1D6Q", identifiers.is_cusip)
+    isin = with_check_digit("XS" + cusip[:9], identifiers.is_isin)
+    bill = with_check_digit("ZZ9TBL1L", identifiers.is_cusip)
+    assert identifiers.is_cusip(cusip) and identifiers.is_isin(isin) and identifiers.is_cusip(bill)
+    # the option's names differ from the share row's, so only the identifiers can match them
+    call = syn_option("Widgets Class A, June 21, 2024, Call @ $20", "Call", "20", "2024-06-21",
+                      ref="Widgets Class A Ordinary Shares",
+                      ref_ids=f'<identifiers><cusip value="{cusip}"/><ticker value="WIDG"/></identifiers>')
+    flex = syn_option("Widgets Class A, June 21, 2024, Put @ $20", "Put", "20", "2024-06-21",
+                      ref="Widgets Class A Ordinary Shares",
+                      ids='<identifiers><other otherDesc="Internal Identifier" value="WIDG FLEX P20"/></identifiers>',
+                      ref_ids=f'<identifiers><isin value="{isin}"/><ticker value="WIDG"/></identifiers>')
+    ust = (f"<invstOrSec><name>United States Treasury</name><title>US Treasury Bill</title><cusip>{bill}</cusip>"
+           "<balance>1000</balance><units>PA</units><curCd>USD</curCd><valUSD>990</valUSD><assetCat>DBT</assetCat>"
+           "<issuerCat>UST</issuerCat><debtSec><maturityDt>2024-06-27</maturityDt><couponKind>None</couponKind>"
+           "<annualizedRt>0</annualizedRt></debtSec></invstOrSec>")
+    world = syn_world(options=[call, flex], extra=ust,
+                      stock_ids=f'<cusip>{cusip}</cusip><identifiers><isin value="{isin}"/></identifiers>')
+    snap = sources.fetch(sources.Fund(SYN_CIK, SYN_SERIES), SYN_DATE, {"keep": ["underlying=Widgets"]},
+                         tmp_path / "syn", Client(UA, FakeTransport(world), clock=FakeClock(), sleep=lambda s: None))
+
+    url = next(u for u in world if nport.is_filing_xml(u))
+    entry = Snapshot(snap).responses[url]
+    xml = gzip.decompress((snap / entry["file"]).read_bytes())
+    assert entry["masked"] == "nport-identifiers" and entry["size"] == len(xml)
+    assert cusip.encode() not in xml and isin.encode() not in xml
+    assert bill.encode() in xml and b'<ticker value="WIDG"/>' in xml and b"<cusip>N/A</cusip>" in xml
+    assert id_hits_outside_treasuries(xml) == []
+    h = nport.parse(xml, url)
+    stock = h.stocks[0]
+    assert stock["ids"] == {"cusip": "ID-0001", "isin": "ID-0002"}
+    assert [o["ref_ids"] for o in h.options] == [{"cusip": "ID-0001", "ticker": "WIDG"},
+                                                 {"isin": "ID-0002", "ticker": "WIDG"}]
+    assert h.options[1]["ids"] == {"other": "Internal Identifier: ID-0003-FLEX"}
+    assert all(build.same_security(o, stock) for o in h.options)
+    assert nport.mask(xml) == (xml, 0)
+
+    ex = build.build_extract(snap)
+    assert [d["reason"] for d in ex["flex_dropped"]] == ["the filing calls it FLEX"]
+    assert [(r["kind"], r["ticker"]) for r in ex["rows"] if r["kind"] in ("option", "stock")] == [
+        ("option", "WIDG"), ("stock", "WIDG")]
+    assert [r["price"] for r in ex["rows"] if r["kind"] == "stock"] == ["21.81"]
+
+
+def test_stand_ins_never_match_across_filings():
+    o = {"ref_ids": {"cusip": "ID-0001"}, "ref_title": "Widgets Class A", "ref_name": "", "source_url": "a"}
+    s = {"ids": {"cusip": "ID-0001"}, "title": "Example Widgets Inc", "name": "", "source_url": "b"}
+    assert not build.same_security(o, s)
+    assert build.same_security(o, {**s, "source_url": "a"})
+    assert build.same_security({**o, "ref_title": "Example Widgets"}, s)
+
+
+def test_mask_snapshot_masks_a_recorded_filing_in_place(tmp_path):
+    cusip = with_check_digit("ZZ9W1D6Q", identifiers.is_cusip)
+    world = syn_world(stock_ids=f"<cusip>{cusip}</cusip>")
+    snap = Snapshot.create(tmp_path / "s", {"fund": {}})
+    for url, resp in world.items():
+        snap.put(url, resp)
+    snap.write_manifest()
+    assert sources.mask_snapshot(tmp_path / "s") == 1
+    again = Snapshot(tmp_path / "s")
+    url = next(u for u in world if nport.is_filing_xml(u))
+    assert again.responses[url]["masked"] == "nport-identifiers"
+    assert again.read(url) == world[url].body.replace(cusip.encode(), b"ID-0001")
+    assert all("masked" not in r for u, r in again.responses.items() if u != url)
+    assert sources.mask_snapshot(tmp_path / "s") == 0
 
 
 # ---- metric 3: price = value / shares of the cited share row, to the cent ----
