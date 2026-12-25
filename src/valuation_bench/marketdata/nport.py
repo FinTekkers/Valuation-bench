@@ -109,7 +109,7 @@ def _ids(el) -> dict[str, str]:
     return out
 
 
-_HOLDING = re.compile(rb"<invstOrSec\b[^>]*>.*?</invstOrSec>", re.S)
+_HOLDING = re.compile(rb"<invstOrSec\b[^>]*>.*?</invstOrSec>", re.DOTALL)
 _UST = re.compile(rb"<issuerCat>\s*UST\s*</issuerCat>")
 # a <cusip> element's text, or the value attribute of a cusip, isin or other identifier (never ticker)
 _ID = re.compile(rb"(<cusip>)([^<]*)(</cusip>)"
