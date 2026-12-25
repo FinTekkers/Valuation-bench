@@ -1,0 +1,23 @@
+{
+  "data.sec.gov": {
+    "publisher": "U.S. Securities and Exchange Commission (EDGAR APIs)",
+    "status": "The submissions and XBRL APIs repackage filer documents. The SEC states that information on its website is in the public domain and may be copied, but the filings themselves are the filers' documents: we copy only facts and figures (dividends declared per share, filing lists) and cite the filing each came from.",
+    "attribution": "Each row's source_url names the filing; data_url names the API response the figure was read from.",
+    "fair_access": "Declare a User-Agent with a contact address (FinTekkers research admin@fintekkers.org) and send under 10 requests a second; the client enforces both.",
+    "terms_url": "https://www.sec.gov/privacy#dissemination"
+  },
+  "home.treasury.gov": {
+    "publisher": "U.S. Department of the Treasury",
+    "status": "Daily Treasury Par Yield Curve Rates are a work of the U.S. Government and in the public domain (17 U.S.C. 105); they may be republished.",
+    "attribution": "Source: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates. Each rate row's source_url is the CSV download for that year.",
+    "fair_access": "One CSV download per year needed; no stated rate limit.",
+    "terms_url": "https://home.treasury.gov/subfooter/site-policies-and-notices"
+  },
+  "www.sec.gov": {
+    "publisher": "U.S. Securities and Exchange Commission (EDGAR filing archive)",
+    "status": "Form N-PORT, N-30D, 10-Q and 10-K filings are the filing companies' and funds' documents, served by the SEC. The SEC states that information on its website is in the public domain and may be copied; we copy only facts and figures (holdings, values, share counts, distributions per unit) and cite the filing each came from. No security identifiers (CUSIP, ISIN) are republished in extracts.",
+    "attribution": "Each row's source_url is the filing document (or its index page) the figures were read from, and accession is its EDGAR accession number.",
+    "fair_access": "SEC fair-access rules: declare a User-Agent with a contact address (FinTekkers research admin@fintekkers.org) and send under 10 requests a second; the client enforces both.",
+    "terms_url": "https://www.sec.gov/os/accessing-edgar-data"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "keep": [
+    "underlying=Akamai,expiry=2027-01,strike=75",
+    "underlying=Chevron,expiry=2027-01-15,strike=130,right=call"
+  ],
+  "notes": [
+    "Second stock: Chevron Corp. (Jan 15 2027 130 call). Camelot holds it and its shares in both Sep and Dec 2025, it is not FLEX, it shares the Akamai pair's Jan 2027 expiry, and Chevron pays a dividend while Akamai pays none, so the book has dividend rows to price with."
+  ]
+}

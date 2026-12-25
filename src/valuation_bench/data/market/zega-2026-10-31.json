@@ -1,0 +1,288 @@
+{
+  "as_of": "2026-10-31",
+  "filing": {
+    "accession": "0002000324-26-007291",
+    "filed": "2026-12-23",
+    "form": "NPORT-P",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426007291/primary_doc.xml"
+  },
+  "flex_dropped": [
+    {
+      "expiry": "2026-12-31",
+      "reason": "strike 220.01 is not a multiple of $0.50",
+      "right": "call",
+      "strike": "220.01",
+      "underlying": "State Street SPDR S&P 500 ETF Trust"
+    }
+  ],
+  "fund": {
+    "cik": "1742912",
+    "name": "ZEGA Buy and Hedge ETF",
+    "series_id": "S000072366"
+  },
+  "notes": [
+    "ZEGA holds no SPY shares: the SPY price is value / shares of the SPY share row in Glenmede Secured Options Portfolio's N-PORT for the same date. ZEGA's own N-CSRS (0001999371-26-028137, notional / contracts / 100) gives 755.72 as a check.",
+    "31 Oct 2026 is a Saturday; priced at the Friday 30 Oct 2026 close.",
+    "1 FLEX option holding(s) left out; see flex_dropped.",
+    "ZEGA Buy and Hedge ETF holds no State Street SPDR S&P 500 ETF Trust shares: its price is from Secured Options Portfolio's N-PORT (0001410368-26-127562) for the same date.",
+    "Dividend rows are projections (scenario: true): no filing used gives a future ex-date."
+  ],
+  "price_from": [
+    {
+      "cik": "835663",
+      "series_id": "S000029397"
+    }
+  ],
+  "priced_on": "2026-10-30",
+  "rows": [
+    {
+      "accession": "0002000324-26-007291",
+      "contracts": "99.00",
+      "exercise_style": "American",
+      "expiry": "2027-06-30",
+      "kind": "option",
+      "position": "purchased",
+      "right": "put",
+      "shares_per_contract": "100.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426007291/primary_doc.xml",
+      "strike": "750.00",
+      "ticker": "SPY",
+      "title": "SPY US 06/30/27 P750",
+      "underlying": "State Street SPDR S&P 500 ETF Trust",
+      "value_usd": "324967.50"
+    },
+    {
+      "accession": "0002000324-26-007291",
+      "contracts": "84.00",
+      "exercise_style": "American",
+      "expiry": "2027-09-17",
+      "kind": "option",
+      "position": "purchased",
+      "right": "put",
+      "shares_per_contract": "100.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426007291/primary_doc.xml",
+      "strike": "765.00",
+      "ticker": "SPY",
+      "title": "SPY US 09/17/27 P765",
+      "underlying": "State Street SPDR S&P 500 ETF Trust",
+      "value_usd": "365526.00"
+    },
+    {
+      "accession": "0002000324-26-007291",
+      "contracts": "84.00",
+      "exercise_style": "American",
+      "expiry": "2026-12-18",
+      "kind": "option",
+      "position": "purchased",
+      "right": "put",
+      "shares_per_contract": "100.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426007291/primary_doc.xml",
+      "strike": "650.00",
+      "ticker": "SPY",
+      "title": "SPY US 12/18/26 P650",
+      "underlying": "State Street SPDR S&P 500 ETF Trust",
+      "value_usd": "20328.00"
+    },
+    {
+      "accession": "0001410368-26-127562",
+      "held_by": "Secured Options Portfolio",
+      "issuer": "State Street SPDR S&P 500 ETF Trust",
+      "kind": "stock",
+      "price": "755.72",
+      "shares": "22100.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/835663/000141036826127562/primary_doc.xml",
+      "ticker": "SPY",
+      "value_usd": "16701412.00"
+    },
+    {
+      "accession": "0002000324-26-007291",
+      "coupon_kind": "Fixed",
+      "coupon_pct": "0.000",
+      "face_usd": "2535000.00",
+      "kind": "treasury",
+      "maturity": "2027-02-18",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426007291/primary_doc.xml",
+      "title": "United States Treasury Bill",
+      "value_usd": "2504435.51"
+    },
+    {
+      "accession": "0002000324-26-007291",
+      "coupon_kind": "Fixed",
+      "coupon_pct": "0.000",
+      "face_usd": "1820000.00",
+      "kind": "treasury",
+      "maturity": "2027-07-08",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426007291/primary_doc.xml",
+      "title": "United States Treasury Bill",
+      "value_usd": "1768819.54"
+    },
+    {
+      "accession": "0002000324-26-007291",
+      "coupon_kind": "Fixed",
+      "coupon_pct": "2.375",
+      "face_usd": "1582000.00",
+      "kind": "treasury",
+      "maturity": "2027-05-15",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426007291/primary_doc.xml",
+      "title": "United States Treasury Note/Bond",
+      "value_usd": "1565976.24"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.06",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "1 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.09",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "1.5 Month"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.16",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "2 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.16",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "3 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.18",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "4 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.25",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "6 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.36",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "1 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.56",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "2 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.65",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "3 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.71",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "5 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.80",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "7 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "4.94",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "10 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "5.34",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "20 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2026-10-30",
+      "kind": "rate",
+      "par_yield_pct": "5.31",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "tenor": "30 Yr"
+    },
+    {
+      "amount_per_share": "1.8950",
+      "ex_date": "2026-12-18",
+      "issuer": "State Street SPDR S&P 500 ETF Trust",
+      "kind": "dividend",
+      "note": "Projected: 1.895 per unit is a quarter of the 7.58 distributions per unit for the fiscal year ended 2026-09-30 in the trust's annual report (N-30D 0001193125-26-480231, filed 2026-11-27); ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000119312526480231/d149828dn30d.htm",
+      "ticker": "SPY"
+    },
+    {
+      "amount_per_share": "1.8950",
+      "ex_date": "2027-03-19",
+      "issuer": "State Street SPDR S&P 500 ETF Trust",
+      "kind": "dividend",
+      "note": "Projected: 1.895 per unit is a quarter of the 7.58 distributions per unit for the fiscal year ended 2026-09-30 in the trust's annual report (N-30D 0001193125-26-480231, filed 2026-11-27); ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000119312526480231/d149828dn30d.htm",
+      "ticker": "SPY"
+    },
+    {
+      "amount_per_share": "1.8950",
+      "ex_date": "2027-06-18",
+      "issuer": "State Street SPDR S&P 500 ETF Trust",
+      "kind": "dividend",
+      "note": "Projected: 1.895 per unit is a quarter of the 7.58 distributions per unit for the fiscal year ended 2026-09-30 in the trust's annual report (N-30D 0001193125-26-480231, filed 2026-11-27); ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000119312526480231/d149828dn30d.htm",
+      "ticker": "SPY"
+    },
+    {
+      "amount_per_share": "1.8950",
+      "ex_date": "2027-09-17",
+      "issuer": "State Street SPDR S&P 500 ETF Trust",
+      "kind": "dividend",
+      "note": "Projected: 1.895 per unit is a quarter of the 7.58 distributions per unit for the fiscal year ended 2026-09-30 in the trust's annual report (N-30D 0001193125-26-480231, filed 2026-11-27); ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/884394/000119312526480231/d149828dn30d.htm",
+      "ticker": "SPY"
+    }
+  ],
+  "schema_version": 1,
+  "selection": [
+    "underlying=SPY,right=put",
+    "kind=treasury"
+  ]
+}

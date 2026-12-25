@@ -1,0 +1,75 @@
+{
+  "inputs": {
+    "as_of": "2025-09-30",
+    "fund": {
+      "cik": "1281790",
+      "series_id": "S000061828"
+    },
+    "keep": [
+      "underlying=Akamai,expiry=2027-01,strike=75",
+      "underlying=Chevron,expiry=2027-01-15,strike=130,right=call"
+    ],
+    "notes": [
+      "Second stock: Chevron Corp. (Jan 15 2027 130 call). Camelot holds it and its shares in both Sep and Dec 2025, it is not FLEX, it shares the Akamai pair's Jan 2027 expiry, and Chevron pays a dividend while Akamai pays none, so the book has dividend rows to price with."
+    ],
+    "price_from": []
+  },
+  "responses": [
+    {
+      "content_type": "application/json",
+      "file": "files/8c6a8df43cc6c952b772.gz",
+      "sha256": "5f72099a975a4612ca4ec59b30051b5ad1f56f21348c920e1ab5b64c6b3909a2",
+      "size": 17078,
+      "status": 200,
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000093410/us-gaap/CommonStockDividendsPerShareDeclared.json"
+    },
+    {
+      "content_type": "application/json",
+      "file": "files/bbb8e2dfc70bb23f6307.gz",
+      "sha256": "4b2d4e1ee553ad4faef5a4f7af7b8b53e451be86383c9220c7746c9d21f83473",
+      "size": 378,
+      "status": 404,
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001086222/us-gaap/CommonStockDividendsPerShareDeclared.json"
+    },
+    {
+      "content_type": "application/json",
+      "file": "files/bba263db6165c15a5e29.gz",
+      "sha256": "a929edf8fa68ec04a6160914c739f04a58f1de2c116308d06f99a58d65148621",
+      "size": 75627,
+      "status": 200,
+      "url": "https://data.sec.gov/submissions/CIK0001281790.json"
+    },
+    {
+      "content_type": "text/csv",
+      "file": "files/26b22933a583c38786d2.gz",
+      "sha256": "cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5",
+      "size": 20155,
+      "status": 200,
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv"
+    },
+    {
+      "content_type": "text/html",
+      "file": "files/ed038f01ca5abae12e20.gz",
+      "sha256": "3e536e2ce6e1b2ade3485c30e045e036219e78431800ab4295fecd72bc2045e7",
+      "size": 3612,
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/0001162044-25-001222-index-headers.html"
+    },
+    {
+      "content_type": "text/xml",
+      "file": "files/5a70da3943e51fc7ca14.gz",
+      "sha256": "29e038729aaf18437e657328d345ad75ea80e3ae121f9852877cf1b01a5df847",
+      "size": 481482,
+      "status": 200,
+      "url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/primary_doc.xml"
+    },
+    {
+      "content_type": "application/json",
+      "file": "files/ace4a0fb8e9e22bbcc3a.gz",
+      "sha256": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
+      "size": 789602,
+      "status": 200,
+      "url": "https://www.sec.gov/files/company_tickers.json"
+    }
+  ]
+}
