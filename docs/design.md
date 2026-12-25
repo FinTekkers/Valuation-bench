@@ -94,6 +94,27 @@ with weighted-average cost per CUSIP and the order of the prices a holding costs
   their windows are listed in `data/fed_pnl/practice_windows.json`, and a scored draw never uses one.
   The template is left out of generated dev and test sets.
 
+## American option books: two truth calculations
+
+`src/valuation_bench/american/` values a frozen book of American options. For each position it gives
+implied vol, delta, gamma, vega, DV01 and dollar delta and gamma. It also gives per-stock and book totals.
+It is not a template, so no scored task comes from it.
+
+- **Engines:** QuantLib `FdBlackScholesVanillaEngine` (Douglas, Escrowed cash dividends) and the
+  bench's own numpy CRR tree, Black-Scholes last step, Richardson `2 P(2N) - P(N)`. The CRR side
+  imports nothing from QuantLib. Each engine solves implied vol with its own pricer and root finder.
+- **Shared inputs (`inputs.py`):** Treasury par yields bootstrap to continuously compounded zero rates.
+  Interpolation is linear in zero rate, flat at both ends, with a `t=0` node. Each par yield reprices
+  within 1e-8. The day count is Actual/365 Fixed for expiry, ex-dates and pillars. A dividend is in an
+  option's life when valuation date < ex-date <= expiry. An expiry past the last pillar is rejected.
+- **Units, defined once in `inputs.py`:** vega in USD per position per vol point. DV01 in USD per
+  position for a +0.01% parallel shift of every zero rate, implied vol held, which is RHO / 100 x
+  multiplier x contracts. Dollar delta is delta x spot x multiplier x signed contracts, plus shares x spot.
+- **Gate:** `book.build_book` first checks both engines against QuantLib's `juValues` anchor table
+  (`anchors.SOURCE`). It then values the book with each engine. The book file is written only when
+  every position, stock and book field agrees within a tenth of task tolerance. Otherwise it raises
+  `AnchorFailure` or `Disagreement`.
+
 ## Scoring
 
 - Each output passes or fails within its tolerance; tasks get partial credit.

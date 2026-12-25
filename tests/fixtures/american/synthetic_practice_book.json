@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "fund": {
+    "name": "Synthetic Practice Fund"
+  },
+  "as_of": "2031-03-14",
+  "priced_on": "2031-03-14",
+  "notes": [
+    "Synthetic practice book for unit tests only: SYN-* tickers, made-up prices, rates and dividends. Not a scored book."
+  ],
+  "rows": [
+    {
+      "kind": "stock",
+      "ticker": "SYN-A",
+      "issuer": "Synthetic A Corp.",
+      "held_by": "Synthetic Practice Fund",
+      "shares": "2000.00",
+      "price": "100.00",
+      "value_usd": "200000.00"
+    },
+    {
+      "kind": "stock",
+      "ticker": "SYN-B",
+      "issuer": "Synthetic B Corp.",
+      "held_by": "Another Synthetic Fund",
+      "shares": "500.00",
+      "price": "100.00",
+      "value_usd": "50000.00"
+    },
+    {
+      "kind": "stock",
+      "ticker": "SYN-C",
+      "issuer": "Synthetic C Corp.",
+      "held_by": "Synthetic Practice Fund",
+      "shares": "1000.00",
+      "price": "50.00",
+      "value_usd": "50000.00"
+    },
+    {
+      "kind": "dividend",
+      "ticker": "SYN-A",
+      "issuer": "Synthetic A Corp.",
+      "ex_date": "2031-03-14",
+      "amount_per_share": "0.80",
+      "scenario": true,
+      "note": "Synthetic: made up for unit tests."
+    },
+    {
+      "kind": "dividend",
+      "ticker": "SYN-A",
+      "issuer": "Synthetic A Corp.",
+      "ex_date": "2031-05-16",
+      "amount_per_share": "0.80",
+      "scenario": true,
+      "note": "Synthetic: made up for unit tests."
+    },
+    {
+      "kind": "dividend",
+      "ticker": "SYN-A",
+      "issuer": "Synthetic A Corp.",
+      "ex_date": "2031-08-15",
+      "amount_per_share": "0.80",
+      "scenario": true,
+      "note": "Synthetic: made up for unit tests."
+    },
+    {
+      "kind": "dividend",
+      "ticker": "SYN-A",
+      "issuer": "Synthetic A Corp.",
+      "ex_date": "2031-12-19",
+      "amount_per_share": "0.80",
+      "scenario": true,
+      "note": "Synthetic: made up for unit tests."
+    },
+    {
+      "kind": "dividend",
+      "ticker": "SYN-A",
+      "issuer": "Synthetic A Corp.",
+      "ex_date": "2032-02-20",
+      "amount_per_share": "0.80",
+      "scenario": true,
+      "note": "Synthetic: made up for unit tests."
+    },
+    {
+      "kind": "dividend",
+      "ticker": "SYN-C",
+      "issuer": "Synthetic C Corp.",
+      "ex_date": "2031-06-20",
+      "amount_per_share": "0.40",
+      "scenario": true,
+      "note": "Synthetic: made up for unit tests."
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "1 Mo",
+      "par_yield_pct": "4.10"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "1.5 Month",
+      "par_yield_pct": "4.12"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "2 Mo",
+      "par_yield_pct": "4.15"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "3 Mo",
+      "par_yield_pct": "4.20"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "4 Mo",
+      "par_yield_pct": "4.22"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "6 Mo",
+      "par_yield_pct": "4.25"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "1 Yr",
+      "par_yield_pct": "4.15"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "2 Yr",
+      "par_yield_pct": "3.95"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "3 Yr",
+      "par_yield_pct": "3.85"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "5 Yr",
+      "par_yield_pct": "3.90"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "7 Yr",
+      "par_yield_pct": "4.00"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "10 Yr",
+      "par_yield_pct": "4.15"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "20 Yr",
+      "par_yield_pct": "4.45"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "30 Yr",
+      "par_yield_pct": "4.40"
+    },
+    {
+      "kind": "option",
+      "ticker": "SYN-A",
+      "underlying": "Synthetic A Corp.",
+      "title": "SYN-A 2031-12-19 call 95",
+      "right": "call",
+      "strike": "95.00",
+      "expiry": "2031-12-19",
+      "exercise_style": "American",
+      "position": "purchased",
+      "contracts": "20.00",
+      "shares_per_contract": "100.00",
+      "value_usd": "26780.00"
+    },
+    {
+      "kind": "option",
+      "ticker": "SYN-A",
+      "underlying": "Synthetic A Corp.",
+      "title": "SYN-A 2031-12-19 put 100",
+      "right": "put",
+      "strike": "100.00",
+      "expiry": "2031-12-19",
+      "exercise_style": "American",
+      "position": "written",
+      "contracts": "-15.00",
+      "shares_per_contract": "100.00",
+      "value_usd": "-15765.00"
+    },
+    {
+      "kind": "option",
+      "ticker": "SYN-B",
+      "underlying": "Synthetic B Corp.",
+      "title": "SYN-B 2032-03-19 put 125",
+      "right": "put",
+      "strike": "125.00",
+      "expiry": "2032-03-19",
+      "exercise_style": "American",
+      "position": "purchased",
+      "contracts": "10.00",
+      "shares_per_contract": "100.00",
+      "value_usd": "28660.00"
+    }
+  ]
+}
