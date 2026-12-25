@@ -79,6 +79,41 @@ ID, so it is **per machine**: on CI or any other machine the pinned image is abs
 committed. `scripts/checks/install.sh` builds the image when the pinned one is
 missing, but never rewrites the pin.
 
+## Market data
+
+`src/valuation_bench/data/market/` holds frozen, citable market data for the
+practice books: option, stock, Treasury, rate and dividend rows, each with the
+`sec.gov` or `home.treasury.gov` page it came from, or `scenario: true` and a
+note for a move with no filing behind it (`market_data.schema.json`). The
+practice books are Camelot Event Driven Fund on 30 Sep and 31 Dec 2025 and ZEGA
+Buy and Hedge ETF on 31 Oct 2026 (a Saturday, so priced at the Friday close).
+`terms.json` records each source domain's republishing terms.
+
+The same two commands rebuild that data for any fund and date:
+
+```sh
+export VB_SEC_USER_AGENT="FinTekkers research admin@fintekkers.org"
+valuation-bench marketdata fetch --cik 1281790 --series S000061828 --date 2025-09-30 \
+  --selection tests/fixtures/marketdata/camelot-2025-09-30/selection.json --out <snapshot dir>
+valuation-bench marketdata build --snapshot <snapshot dir> --out <extract.json>
+```
+
+- `fetch` finds the fund's `NPORT-P` for the date on EDGAR and saves every
+  response it needs (the filing, Treasury par yields, issuers' dividend filings)
+  into the snapshot with a `manifest.json`. It sends the declared `User-Agent`
+  and stays under 10 requests a second; it reaches only `sec.gov` and
+  `home.treasury.gov`.
+- `build` reads only the snapshot, so the same snapshot always gives the same
+  bytes. The selection names the options to keep (`underlying=Akamai,expiry=2027-01`),
+  `kind=treasury`, the funds a stock price may come from (`price_from`, when the
+  book's fund holds no shares of an underlying) and the book's notes.
+- Stock prices are value / shares of a fund's share row. FLEX options are left
+  out; every other option is marked American. Dividend rows are projections
+  (`scenario: true`) whose notes say how amount and ex-date were set.
+
+Each practice book's selection and recorded responses are in
+`tests/fixtures/marketdata/<book>/`; the tests rebuild the extracts from them offline.
+
 ## Testing a model
 
 See [docs/testing-other-models.md](docs/testing-other-models.md): built-in adapters for

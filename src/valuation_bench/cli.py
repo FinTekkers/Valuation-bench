@@ -4,6 +4,7 @@
   prompts      export rendered prompts (JSON Lines) so anyone can run any model
   grade        grade a replies file produced elsewhere
   leaderboard  combine run summaries into results/leaderboard.json
+  marketdata   fetch a fund's source filings for a date (fetch) and turn them into an extract (build)
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import datetime as dt
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -281,6 +283,30 @@ def cmd_leaderboard(a) -> None:
     print(f"{len(rows)} rows -> {a.out}")
 
 
+def cmd_marketdata(a) -> None:
+    from .marketdata import build, dividends, http, nport, sources, treasury
+    from .marketdata.snapshot import NotRecorded
+    try:
+        if a.md_cmd == "fetch":
+            client = http.client_from_env()
+            fund = sources.Fund(a.cik, a.series)
+            out = sources.fetch(fund, dt.date.fromisoformat(a.date), json.loads(a.selection.read_text()),
+                                a.out, client)
+            print(f"snapshot -> {out}")
+        else:
+            data = build.dumps(build.build_extract(a.snapshot))
+            a.out.parent.mkdir(parents=True, exist_ok=True)
+            a.out.write_bytes(data)
+            print(f"extract -> {a.out}")
+    except http.MissingUserAgent as e:
+        print(f"marketdata: {e}", file=sys.stderr)
+        raise SystemExit(2) from e
+    except (nport.FilingNotFound, treasury.RateDateMissing, http.HostNotAllowed, http.FetchError, NotRecorded,
+            build.BuildError, dividends.DividendSourceError, OSError, ValueError) as e:
+        print(f"marketdata: {type(e).__name__}: {e}", file=sys.stderr)
+        raise SystemExit(1) from e
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="valuation-bench", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -322,6 +348,20 @@ def main(argv=None) -> None:
     lb.add_argument("--names", type=Path, help='JSON {"<adapter>": {"name": ..., "maker": ...}}')
     lb.add_argument("--out", type=Path, default=Path("results/leaderboard.json"))
     lb.set_defaults(fn=cmd_leaderboard)
+    md = sub.add_parser("marketdata", help="frozen, citable market data from sec.gov and home.treasury.gov")
+    mds = md.add_subparsers(dest="md_cmd", required=True)
+    mf = mds.add_parser("fetch", help="download a fund's sources for a date into a snapshot "
+                        "(needs $VB_SEC_USER_AGENT)")
+    mf.add_argument("--cik", required=True, help="the fund's (trust's) EDGAR CIK")
+    mf.add_argument("--series", help="the fund's series id (S#########), when the CIK files several")
+    mf.add_argument("--date", required=True, help="the N-PORT report date, YYYY-MM-DD")
+    mf.add_argument("--selection", type=Path, required=True,
+                    help='JSON {"keep": [selectors], "price_from": [{"cik", "series_id"}], "notes": [...]}')
+    mf.add_argument("--out", type=Path, required=True, help="a new snapshot directory")
+    mb = mds.add_parser("build", help="turn a snapshot into an extract file (no network)")
+    mb.add_argument("--snapshot", type=Path, required=True)
+    mb.add_argument("--out", type=Path, required=True)
+    md.set_defaults(fn=cmd_marketdata)
     a = p.parse_args(argv)
     if a.cmd == "run" and a.kit != kits.DEFAULT and track_of(a.track) != "analyst":
         r.error(f"--kit {a.kit} needs --track analyst: the closed-book track has no sandbox")

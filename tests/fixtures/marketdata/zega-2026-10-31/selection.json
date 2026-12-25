@@ -1,0 +1,15 @@
+{
+  "keep": [
+    "underlying=SPY,right=put",
+    "kind=treasury"
+  ],
+  "price_from": [
+    {
+      "cik": "835663",
+      "series_id": "S000029397"
+    }
+  ],
+  "notes": [
+    "ZEGA holds no SPY shares: the SPY price is value / shares of the SPY share row in Glenmede Secured Options Portfolio's N-PORT for the same date. ZEGA's own N-CSRS (0001999371-26-028137, notional / contracts / 100) gives 755.72 as a check."
+  ]
+}

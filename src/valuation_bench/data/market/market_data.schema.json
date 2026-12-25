@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FinTekkers/Valuation-bench/market_data.schema.json",
+  "title": "Frozen market-data extract",
+  "description": "Option, stock, Treasury, rate and dividend rows for one fund on one date. Every row cites a page on sec.gov or home.treasury.gov in source_url, or is a move with no filing behind it and says so with scenario: true and a note. Quantities are strings with a fixed decimal scale (always a '.', e.g. \"7000.00\"), so none can read as a CUSIP. No row holds a CUSIP, ISIN or other security identifier. Dividend rows carry an ex_date; no filing used gives a future ex-date, so each such row is scenario: true and its note says how amount and date were set.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "fund", "as_of", "priced_on", "filing", "selection", "price_from", "notes", "flex_dropped", "rows"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "fund": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cik", "series_id", "name"],
+      "properties": {
+        "cik": {"type": "string", "pattern": "^[1-9][0-9]{0,9}$"},
+        "series_id": {"type": "string", "pattern": "^S[0-9]{9}$"},
+        "name": {"type": "string", "minLength": 1}
+      }
+    },
+    "as_of": {"$ref": "#/$defs/date", "description": "the N-PORT report date"},
+    "priced_on": {"$ref": "#/$defs/date", "description": "the close the values are as of: as_of, or the Friday before a weekend as_of"},
+    "filing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form", "accession", "filed", "source_url"],
+      "properties": {
+        "form": {"const": "NPORT-P"},
+        "accession": {"$ref": "#/$defs/accession"},
+        "filed": {"$ref": "#/$defs/date"},
+        "source_url": {"$ref": "#/$defs/source_url"}
+      }
+    },
+    "selection": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "price_from": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cik", "series_id"],
+        "properties": {"cik": {"type": "string"}, "series_id": {"type": ["string", "null"]}}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "flex_dropped": {
+      "description": "FLEX option holdings left out: the filing says FLEX, or the strike is not a multiple of $0.50",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["underlying", "right", "strike", "expiry", "reason"],
+        "properties": {
+          "underlying": {"type": "string"}, "right": {"type": "string"}, "strike": {"$ref": "#/$defs/qty"},
+          "expiry": {"$ref": "#/$defs/date"}, "reason": {"type": "string"}
+        }
+      }
+    },
+    "rows": {"type": "array", "items": {"$ref": "#/$defs/row"}}
+  },
+  "$defs": {
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "accession": {"type": "string", "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"},
+    "qty": {"type": "string", "pattern": "^-?[0-9]+\\.[0-9]+$"},
+    "source_url": {"type": "string", "pattern": "^https://((www|data)\\.sec\\.gov|home\\.treasury\\.gov)/"},
+    "row": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["option", "stock", "treasury", "rate", "dividend"]},
+        "source_url": {"$ref": "#/$defs/source_url"},
+        "data_url": {"$ref": "#/$defs/source_url"},
+        "scenario": {"const": true},
+        "note": {"type": "string", "minLength": 1}
+      },
+      "anyOf": [{"required": ["source_url"]}, {"required": ["scenario"]}],
+      "dependentRequired": {"scenario": ["note"]},
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "option"}}},
+         "then": {"$ref": "#/$defs/option"}},
+        {"if": {"properties": {"kind": {"const": "stock"}}},
+         "then": {"$ref": "#/$defs/stock"}},
+        {"if": {"properties": {"kind": {"const": "treasury"}}},
+         "then": {"$ref": "#/$defs/treasury"}},
+        {"if": {"properties": {"kind": {"const": "rate"}}},
+         "then": {"$ref": "#/$defs/rate"}},
+        {"if": {"properties": {"kind": {"const": "dividend"}}},
+         "then": {"$ref": "#/$defs/dividend"}}
+      ]
+    },
+    "option": {
+      "required": ["title", "underlying", "ticker", "right", "strike", "expiry", "exercise_style", "position",
+                   "contracts", "shares_per_contract", "value_usd", "accession"],
+      "properties": {
+        "title": {"type": "string"}, "underlying": {"type": "string"}, "ticker": {"type": "string"},
+        "right": {"enum": ["call", "put"]}, "strike": {"$ref": "#/$defs/qty"}, "expiry": {"$ref": "#/$defs/date"},
+        "exercise_style": {"const": "American"}, "position": {"enum": ["written", "purchased"]},
+        "contracts": {"$ref": "#/$defs/qty"}, "shares_per_contract": {"$ref": "#/$defs/qty"},
+        "value_usd": {"$ref": "#/$defs/qty"}, "accession": {"$ref": "#/$defs/accession"}
+      }
+    },
+    "stock": {
+      "description": "price = value_usd / shares of the cited share row, rounded half-up to the cent",
+      "required": ["issuer", "ticker", "held_by", "shares", "value_usd", "price", "accession", "source_url"],
+      "properties": {
+        "issuer": {"type": "string"}, "ticker": {"type": "string"}, "held_by": {"type": "string"},
+        "shares": {"$ref": "#/$defs/qty"}, "value_usd": {"$ref": "#/$defs/qty"}, "price": {"$ref": "#/$defs/qty"},
+        "accession": {"$ref": "#/$defs/accession"}
+      }
+    },
+    "treasury": {
+      "required": ["title", "coupon_kind", "coupon_pct", "maturity", "face_usd", "value_usd", "accession"],
+      "properties": {
+        "title": {"type": "string"}, "coupon_kind": {"type": "string"}, "coupon_pct": {"$ref": "#/$defs/qty"},
+        "maturity": {"$ref": "#/$defs/date"}, "face_usd": {"$ref": "#/$defs/qty"},
+        "value_usd": {"$ref": "#/$defs/qty"}, "accession": {"$ref": "#/$defs/accession"}
+      }
+    },
+    "rate": {
+      "required": ["curve", "date", "tenor", "par_yield_pct"],
+      "properties": {
+        "curve": {"const": "par_yield"}, "date": {"$ref": "#/$defs/date"}, "tenor": {"type": "string"},
+        "par_yield_pct": {"$ref": "#/$defs/qty"}
+      }
+    },
+    "dividend": {
+      "required": ["issuer", "ticker", "ex_date", "amount_per_share"],
+      "properties": {
+        "issuer": {"type": "string"}, "ticker": {"type": "string"}, "ex_date": {"$ref": "#/$defs/date"},
+        "amount_per_share": {"$ref": "#/$defs/qty"}
+      }
+    }
+  }
+}
