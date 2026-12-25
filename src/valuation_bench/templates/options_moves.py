@@ -39,7 +39,7 @@ from valuation_bench.templates import options_portfolio as tier1
 NAME = "options.portfolio-tier2"
 AREA, LEVEL = tier1.AREA, tier1.LEVEL
 TIER = 2  # prices move
-TASKS_FILE = tier1.MARKET_DIR / "tier2_moves.json"
+TASKS_FILE = Path(__file__).resolve().parents[1] / "data" / "options_tier2" / "moves.json"
 START_FILE, END_FILE = tier1.BOOK_FILE, "book_end.json"
 ORDER = ("stock", "vol", "time", "rates")
 PARTS = tuple(f"pnl_{k}" for k in ORDER) + ("pnl_total",)

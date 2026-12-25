@@ -26,7 +26,7 @@ Status: being built. See [docs/design.md](docs/design.md).
   (`"scenario": true` in the task's market: a stock move or a parallel par-yield
   shift). Build them with
   `python -m valuation_bench.generate practice --kind options-tier2 --out tasks/practice-options-tier2 --answers answers/practice-options-tier2`;
-  the moves are listed in `src/valuation_bench/data/market/tier2_moves.json`.
+  the moves are listed in `src/valuation_bench/data/options_tier2/moves.json`.
 - `src/valuation_bench/`: the grader and the run harness.
 
 The scored test set and its answers live in a private repository and are

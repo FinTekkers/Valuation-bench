@@ -196,7 +196,7 @@ def test_tier2_practice_runs_offline_in_both_kits(kit, tmp_path, monkeypatch, no
         assert '"answer"' not in prompt and tid not in prompt, tid
         assert kits.get(kit).rule in prompt
         assert not any(json.dumps(v) in prompt for k, v in ANSWER[tid]["answers"].items()
-                       if k.startswith("pnl_")), tid
+                       if k.startswith("pnl_") and v), tid  # 0.0 is in the reply template
         seen[tid] = kw
         return _reply(ANSWER[tid]["answers"]), {}
 
