@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "fund": {
+    "name": "Synthetic Rates Fund"
+  },
+  "as_of": "2031-03-14",
+  "priced_on": "2031-03-14",
+  "notes": [
+    "Synthetic book for unit tests only: high, steep par yields and a long expiry, so using a par yield as the zero rate moves the answer past tolerance. Not a scored book."
+  ],
+  "rows": [
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "1 Mo",
+      "par_yield_pct": "7.90"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "3 Mo",
+      "par_yield_pct": "8.00"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "6 Mo",
+      "par_yield_pct": "8.10"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "1 Yr",
+      "par_yield_pct": "8.30"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "2 Yr",
+      "par_yield_pct": "8.60"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "3 Yr",
+      "par_yield_pct": "8.90"
+    },
+    {
+      "kind": "rate",
+      "curve": "par_yield",
+      "date": "2031-03-14",
+      "tenor": "5 Yr",
+      "par_yield_pct": "9.20"
+    },
+    {
+      "kind": "stock",
+      "ticker": "SYN-R",
+      "issuer": "Synthetic R Corp.",
+      "held_by": "Synthetic Rates Fund",
+      "shares": "1000.00",
+      "price": "100.00",
+      "value_usd": "100000.00"
+    },
+    {
+      "kind": "option",
+      "ticker": "SYN-R",
+      "underlying": "Synthetic R Corp.",
+      "title": "SYN-R 2033-09-16 call 100",
+      "right": "call",
+      "strike": "100.00",
+      "expiry": "2033-09-16",
+      "exercise_style": "American",
+      "position": "purchased",
+      "contracts": "20.00",
+      "shares_per_contract": "100.00",
+      "value_usd": "56689.79"
+    },
+    {
+      "kind": "option",
+      "ticker": "SYN-R",
+      "underlying": "Synthetic R Corp.",
+      "title": "SYN-R 2033-09-16 put 100",
+      "right": "put",
+      "strike": "100.00",
+      "expiry": "2033-09-16",
+      "exercise_style": "American",
+      "position": "written",
+      "contracts": "-10.00",
+      "shares_per_contract": "100.00",
+      "value_usd": "-11699.43"
+    }
+  ]
+}

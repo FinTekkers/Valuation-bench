@@ -1,0 +1,212 @@
+{
+  "id": "options-portfolio-practice-camelot-2025-12-31",
+  "answers": {
+    "akam_call_75_20270115.implied_vol": 40.146182289207786,
+    "akam_call_75_20270115.delta": -5221.145200489606,
+    "akam_call_75_20270115.gamma": -62.77912054738845,
+    "akam_call_75_20270115.vega": -1997.4418171755274,
+    "akam_call_75_20270115.dv01": -31.61329816908065,
+    "akam_put_75_20270115.implied_vol": 40.16888888423431,
+    "akam_put_75_20270115.delta": -1826.7150127829025,
+    "akam_put_75_20270115.gamma": 65.34329834788443,
+    "akam_put_75_20270115.vega": 2016.659945603153,
+    "akam_put_75_20270115.dv01": -17.853861462322484,
+    "cvx_call_130_20270115.implied_vol": 24.558838890889128,
+    "cvx_call_130_20270115.delta": -15132.080656951368,
+    "cvx_call_130_20270115.gamma": -166.270975348433,
+    "cvx_call_130_20270115.vega": -7818.666503459369,
+    "cvx_call_130_20270115.dv01": -121.1039199275028,
+    "total.delta_usd": 3633533.7834660155,
+    "total.gamma_usd": -38427.566152011925,
+    "total.vega_usd": -7799.448375031743,
+    "total.dv01_usd": -170.57107955890592
+  },
+  "check": {
+    "akam_call_75_20270115.implied_vol": 40.146336694346566,
+    "akam_call_75_20270115.delta": -5221.128863584267,
+    "akam_call_75_20270115.gamma": -62.778679358386974,
+    "akam_call_75_20270115.vega": -1997.2193264774844,
+    "akam_call_75_20270115.dv01": -31.613150069635054,
+    "akam_put_75_20270115.implied_vol": 40.168829400036074,
+    "akam_put_75_20270115.delta": -1826.7164485181556,
+    "akam_put_75_20270115.gamma": 65.34335092925507,
+    "akam_put_75_20270115.vega": 2016.45153169122,
+    "akam_put_75_20270115.dv01": -17.853314211447646,
+    "cvx_call_130_20270115.implied_vol": 24.55867059512822,
+    "cvx_call_130_20270115.delta": -15132.076887713938,
+    "cvx_call_130_20270115.gamma": -166.27084927173922,
+    "cvx_call_130_20270115.vega": -7818.81114858703,
+    "cvx_call_130_20270115.dv01": -121.16392324280767,
+    "total.delta_usd": 3633535.6580625833,
+    "total.gamma_usd": -38427.49927732049,
+    "total.vega_usd": -7799.578943373295,
+    "total.dv01_usd": -170.63038752389036
+  },
+  "variants": {
+    "contracts_as_shares": {
+      "akam_call_75_20270115.delta": -52.21145200489606,
+      "akam_call_75_20270115.gamma": -0.6277912054738846,
+      "akam_call_75_20270115.vega": -19.974418171755275,
+      "akam_call_75_20270115.dv01": -0.3161329816908065,
+      "akam_put_75_20270115.delta": -18.267150127829026,
+      "akam_put_75_20270115.gamma": 0.6534329834788443,
+      "akam_put_75_20270115.vega": 20.166599456031527,
+      "akam_put_75_20270115.dv01": -0.17853861462322484,
+      "cvx_call_130_20270115.delta": -151.32080656951368,
+      "cvx_call_130_20270115.gamma": -1.66270975348433,
+      "cvx_call_130_20270115.vega": -78.18666503459369,
+      "cvx_call_130_20270115.dv01": -1.211039199275028,
+      "total.delta_usd": 6525527.9378346605,
+      "total.gamma_usd": -384.2756615201193,
+      "total.vega_usd": -77.99448375031744,
+      "total.dv01_usd": -1.7057107955890594
+    },
+    "short_sign_lost": {
+      "akam_call_75_20270115.delta": 5221.145200489606,
+      "akam_call_75_20270115.gamma": 62.77912054738845,
+      "akam_call_75_20270115.vega": 1997.4418171755274,
+      "akam_call_75_20270115.dv01": 31.61329816908065,
+      "cvx_call_130_20270115.delta": 15132.080656951368,
+      "cvx_call_130_20270115.gamma": 166.270975348433,
+      "cvx_call_130_20270115.vega": 7818.666503459369,
+      "cvx_call_130_20270115.dv01": 121.1039199275028,
+      "total.delta_usd": 9157184.446803369,
+      "total.gamma_usd": 48376.16500460026,
+      "total.vega_usd": 11832.76826623805,
+      "total.dv01_usd": 134.86335663426098
+    },
+    "european_for_american": {
+      "akam_put_75_20270115.implied_vol": 40.63025608226129,
+      "akam_put_75_20270115.delta": -1785.5433590913126,
+      "akam_put_75_20270115.gamma": 62.152759984122326,
+      "akam_put_75_20270115.dv01": -21.28035286408192,
+      "cvx_call_130_20270115.implied_vol": 26.901116817685498,
+      "cvx_call_130_20270115.delta": -14303.24217532609,
+      "cvx_call_130_20270115.gamma": -150.05926830508128,
+      "cvx_call_130_20270115.vega": -8922.39144719703,
+      "cvx_call_130_20270115.dv01": -169.06305829975565,
+      "total.delta_usd": 3763450.638793854,
+      "total.gamma_usd": -34904.627853782884,
+      "total.vega_usd": -8918.468823231833,
+      "total.dv01_usd": -221.95656196569047
+    }
+  },
+  "sources": [
+    "answers: QuantLib FdBlackScholesVanillaEngine, Douglas, Escrowed cash dividends; Richardson in time over M and 2M steps (M whole steps a day, at least 400), 2 damping steps, 2000 space points; QuantLib 1.44.1",
+    "check: numpy CRR tree, Black-Scholes last step, Richardson 2 P(2N) - P(N); N = whole steps a day, at least 1000; smoothed max on ex-date layers",
+    "both on the zero curve american.inputs.bootstrap_par builds from the par yields",
+    "variants: the answer engine with 1 share a contract, |contracts|, European exercise (Black-Scholes, escrowed dividends) and par yields as zero rates"
+  ],
+  "tolerances": {
+    "akam_call_75_20270115.implied_vol": {
+      "kind": "absolute",
+      "value": 0.1
+    },
+    "akam_call_75_20270115.delta": {
+      "kind": "absolute",
+      "value": 35.0
+    },
+    "akam_call_75_20270115.gamma": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.006999999999999999
+    },
+    "akam_call_75_20270115.vega": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 0.1
+    },
+    "akam_call_75_20270115.dv01": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "akam_put_75_20270115.implied_vol": {
+      "kind": "absolute",
+      "value": 0.1
+    },
+    "akam_put_75_20270115.delta": {
+      "kind": "absolute",
+      "value": 35.0
+    },
+    "akam_put_75_20270115.gamma": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.006999999999999999
+    },
+    "akam_put_75_20270115.vega": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 0.1
+    },
+    "akam_put_75_20270115.dv01": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "cvx_call_130_20270115.implied_vol": {
+      "kind": "absolute",
+      "value": 0.1
+    },
+    "cvx_call_130_20270115.delta": {
+      "kind": "absolute",
+      "value": 95.0
+    },
+    "cvx_call_130_20270115.gamma": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.019
+    },
+    "cvx_call_130_20270115.vega": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 0.1
+    },
+    "cvx_call_130_20270115.dv01": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "total.delta_usd": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 1.0
+    },
+    "total.gamma_usd": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 1.0
+    },
+    "total.vega_usd": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 1.0
+    },
+    "total.dv01_usd": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 1.0
+    }
+  },
+  "units": {
+    "akam_call_75_20270115.implied_vol": "%",
+    "akam_call_75_20270115.delta": "shares",
+    "akam_call_75_20270115.gamma": "shares per $1",
+    "akam_call_75_20270115.vega": "USD per vol point",
+    "akam_call_75_20270115.dv01": "USD per bp",
+    "akam_put_75_20270115.implied_vol": "%",
+    "akam_put_75_20270115.delta": "shares",
+    "akam_put_75_20270115.gamma": "shares per $1",
+    "akam_put_75_20270115.vega": "USD per vol point",
+    "akam_put_75_20270115.dv01": "USD per bp",
+    "cvx_call_130_20270115.implied_vol": "%",
+    "cvx_call_130_20270115.delta": "shares",
+    "cvx_call_130_20270115.gamma": "shares per $1",
+    "cvx_call_130_20270115.vega": "USD per vol point",
+    "cvx_call_130_20270115.dv01": "USD per bp",
+    "total.delta_usd": "USD",
+    "total.gamma_usd": "USD per 1% move",
+    "total.vega_usd": "USD per vol point",
+    "total.dv01_usd": "USD per bp"
+  }
+}

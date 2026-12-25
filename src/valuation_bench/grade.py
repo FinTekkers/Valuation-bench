@@ -48,6 +48,7 @@ class OutputResult:
     got: object
     want: object
     diagnosis: str | None = None  # a convention variant the answer matched, else None
+    diagnoses: list[str] = field(default_factory=list)  # every variant the answer matched, in order
 
 
 @dataclass
@@ -74,20 +75,18 @@ def grade(answer_record: dict, reply: str) -> TaskResult:
         tol = Tolerance(**tols[name])
         if isinstance(want, str):  # dates and labels: exact
             ok = isinstance(got, str) and got.strip() == want
-            diag = None
+            matched = []
             if not ok:
-                diag = next((v for v, alt in variants.items() if alt.get(name) == (got or "").strip()), None)
-            results.append(OutputResult(name, ok, got, want, diag))
+                matched = [v for v, alt in variants.items() if alt.get(name) == (got or "").strip()]
+            results.append(OutputResult(name, ok, got, want, matched[0] if matched else None, matched))
             continue
         g = _num(got)
         ok = g is not None and tol.ok(g, want, units.get(name, ""))
-        diag = None
+        diag, matched = None, []
         if not ok and g is not None:
-            for vname, alt in variants.items():
-                a = alt.get(name)
-                if isinstance(a, (int, float)) and tol.ok(g, a, units.get(name, "")):
-                    diag = vname
-                    break
+            matched = [vname for vname, alt in variants.items()
+                       if isinstance(a := alt.get(name), (int, float)) and tol.ok(g, a, units.get(name, ""))]
+            diag = matched[0] if matched else None
             if diag is None:
                 # common scale slips: percent vs decimal, per 100 vs per 1
                 for label, factor in (("scale-x100", 100.0), ("scale-÷100", 0.01)):
@@ -97,6 +96,6 @@ def grade(answer_record: dict, reply: str) -> TaskResult:
                         break
         elif got is None:
             diag = "missing"
-        results.append(OutputResult(name, ok, got, want, diag))
+        results.append(OutputResult(name, ok, got, want, diag, matched))
     score = sum(r.correct for r in results) / len(results)
     return TaskResult(answer_record["id"], score, True, results)

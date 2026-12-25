@@ -1,0 +1,65 @@
+{
+  "benchmark": "FinTekkers Valuation Bench",
+  "version": "0.2",
+  "generated": "2026-12-25",
+  "rows": [
+    {
+      "model": "fixture:model",
+      "track": "analyst",
+      "set": "test",
+      "reasoning": "default",
+      "run_date": "2026-12-25",
+      "kit": "plain",
+      "ledger_models_version": null,
+      "submitted": true,
+      "benchmark_version": "0.2",
+      "tasks": 5,
+      "score": 53.71,
+      "by_area": {
+        "bonds": 64.29,
+        "options": 46.67
+      },
+      "by_level": {
+        "2": 46.67,
+        "4": 64.29
+      },
+      "unparsed": 1,
+      "misses_by_diagnosis": {
+        "par-as-cost": 4,
+        "vega-per-1.00": 1,
+        "scale-x100": 1,
+        "missing": 1,
+        "no-parseable-answer": 1,
+        "unexplained": 1
+      },
+      "convention_misses": [
+        {
+          "area": "bonds",
+          "diagnosis": "par-as-cost",
+          "count": 4
+        },
+        {
+          "area": "options",
+          "diagnosis": "vega-per-1.00",
+          "count": 1
+        },
+        {
+          "area": "options",
+          "diagnosis": "scale-x100",
+          "count": 1
+        },
+        {
+          "area": "options",
+          "diagnosis": "missing",
+          "count": 1
+        },
+        {
+          "area": "options",
+          "diagnosis": "no-parseable-answer",
+          "count": 1
+        }
+      ],
+      "cost_usd": 3.0
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "options-bsm-greeks-2026-000",
+  "area": "options",
+  "level": 2,
+  "template": "options.bsm-greeks",
+  "instrument": {
+    "type": "European put option",
+    "underlying": "XYZ common stock",
+    "strike": 445.0,
+    "expiry": "2031-12-26",
+    "exercise": "European",
+    "value_unit": "per one share of underlying"
+  },
+  "market": {
+    "valuation_date": "2031-10-10",
+    "spot": 460.52,
+    "dividend_yield": {
+      "value_pct": 3.52,
+      "compounding": "continuous"
+    },
+    "time_to_expiry": "ACT/365F: calendar days from valuation date to expiry / 365 (77 days)",
+    "risk_free_rate": {
+      "value_pct": 7.46,
+      "compounding": "continuous"
+    },
+    "volatility_pct": 36.35
+  },
+  "question": "Compute the Black-Scholes-Merton greeks of the European put (continuous dividend yield): delta, gamma, vega per 1 vol point, theta per calendar day (annual theta divided by 365) and rho per 1% change in the risk-free rate.",
+  "outputs": [
+    {
+      "name": "delta",
+      "unit": "per 1 USD spot move",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "dV/dS",
+      "answer": -0.3647380229803972
+    },
+    {
+      "name": "gamma",
+      "unit": "delta change per 1 USD spot move",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "d2V/dS2",
+      "answer": 0.004863374744834608
+    },
+    {
+      "name": "vega",
+      "unit": "USD per 1 vol point",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "change in value for +1 vol point (0.01)",
+      "answer": 0.7909280958257745
+    },
+    {
+      "name": "theta",
+      "unit": "USD per calendar day",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "time decay per calendar day (annual theta / 365); negative means value falls",
+      "answer": -0.1642238549837907
+    },
+    {
+      "name": "rho",
+      "unit": "USD per 1% rate",
+      "tolerance": {
+        "kind": "relative",
+        "value": 0.001
+      },
+      "description": "change in value for +1% (0.01) in the risk-free rate",
+      "answer": -0.3990856341796821
+    }
+  ]
+}

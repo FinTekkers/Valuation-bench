@@ -13,6 +13,11 @@ Status: being built. See [docs/design.md](docs/design.md).
 - `tasks/practice-fed-pnl/`: the Fed P&L analyst practice tasks (answers in
   `answers/practice-fed-pnl/`): the Federal Reserve's Treasury portfolio profit
   and loss for 2011 to 2025 and four shorter windows, from raw public files.
+- `tasks/practice-options/`: the tier 1 option portfolio practice tasks (answers
+  in `answers/practice-options/`): implied vol, delta, gamma, vega and DV01 for
+  each American option in a frozen fund book, plus the book's dollar totals.
+  Run summaries score them `by_tier`; leaderboard rows carry `tiers`
+  (`schema/leaderboard.schema.json`).
 - `src/valuation_bench/`: the grader and the run harness.
 
 The scored test set and its answers live in a private repository and are

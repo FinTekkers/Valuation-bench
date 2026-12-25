@@ -26,6 +26,7 @@ from .prompt import render
 
 TRACKS = ("closed-book", "analyst")
 TRACK_ALIASES = {"tool-use": "analyst"}  # the analyst track was called tool-use in v0.1
+TIERS = ("1", "2", "3")  # risk of one book, prices move, a book with a life (leaderboard `tiers`)
 
 
 def track_of(name: str) -> str:
@@ -64,21 +65,27 @@ def summarise(results: list[dict], tasks: dict, meta: dict) -> dict:
         return round(100 * sum(xs) / len(xs), 2) if xs else None
 
     by_area, by_level, diag = defaultdict(list), defaultdict(list), defaultdict(int)
+    by_tier = defaultdict(list)
     diag_area = defaultdict(int)
     for r in results:
         t = tasks[r["id"]]
         by_area[t["area"]].append(r["score"])
         by_level[str(t["level"])].append(r["score"])
+        if t.get("tier") is not None:
+            by_tier[str(t["tier"])].append(r["score"])
         for o in r["outputs"]:
             if not o["correct"]:
                 diag[o["diagnosis"] or "unexplained"] += 1
                 if o["diagnosis"]:
                     diag_area[(t["area"], o["diagnosis"])] += 1
     costs = [r.get("meta", {}).get("cost_usd") or 0 for r in results]
+    # by_tier only when a task has a tier, so a run of untiered tasks summarises as it always has
+    tiers = {"by_tier": {k: mean(v) for k, v in sorted(by_tier.items())}} if by_tier else {}
     return {**meta, "benchmark_version": __version__, "tasks": len(results),
             "score": mean([r["score"] for r in results]),
             "by_area": {k: mean(v) for k, v in sorted(by_area.items())},
             "by_level": {k: mean(v) for k, v in sorted(by_level.items())},
+            **tiers,
             "unparsed": sum(not r["parsed"] for r in results),
             "misses_by_diagnosis": dict(sorted(diag.items(), key=lambda kv: -kv[1])),
             "convention_misses": [{"area": a, "diagnosis": d, "count": n}
@@ -269,6 +276,9 @@ def cmd_leaderboard(a) -> None:
     for r in rows:  # display name and maker for the page, keyed by adapter (e.g. "claude-cli:opus")
         # No setdefault("kit"): an old row stays as written and reads as plain (kits.kit_of).
         r.setdefault("reasoning", "default")
+        if "by_tier" in r:  # a row carries tiers, every tier key, never the summary's by_tier
+            by_tier = r.pop("by_tier")
+            r["tiers"] = {k: by_tier.get(k) for k in TIERS}
         r.update({k: v for k, v in names.get(r["model"], {}).items() if k in ("name", "maker")})
     rows = [r for r in rows if r.get("set") == "test" or a.include_dev]
     rows.sort(key=lambda r: -(r["score"] or 0))
