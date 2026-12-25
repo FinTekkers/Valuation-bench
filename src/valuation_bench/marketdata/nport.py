@@ -1,6 +1,8 @@
 """Form N-PORT on EDGAR: find a fund's filing for a report date and parse its holdings.
 
-The parsed holdings keep CUSIPs and ISINs, because matching an option to its share row needs them;
+`fetch` records a filing only after `mask` has replaced its CUSIP, ISIN and `other` identifiers with
+stand-ins (`ID-0001`, ...), so the parsed holdings carry stand-ins, not real identifiers. The same
+identifier gets the same stand-in throughout a filing, so an option still matches its share row;
 `build` drops them before anything is written.
 """
 from __future__ import annotations
@@ -105,6 +107,61 @@ def _ids(el) -> dict[str, str]:
             key = _local(c.tag)
             out[key] = v if key != "other" else f"{c.get('otherDesc', '')}: {v}"
     return out
+
+
+_HOLDING = re.compile(rb"<invstOrSec\b[^>]*>.*?</invstOrSec>", re.DOTALL)
+_UST = re.compile(rb"<issuerCat>\s*UST\s*</issuerCat>")
+# a <cusip> element's text, or the value attribute of a cusip, isin or other identifier (never ticker)
+_ID = re.compile(rb"(<cusip>)([^<]*)(</cusip>)"
+                 rb"|(<(?:cusip|isin|other)\s[^>]*?\bvalue=)([\"'])(.*?)(\5)")
+_STAND_IN = re.compile(rb"ID-(\d{4,})(?:-FLEX)?")
+
+
+def is_filing_xml(url: str) -> bool:
+    """True for a filing's `Filing.xml_url`: the document `fetch` masks before recording it."""
+    return re.fullmatch(re.escape(SEC) + r"/Archives/edgar/data/\d+/\d{18}/primary_doc\.xml", url) is not None
+
+
+def mask(xml: bytes) -> tuple[bytes, int]:
+    """`xml` with each CUSIP, ISIN and `other` identifier replaced by a stand-in, and how many values
+    were replaced.
+
+    Stand-ins are numbered in order of first appearance; the same value always gets the same one, and
+    one for a value that says FLEX ends in "-FLEX" so `build` still sees it. Tickers, "N/A" and every
+    identifier of a US Treasury holding (issuerCat UST) are kept, as are existing stand-ins, so masking
+    a masked filing changes nothing. Only the identifier values change: every other byte is kept.
+    """
+    taken = [int(m.group(1)) for m in _STAND_IN.finditer(xml)]
+    table: dict[bytes, bytes] = {}
+    count = 0
+
+    def stand_in(value: bytes) -> bytes | None:
+        v = value.strip()
+        if not v or v.upper() == b"N/A" or _STAND_IN.fullmatch(v):
+            return None
+        if v not in table:
+            n = max(taken, default=0) + len(table) + 1
+            table[v] = f"ID-{n:04d}".encode() + (b"-FLEX" if b"FLEX" in v.upper() else b"")
+        return table[v]
+
+    def one(m: re.Match) -> bytes:
+        nonlocal count
+        open_, value, close = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (
+            m.group(4) + m.group(5), m.group(6), m.group(7))
+        new = stand_in(value)
+        if new is None:
+            return m.group(0)
+        count += 1
+        return open_ + new + close
+
+    # a holding is checked for UST as a whole block, before any of its identifiers are replaced
+    out, pos = [], 0
+    for h in _HOLDING.finditer(xml):
+        out.append(_ID.sub(one, xml[pos:h.start()]))
+        out.append(h.group(0) if _UST.search(h.group(0)) else _ID.sub(one, h.group(0)))
+        pos = h.end()
+    out.append(_ID.sub(one, xml[pos:]))
+    return b"".join(out), count
 
 
 def _dec(s: str) -> Decimal:

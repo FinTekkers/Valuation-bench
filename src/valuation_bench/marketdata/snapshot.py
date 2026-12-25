@@ -4,6 +4,9 @@
     <dir>/files/<key>.gz        the body, gzip with mtime 0 and no file name
 
 The manifest holds no fetch time, so two fetches of the same responses write the same bytes.
+An N-PORT filing is recorded with its identifiers masked (`nport.mask`): its entry says
+`"masked": "nport-identifiers"`, and its sha256 and size are the masked body's, not the original
+filing's.
 `ReplayTransport` serves a snapshot back by URL: the recorded responses tests run on.
 """
 from __future__ import annotations
@@ -16,6 +19,7 @@ from pathlib import Path
 from .http import FetchError, Response
 
 MANIFEST = "manifest.json"
+MASKED = "nport-identifiers"
 
 
 class NotRecorded(FetchError):
@@ -51,12 +55,15 @@ class Snapshot:
         snap.inputs = inputs
         return snap
 
-    def put(self, url: str, resp: Response) -> None:
+    def put(self, url: str, resp: Response, masked: bool = False) -> None:
+        """Record `resp`. `masked` says its body is a masked N-PORT filing, not the body as served."""
         key = _key(url)
         (self.dir / "files" / f"{key}.gz").write_bytes(gzip.compress(resp.body, compresslevel=9, mtime=0))
         self.responses[url] = {"url": url, "status": resp.status, "file": f"files/{key}.gz",
                                "content_type": resp.headers.get("Content-Type", ""),
                                "sha256": hashlib.sha256(resp.body).hexdigest(), "size": len(resp.body)}
+        if masked:
+            self.responses[url]["masked"] = MASKED
 
     def response(self, url: str) -> Response:
         rec = self.responses.get(url)

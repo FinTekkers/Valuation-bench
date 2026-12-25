@@ -63,8 +63,9 @@
     {
       "content_type": "text/xml",
       "file": "files/2f3dfabf10ce0f1408d2.gz",
-      "sha256": "24897a379ea7365ccefd9be6d4e5fdac45721b37635936331952d60a3c52411d",
-      "size": 21009,
+      "masked": "nport-identifiers",
+      "sha256": "1de0798abf43dd2e0788836d67b1209cdd94c3afce6f1892584a0966bf10518a",
+      "size": 20972,
       "status": 200,
       "url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426007291/primary_doc.xml"
     },
@@ -79,8 +80,9 @@
     {
       "content_type": "text/xml",
       "file": "files/b8e28e1b5656170fcd59.gz",
-      "sha256": "82b6a056ccb4207449346890b5f86d48fa022bb791ea8740058f8d6a296f91f0",
-      "size": 20165,
+      "masked": "nport-identifiers",
+      "sha256": "1659f0bbfca57b1f3a196c1e4cd90d02495a68b48a80c8e3855a9c84f8ef1f6e",
+      "size": 20105,
       "status": 200,
       "url": "https://www.sec.gov/Archives/edgar/data/835663/000141036826127562/primary_doc.xml"
     },
