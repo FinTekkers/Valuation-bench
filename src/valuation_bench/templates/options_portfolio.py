@@ -240,26 +240,34 @@ def variants(book: Book, solved: Solved, engine) -> dict[str, dict[str, float]]:
 
 # --- the task -------------------------------------------------------------------------------
 
+# The conventions every option book task states (tier 2 reuses them word for word).
+CONVENTIONS = (
+    "Every option is American: it can be exercised on any day up to and including expiry. "
+    "An option's market price per share is its value_usd / (contracts x shares_per_contract); "
+    "contracts are signed (negative: written by the fund, a short position), and "
+    "shares_per_contract is the multiplier. "
+    "Day count: ACT/365F (Actual/365 Fixed) for expiries, ex-dates and curve pillars. "
+    "Rates: bootstrap continuously compounded zero rates from the par yields (the rows with "
+    "kind \"rate\"). A tenor's pillar is the valuation date plus its months (calendar months, "
+    "clamped to month end, no business-day roll; the 1.5 Month point is plus 42 days). A par "
+    "yield of 6 months or less is one payment of 1 + y x T; a longer one is a semiannual bond "
+    "priced at par, coupons y/2 rolled back from the pillar, a short first period accruing "
+    "y/2 x its days / the full period's days. Interpolate zero rates linearly in time, flat "
+    "before the first pillar and after the last. Do not use a par yield as a zero rate. "
+    "Dividends: the rows with kind \"dividend\" are cash amounts per share on their ex-dates; "
+    f"{inputs.DIVIDEND_RULE}. "
+)
+NO_LIBRARY = ("Neither kit has QuantLib or any other finance library: build the curve and an "
+              "American pricer (for example a binomial tree) yourself with numpy.")
+
+
 def question(book: Book) -> str:
     return (
         f"You run risk for {book.fund}. `{BOOK_FILE}` is the fund's frozen market data for "
         f"{book.valuation_date.isoformat()}, the valuation date: its option positions, stock "
         "prices, US Treasury par yields and projected dividends. Work out the risk of the option "
         "book from that file only. "
-        "Every option is American: it can be exercised on any day up to and including expiry. "
-        "An option's market price per share is its value_usd / (contracts x shares_per_contract); "
-        "contracts are signed (negative: written by the fund, a short position), and "
-        "shares_per_contract is the multiplier. "
-        "Day count: ACT/365F (Actual/365 Fixed) for expiries, ex-dates and curve pillars. "
-        "Rates: bootstrap continuously compounded zero rates from the par yields (the rows with "
-        "kind \"rate\"). A tenor's pillar is the valuation date plus its months (calendar months, "
-        "clamped to month end, no business-day roll; the 1.5 Month point is plus 42 days). A par "
-        "yield of 6 months or less is one payment of 1 + y x T; a longer one is a semiannual bond "
-        "priced at par, coupons y/2 rolled back from the pillar, a short first period accruing "
-        "y/2 x its days / the full period's days. Interpolate zero rates linearly in time, flat "
-        "before the first pillar and after the last. Do not use a par yield as a zero rate. "
-        f"Dividends: the rows with kind \"dividend\" are cash amounts per share on their ex-dates; "
-        f"{inputs.DIVIDEND_RULE}. "
+        + CONVENTIONS +
         "For each option position, report: implied vol in percent (the vol at which the American "
         "price equals the market price); delta in shares and gamma in shares per $1 of spot, both "
         "per-share values x shares_per_contract x contracts, so a written option has the opposite "
@@ -271,8 +279,7 @@ def question(book: Book) -> str:
         "fund's own shares of each stock x spot (the stock rows held_by the fund; a stock price "
         "from another fund carries no shares); gamma_usd, the sum of position gamma x spot^2 x 0.01 "
         "(USD of delta per 1% spot move); vega_usd and dv01_usd, the sums of position vega and DV01. "
-        "Neither kit has QuantLib or any other finance library: build the curve and an American "
-        "pricer (for example a binomial tree) yourself with numpy."
+        + NO_LIBRARY
     )
 
 

@@ -18,6 +18,15 @@ Status: being built. See [docs/design.md](docs/design.md).
   each American option in a frozen fund book, plus the book's dollar totals.
   Run summaries score them `by_tier`; leaderboard rows carry `tiers`
   (`schema/leaderboard.schema.json`).
+- `tasks/practice-options-tier2/`: the tier 2 practice tasks (answers in
+  `answers/practice-options-tier2/`): each takes a tier 1 book through one move
+  and asks for delta and DV01 before and after, the change in value split into
+  stock, vol, time and rates parts by full revaluation, and a resized delta
+  hedge. A move is the book's real next quarter end, or a labelled scenario
+  (`"scenario": true` in the task's market: a stock move or a parallel par-yield
+  shift). Build them with
+  `python -m valuation_bench.generate practice --kind options-tier2 --out tasks/practice-options-tier2 --answers answers/practice-options-tier2`;
+  the moves are listed in `src/valuation_bench/data/market/tier2_moves.json`.
 - `src/valuation_bench/`: the grader and the run harness.
 
 The scored test set and its answers live in a private repository and are

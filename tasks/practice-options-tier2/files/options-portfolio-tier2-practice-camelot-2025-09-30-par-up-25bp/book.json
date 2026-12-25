@@ -1,0 +1,267 @@
+{
+  "as_of": "2025-09-30",
+  "filing": {
+    "accession": "0001162044-25-001222",
+    "filed": "2025-11-28",
+    "form": "NPORT-P",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/primary_doc.xml"
+  },
+  "flex_dropped": [],
+  "fund": {
+    "cik": "1281790",
+    "name": "Camelot Event Driven Fund",
+    "series_id": "S000061828"
+  },
+  "notes": [
+    "Second stock: Chevron Corp. (Jan 15 2027 130 call). Camelot holds it and its shares in both Sep and Dec 2025, it is not FLEX, it shares the Akamai pair's Jan 2027 expiry, and Chevron pays a dividend while Akamai pays none, so the book has dividend rows to price with.",
+    "0 FLEX option holding(s) left out; see flex_dropped.",
+    "Akamai Technologies, Inc.: no CommonStockDividendsPerShareDeclared facts in its XBRL filings (https://data.sec.gov/api/xbrl/companyconcept/CIK0001086222/us-gaap/CommonStockDividendsPerShareDeclared.json), so no dividend rows.",
+    "Dividend rows are projections (scenario: true): no filing used gives a future ex-date."
+  ],
+  "price_from": [],
+  "priced_on": "2025-09-30",
+  "rows": [
+    {
+      "accession": "0001162044-25-001222",
+      "contracts": "-70.00",
+      "exercise_style": "American",
+      "expiry": "2027-01-15",
+      "kind": "option",
+      "position": "written",
+      "right": "call",
+      "shares_per_contract": "100.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/primary_doc.xml",
+      "strike": "75.00",
+      "ticker": "AKAM",
+      "title": "Akamai Technologies, Inc., January 15, 2027, Call @ $75.00",
+      "underlying": "Akamai Technologies, Inc.",
+      "value_usd": "-100800.00"
+    },
+    {
+      "accession": "0001162044-25-001222",
+      "contracts": "70.00",
+      "exercise_style": "American",
+      "expiry": "2027-01-15",
+      "kind": "option",
+      "position": "purchased",
+      "right": "put",
+      "shares_per_contract": "100.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/primary_doc.xml",
+      "strike": "75.00",
+      "ticker": "AKAM",
+      "title": "Akamai Technologies, Inc., January 15, 2027, Put @ $75.00",
+      "underlying": "Akamai Technologies, Inc.",
+      "value_usd": "71050.00"
+    },
+    {
+      "accession": "0001162044-25-001222",
+      "contracts": "-190.00",
+      "exercise_style": "American",
+      "expiry": "2027-01-15",
+      "kind": "option",
+      "position": "written",
+      "right": "call",
+      "shares_per_contract": "100.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/primary_doc.xml",
+      "strike": "130.00",
+      "ticker": "CVX",
+      "title": "Chevron Corp., January 15, 2027, Call @ $130.00",
+      "underlying": "Chevron Corporation",
+      "value_usd": "-576840.00"
+    },
+    {
+      "accession": "0001162044-25-001222",
+      "held_by": "Camelot Event Driven Fund",
+      "issuer": "Akamai Technologies, Inc.",
+      "kind": "stock",
+      "price": "75.76",
+      "shares": "7000.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/primary_doc.xml",
+      "ticker": "AKAM",
+      "value_usd": "530320.00"
+    },
+    {
+      "accession": "0001162044-25-001222",
+      "held_by": "Camelot Event Driven Fund",
+      "issuer": "Chevron Corp.",
+      "kind": "stock",
+      "price": "155.29",
+      "shares": "39000.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1281790/000116204425001222/primary_doc.xml",
+      "ticker": "CVX",
+      "value_usd": "6056310.00"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "4.20",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "1 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "4.19",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "1.5 Month"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "4.15",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "2 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "4.02",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "3 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "3.98",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "4 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "3.83",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "6 Mo"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "3.68",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "1 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "3.60",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "2 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "3.61",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "3 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "3.74",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "5 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "3.93",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "7 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "4.16",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "10 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "4.71",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "20 Yr"
+    },
+    {
+      "curve": "par_yield",
+      "date": "2025-09-30",
+      "kind": "rate",
+      "par_yield_pct": "4.73",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "tenor": "30 Yr"
+    },
+    {
+      "amount_per_share": "1.7100",
+      "data_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000093410/us-gaap/CommonStockDividendsPerShareDeclared.json",
+      "ex_date": "2025-12-19",
+      "issuer": "Chevron Corp.",
+      "kind": "dividend",
+      "note": "Projected: 1.71 per share is Chevron Corp.'s dividend declared for the quarter 2025-07-01 to 2025-09-30 (10-Q 0000093410-26-000200, filed 2026-11-05), repeated each quarter; ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/0000093410-26-000200-index.htm",
+      "ticker": "CVX"
+    },
+    {
+      "amount_per_share": "1.7100",
+      "data_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000093410/us-gaap/CommonStockDividendsPerShareDeclared.json",
+      "ex_date": "2026-03-20",
+      "issuer": "Chevron Corp.",
+      "kind": "dividend",
+      "note": "Projected: 1.71 per share is Chevron Corp.'s dividend declared for the quarter 2025-07-01 to 2025-09-30 (10-Q 0000093410-26-000200, filed 2026-11-05), repeated each quarter; ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/0000093410-26-000200-index.htm",
+      "ticker": "CVX"
+    },
+    {
+      "amount_per_share": "1.7100",
+      "data_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000093410/us-gaap/CommonStockDividendsPerShareDeclared.json",
+      "ex_date": "2026-06-19",
+      "issuer": "Chevron Corp.",
+      "kind": "dividend",
+      "note": "Projected: 1.71 per share is Chevron Corp.'s dividend declared for the quarter 2025-07-01 to 2025-09-30 (10-Q 0000093410-26-000200, filed 2026-11-05), repeated each quarter; ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/0000093410-26-000200-index.htm",
+      "ticker": "CVX"
+    },
+    {
+      "amount_per_share": "1.7100",
+      "data_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000093410/us-gaap/CommonStockDividendsPerShareDeclared.json",
+      "ex_date": "2026-09-18",
+      "issuer": "Chevron Corp.",
+      "kind": "dividend",
+      "note": "Projected: 1.71 per share is Chevron Corp.'s dividend declared for the quarter 2025-07-01 to 2025-09-30 (10-Q 0000093410-26-000200, filed 2026-11-05), repeated each quarter; ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/0000093410-26-000200-index.htm",
+      "ticker": "CVX"
+    },
+    {
+      "amount_per_share": "1.7100",
+      "data_url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000093410/us-gaap/CommonStockDividendsPerShareDeclared.json",
+      "ex_date": "2026-12-18",
+      "issuer": "Chevron Corp.",
+      "kind": "dividend",
+      "note": "Projected: 1.71 per share is Chevron Corp.'s dividend declared for the quarter 2025-07-01 to 2025-09-30 (10-Q 0000093410-26-000200, filed 2026-11-05), repeated each quarter; ex-date set on the third Friday of the quarter's last month; no filing states it.",
+      "scenario": true,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/0000093410-26-000200-index.htm",
+      "ticker": "CVX"
+    }
+  ],
+  "schema_version": 1,
+  "selection": [
+    "underlying=Akamai,expiry=2027-01,strike=75",
+    "underlying=Chevron,expiry=2027-01-15,strike=130,right=call"
+  ]
+}
