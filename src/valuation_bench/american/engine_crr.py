@@ -213,7 +213,7 @@ def implied_vol(opt: OptionSpec, spot: float, market_price: float, curve: ZeroCu
                 divs: list[Dividend], q: float = 0.0) -> float:
     """The vol at which this engine's own price equals `market_price` (inputs.brent)."""
     lo, hi = IV_BRACKET
-    f = lambda v: price(opt, spot, v, curve, divs, q) - market_price  # noqa: E731
+    f = lambda v: price(opt, spot, v, curve, divs, q) - market_price
     flo, fhi = f(lo), f(hi)
     if flo > 0 or fhi < 0:
         raise ValueError(f"market price {market_price} is outside this engine's prices "

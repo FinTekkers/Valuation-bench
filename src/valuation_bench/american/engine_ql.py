@@ -108,8 +108,8 @@ def implied_vol(opt: OptionSpec, spot: float, market_price: float, curve: ZeroCu
     A solve on a coarse grid gives the starting guess; the answer is the root on the full grid.
     """
     lo, hi = IV_BRACKET
-    coarse = lambda v: _option(opt, spot, v, curve, divs, q, *COARSE).NPV() - market_price  # noqa: E731
-    f = lambda v: price(opt, spot, v, curve, divs, q) - market_price  # noqa: E731
+    coarse = lambda v: _option(opt, spot, v, curve, divs, q, *COARSE).NPV() - market_price
+    f = lambda v: price(opt, spot, v, curve, divs, q) - market_price
     clo, chi = coarse(lo), coarse(hi)
     if clo > 0 or chi < 0:
         raise ValueError(f"market price {market_price} is outside this engine's prices "
