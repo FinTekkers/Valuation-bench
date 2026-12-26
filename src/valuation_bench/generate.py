@@ -6,14 +6,17 @@
     python -m valuation_bench.generate practice --out tasks/practice-fed-pnl --answers answers/practice-fed-pnl
     python -m valuation_bench.generate practice --kind options --out tasks/practice-options \
         --answers answers/practice-options
+    python -m valuation_bench.generate practice --kind options-tier2 \
+        --out tasks/practice-options-tier2 --answers answers/practice-options-tier2
 
 The dev set embeds answers in each task file (and writes answers/ beside it);
 the test set writes tasks without answers plus separate answer records. A practice set is the
 Fed P&L analyst task on its published practice windows (--kind fed-pnl), or the tier 1 option
-portfolio task on the frozen practice books (--kind options): tasks without answers, answers
-beside them. The Fed P&L template (PRACTICE_ONLY) is left out of the dev and test sets; the
-option portfolio task is never drawn from a seed, and joins a test set only from the scored
-books in `--books DIR` (a directory outside the repo).
+portfolio task on the frozen practice books (--kind options), or the tier 2 moves of those books
+(--kind options-tier2): tasks without answers, answers beside them. The Fed P&L template
+(PRACTICE_ONLY) is left out of the dev and test sets; the option portfolio tasks are never drawn
+from a seed, and tier 1 joins a test set only from the scored books in `--books DIR` (a
+directory outside the repo).
 """
 from __future__ import annotations
 
@@ -68,8 +71,8 @@ def main(argv=None) -> None:
     p.add_argument("--suite", choices=["all", "v0.2"], default="all", help="v0.2: the v0.2 template set")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--answers", type=Path)
-    p.add_argument("--kind", choices=["fed-pnl", "options"], default="fed-pnl",
-                   help="practice set: the Fed P&L windows or the tier 1 option books")
+    p.add_argument("--kind", choices=["fed-pnl", "options", "options-tier2"], default="fed-pnl",
+                   help="practice set: the Fed P&L windows, the tier 1 option books or their tier 2 moves")
     p.add_argument("--books", type=Path,
                    help="test set: a directory of scored option books, kept outside the repo")
     a = p.parse_args(argv)
@@ -81,6 +84,9 @@ def main(argv=None) -> None:
     if a.set == "practice" and a.kind == "options":
         from .templates import options_portfolio
         insts = options_portfolio.practice_instances()
+    elif a.set == "practice" and a.kind == "options-tier2":
+        from .templates import options_moves
+        insts = options_moves.practice_instances()
     elif a.set == "practice":
         from .templates import fed_pnl_analyst
         insts = fed_pnl_analyst.practice_instances()

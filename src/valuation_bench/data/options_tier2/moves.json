@@ -1,0 +1,20 @@
+{
+  "description": "Tier 2 practice tasks (templates/options_moves.py): one tier 1 practice book and one move each. A quarter_roll moves the book to its next quarter-end extract (real SEC closes, Treasury par yields and option prices), allowed only where that extract prices every option of the book; every other move is a labelled scenario on the start date. The hedge names the stock and the shares a lot.",
+  "tasks": [
+    {"id": "camelot-2025-09-30-roll", "book": "camelot-2025-09-30",
+     "move": {"kind": "quarter_roll", "to_extract": "camelot-2025-12-31"},
+     "hedge": {"ticker": "CVX", "lot_shares": 100}},
+    {"id": "camelot-2025-09-30-stock-up-10", "book": "camelot-2025-09-30",
+     "move": {"kind": "scenario", "stock_pct": "10"},
+     "hedge": {"ticker": "AKAM", "lot_shares": 1}},
+    {"id": "camelot-2025-09-30-par-up-25bp", "book": "camelot-2025-09-30",
+     "move": {"kind": "scenario", "par_bp": "25"},
+     "hedge": {"ticker": "CVX", "lot_shares": 100}},
+    {"id": "camelot-2025-12-31-stock-down-10", "book": "camelot-2025-12-31",
+     "move": {"kind": "scenario", "stock_pct": "-10"},
+     "hedge": {"ticker": "CVX", "lot_shares": 1}},
+    {"id": "camelot-2025-12-31-par-down-25bp", "book": "camelot-2025-12-31",
+     "move": {"kind": "scenario", "par_bp": "-25"},
+     "hedge": {"ticker": "AKAM", "lot_shares": 100}}
+  ]
+}
