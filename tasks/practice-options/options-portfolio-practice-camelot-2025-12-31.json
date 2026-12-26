@@ -45,7 +45,7 @@
     "dividends": "rows with kind \"dividend\" (ex_date, amount_per_share)",
     "option_prices": "rows with kind \"option\": value_usd / (contracts x shares_per_contract)"
   },
-  "question": "You run risk for Camelot Event Driven Fund. `book.json` is the fund's frozen market data for 2025-12-31, the valuation date: its option positions, stock prices, US Treasury par yields and projected dividends. Work out the risk of the option book from that file only. Every option is American: it can be exercised on any day up to and including expiry. An option's market price per share is its value_usd / (contracts x shares_per_contract); contracts are signed (negative: written by the fund, a short position), and shares_per_contract is the multiplier. Day count: ACT/365F (Actual/365 Fixed) for expiries, ex-dates and curve pillars. Rates: bootstrap continuously compounded zero rates from the par yields (the rows with kind \"rate\"). A tenor's pillar is the valuation date plus its months (calendar months, clamped to month end, no business-day roll; the 1.5 Month point is plus 42 days). A par yield of 6 months or less is one payment of 1 + y x T; a longer one is a semiannual bond priced at par, coupons y/2 rolled back from the pillar, a short first period accruing y/2 x its days / the full period's days. Interpolate zero rates linearly in time, flat before the first pillar and after the last. Do not use a par yield as a zero rate. Dividends: the rows with kind \"dividend\" are cash amounts per share on their ex-dates; a cash dividend is in an option's life when valuation date < ex-date <= expiry; escrowed: the tree or grid runs on spot minus the PV of those dividends, and an exercise at time t, expiry included, adds back the PV of those with ex-date time >= t (an ex-date is cum-dividend at that instant). For each option position, report: implied vol in percent (the vol at which the American price equals the market price); delta in shares and gamma in shares per $1 of spot, both per-share values x shares_per_contract x contracts, so a written option has the opposite sign to a bought one; vega in USD per vol point (+0.01 of vol) for the position; DV01 in USD per bp for the position: the change in position value when every continuously compounded zero rate rises 1 bp (0.01%), implied vol held, positive when the position gains as rates rise. Report the book's totals in USD: delta_usd, the sum of position delta x spot plus the fund's own shares of each stock x spot (the stock rows held_by the fund; a stock price from another fund carries no shares); gamma_usd, the sum of position gamma x spot^2 x 0.01 (USD of delta per 1% spot move); vega_usd and dv01_usd, the sums of position vega and DV01. Neither kit has QuantLib or any other finance library: build the curve and an American pricer (for example a binomial tree) yourself with numpy.",
+  "question": "You run risk for Camelot Event Driven Fund. `book.json` is the fund's frozen market data for 2025-12-31, the valuation date: its option positions, stock prices, US Treasury par yields and projected dividends. Work out the risk of the option book from that file only. Every option is American: it can be exercised on any day up to and including expiry. An option's market price per share is its value_usd / (contracts x shares_per_contract); contracts are signed (negative: written by the fund, a short position), and shares_per_contract is the multiplier. Day count: ACT/365F (Actual/365 Fixed) for expiries, ex-dates and curve pillars. Rates: bootstrap continuously compounded zero rates from the par yields (the rows with kind \"rate\"). A tenor's pillar is the valuation date plus its months (calendar months, clamped to month end, no business-day roll; the 1.5 Month point is plus 42 days). A par yield of 6 months or less is one payment of 1 + y x T; a longer one is a semiannual bond priced at par, coupons y/2 rolled back from the pillar, a short first period accruing y/2 x its days / the full period's days. Interpolate zero rates linearly in time, flat before the first pillar and after the last. Do not use a par yield as a zero rate. Dividends: the rows with kind \"dividend\" are cash amounts per share on their ex-dates; a cash dividend is in an option's life when valuation date < ex-date <= expiry; escrowed: the tree or grid runs on spot minus the PV of those dividends, and an exercise at time t, expiry included, adds back the PV of those with ex-date time >= t (an ex-date is cum-dividend at that instant). For each option position, report: implied vol in percent (the vol at which the American price equals the market price); delta in shares and gamma in shares per $1 of spot, both per-share values x shares_per_contract x contracts, so a written option has the opposite sign to a bought one; vega in USD per vol point for the position: the slope of position value against vol at the implied vol, x 0.01, measured as V(vol + 0.005) - V(vol - 0.005); DV01 in USD per bp for the position: the change in position value when every continuously compounded zero rate rises 1 bp (0.01%), implied vol held, positive when the position gains as rates rise. Report the book's totals in USD: delta_usd, the sum of position delta x spot plus the fund's own shares of each stock x spot (the stock rows held_by the fund; a stock price from another fund carries no shares); gamma_usd, the sum of position gamma x spot^2 x 0.01 (USD of delta per 1% spot move); vega_usd and dv01_usd, the sums of position vega and DV01. Neither kit has QuantLib or any other finance library: build the curve and an American pricer (for example a binomial tree) yourself with numpy.",
   "outputs": [
     {
       "name": "akam_call_75_20270115.implied_vol",
@@ -83,7 +83,7 @@
         "value": 0.01,
         "floor": 0.1
       },
-      "description": "position value change for +1 vol point (0.01) of implied vol"
+      "description": "slope of position value against vol at the implied vol, x 0.01, measured as V(vol + 0.005) - V(vol - 0.005)"
     },
     {
       "name": "akam_call_75_20270115.dv01",
@@ -131,7 +131,7 @@
         "value": 0.01,
         "floor": 0.1
       },
-      "description": "position value change for +1 vol point (0.01) of implied vol"
+      "description": "slope of position value against vol at the implied vol, x 0.01, measured as V(vol + 0.005) - V(vol - 0.005)"
     },
     {
       "name": "akam_put_75_20270115.dv01",
@@ -179,7 +179,7 @@
         "value": 0.01,
         "floor": 0.1
       },
-      "description": "position value change for +1 vol point (0.01) of implied vol"
+      "description": "slope of position value against vol at the implied vol, x 0.01, measured as V(vol + 0.005) - V(vol - 0.005)"
     },
     {
       "name": "cvx_call_130_20270115.dv01",

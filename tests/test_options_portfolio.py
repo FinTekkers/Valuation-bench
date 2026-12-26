@@ -25,6 +25,7 @@ from valuation_bench.templates import options_portfolio as T
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks" / "practice-options"
+ANSWERS = ROOT / "answers" / "practice-options"
 DEC = T.MARKET_DIR / "camelot-2025-12-31.json"
 RATES = ROOT / "tests" / "fixtures" / "options_portfolio" / "synthetic_rates_book.json"
 AKAM_CALL = "akam_call_75_20270115"
@@ -165,3 +166,16 @@ def test_never_in_a_seeded_set(tmp_path):
     with pytest.raises(SystemExit):
         generate.main(["dev", "--seed", "1", "--books", str(tmp_path), "--out", str(tmp_path / "x")])
     assert not (tmp_path / "x").exists()
+
+
+def test_practice_tasks_regenerate_identically(tmp_path):
+    """The shipped practice tasks and answers are what the generator builds from the books today
+    (offline: conftest refuses the network)."""
+    out, answers = tmp_path / "tasks", tmp_path / "answers"
+    generate.main(["practice", "--kind", "options", "--out", str(out), "--answers", str(answers)])
+    for shipped, again in ((TASKS, out), (ANSWERS, answers)):
+        mine = sorted(p.relative_to(shipped) for p in shipped.rglob("*") if p.is_file())
+        assert mine == sorted(p.relative_to(again) for p in again.rglob("*") if p.is_file())
+        for rel in mine:
+            if (shipped / rel).read_bytes() != (again / rel).read_bytes():
+                pytest.fail(f"{rel} differs when regenerated", pytrace=False)

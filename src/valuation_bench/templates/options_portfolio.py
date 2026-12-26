@@ -92,6 +92,12 @@ def _scaled(tol: Tolerance, k: float) -> Tolerance:
     return Tolerance(tol.kind, value, tol.floor * k)
 
 
+# Vega as the answer engine measures it (`engine_crr.greeks`), stated in the question and the
+# vega output's description from the same constants.
+VEGA_DEFINITION = (f"slope of position value against vol at the implied vol, x {VOL_POINT:g}, "
+                   f"measured as V(vol + {VEGA_H:g}) - V(vol - {VEGA_H:g})")
+
+
 def outputs(book: Book) -> list[Output]:
     outs = []
     for pos in book.positions:
@@ -104,7 +110,7 @@ def outputs(book: Book) -> list[Output]:
             Output(f"{k}.gamma", "shares per $1", _scaled(TOLERANCES["gamma"], q),
                    "position gamma: per-share gamma x shares per contract x contracts"),
             Output(f"{k}.vega", "USD per vol point", TOLERANCES["vega"],
-                   "position value change for +1 vol point (0.01) of implied vol"),
+                   VEGA_DEFINITION),
             Output(f"{k}.dv01", "USD per bp", TOLERANCES["dv01"],
                    "position value change for +1 bp on every zero rate, implied vol held"),
         ]
@@ -263,8 +269,8 @@ def question(book: Book) -> str:
         "For each option position, report: implied vol in percent (the vol at which the American "
         "price equals the market price); delta in shares and gamma in shares per $1 of spot, both "
         "per-share values x shares_per_contract x contracts, so a written option has the opposite "
-        "sign to a bought one; vega in USD per vol point (+0.01 of vol) for the position; DV01 in "
-        "USD per bp for the position: the change in position value when every continuously "
+        f"sign to a bought one; vega in USD per vol point for the position: the {VEGA_DEFINITION}; "
+        "DV01 in USD per bp for the position: the change in position value when every continuously "
         "compounded zero rate rises 1 bp (0.01%), implied vol held, positive when the position "
         "gains as rates rise. "
         "Report the book's totals in USD: delta_usd, the sum of position delta x spot plus the "
