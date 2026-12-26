@@ -59,6 +59,26 @@ def test_zero_curve_reprices_full_inverted_tenor_set(val):
         assert abs(par_bond_price(curve, val, p) - 1) < 1e-8, p
 
 
+def test_first_coupon_period_rolls_back_from_the_pillar():
+    """31 Dec valuation, 1 Yr pillar 31 Dec: the first coupon (30 Jun) starts on 31 Dec, not on
+    30 Dec (six months before 30 Jun), so it is a full coupon."""
+    val = date(2025, 12, 31)
+    p = ParYield("1 Yr", pillar_date(val, "1 Yr"), 3.5)
+    assert inputs.par_flows(val, p) == [(date(2026, 6, 30), 0.0175), (date(2026, 12, 31), 1.0175)]
+
+
+@pytest.mark.parametrize("name, want", [
+    ("camelot-2025-12-31", {"1 Yr": 3.4494, "2 Yr": 3.4398}),
+    ("camelot-2025-09-30", {"1 Yr": 3.6455, "2 Yr": 3.5660}),  # unchanged by the coupon date fix
+])
+def test_practice_book_zero_rates(name, want):
+    book = load_book(ROOT / "src/valuation_bench/data/market" / f"{name}.json")
+    zero = dict(zip(book.curve.dates, book.curve.rates))
+    pillars = {p.tenor: p.pillar for p in book.par_yields}
+    for tenor, pct in want.items():
+        assert zero[pillars[tenor]] * 100 == pytest.approx(pct, abs=2e-4), tenor
+
+
 def test_zero_curve_shift_moves_every_node_including_t0():
     curve = load_book(FIXTURE).curve
     up = curve.shifted(inputs.DV01_SHIFT)
