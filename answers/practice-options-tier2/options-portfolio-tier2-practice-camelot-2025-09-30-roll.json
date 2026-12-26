@@ -1,0 +1,188 @@
+{
+  "id": "options-portfolio-tier2-practice-camelot-2025-09-30-roll",
+  "answers": {
+    "akam_call_75_20270115.delta_before": -4445.110520735735,
+    "akam_call_75_20270115.delta_after": -5221.887742452031,
+    "akam_call_75_20270115.dv01_before": -30.515432508824603,
+    "akam_call_75_20270115.dv01_after": -31.62005703756421,
+    "akam_put_75_20270115.delta_before": -2688.0171928831833,
+    "akam_put_75_20270115.delta_after": -1826.6025673742558,
+    "akam_put_75_20270115.dv01_before": -26.094206306128243,
+    "akam_put_75_20270115.dv01_after": -17.844979488589985,
+    "cvx_call_130_20270115.delta_before": -15233.792990625778,
+    "cvx_call_130_20270115.delta_after": -15132.41212180595,
+    "cvx_call_130_20270115.dv01_before": -147.33058106036268,
+    "cvx_call_130_20270115.dv01_after": -121.28231346081364,
+    "total.delta_usd_before": 3680568.5309019536,
+    "total.delta_usd_after": 3633428.288983211,
+    "total.dv01_usd_before": -203.9402198753155,
+    "total.dv01_usd_after": -170.74734998696783,
+    "pnl_stock": -95126.24,
+    "pnl_vol": 3649.04,
+    "pnl_time": 44822.83,
+    "pnl_rates": 3679.37,
+    "pnl_total": -42975.0,
+    "hedge_units_before": 152.33792990625778,
+    "hedge_units_after": 151.3241212180595
+  },
+  "check": {
+    "akam_call_75_20270115.delta_before": -4445.099659969571,
+    "akam_call_75_20270115.delta_after": -5221.8714018240935,
+    "akam_call_75_20270115.dv01_before": -30.51529585303392,
+    "akam_call_75_20270115.dv01_after": -31.619894991138153,
+    "akam_put_75_20270115.delta_before": -2688.0185401219205,
+    "akam_put_75_20270115.delta_after": -1826.6040161393253,
+    "akam_put_75_20270115.dv01_before": -26.09371270470895,
+    "akam_put_75_20270115.dv01_after": -17.844796479440816,
+    "cvx_call_130_20270115.delta_before": -15233.793112462849,
+    "cvx_call_130_20270115.delta_after": -15132.40947433009,
+    "cvx_call_130_20270115.dv01_before": -147.33261201300607,
+    "cvx_call_130_20270115.dv01_after": -121.27931017587557,
+    "total.delta_usd_before": 3680569.2327267127,
+    "total.delta_usd_after": 3633429.9918000433,
+    "total.dv01_usd_before": -203.94162057074894,
+    "total.dv01_usd_after": -170.74400164645454,
+    "pnl_stock": -95126.74,
+    "pnl_vol": 3649.97,
+    "pnl_time": 44822.49,
+    "pnl_rates": 3679.27,
+    "pnl_total": -42975.01,
+    "hedge_units_before": 152.33793112462848,
+    "hedge_units_after": 151.3240947433009
+  },
+  "variants": {},
+  "sources": [
+    "answers: QuantLib FdBlackScholesVanillaEngine, Douglas, Escrowed cash dividends; Richardson in time over M and 2M steps (M whole steps a day, at least 400), 2 damping steps, 2000 space points; QuantLib 1.44.1",
+    "check: numpy CRR tree, Black-Scholes last step, Richardson 2 P(2N) - P(N); N = whole steps a day, at least 1000; smoothed max on ex-date layers",
+    "every rung priced in full by the tier 1 template's engines (options_portfolio.solve and values); the move layer changes inputs only"
+  ],
+  "tolerances": {
+    "akam_call_75_20270115.delta_before": {
+      "kind": "absolute",
+      "value": 35.0
+    },
+    "akam_call_75_20270115.dv01_before": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "akam_put_75_20270115.delta_before": {
+      "kind": "absolute",
+      "value": 35.0
+    },
+    "akam_put_75_20270115.dv01_before": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "cvx_call_130_20270115.delta_before": {
+      "kind": "absolute",
+      "value": 95.0
+    },
+    "cvx_call_130_20270115.dv01_before": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "total.delta_usd_before": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 1.0
+    },
+    "total.dv01_usd_before": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 1.0
+    },
+    "akam_call_75_20270115.delta_after": {
+      "kind": "absolute",
+      "value": 35.0
+    },
+    "akam_call_75_20270115.dv01_after": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "akam_put_75_20270115.delta_after": {
+      "kind": "absolute",
+      "value": 35.0
+    },
+    "akam_put_75_20270115.dv01_after": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "cvx_call_130_20270115.delta_after": {
+      "kind": "absolute",
+      "value": 95.0
+    },
+    "cvx_call_130_20270115.dv01_after": {
+      "kind": "relative",
+      "value": 0.02,
+      "floor": 0.1
+    },
+    "total.delta_usd_after": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 1.0
+    },
+    "total.dv01_usd_after": {
+      "kind": "relative",
+      "value": 0.01,
+      "floor": 1.0
+    },
+    "pnl_stock": {
+      "kind": "absolute",
+      "value": 100.0
+    },
+    "pnl_vol": {
+      "kind": "absolute",
+      "value": 100.0
+    },
+    "pnl_time": {
+      "kind": "absolute",
+      "value": 100.0
+    },
+    "pnl_rates": {
+      "kind": "absolute",
+      "value": 100.0
+    },
+    "pnl_total": {
+      "kind": "absolute",
+      "value": 100.0
+    },
+    "hedge_units_before": {
+      "kind": "absolute",
+      "value": 0.5
+    },
+    "hedge_units_after": {
+      "kind": "absolute",
+      "value": 0.5
+    }
+  },
+  "units": {
+    "akam_call_75_20270115.delta_before": "shares",
+    "akam_call_75_20270115.dv01_before": "USD per bp",
+    "akam_put_75_20270115.delta_before": "shares",
+    "akam_put_75_20270115.dv01_before": "USD per bp",
+    "cvx_call_130_20270115.delta_before": "shares",
+    "cvx_call_130_20270115.dv01_before": "USD per bp",
+    "total.delta_usd_before": "USD",
+    "total.dv01_usd_before": "USD per bp",
+    "akam_call_75_20270115.delta_after": "shares",
+    "akam_call_75_20270115.dv01_after": "USD per bp",
+    "akam_put_75_20270115.delta_after": "shares",
+    "akam_put_75_20270115.dv01_after": "USD per bp",
+    "cvx_call_130_20270115.delta_after": "shares",
+    "cvx_call_130_20270115.dv01_after": "USD per bp",
+    "total.delta_usd_after": "USD",
+    "total.dv01_usd_after": "USD per bp",
+    "pnl_stock": "USD",
+    "pnl_vol": "USD",
+    "pnl_time": "USD",
+    "pnl_rates": "USD",
+    "pnl_total": "USD",
+    "hedge_units_before": "lots",
+    "hedge_units_after": "lots"
+  }
+}
