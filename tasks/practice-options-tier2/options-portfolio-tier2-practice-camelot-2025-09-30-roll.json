@@ -221,7 +221,7 @@
       "unit": "USD",
       "tolerance": {
         "kind": "absolute",
-        "value": 25.0
+        "value": 100.0
       },
       "description": "the stock part of the change in book value, rounded to the cent"
     },
@@ -230,7 +230,7 @@
       "unit": "USD",
       "tolerance": {
         "kind": "absolute",
-        "value": 25.0
+        "value": 100.0
       },
       "description": "the vol part of the change in book value, rounded to the cent"
     },
@@ -239,7 +239,7 @@
       "unit": "USD",
       "tolerance": {
         "kind": "absolute",
-        "value": 25.0
+        "value": 100.0
       },
       "description": "the time part of the change in book value, rounded to the cent"
     },
@@ -248,7 +248,7 @@
       "unit": "USD",
       "tolerance": {
         "kind": "absolute",
-        "value": 25.0
+        "value": 100.0
       },
       "description": "the rates part of the change in book value, rounded to the cent"
     },
@@ -257,7 +257,7 @@
       "unit": "USD",
       "tolerance": {
         "kind": "absolute",
-        "value": 25.0
+        "value": 100.0
       },
       "description": "the sum of the four rounded parts"
     },

@@ -44,11 +44,12 @@ START_FILE, END_FILE = tier1.BOOK_FILE, "book_end.json"
 ORDER = ("stock", "vol", "time", "rates")
 PARTS = tuple(f"pnl_{k}" for k in ORDER) + ("pnl_total",)
 CENT = Decimal("0.01")
-# Each part is a difference of two full revaluations. On the practice set the two engines'
-# parts differ by up to $1.20 (a book worth ~$6m), so core.agree's tenth of tolerance cannot
-# hold a part to the cent; $25 keeps twice that margin. Each engine's parts still add up to its
-# total exactly.
-PNL_TOLERANCE = Tolerance("absolute", 25.0)
+# Owner, 25 Dec: each part is graded to an absolute $100. The parts still add up to the cent;
+# the limit is about the solver's pricing error, not rounding. Each part is a difference of two
+# full revaluations of a ~$6m book, and a correct plain tree (the mean of 500 and 501 steps)
+# lands up to about $60 from the answer on a part, so a cent or $25 would fail correct work.
+# Leaving an ex-dividend in the schedule until the time step is wrong by thousands, so it fails.
+PNL_TOLERANCE = Tolerance("absolute", 100.0)
 HEDGE_TOLERANCE = Tolerance("absolute", 0.5)  # owner, 25 Dec: half a lot, never relative
 REPRICE_TOL = 1e-5  # USD per option share: the end vol must reprice the real end price
 

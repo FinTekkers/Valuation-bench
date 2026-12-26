@@ -14,10 +14,12 @@ and the ladder tests share one build.
 import dataclasses
 import hashlib
 import json
+import math
 import socket
 from decimal import Decimal
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from valuation_bench import adapters, cli, core, generate, kits
@@ -220,16 +222,101 @@ def test_truth_answers_score_full_marks(tid):
         assert res.parsed and res.score == 1.0, (tid, side)
 
 
-@pytest.mark.parametrize("over", [0.02, 1000.0])
+@pytest.mark.parametrize("off", [101.0, -101.0])
 @pytest.mark.parametrize("field", M.PARTS)
-def test_grader_scores_tier2(field, over):
-    """A part off by its tolerance plus `over` dollars fails that field only."""
+def test_grader_scores_tier2(field, off):
+    """A part off by $101 fails that field only; off by $99 it passes (owner, 25 Dec: an
+    absolute $100)."""
     rec = ANSWER[ROLL]
-    tol = Tolerance(**rec["tolerances"][field])
-    wrong = rec["answers"][field] + tol.allowance(rec["answers"][field]) + over
-    res = grade(rec, _reply({**rec["answers"], field: wrong}))
+    assert rec["tolerances"][field] == {"kind": "absolute", "value": 100.0}
+    res = grade(rec, _reply({**rec["answers"], field: rec["answers"][field] + off}))
     assert [o.name for o in res.outputs if not o.correct] == [field]
     assert res.score == pytest.approx(1 - 1 / len(rec["answers"]))
+    near = grade(rec, _reply({**rec["answers"], field: rec["answers"][field] + off * 99 / 101}))
+    assert near.score == 1.0
+
+
+def test_the_real_roll_figures():
+    """The owner's figures for the real quarter roll (25 Dec, after VB-27's par curve fix)."""
+    want = {"pnl_stock": -95126.24, "pnl_vol": 3649.04, "pnl_time": 44822.83,
+            "pnl_rates": 3679.37, "pnl_total": -42975.00}
+    for side in ("answers", "check"):
+        for k, v in want.items():
+            assert ANSWER[ROLL][side][k] == pytest.approx(v, abs=1.0), (side, k)
+
+
+# --- metric 5 on the real roll: a plain tree's parts pass; the dividend in the wrong step fails --
+
+def _plain_tree(opt, spot, vol, curve, divs, n):
+    """A plain n-step CRR tree on escrowed dividends: no Black-Scholes last step, no smoothing,
+    no extrapolation. A test's independent pricer, not the bench's."""
+    T = inputs.year_frac(curve.val, opt.expiry)
+    dt = T / n
+    t = np.arange(n + 1) * dt
+    df = curve.df(t)
+    t_div = np.array([inputs.year_frac(curve.val, d.ex_date) for d in divs])
+    pv0 = np.array([d.amount for d in divs]) * curve.df(t_div) if divs else np.zeros(0)
+    s_star = spot - float(pv0.sum())
+    pv_left = ((t_div[None, :] >= t[:, None] - 1e-12) * pv0[None, :]).sum(axis=1) / df
+    u = math.exp(vol * math.sqrt(dt))
+    disc = df[1:] / df[:-1]
+    p = (1 / disc - 1 / u) / (u - 1 / u)
+    sign = 1.0 if opt.right == "call" else -1.0
+
+    def payoff(i):
+        return sign * (s_star * u ** np.arange(-i, i + 1, 2, dtype=float) + pv_left[i] - opt.strike)
+
+    v = np.maximum(payoff(n), 0.0)
+    for i in range(n - 1, -1, -1):
+        v = np.maximum(disc[i] * (p[i] * v[1:] + (1 - p[i]) * v[:-1]), payoff(i))
+    return float(v[0])
+
+
+def _plain(opt, spot, vol, curve, divs):
+    return sum(_plain_tree(opt, spot, vol, curve, divs, n) for n in (500, 501)) / 2
+
+
+def _plain_parts(books):
+    """The ladder's parts priced by the plain tree, its own implied vols at both ends."""
+    def vols(book):
+        return [inputs.brent(lambda v, p=p: _plain(p.option, book.stocks[p.ticker].spot, v,
+                                                   book.curve, book.option_dividends(p))
+                             - p.market_price, *inputs.IV_BRACKET, xtol=1e-10)
+                for p in book.positions]
+
+    def value(book, vs):
+        return M.book_value(book, vs, None, [
+            _plain(p.option, book.stocks[p.ticker].spot, v, book.curve, book.option_dividends(p))
+            for p, v in zip(book.positions, vs)])
+
+    v0, v4 = vols(books[0]), vols(books[-1])
+    return M.attribution(tuple(value(b, vs) for b, vs in zip(books, (v0, v0, v4, v4, v4))))
+
+
+def _roll_books():
+    spec = SPECS[ROLL]
+    start = inputs.load_book(T1.MARKET_DIR / f"{spec.book}.json")
+    end = inputs.load_book(T1.MARKET_DIR / f"{spec.move.to_extract}.json")
+    return (start, *M.end_books(start, spec.move, end))
+
+
+def _graded(parts):
+    rec = ANSWER[ROLL]
+    res = grade(rec, _reply({**rec["answers"], **{k: float(v) for k, v in parts.items()}}))
+    return sorted(o.name for o in res.outputs if not o.correct)
+
+
+def test_a_plain_500_501_step_tree_passes_on_the_real_roll():
+    assert _graded(_plain_parts(_roll_books())) == []
+
+
+def test_the_dividend_dropped_in_the_time_step_fails_on_the_real_roll():
+    start, b1, _, b3, b4 = _roll_books()
+    assert M.went_ex(start, b4.valuation_date)  # a dividend goes ex between the dates
+    held = dataclasses.replace(b1, dividends=start.dividends)  # still in the schedule
+    parts = _plain_parts((start, held, held, b3, b4))  # so it leaves in the time step
+    assert parts["pnl_total"] == _plain_parts((start, b1, b1, b3, b4))["pnl_total"]
+    assert _graded(parts) == ["pnl_stock", "pnl_time"]
 
 
 @pytest.mark.parametrize("field", ["hedge_units_before", "hedge_units_after"])

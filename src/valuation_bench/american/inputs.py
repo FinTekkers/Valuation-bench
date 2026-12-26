@@ -260,7 +260,7 @@ def par_flows(val: date, p: ParYield) -> list[tuple[date, float]]:
         k += 1
     dates.reverse()
     flows = [(c, y / 2) for c in dates]
-    first, prev = dates[0], add_months(dates[0], -6)
+    first, prev = dates[0], add_months(p.pillar, -6 * len(dates))  # from the pillar, not dates[0]
     if prev < val:
         flows[0] = (first, y / 2 * (first - val).days / (first - prev).days)
     flows[-1] = (flows[-1][0], flows[-1][1] + 1)

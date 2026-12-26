@@ -2,53 +2,53 @@
   "id": "options-portfolio-tier2-practice-camelot-2025-09-30-roll",
   "answers": {
     "akam_call_75_20270115.delta_before": -4445.110520735735,
-    "akam_call_75_20270115.delta_after": -5221.145200489606,
+    "akam_call_75_20270115.delta_after": -5221.887742452031,
     "akam_call_75_20270115.dv01_before": -30.515432508824603,
-    "akam_call_75_20270115.dv01_after": -31.61329816908065,
+    "akam_call_75_20270115.dv01_after": -31.62005703756421,
     "akam_put_75_20270115.delta_before": -2688.0171928831833,
-    "akam_put_75_20270115.delta_after": -1826.7150127829025,
+    "akam_put_75_20270115.delta_after": -1826.6025673742558,
     "akam_put_75_20270115.dv01_before": -26.094206306128243,
-    "akam_put_75_20270115.dv01_after": -17.853861462322484,
+    "akam_put_75_20270115.dv01_after": -17.844979488589985,
     "cvx_call_130_20270115.delta_before": -15233.792990625778,
-    "cvx_call_130_20270115.delta_after": -15132.080656951368,
+    "cvx_call_130_20270115.delta_after": -15132.41212180595,
     "cvx_call_130_20270115.dv01_before": -147.33058106036268,
-    "cvx_call_130_20270115.dv01_after": -121.1039199275028,
+    "cvx_call_130_20270115.dv01_after": -121.28231346081364,
     "total.delta_usd_before": 3680568.5309019536,
-    "total.delta_usd_after": 3633533.7834660155,
+    "total.delta_usd_after": 3633428.288983211,
     "total.dv01_usd_before": -203.9402198753155,
-    "total.dv01_usd_after": -170.57107955890592,
+    "total.dv01_usd_after": -170.74734998696783,
     "pnl_stock": -95126.24,
-    "pnl_vol": 3522.5,
-    "pnl_time": 44957.94,
-    "pnl_rates": 3670.8,
+    "pnl_vol": 3649.04,
+    "pnl_time": 44822.83,
+    "pnl_rates": 3679.37,
     "pnl_total": -42975.0,
     "hedge_units_before": 152.33792990625778,
-    "hedge_units_after": 151.32080656951368
+    "hedge_units_after": 151.3241212180595
   },
   "check": {
     "akam_call_75_20270115.delta_before": -4445.099659969571,
-    "akam_call_75_20270115.delta_after": -5221.128863584267,
+    "akam_call_75_20270115.delta_after": -5221.8714018240935,
     "akam_call_75_20270115.dv01_before": -30.51529585303392,
-    "akam_call_75_20270115.dv01_after": -31.613150069635054,
+    "akam_call_75_20270115.dv01_after": -31.619894991138153,
     "akam_put_75_20270115.delta_before": -2688.0185401219205,
-    "akam_put_75_20270115.delta_after": -1826.7164485181556,
+    "akam_put_75_20270115.delta_after": -1826.6040161393253,
     "akam_put_75_20270115.dv01_before": -26.09371270470895,
-    "akam_put_75_20270115.dv01_after": -17.853314211447646,
+    "akam_put_75_20270115.dv01_after": -17.844796479440816,
     "cvx_call_130_20270115.delta_before": -15233.793112462849,
-    "cvx_call_130_20270115.delta_after": -15132.076887713938,
+    "cvx_call_130_20270115.delta_after": -15132.40947433009,
     "cvx_call_130_20270115.dv01_before": -147.33261201300607,
-    "cvx_call_130_20270115.dv01_after": -121.16392324280767,
+    "cvx_call_130_20270115.dv01_after": -121.27931017587557,
     "total.delta_usd_before": 3680569.2327267127,
-    "total.delta_usd_after": 3633535.6580625833,
+    "total.delta_usd_after": 3633429.9918000433,
     "total.dv01_usd_before": -203.94162057074894,
-    "total.dv01_usd_after": -170.63038752389036,
+    "total.dv01_usd_after": -170.74400164645454,
     "pnl_stock": -95126.74,
-    "pnl_vol": 3523.41,
-    "pnl_time": 44957.62,
-    "pnl_rates": 3670.71,
-    "pnl_total": -42975.0,
+    "pnl_vol": 3649.97,
+    "pnl_time": 44822.49,
+    "pnl_rates": 3679.27,
+    "pnl_total": -42975.01,
     "hedge_units_before": 152.33793112462848,
-    "hedge_units_after": 151.3207688771394
+    "hedge_units_after": 151.3240947433009
   },
   "variants": {},
   "sources": [
@@ -133,23 +133,23 @@
     },
     "pnl_stock": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "pnl_vol": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "pnl_time": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "pnl_rates": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "pnl_total": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "hedge_units_before": {
       "kind": "absolute",

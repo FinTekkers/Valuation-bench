@@ -133,23 +133,23 @@
     },
     "pnl_stock": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "pnl_vol": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "pnl_time": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "pnl_rates": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "pnl_total": {
       "kind": "absolute",
-      "value": 25.0
+      "value": 100.0
     },
     "hedge_units_before": {
       "kind": "absolute",
