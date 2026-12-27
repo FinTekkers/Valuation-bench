@@ -1,4 +1,4 @@
-"""Tier 1 option portfolio ("risk of one book"): one task per frozen American option book.
+"""Option books ("risk of one book"): one task per frozen American option book.
 
 A book is a VB-17 market-data extract (`data/market/*.json`): option, stock, Treasury par-yield
 and dividend rows for one fund on one date. The task asks for each option position's implied
@@ -49,8 +49,7 @@ from valuation_bench.core import DataFile, Instance, Output, Tolerance, agree
 NAME = "options.portfolio"
 AREA = "options"
 LEVEL = 3
-TIER = 1  # risk of one book
-LIMITS = {"max_calls": 20, "timeout_s": 1200, "sandbox_s": 120}  # owner, tier 1
+LIMITS = {"max_calls": 20, "timeout_s": 1200, "sandbox_s": 120}  # owner, option books
 BOOK_FILE = "book.json"
 MARKET_DIR = Path(__file__).resolve().parents[1] / "data" / "market"
 # The VB-17 books that pass `check_mix`. zega-2026-10-31 is left out: three long puts on one
@@ -246,7 +245,7 @@ def variants(book: Book, solved: Solved, engine) -> dict[str, dict[str, float]]:
 
 # --- the task -------------------------------------------------------------------------------
 
-# The conventions every option book task states (tier 2 reuses them word for word).
+# The conventions every option book task states (option moves reuse them word for word).
 CONVENTIONS = (
     "Every option is American: it can be exercised on any day up to and including expiry. "
     "An option's market price per share is its value_usd / (contracts x shares_per_contract); "
@@ -326,7 +325,7 @@ def instance_for(path: Path, iid: str) -> Instance:
         files=[DataFile(BOOK_FILE, path.read_bytes(),
                         "the fund's frozen market data: option, stock, Treasury par-yield and "
                         "dividend rows")],
-        limits=dict(LIMITS), tier=TIER)
+        limits=dict(LIMITS))
     agree(inst)
     return inst
 

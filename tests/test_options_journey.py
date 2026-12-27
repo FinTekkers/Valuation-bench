@@ -44,8 +44,8 @@ def test_practice_journey(kit, tmp_path, capsys):
     capsys.readouterr()
     summary = json.loads((tmp_path / "run" / "summary.json").read_text())
     n = len(dec["answers"])
-    tier1 = round(100 * (1 + (n - 1) / n) / 2, 2)
-    assert summary["by_tier"] == {"1": tier1}
+    score = round(100 * (1 + (n - 1) / n) / 2, 2)
+    assert summary["score"] == score and "by_tier" not in summary
     assert summary["misses_by_diagnosis"] == {"short_sign_lost": 1}
 
     names = tmp_path / "names.json"
@@ -55,6 +55,6 @@ def test_practice_journey(kit, tmp_path, capsys):
               "--test-set", "0.2", "--names", str(names), "--out", str(board)])
     data = json.loads(board.read_text())
     row = data["rows"][0]
-    assert row["tiers"] == {"1": tier1, "2": None, "3": None} and "by_tier" not in row
+    assert row["score"] == score and "tiers" not in row and "by_tier" not in row
     errors = list(Draft202012Validator(SCHEMA).iter_errors(data))
     assert not errors, errors[0].message

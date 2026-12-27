@@ -1,4 +1,4 @@
-"""Tier 2 option portfolio ("prices move"): a tier 1 book, one labelled move, the change in value
+"""Option moves ("prices move"): an option book, one labelled move, the change in value
 split into stock, vol, time and rates parts, and a delta hedge resized.
 
 A move is a real quarter roll (`quarter_roll`: the book's next quarter-end extract, its SEC
@@ -9,7 +9,7 @@ stock, vol, time and rates moved one at a time. Each part is a rung minus the on
 rounded to the cent (half up); the total is the sum of the rounded parts, so it adds up exactly.
 
 This module only changes inputs. Every implied vol, price and greek comes from VB-18's two
-engines through the tier 1 template (`options_portfolio.solve` and `values`): answers from
+engines through the option book template (`options_portfolio.solve` and `values`): answers from
 `engine_ql`, the check from `engine_crr`, compared by `core.agree`.
 
 Rulings (25 Dec): a dividend that goes ex between the dates leaves the schedule in the stock
@@ -18,7 +18,7 @@ change in value leaves out dividends paid on shares. Hedge units are unrounded, 
 absolute half lot. Positions, and the fund's own shares, are the start extract's before and
 after the move; only the hedge is resized.
 
-Not in core.REGISTRY, like tier 1: tasks are built from TASKS_FILE, never from an RNG.
+Not in core.REGISTRY, like option books: tasks are built from TASKS_FILE, never from an RNG.
 """
 from __future__ import annotations
 
@@ -34,13 +34,12 @@ from pathlib import Path
 from valuation_bench.american import engine_crr, inputs
 from valuation_bench.american.inputs import TOLERANCES, TOTAL_TOLERANCES, Book, ParYield, Stock
 from valuation_bench.core import DataFile, Instance, Output, Tolerance, agree
-from valuation_bench.templates import options_portfolio as tier1
+from valuation_bench.templates import options_portfolio as books
 
-NAME = "options.portfolio-tier2"
-AREA, LEVEL = tier1.AREA, tier1.LEVEL
-TIER = 2  # prices move
-TASKS_FILE = Path(__file__).resolve().parents[1] / "data" / "options_tier2" / "moves.json"
-START_FILE, END_FILE = tier1.BOOK_FILE, "book_end.json"
+NAME = "options.portfolio-moves"
+AREA, LEVEL = books.AREA, books.LEVEL
+TASKS_FILE = Path(__file__).resolve().parents[1] / "data" / "options_moves" / "moves.json"
+START_FILE, END_FILE = books.BOOK_FILE, "book_end.json"
 ORDER = ("stock", "vol", "time", "rates")
 PARTS = tuple(f"pnl_{k}" for k in ORDER) + ("pnl_total",)
 CENT = Decimal("0.01")
@@ -110,7 +109,7 @@ class Hedge:
 @dataclass(frozen=True)
 class Spec:
     id: str
-    book: str  # a tier 1 practice book: its file stem in MARKET_DIR
+    book: str  # an option practice book: its file stem in MARKET_DIR
     move: Move
     hedge: Hedge
 
@@ -222,7 +221,7 @@ def end_books(start: Book, move: Move, end: Book | None = None) -> tuple[Book, B
     return b1, b1, b3, b4
 
 
-# --- the ladder: every price from the tier 1 truths ------------------------------------------
+# --- the ladder: every price from the option book truths -------------------------------------
 
 def book_value(book: Book, vols: Vols, engine, known: list[float] | None = None) -> float:
     """Option positions at `vols`, every one repriced in full, plus the fund's own shares."""
@@ -249,24 +248,24 @@ def attribution(values: tuple[float, ...]) -> dict[str, Decimal]:
 
 def hedge_units(book: Book, deltas: dict[str, float], hedge: Hedge) -> float:
     """Lots of the hedge stock that zero its options' delta: -(sum of position deltas in
-    shares) / lot_shares, unrounded. `deltas` are tier 1 `<key>.delta` outputs."""
+    shares) / lot_shares, unrounded. `deltas` are option book `<key>.delta` outputs."""
     mine = [p for p in book.positions if p.ticker == hedge.ticker]
     if not mine:
         raise MoveError(f"{book.book_id}: no option on the hedge stock {hedge.ticker}")
     if hedge.lot_shares <= 0:
         raise MoveError("lot_shares must be positive")
-    return -sum(deltas[f"{tier1.position_key(p)}.delta"] for p in mine) / hedge.lot_shares
+    return -sum(deltas[f"{books.position_key(p)}.delta"] for p in mine) / hedge.lot_shares
 
 
 def _load(stem: str) -> Book:
-    return inputs.load_book(tier1.MARKET_DIR / f"{stem}.json")
+    return inputs.load_book(books.MARKET_DIR / f"{stem}.json")
 
 
 @cache
-def _start(stem: str, engine) -> tuple[Book, tier1.Solved]:
+def _start(stem: str, engine) -> tuple[Book, books.Solved]:
     book = _load(stem)
-    tier1.check_mix(book)
-    return book, tier1.solve(book, engine)
+    books.check_mix(book)
+    return book, books.solve(book, engine)
 
 
 @cache
@@ -277,7 +276,7 @@ def evaluate(spec: Spec, engine) -> Evaluation:
     start, solved0 = _start(spec.book, engine)
     end = None
     if not spec.move.scenario:
-        a, b = (json.loads((tier1.MARKET_DIR / f"{s}.json").read_text())
+        a, b = (json.loads((books.MARKET_DIR / f"{s}.json").read_text())
                 for s in (spec.book, spec.move.to_extract))
         if not roll_eligible(a, b):
             raise MoveError(f"{spec.id}: {spec.move.to_extract} is not the next quarter end "
@@ -290,7 +289,7 @@ def evaluate(spec: Spec, engine) -> Evaluation:
                                      b4.option_dividends(p)))
                    for p, v in zip(b4.positions, vols0)]
     else:  # implied vol solved again from the real end prices
-        solved4 = tier1.solve(b4, engine)
+        solved4 = books.solve(b4, engine)
         for p, (_, g) in zip(b4.positions, solved4):
             if abs(g.price - p.market_price) > REPRICE_TOL:
                 raise MoveError(f"{spec.id} {p.id}: end vol reprices {g.price}, not the real "
@@ -307,10 +306,10 @@ def evaluate(spec: Spec, engine) -> Evaluation:
         else:
             values.append(book_value(r.book, r.vols, engine))
     parts = attribution(tuple(values))
-    before, after = tier1.values(start, solved0), tier1.values(b4, solved4)
+    before, after = books.values(start, solved0), books.values(b4, solved4)
     out: dict[str, float] = {}
     for p in start.positions:
-        k = tier1.position_key(p)
+        k = books.position_key(p)
         for g in ("delta", "dv01"):
             out[f"{k}.{g}_before"], out[f"{k}.{g}_after"] = before[f"{k}.{g}"], after[f"{k}.{g}"]
     for g in ("delta_usd", "dv01_usd"):
@@ -327,9 +326,9 @@ def outputs(book: Book) -> list[Output]:
     outs = []
     for when, at in (("before", "at the start state"), ("after", "at the end state")):
         for pos in book.positions:
-            k, q = tier1.position_key(pos), abs(pos.multiplier * pos.contracts)
+            k, q = books.position_key(pos), abs(pos.multiplier * pos.contracts)
             outs += [
-                Output(f"{k}.delta_{when}", "shares", tier1._scaled(TOLERANCES["delta"], q),
+                Output(f"{k}.delta_{when}", "shares", books._scaled(TOLERANCES["delta"], q),
                        f"position delta {at}: per-share delta x shares per contract x contracts"),
                 Output(f"{k}.dv01_{when}", "USD per bp", TOLERANCES["dv01"],
                        f"position value change for +1 bp on every zero rate, {at}, vol held"),
@@ -385,7 +384,7 @@ def question(spec: Spec, start: Book, end_date: date) -> str:
         "Option positions and the fund's own shares are the start file's before and after the "
         "move (a later filing's contracts are not used); only the hedge is resized. "
         "Each option's start vol is its implied vol at its start market price. "
-        + tier1.CONVENTIONS +
+        + books.CONVENTIONS +
         "The book's value is the sum of its option positions' values (American price per share "
         "x shares_per_contract x contracts) plus the fund's own shares of each stock x its "
         "price; it leaves out dividends paid on shares. "
@@ -422,25 +421,25 @@ def question(spec: Spec, start: Book, end_date: date) -> str:
         f"the sum of their deltas in shares / {h.lot_shares}, before and after the move; "
         "unrounded (a fraction of a lot is fine), positive to hold shares. The fund's own "
         f"{h.ticker} shares are not part of the hedge. "
-        + tier1.NO_LIBRARY
+        + books.NO_LIBRARY
     )
 
 
 def build_task(spec: Spec) -> Instance:
-    """One tier 2 task. Raises MoveError (see `evaluate`), tier1.BookError for a book that fails
-    `check_mix`, and core.Disagreement unless the two engines agree on every output within a
-    tenth of its tolerance."""
+    """One option moves task. Raises MoveError (see `evaluate`), books.BookError for a book that
+    fails `check_mix`, and core.Disagreement unless the two engines agree on every output within
+    a tenth of its tolerance."""
     from valuation_bench.american import engine_ql
 
     ans, chk = evaluate(spec, engine_ql), evaluate(spec, engine_crr)
     start, b4 = ans.rungs[0].book, ans.rungs[-1].book
     outs = outputs(start)
-    files = [DataFile(START_FILE, (tier1.MARKET_DIR / f"{spec.book}.json").read_bytes(),
+    files = [DataFile(START_FILE, (books.MARKET_DIR / f"{spec.book}.json").read_bytes(),
                       "the fund's frozen market data on the start date")]
     market = {"start_date": start.valuation_date.isoformat(),
               "end_date": b4.valuation_date.isoformat(), "data_file": START_FILE}
     if not spec.move.scenario:
-        files.append(DataFile(END_FILE, (tier1.MARKET_DIR / f"{spec.move.to_extract}.json")
+        files.append(DataFile(END_FILE, (books.MARKET_DIR / f"{spec.move.to_extract}.json")
                               .read_bytes(), "the same fund's frozen market data on the end date"))
         market["end_data_file"] = END_FILE
     market.update({
@@ -449,20 +448,20 @@ def build_task(spec: Spec) -> Instance:
         "order": list(ORDER), "method": "full revaluation, one input set per step",
         "hedge": {"ticker": spec.hedge.ticker, "lot_shares": spec.hedge.lot_shares},
     })
-    positions = [{"output_prefix": tier1.position_key(p), "ticker": p.ticker,
+    positions = [{"output_prefix": books.position_key(p), "ticker": p.ticker,
                   "right": p.option.right, "strike": p.option.strike,
                   "expiry": p.option.expiry.isoformat(), "contracts": p.contracts,
                   "shares_per_contract": p.multiplier} for p in start.positions]
     inst = Instance(
-        f"options-portfolio-tier2-practice-{spec.id}", AREA, LEVEL, NAME,
+        f"options-portfolio-moves-practice-{spec.id}", AREA, LEVEL, NAME,
         instrument={"type": "American equity option book", "fund": start.fund,
                     "book_file": START_FILE, "positions": positions},
         market=market, question=question(spec, start, b4.valuation_date), outputs=outs,
         answers=ans.answers, check=chk.answers,
         sources=[f"answers: {engine_ql.describe()}", f"check: {engine_crr.describe()}",
-                 ("every rung priced in full by the tier 1 template's engines "
+                 ("every rung priced in full by the option book template's engines "
                   "(options_portfolio.solve and values); the move layer changes inputs only")],
-        tracks=["analyst"], files=files, limits=dict(tier1.LIMITS), tier=TIER)
+        tracks=["analyst"], files=files, limits=dict(books.LIMITS))
     agree(inst)
     return inst
 
@@ -473,5 +472,5 @@ def specs(path: Path = TASKS_FILE) -> list[Spec]:
 
 def practice_instances() -> list[Instance]:
     """One task per entry in TASKS_FILE. Practice answers are public."""
-    tier1._require_anchors()
+    books._require_anchors()
     return [build_task(s) for s in specs()]

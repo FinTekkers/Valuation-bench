@@ -13,20 +13,18 @@ Status: being built. See [docs/design.md](docs/design.md).
 - `tasks/practice-fed-pnl/`: the Fed P&L analyst practice tasks (answers in
   `answers/practice-fed-pnl/`): the Federal Reserve's Treasury portfolio profit
   and loss for 2011 to 2025 and four shorter windows, from raw public files.
-- `tasks/practice-options/`: the tier 1 option portfolio practice tasks (answers
-  in `answers/practice-options/`): implied vol, delta, gamma, vega and DV01 for
+- `tasks/practice-options/`: the option book practice tasks (answers in
+  `answers/practice-options/`): implied vol, delta, gamma, vega and DV01 for
   each American option in a frozen fund book, plus the book's dollar totals.
-  Run summaries score them `by_tier`; leaderboard rows carry `tiers`
-  (`schema/leaderboard.schema.json`).
-- `tasks/practice-options-tier2/`: the tier 2 practice tasks (answers in
-  `answers/practice-options-tier2/`): each takes a tier 1 book through one move
+- `tasks/practice-options-moves/`: the option moves practice tasks (answers in
+  `answers/practice-options-moves/`): each takes an option book through one move
   and asks for delta and DV01 before and after, the change in value split into
   stock, vol, time and rates parts by full revaluation, and a resized delta
   hedge. A move is the book's real next quarter end, or a labelled scenario
   (`"scenario": true` in the task's market: a stock move or a parallel par-yield
   shift). Build them with
-  `python -m valuation_bench.generate practice --kind options-tier2 --out tasks/practice-options-tier2 --answers answers/practice-options-tier2`;
-  the moves are listed in `src/valuation_bench/data/options_tier2/moves.json`.
+  `python -m valuation_bench.generate practice --kind options-moves --out tasks/practice-options-moves --answers answers/practice-options-moves`;
+  the moves are listed in `src/valuation_bench/data/options_moves/moves.json`.
 - `src/valuation_bench/`: the grader and the run harness.
 
 The scored test set and its answers live in a private repository and are

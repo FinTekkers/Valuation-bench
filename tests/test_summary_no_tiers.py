@@ -1,14 +1,18 @@
-"""Run summaries and leaderboard rows by tier (metric 3), and the guardrail that adding tiers
-changes nothing for untiered runs.
+"""Run summaries and leaderboard rows carry no tiers (metric 3): a run recorded with tiers still
+loads and grades to the same scores, and runs recorded before tiers are unchanged.
 
 tests/fixtures/pre_tier/ was captured before tiers existed: replies to old option tasks and Fed
 P&L practice tasks, graded with `valuation-bench grade`, and that summary run through
-`valuation-bench leaderboard`. tests/fixtures/mixed_tier_run/ is a run of tier 1 option
-practice tasks and Fed P&L practice tasks with its expected summary.
+`valuation-bench leaderboard`. tests/fixtures/mixed_tier_run/ is a run recorded while tasks had
+tiers: option book practice tasks whose task files still carry `tier`, and Fed P&L practice
+tasks. expected_summary.json is what it summarises to today; saved_summary.json is the summary
+saved at the time, with `by_tier`.
 """
 import hashlib
 import json
 from pathlib import Path
+
+import pytest
 
 from valuation_bench import cli
 
@@ -42,8 +46,11 @@ def test_mixed_run_summary(tmp_path):
     meta = {k: want[k] for k in ("model", "track", "set", "reasoning", "run_date", "kit",
                                  "ledger_models_version", "submitted")}
     assert json.dumps(cli.summarise(rows, tasks, meta), indent=2) + "\n" == golden
-    assert want["by_tier"] == {"1": 97.37}  # option tasks only; Fed P&L tasks have no tier
-    assert {t["area"] for t in tasks.values() if "tier" not in t} == {"bonds"}
+    assert "by_tier" not in want and "tiers" not in want
+    assert {t["area"] for t in tasks.values() if "tier" in t} == {"options"}  # recorded with tier
+    # the same scores the run was saved with
+    saved = json.loads((MIXED / "saved_summary.json").read_text())
+    assert {k: v for k, v in saved.items() if k != "by_tier"} == want
     # the stored run is what grading its replies gives today
     out = _grade(MIXED, tmp_path / "run")
     assert _as_of((out / "summary.json").read_text(), golden) == golden
@@ -72,13 +79,18 @@ def test_untiered_summary_gives_the_same_leaderboard_row(tmp_path):
     assert "tiers" not in json.loads(golden)["rows"][0]
 
 
-def test_tiered_summary_gives_tiers_not_by_tier(tmp_path):
+@pytest.mark.parametrize("tiers", [False, True], ids=["by_tier", "by_tier-and-tiers"])
+def test_saved_summary_with_by_tier_gives_a_row_without_tiers(tmp_path, tiers):
     out, summary = tmp_path / "leaderboard.json", tmp_path / "summary.json"
-    summary.write_bytes((MIXED / "expected_summary.json").read_bytes())
+    saved = json.loads((MIXED / "saved_summary.json").read_text())
+    assert saved["by_tier"] == {"1": 97.37}
+    if tiers:  # a row from an earlier leaderboard, fed back in as a summary
+        saved["tiers"] = {"1": 97.37, "2": None, "3": None}
+    summary.write_text(json.dumps(saved, indent=2) + "\n")
     cli.main(["leaderboard", str(summary), "--test-set", "0.2", "--out", str(out)])
     row = json.loads(out.read_text())["rows"][0]
-    assert row["tiers"] == {"1": 97.37, "2": None, "3": None}
-    assert "by_tier" not in row and row["by_level"] == {"3": 97.37, "4": 85.71}
+    assert "by_tier" not in row and "tiers" not in row
+    assert row["score"] == 91.54 and row["by_level"] == {"3": 97.37, "4": 85.71}
 
 
 def test_dev_set_files_are_unchanged():
