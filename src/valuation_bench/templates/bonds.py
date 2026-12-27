@@ -385,7 +385,7 @@ def fixed_draw(rng):
     return settle, "US corporate bond", "30/360-us", "CORP_BOND", coupon, maturity, issue
 
 
-# ================================================================== 1. accrued interest (L1)
+# ================================================================== 1. accrued interest
 
 def build_accrued(rng: random.Random, iid: str) -> Instance:
     settle, kind, dc, product, coupon, maturity, issue = fixed_draw(rng)
@@ -414,7 +414,7 @@ def build_accrued(rng: random.Random, iid: str) -> Instance:
         variants[vname] = {"accrued_days": n, "accrued_interest": coupon / 2 * fr,
                            "accrued_amount": coupon / 2 * fr * face / 100}
     return Instance(
-        iid, AREA, 1, "bonds.accrued-interest",
+        iid, AREA, "bonds.accrued-interest",
         instrument={"type": kind, "coupon_rate_pct": coupon, "coupon_frequency": "semiannual",
                     "maturity_date": iso(maturity), "issue_date": iso(issue),
                     "day_count": DC_TEXT[dc], "coupon_dates": "unadjusted, on the maturity day-of-month"
@@ -432,7 +432,7 @@ def build_accrued(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 2. T-bill yields (L1)
+# ================================================================== 2. T-bill yields
 
 def build_tbill(rng: random.Random, iid: str) -> Instance:
     # valuation-service's BOND_EQUIVALENT_YIELD is the simple 365-day form, which is Treasury's
@@ -474,7 +474,7 @@ def build_tbill(rng: random.Random, iid: str) -> Instance:
         "mmy-on-365-basis": {"money_market_yield": 365 * d / (360 - d * t) * 100},
     }
     return Instance(
-        iid, AREA, 1, "bonds.tbill-yields",
+        iid, AREA, "bonds.tbill-yields",
         instrument={"type": "US Treasury bill", "issue_date": iso(issue), "maturity_date": iso(maturity),
                     "original_term_weeks": weeks, "face_value": 100},
         market={"settlement_date": iso(settle), "discount_rate_pct": d_pct,
@@ -492,7 +492,7 @@ def build_tbill(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 3. price from yield (L2)
+# ================================================================== 3. price from yield
 
 
 
@@ -530,7 +530,7 @@ def build_price_from_yield(rng: random.Random, iid: str) -> Instance:
         "clean-vs-dirty": {"clean_price": dirty, "dirty_price": dirty + b.accrued},
     }
     return Instance(
-        iid, AREA, 2, "bonds.price-from-yield",
+        iid, AREA, "bonds.price-from-yield",
         instrument={"type": kind,
                     "coupon_rate_pct": coupon, "coupon_frequency": "semiannual",
                     "maturity_date": iso(maturity), "issue_date": iso(issue), "day_count": DC_TEXT[dc],
@@ -551,7 +551,7 @@ def build_price_from_yield(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 4. yield and risk (L2)
+# ================================================================== 4. yield and risk
 
 def build_yield_risk(rng: random.Random, iid: str) -> Instance:
     settle, kind, dc, product, coupon, maturity, issue = fixed_draw(rng)
@@ -590,7 +590,7 @@ def build_yield_risk(rng: random.Random, iid: str) -> Instance:
                 f"daycount-{OTHER_DC[dc].replace('/', '-')}": alt(Bond(coupon, maturity, settle, OTHER_DC[dc]),
                                                                   clean)}
     return Instance(
-        iid, AREA, 2, "bonds.yield-and-risk",
+        iid, AREA, "bonds.yield-and-risk",
         instrument={"type": kind,
                     "coupon_rate_pct": coupon, "coupon_frequency": "semiannual",
                     "maturity_date": iso(maturity), "issue_date": iso(issue), "day_count": DC_TEXT[dc],
@@ -613,7 +613,7 @@ def build_yield_risk(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 5. TIPS (L3)
+# ================================================================== 5. TIPS
 
 def ref_cpi(d: date, cpi: dict, lag=3) -> float:
     """Reference CPI for d: CPI(m-lag) interpolated toward CPI(m-lag+1) by (day-1)/days in month."""
@@ -704,7 +704,7 @@ def build_tips(rng: random.Random, iid: str) -> Instance:
                                   "accrued_interest": b.accrued * ref_cpi(settle, cpi) / base * face / 100},
     }
     return Instance(
-        iid, AREA, 3, "bonds.tips-inflation",
+        iid, AREA, "bonds.tips-inflation",
         instrument={"type": "US Treasury Inflation-Protected Security (TIPS)", "coupon_rate_pct": coupon,
                     "coupon_frequency": "semiannual", "maturity_date": iso(maturity),
                     "dated_date": iso(dated), "reference_cpi_dated_date": base,
@@ -725,7 +725,7 @@ def build_tips(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 6. Treasury FRN with lockout (L3)
+# ================================================================== 6. Treasury FRN with lockout
 
 def frn_dates(rng: random.Random):
     """A quarterly Treasury FRN accrual period (Jan/Apr/Jul/Oct month-ends)."""
@@ -832,7 +832,7 @@ def build_frn(rng: random.Random, iid: str) -> Instance:
     }
     vs_ai = fk.measure(vs, "ACCRUED_INTEREST")
     return Instance(
-        iid, AREA, 3, "bonds.frn-lockout",
+        iid, AREA, "bonds.frn-lockout",
         instrument={
             "type": "US Treasury floating rate note", "spread_pct": spread,
             "accrual_period_start": iso(start), "interest_payment_date": iso(end),
@@ -867,7 +867,7 @@ def build_frn(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 7. callable yield to worst (L3)
+# ================================================================== 7. callable yield to worst
 
 def build_callable(rng: random.Random, iid: str) -> Instance:
     settle = business_date(rng, date(2025, 1, 2), LAST_SETTLE)
@@ -932,7 +932,7 @@ def build_callable(rng: random.Random, iid: str) -> Instance:
                 Output("yield_to_worst", "%", bp(0.1), "lowest of the yields to each call and to maturity"),
                 Output("worst_date", "date", ab(0.5), "redemption date that gives the yield to worst")]
     return Instance(
-        iid, AREA, 3, "bonds.callable-ytw",
+        iid, AREA, "bonds.callable-ytw",
         instrument={"type": "US corporate bond, fixed coupon, callable", "coupon_rate_pct": coupon,
                     "maturity_date": iso(maturity), "issue_date": iso(issue),
                     "call_schedule": [{"call_date": iso(d), "call_price": p, "type": "discrete (on this date "
@@ -951,7 +951,7 @@ def build_callable(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 8. Treasury quote in 32nds (L4)
+# ================================================================== 8. Treasury quote in 32nds
 
 QUOTE = re.compile(r"^(\d+)-(\d{2})(\+|\s+(\d)/(\d))?$")
 
@@ -1057,7 +1057,7 @@ def build_32nds(rng: random.Random, iid: str) -> Instance:
     if "+" in quote or "/" in quote:
         variants["fraction-of-32nd-ignored"] = alt(price=math.floor(px * 32) / 32)
     return Instance(
-        iid, AREA, 4, "bonds.treasury-32nds",
+        iid, AREA, "bonds.treasury-32nds",
         instrument={"type": label, "coupon_rate_pct": coupon, "maturity_date": iso(maturity),
                     "issue_date": iso(issue)},
         market={"trade_date": iso(trade), "side": f"you {'sell at the bid' if side == 'bid' else 'buy at the offer'}",
@@ -1079,13 +1079,13 @@ def build_32nds(rng: random.Random, iid: str) -> Instance:
 
 
 for _t in (
-    Template("bonds.accrued-interest", AREA, 1, build_accrued, "accrued days, per 100 and in dollars"),
-    Template("bonds.tbill-yields", AREA, 1, build_tbill, "T-bill price, BEY and money-market yield"),
-    Template("bonds.price-from-yield", AREA, 2, build_price_from_yield, "clean/dirty price from yield"),
-    Template("bonds.yield-and-risk", AREA, 2, build_yield_risk, "yield, durations, convexity, DV01"),
-    Template("bonds.tips-inflation", AREA, 3, build_tips, "TIPS reference CPI, index ratio, accrued"),
-    Template("bonds.frn-lockout", AREA, 3, build_frn, "Treasury FRN accrual with 2-day lockout"),
-    Template("bonds.callable-ytw", AREA, 3, build_callable, "yield to calls and yield to worst"),
-    Template("bonds.treasury-32nds", AREA, 4, build_32nds, "Treasury quote in 32nds to yield and invoice"),
+    Template("bonds.accrued-interest", AREA, build_accrued, "accrued days, per 100 and in dollars"),
+    Template("bonds.tbill-yields", AREA, build_tbill, "T-bill price, BEY and money-market yield"),
+    Template("bonds.price-from-yield", AREA, build_price_from_yield, "clean/dirty price from yield"),
+    Template("bonds.yield-and-risk", AREA, build_yield_risk, "yield, durations, convexity, DV01"),
+    Template("bonds.tips-inflation", AREA, build_tips, "TIPS reference CPI, index ratio, accrued"),
+    Template("bonds.frn-lockout", AREA, build_frn, "Treasury FRN accrual with 2-day lockout"),
+    Template("bonds.callable-ytw", AREA, build_callable, "yield to calls and yield to worst"),
+    Template("bonds.treasury-32nds", AREA, build_32nds, "Treasury quote in 32nds to yield and invoice"),
 ):
-    register(Template(_t.name, _t.area, _t.level, retrying(_t.build), _t.description))
+    register(Template(_t.name, _t.area, retrying(_t.build), _t.description))

@@ -1,7 +1,6 @@
 {
   "id": "bonds-tips-breakeven-chained-2027-000",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.tips-breakeven-chained",
   "instrument": {
     "tips": {

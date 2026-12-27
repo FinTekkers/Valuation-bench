@@ -1,7 +1,6 @@
 {
   "id": "options-implied-vol-2027-002",
   "area": "options",
-  "level": 2,
   "template": "options.implied-vol",
   "instrument": {
     "type": "European put option",

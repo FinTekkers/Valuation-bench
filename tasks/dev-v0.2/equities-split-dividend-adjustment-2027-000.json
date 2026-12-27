@@ -1,7 +1,6 @@
 {
   "id": "equities-split-dividend-adjustment-2027-000",
   "area": "equities",
-  "level": 2,
   "template": "equities.split-dividend-adjustment",
   "instrument": {
     "type": "common stock",

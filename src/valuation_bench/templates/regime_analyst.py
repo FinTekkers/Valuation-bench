@@ -1,4 +1,4 @@
-"""Regime-change analyst templates (analyst track only, level 4): a rule or calendar that changed at a
+"""Regime-change analyst templates (analyst track only): a rule or calendar that changed at a
 date. The raw files cross the change; the model must notice it and apply the right regime on each side.
 Nothing in the task names the change or the rule.
 
@@ -356,7 +356,7 @@ def build_missing_cpi(rng: random.Random, iid: str) -> Instance:
         "inflation-adjusted accrued interest, on the face traded, each rounded to the cent), buys positive and sells negative. Use Treasury's own rules for "
         "the figures Treasury pays and settles on.")
     return Instance(
-        iid, AREA, 4, "bonds.missing-cpi-tips-analyst",
+        iid, AREA, "bonds.missing-cpi-tips-analyst",
         instrument={"portfolio": "US Treasury Inflation-Protected Securities trading account",
                     "files": [f.name for f in files]},
         market={"report_date": iso(TIPS_REPORT), "trade_file_settlement": "Settle Date column as booked"},
@@ -526,7 +526,7 @@ def build_juneteenth(rng: random.Random, iid: str) -> Instance:
         "cash (net_cash_2021 and net_cash_2022, USD): the sum of its invoice amounts, buys positive and sells "
         "negative.")
     return Instance(
-        iid, AREA, 4, "bonds.juneteenth-settlement-analyst",
+        iid, AREA, "bonds.juneteenth-settlement-analyst",
         instrument={"portfolio": "US Treasury notes trading account", "files": [f.name for f in files]},
         market={"settlement": "regular", "prices": "Price column: clean, per 100 face (decimal or 32nds)"},
         question=question, outputs=outputs, answers=answers, check=check,
@@ -557,8 +557,8 @@ def blotter_csv(trades, rng: random.Random, y: int) -> str:
 
 
 TEMPLATES = [
-    register(Template("bonds.missing-cpi-tips-analyst", AREA, 4, retrying(build_missing_cpi),
+    register(Template("bonds.missing-cpi-tips-analyst", AREA, retrying(build_missing_cpi),
                       "TIPS settlement report across the unpublished October 2025 CPI-U (31 CFR 356 App. B fallback)")),
-    register(Template("bonds.juneteenth-settlement-analyst", AREA, 4, retrying(build_juneteenth),
+    register(Template("bonds.juneteenth-settlement-analyst", AREA, retrying(build_juneteenth),
                       "Treasury blotters around Juneteenth 2021 (no SIFMA close) and 2022 (closed Mon 20 Jun)")),
 ]

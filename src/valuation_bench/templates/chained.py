@@ -332,7 +332,7 @@ def bill_check(sec: Sec, settle: date, d_pct: float, face: float) -> dict:
             "dv01": float(mod * p * Fraction(face) / 100 / 10000)}
 
 
-# ================================================================== A. portfolio risk (L4)
+# ================================================================== A. portfolio risk
 
 def quote_text(price: float, rng: random.Random, in_32nds: bool) -> str:
     return to_32nds(price, rng) if in_32nds else f"{price:.6f}".rstrip("0").rstrip(".")
@@ -486,7 +486,7 @@ def build_portfolio(rng: random.Random, iid: str) -> Instance:
                "average of the positions' modified durations weighted by their signed market values"),
     ]
     return Instance(
-        iid, AREA, 4, "bonds.portfolio-risk-chained",
+        iid, AREA, "bonds.portfolio-risk-chained",
         instrument={"security_master": [ln["sec"].master() for ln in lines]},
         market={"position_blotter": "\n".join(blotter), "cpi_u_nsa": table,
                 "notes": "Treasury and TIPS prices are dealer quotes; the bill is quoted at its discount rate; "
@@ -507,7 +507,7 @@ def build_portfolio(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== B. Treasury hedge of a corporate (L3)
+# ================================================================== B. Treasury hedge of a corporate
 
 def build_hedge(rng: random.Random, iid: str) -> Instance:
     settle = settle_day(rng, FIRST_SETTLE, LAST_SETTLE - timedelta(10))
@@ -604,7 +604,7 @@ def build_hedge(rng: random.Random, iid: str) -> Instance:
     corp_mkt = ({"corporate_yield_to_maturity_pct": yc_pct} if corp_by_yield
                 else {"corporate_clean_price": c_clean})
     return Instance(
-        iid, AREA, 3, "bonds.treasury-hedge-chained",
+        iid, AREA, "bonds.treasury-hedge-chained",
         instrument={"position": {**corp.master(), "face_amount_usd": face, "side": "long"},
                     "hedge_instrument": tsy.master()},
         market={"settlement_date": iso(settle), **corp_mkt, "treasury_price_32nds": to_32nds(t_clean, rng),
@@ -628,7 +628,7 @@ def build_hedge(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== C. lots, premium amortisation, tax P&L (L4)
+# ================================================================== C. lots, premium amortisation, tax P&L
 
 def yield_to_cost(c: float, maturity: date, start: date, price: float, f: int = 2) -> tuple[float, list[date]]:
     """Check: the lot's periodic yield to cost by bisection. A short first period from the lot's
@@ -793,7 +793,7 @@ def build_lots(rng: random.Random, iid: str) -> Instance:
                           f"received {held * sec.coupon / 200:,.2f}")))
     rows += [r for _, r in sorted(events, key=lambda e: e[0])]
     return Instance(
-        iid, AREA, 4, "bonds.lot-tax-pnl-chained",
+        iid, AREA, "bonds.lot-tax-pnl-chained",
         instrument={**sec.master(), "issued_at": "par"},
         market={"account": "taxable US account (calendar-year individual); the election to amortize bond "
                            "premium is in effect; lots are relieved first-in, first-out",
@@ -818,7 +818,7 @@ def build_lots(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== E. TIPS breakeven and inflation compensation (L3)
+# ================================================================== E. TIPS breakeven and inflation compensation
 
 def build_breakeven(rng: random.Random, iid: str) -> Instance:
     d1 = settle_day(rng, FIRST_SETTLE, LAST_SETTLE - timedelta(260))
@@ -882,7 +882,7 @@ def build_breakeven(rng: random.Random, iid: str) -> Instance:
                "from the purchase settlement date to the end date"),
     ]
     return Instance(
-        iid, AREA, 3, "bonds.tips-breakeven-chained",
+        iid, AREA, "bonds.tips-breakeven-chained",
         instrument={"tips": tsec.master(), "nominal_treasury": nominal.master()},
         market={"settlement_date": iso(d1), "tips_clean_price": t_clean,
                 "nominal_clean_price_32nds": to_32nds(n_clean, rng), "tips_face_held_usd": face,
@@ -904,13 +904,13 @@ def build_breakeven(rng: random.Random, iid: str) -> Instance:
 
 
 for _t in (
-    Template("bonds.portfolio-risk-chained", AREA, 4, build_portfolio,
+    Template("bonds.portfolio-risk-chained", AREA, build_portfolio,
              "book of Treasuries, TIPS, corporate, bill with shorts: market value, DV01, MV-weighted duration"),
-    Template("bonds.treasury-hedge-chained", AREA, 3, build_hedge,
+    Template("bonds.treasury-hedge-chained", AREA, build_hedge,
              "DV01 hedge of a corporate with a Treasury: hedge face, convexity residual, spread P&L, CS01"),
-    Template("bonds.lot-tax-pnl-chained", AREA, 4, build_lots,
+    Template("bonds.lot-tax-pnl-chained", AREA, build_lots,
              "two premium lots, a coupon, a FIFO partial sale: adjusted basis per lot and realized gain"),
-    Template("bonds.tips-breakeven-chained", AREA, 3, build_breakeven,
+    Template("bonds.tips-breakeven-chained", AREA, build_breakeven,
              "TIPS vs nominal note: real and nominal yields, breakeven, inflation compensation earned"),
 ):
-    register(Template(_t.name, _t.area, _t.level, retrying(_t.build), _t.description))
+    register(Template(_t.name, _t.area, retrying(_t.build), _t.description))

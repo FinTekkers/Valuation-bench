@@ -13,7 +13,7 @@ and dividend yields are continuously compounded unless the task says otherwise. 
 quoted per market convention and stated in each output: vega per 1 vol point (0.01), theta per
 calendar day (annual theta / 365), rho per 1% (0.01) change in the risk-free rate.
 
-``options.money-market-rate`` (level 3) gives the risk-free rate as a simple ACT/360 money-market
+``options.money-market-rate`` gives the risk-free rate as a simple ACT/360 money-market
 deposit quote for the option's tenor; it must be converted to a continuously compounded ACT/365F
 rate (r_c = ln(1 + r_mm * days/360) / (days/365)) before pricing.
 
@@ -187,7 +187,7 @@ def _args(d, **kw):
     return a
 
 
-# ---------------------------------------------------------------- price (L1)
+# ---------------------------------------------------------------- price
 
 def _build_price(rng: random.Random, iid: str) -> Instance:
     d = _draw(rng)
@@ -198,7 +198,7 @@ def _build_price(rng: random.Random, iid: str) -> Instance:
     raw = {"no-dividend-adjustment": {"price": bsm_price(**_args(d, q=0.0))},
            "call-put-swap": {"price": bsm_price(**_args(d, cp=_other(d["cp"])))}}
     return Instance(
-        iid, AREA, 1, "options.bsm-price", _instrument(d), _market(d),
+        iid, AREA, "options.bsm-price", _instrument(d), _market(d),
         question=(f"Price the European {d['cp']} with the Black-Scholes-Merton model (continuous "
                   "dividend yield)."),
         outputs=outputs, answers=answers, check={"price": opt.NPV()},
@@ -207,7 +207,7 @@ def _build_price(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- greeks (L2)
+# ---------------------------------------------------------------- greeks
 
 def _greek_outputs():
     return [
@@ -243,7 +243,7 @@ def _build_greeks(rng: random.Random, iid: str) -> Instance:
         "call-put-swap": _quoted(bsm_greeks(**_args(d, cp=_other(d["cp"])))),
     }
     return Instance(
-        iid, AREA, 2, "options.bsm-greeks", _instrument(d), _market(d),
+        iid, AREA, "options.bsm-greeks", _instrument(d), _market(d),
         question=(f"Compute the Black-Scholes-Merton greeks of the European {d['cp']} (continuous "
                   "dividend yield): delta, gamma, vega per 1 vol point, theta per calendar day "
                   "(annual theta divided by 365) and rho per 1% change in the risk-free rate."),
@@ -252,7 +252,7 @@ def _build_greeks(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- implied vol (L2)
+# ---------------------------------------------------------------- implied vol
 
 def _build_iv(rng: random.Random, iid: str) -> Instance:
     d = _draw(rng, 30, 730)
@@ -277,7 +277,7 @@ def _build_iv(rng: random.Random, iid: str) -> Instance:
     m = _market(d, with_vol=False)
     m["option_price"] = price
     return Instance(
-        iid, AREA, 2, "options.implied-vol", _instrument(d), m,
+        iid, AREA, "options.implied-vol", _instrument(d), m,
         question=(f"The European {d['cp']} trades at {price:.2f}. Find the Black-Scholes-Merton "
                   "implied volatility (continuous dividend yield)."),
         outputs=outputs, answers=answers, check={"implied_vol": 100 * iv_ql},
@@ -287,7 +287,7 @@ def _build_iv(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- put-call parity (L1)
+# ---------------------------------------------------------------- put-call parity
 
 def parity_residual(C, P, S, K, T, r, q) -> float:
     return C - P - (S * math.exp(-q * T) - K * math.exp(-r * T))
@@ -322,7 +322,7 @@ def _build_parity(rng: random.Random, iid: str) -> Instance:
     inst = _instrument(d, "call and put")
     inst["type"] = "European call and European put, same strike and expiry"
     return Instance(
-        iid, AREA, 1, "options.put-call-parity", inst, m,
+        iid, AREA, "options.put-call-parity", inst, m,
         question=("Using put-call parity for European options on a stock with a continuous dividend "
                   "yield, compute the parity residual C - P - (S e^{-qT} - K e^{-rT}) from the "
                   "quoted call and put prices."),
@@ -333,7 +333,7 @@ def _build_parity(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- strategy (L2)
+# ---------------------------------------------------------------- strategy
 
 def _build_strategy(rng: random.Random, iid: str) -> Instance:
     d = _draw(rng, 30, 400)
@@ -372,7 +372,7 @@ def _build_strategy(rng: random.Random, iid: str) -> Instance:
                       "quantity": abs(n)} for cp, k, n in legs],
             "unit": "values per one share of underlying"}
     return Instance(
-        iid, AREA, 2, "options.strategy-value", inst, _market(d),
+        iid, AREA, "options.strategy-value", inst, _market(d),
         question=(f"Value the {kind} with the Black-Scholes-Merton model (continuous dividend yield): "
                   "give the net value and the net delta per share."),
         outputs=outputs, answers=answers, check={"value": tot, "delta": dlt},
@@ -381,7 +381,7 @@ def _build_strategy(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- money-market rate (L3)
+# ---------------------------------------------------------------- money-market rate
 
 def mm_to_continuous(r_mm: float, days: int) -> float:
     """Simple ACT/360 rate for `days` -> continuously compounded ACT/365F rate."""
@@ -412,7 +412,7 @@ def _build_mm(rng: random.Random, iid: str) -> Instance:
     m["usd_deposit_rate"] = {"value_pct": round(100 * r_mm, 2), "tenor": f"{d['days']} days "
                              "(matches the option)", "quote": "money-market: simple interest, ACT/360"}
     return Instance(
-        iid, AREA, 3, "options.money-market-rate", _instrument(d), m,
+        iid, AREA, "options.money-market-rate", _instrument(d), m,
         question=(f"Price the European {d['cp']} with the Black-Scholes-Merton model. The only rate "
                   "available is the USD money-market deposit quote for the option's tenor; convert it "
                   "to the continuously compounded ACT/365F rate the model needs and report both."),
@@ -425,12 +425,12 @@ def _build_mm(rng: random.Random, iid: str) -> Instance:
     )
 
 
-for _name, _lvl, _build, _desc in (
-    ("bsm-price", 1, _build_price, "BSM European price with dividend yield"),
-    ("put-call-parity", 1, _build_parity, "put-call parity residual"),
-    ("bsm-greeks", 2, _build_greeks, "BSM greeks in quoting units"),
-    ("implied-vol", 2, _build_iv, "implied vol from a price"),
-    ("strategy-value", 2, _build_strategy, "vertical spread or straddle value and delta"),
-    ("money-market-rate", 3, _build_mm, "simple ACT/360 rate converted to continuous"),
+for _name, _build, _desc in (
+    ("bsm-price", _build_price, "BSM European price with dividend yield"),
+    ("put-call-parity", _build_parity, "put-call parity residual"),
+    ("bsm-greeks", _build_greeks, "BSM greeks in quoting units"),
+    ("implied-vol", _build_iv, "implied vol from a price"),
+    ("strategy-value", _build_strategy, "vertical spread or straddle value and delta"),
+    ("money-market-rate", _build_mm, "simple ACT/360 rate converted to continuous"),
 ):
-    register(Template(f"{AREA}.{_name}", AREA, _lvl, _build, _desc))
+    register(Template(f"{AREA}.{_name}", AREA, _build, _desc))

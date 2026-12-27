@@ -1,7 +1,6 @@
 {
   "id": "bonds-t1-switch-analyst-2027-000",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.t1-switch-analyst",
   "instrument": {
     "account": "US cash securities account: US Treasury notes/bonds, US corporate bonds, US common stocks",

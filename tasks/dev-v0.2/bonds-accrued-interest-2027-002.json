@@ -1,7 +1,6 @@
 {
   "id": "bonds-accrued-interest-2027-002",
   "area": "bonds",
-  "level": 1,
   "template": "bonds.accrued-interest",
   "instrument": {
     "type": "US corporate bond",

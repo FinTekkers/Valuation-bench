@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-fx-spot-date-2026-001",
   "area": "rates-fx",
-  "level": 3,
   "template": "rates-fx.fx-spot-date",
   "instrument": {
     "type": "FX spot trade",

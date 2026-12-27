@@ -1,7 +1,6 @@
 {
   "id": "fed-pnl-2022-06-to-2023-05",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.fed-pnl-analyst",
   "instrument": {
     "portfolio": "Federal Reserve SOMA: Treasury bills, notes and bonds and TIPS (FRNs and mortgage-backed securities left out)",

@@ -114,7 +114,7 @@ def test_practice_set_is_the_books_that_pass_the_mix_rule():
 def test_practice_builds(tid, kit):
     task = PRACTICE[tid]
     assert not list(VALIDATOR.iter_errors(task))
-    assert "tier" not in task and task["level"] == 3 and task["area"] == "options"
+    assert "tier" not in task and "level" not in task and task["area"] == "options"
     assert task["limits"] == {"max_calls": 20, "timeout_s": 1200, "sandbox_s": 120}
     assert task["tracks"] == ["analyst"] and [f["name"] for f in task["files"]] == ["book.json"]
     assert all("answer" not in o for o in task["outputs"])

@@ -220,24 +220,35 @@ def test_grade_records_the_kit(tmp_path):
     assert (b["kit"], b["ledger_models_version"]) == ("ledger-models", "1.1.90")
 
 
-# Metric 5: leaderboard rows from before kits existed stay as they are and read as plain.
+# Metric 5: leaderboard rows from before kits existed keep everything but their recomputed
+# scores, and read as plain.
 
-def test_leaderboard_rows_rebuild_unchanged_and_read_as_plain(tmp_path):
+def test_leaderboard_rows_rescore_and_read_as_plain(tmp_path):
     board = json.loads((ROOT / "results" / "leaderboard.json").read_text())
     old = [r for r in board["rows"] if "kit" not in r]
     assert len(old) == 9
     paths = []
     for i, row in enumerate(old):
-        p = tmp_path / f"r{i}" / "summary.json"
-        p.parent.mkdir()
-        p.write_text(json.dumps(row, indent=2) + "\n")
-        paths.append(str(p))
+        d = tmp_path / f"r{i}"
+        d.mkdir()
+        (d / "summary.json").write_text(json.dumps(row, indent=2) + "\n")
+        (d / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (
+            {"id": f"vb31-{i}-a", "score": 1.0, "parsed": True, "area": "bonds",
+             "outputs": [{"name": "v", "correct": True, "got": 1.0, "want": 1.0,
+                              "diagnosis": None}], "meta": {}},
+            {"id": f"vb31-{i}-b", "score": 0.0, "parsed": True, "area": "bonds",
+             "outputs": [{"name": "v", "correct": False, "got": 2.0, "want": 1.0,
+                              "diagnosis": None}], "meta": {}})))
+        paths.append(str(d / "summary.json"))
     out = tmp_path / "board.json"
     cli.main(["leaderboard", *paths, "--include-dev", "--test-set", board["version"], "--out", str(out)])
     rebuilt = json.loads(out.read_text())["rows"]
-    # The rebuild already renamed the v0.1 track "tool-use" to "analyst" before kits existed.
-    want = [{**r, "track": cli.track_of(r["track"])} for r in old]
-    assert [json.dumps(r, indent=2) for r in rebuilt] == [json.dumps(r, indent=2) for r in want]
+    # scores come from the saved results now; the rebuild still renames v0.1 "tool-use" to "analyst".
+    assert [(r["model"], r["track"], r["score"], r["by_area"]) for r in rebuilt] == [
+        (r["model"], cli.track_of(r["track"]), 50.0, {"bonds": 50.0}) for r in old]
+    for r, w in zip(rebuilt, old):
+        assert {k: v for k, v in r.items() if k not in ("score", "by_area", "track")} == {
+            k: v for k, v in w.items() if k not in ("score", "by_area", "track")}
     assert all("kit" not in r and kits.kit_of(r) == "plain" for r in rebuilt)
 
 

@@ -1,7 +1,6 @@
 {
   "id": "bonds-frn-lockout-2026-000",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.frn-lockout",
   "instrument": {
     "type": "US Treasury floating rate note",

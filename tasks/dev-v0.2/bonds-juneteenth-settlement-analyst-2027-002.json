@@ -1,7 +1,6 @@
 {
   "id": "bonds-juneteenth-settlement-analyst-2027-002",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.juneteenth-settlement-analyst",
   "instrument": {
     "portfolio": "US Treasury notes trading account",

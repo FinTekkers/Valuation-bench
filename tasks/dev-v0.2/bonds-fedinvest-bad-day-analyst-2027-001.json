@@ -1,7 +1,6 @@
 {
   "id": "bonds-fedinvest-bad-day-analyst-2027-001",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.fedinvest-bad-day-analyst",
   "instrument": {
     "watch_list": [

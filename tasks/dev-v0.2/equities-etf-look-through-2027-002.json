@@ -1,7 +1,6 @@
 {
   "id": "equities-etf-look-through-2027-002",
   "area": "equities",
-  "level": 1,
   "template": "equities.etf-look-through",
   "instrument": {
     "type": "multi-asset portfolio",

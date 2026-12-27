@@ -1,7 +1,6 @@
 {
   "id": "equities-messy-total-return-2027-001",
   "area": "equities",
-  "level": 4,
   "template": "equities.messy-total-return",
   "instrument": {
     "type": "common stock",

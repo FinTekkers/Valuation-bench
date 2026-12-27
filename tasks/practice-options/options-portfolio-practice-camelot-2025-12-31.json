@@ -1,7 +1,6 @@
 {
   "id": "options-portfolio-practice-camelot-2025-12-31",
   "area": "options",
-  "level": 3,
   "template": "options.portfolio",
   "instrument": {
     "type": "American equity option book",

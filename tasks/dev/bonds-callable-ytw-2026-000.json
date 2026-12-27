@@ -1,7 +1,6 @@
 {
   "id": "bonds-callable-ytw-2026-000",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.callable-ytw",
   "instrument": {
     "type": "US corporate bond, fixed coupon, callable",

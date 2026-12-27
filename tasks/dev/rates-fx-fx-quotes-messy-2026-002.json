@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-fx-quotes-messy-2026-002",
   "area": "rates-fx",
-  "level": 4,
   "template": "rates-fx.fx-quotes-messy",
   "instrument": {
     "type": "FX cross conversion",

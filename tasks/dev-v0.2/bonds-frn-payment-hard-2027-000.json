@@ -1,7 +1,6 @@
 {
   "id": "bonds-frn-payment-hard-2027-000",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.frn-payment-hard",
   "instrument": {
     "type": "US Treasury floating rate note (2-year)",

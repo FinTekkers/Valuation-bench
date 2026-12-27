@@ -1,7 +1,6 @@
 {
   "id": "bonds-treasury-term-sheet-hard-2027-001",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.treasury-term-sheet-hard",
   "instrument": {
     "term_sheet": "Issued by the U.S. Treasury on November 30, 2027, the 4 1/8% two-year notes (the \"Notes\") bear interest at the rate of four and one-eighth percent per annum, payable semiannually, and mature on November 30, 2029. The Notes are not subject to call for redemption prior to maturity."

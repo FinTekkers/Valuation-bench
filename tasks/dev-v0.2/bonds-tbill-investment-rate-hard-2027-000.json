@@ -1,7 +1,6 @@
 {
   "id": "bonds-tbill-investment-rate-hard-2027-000",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.tbill-investment-rate-hard",
   "instrument": {
     "type": "52-week US Treasury bill",

@@ -1,7 +1,6 @@
 {
   "id": "equities-total-return-implied-ex-date-2027-001",
   "area": "equities",
-  "level": 3,
   "template": "equities.total-return-implied-ex-date",
   "instrument": {
     "type": "common stock",

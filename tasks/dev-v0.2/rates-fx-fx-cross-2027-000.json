@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-fx-cross-2027-000",
   "area": "rates-fx",
-  "level": 1,
   "template": "rates-fx.fx-cross",
   "instrument": {
     "type": "FX cross rate",

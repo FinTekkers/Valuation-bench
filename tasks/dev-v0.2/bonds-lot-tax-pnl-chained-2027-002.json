@@ -1,7 +1,6 @@
 {
   "id": "bonds-lot-tax-pnl-chained-2027-002",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.lot-tax-pnl-chained",
   "instrument": {
     "security": "T 4 3/8 05/15/34",

@@ -1,7 +1,6 @@
 {
   "id": "bonds-callable-negative-ytw-hard-2027-000",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.callable-negative-ytw-hard",
   "instrument": {
     "type": "US corporate bond, fixed coupon, callable",

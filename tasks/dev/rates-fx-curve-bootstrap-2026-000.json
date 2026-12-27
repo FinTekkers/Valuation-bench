@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-curve-bootstrap-2026-000",
   "area": "rates-fx",
-  "level": 2,
   "template": "rates-fx.curve-bootstrap",
   "instrument": {
     "type": "USD discount curve",

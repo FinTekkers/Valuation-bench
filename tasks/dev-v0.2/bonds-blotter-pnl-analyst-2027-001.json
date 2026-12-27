@@ -1,7 +1,6 @@
 {
   "id": "bonds-blotter-pnl-analyst-2027-001",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.blotter-pnl-analyst",
   "instrument": {
     "portfolio": "Treasury trading account (US Treasury notes and bonds)",

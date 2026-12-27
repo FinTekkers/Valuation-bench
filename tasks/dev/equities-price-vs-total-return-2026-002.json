@@ -1,7 +1,6 @@
 {
   "id": "equities-price-vs-total-return-2026-002",
   "area": "equities",
-  "level": 1,
   "template": "equities.price-vs-total-return",
   "instrument": {
     "type": "common stock",

@@ -1,7 +1,6 @@
 {
   "id": "bonds-treasury-hedge-chained-2027-001",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.treasury-hedge-chained",
   "instrument": {
     "position": {

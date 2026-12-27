@@ -1,7 +1,6 @@
 {
   "id": "options-money-market-rate-2027-001",
   "area": "options",
-  "level": 3,
   "template": "options.money-market-rate",
   "instrument": {
     "type": "European call option",

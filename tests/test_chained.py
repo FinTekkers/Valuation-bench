@@ -36,10 +36,9 @@ def insts(name, n=PER_TEMPLATE):
     return [generate(REGISTRY[name], SEED, i) for i in range(n)]
 
 
-def test_four_chained_templates_at_levels_3_and_4():
+def test_four_chained_templates_registered():
     assert TEMPLATES == ["bonds.lot-tax-pnl-chained", "bonds.portfolio-risk-chained", "bonds.tips-breakeven-chained",
                          "bonds.treasury-hedge-chained"]
-    assert {REGISTRY[n].level for n in TEMPLATES} == {3, 4}
     assert all(REGISTRY[n].area == "bonds" for n in TEMPLATES)
 
 
@@ -51,7 +50,8 @@ def test_instances_are_valid_and_checked(name):
         for with_answers in (True, False):
             errors = list(VALIDATOR.iter_errors(inst.task_json(with_answers)))
             assert not errors, errors[0].message
-        assert inst.sources and inst.question and inst.level == REGISTRY[name].level
+            assert "level" not in inst.task_json(with_answers)
+        assert inst.sources and inst.question
         assert set(inst.answers) == {o.name for o in inst.outputs} == set(inst.check)
         tol = {o.name: o for o in inst.outputs}
         assert len(inst.variants) >= 3, f"{inst.id}: too few convention variants"

@@ -1,4 +1,4 @@
-"""The US T+2 -> T+1 switch (analyst track only, level 4): ``bonds.t1-switch-analyst``.
+"""The US T+2 -> T+1 switch (analyst track only): ``bonds.t1-switch-analyst``.
 
 A broker-style execution blotter (synthetic trades, labelled so in the file) of US Treasuries,
 US corporate bonds and a few US common stocks traded 20-31 May 2024, across the 28 May 2024
@@ -484,7 +484,7 @@ def build(rng: random.Random, iid: str) -> Instance:
         "END OF DAY price, corporate bonds and stocks at the marks file, bonds at face x (clean price + accrued "
         f"interest to {R}) / 100, stocks at shares x price. Give: " + ", ".join(names) + ".")
     return Instance(
-        iid, AREA, 4, NAME,
+        iid, AREA, NAME,
         instrument={"account": "US cash securities account: US Treasury notes/bonds, US corporate bonds, US common "
                                "stocks", "files": [f.name for f in files]},
         market={"report_date": iso(R), "pricing": f"FedInvest END OF DAY on {R}; marks file for the rest"},
@@ -542,6 +542,6 @@ def marks_csv(b: Book) -> str:
     return f"# Desk marks for {b.R}; Treasuries are priced from the FedInvest file\n" + buf.getvalue()
 
 
-TEMPLATES = [register(Template(NAME, AREA, 4, retrying(build),
+TEMPLATES = [register(Template(NAME, AREA, retrying(build),
                                "execution blotter across the 28 May 2024 T+1 switch -> settlement dates, "
                                "positions, accrued, realized P&L"))]

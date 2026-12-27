@@ -1,4 +1,4 @@
-"""SOMA analyst templates (analyst track only, level 4): raw published files in, a report out.
+"""SOMA analyst templates (analyst track only): raw published files in, a report out.
 
 The model gets real files as their publishers serve them and writes a desk report on the Federal
 Reserve's System Open Market Account (SOMA) Treasury holdings:
@@ -586,7 +586,7 @@ def build_position(rng: random.Random, iid: str) -> Instance:
         "tips_inflation_compensation (par x (index ratio - 1) summed over the TIPS) and the market value "
         f"of CUSIPs {', '.join(sample)} as mv_<CUSIP>.")
     return Instance(
-        iid, AREA, 4, "bonds.soma-position-report-analyst",
+        iid, AREA, "bonds.soma-position-report-analyst",
         instrument={"portfolio": "Federal Reserve SOMA: Treasury bills, notes and bonds, TIPS and FRNs",
                     "holdings_file": feed_name, "lines": len(chosen)},
         market={"as_of_date": iso(w), "price_file": fi_name, "price_column": "Sell",
@@ -792,7 +792,7 @@ def build_pnl(rng: random.Random, iid: str) -> Instance:
         "inflation_accretion, coupons_received, runoff, purchases, residual, and the price effect of CUSIPs "
         f"{', '.join(sample)} as price_effect_<CUSIP>.")
     return Instance(
-        iid, AREA, 4, "bonds.soma-pnl-attribution-analyst",
+        iid, AREA, "bonds.soma-pnl-attribution-analyst",
         instrument={"portfolio": "Federal Reserve SOMA: Treasury bills, notes and bonds, TIPS and FRNs",
                     "holdings_files": [f"soma_tsy_asof_{iso(w1)}.json", f"soma_tsy_asof_{iso(w2)}.json"],
                     "universe_cusips": len(chosen)},
@@ -809,7 +809,7 @@ def build_pnl(rng: random.Random, iid: str) -> Instance:
         tracks=["analyst"], files=files)
 
 
-register(Template("bonds.soma-position-report-analyst", AREA, 4, retrying(build_position),
+register(Template("bonds.soma-position-report-analyst", AREA, retrying(build_position),
                   "SOMA position report from the NY Fed feed, FedInvest prices, CPI and auction files"))
-register(Template("bonds.soma-pnl-attribution-analyst", AREA, 4, retrying(build_pnl),
+register(Template("bonds.soma-pnl-attribution-analyst", AREA, retrying(build_pnl),
                   "SOMA weekly P&L attribution from two NY Fed feeds and FedInvest prices"))

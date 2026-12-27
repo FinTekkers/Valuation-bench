@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-fx-cross-bidask-2026-002",
   "area": "rates-fx",
-  "level": 2,
   "template": "rates-fx.fx-cross-bidask",
   "instrument": {
     "type": "FX cross rate, two-way",

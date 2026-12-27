@@ -6,17 +6,17 @@ by QuantLib (OvernightIndexedCoupon, PiecewiseLogLinearDiscount, JointCalendar, 
 or, where QuantLib has nothing to offer, by a different formulation in exact fractions.
 
 Conventions stated explicitly vs left implicit:
-- sofr-compound (L2), sofr-averages (L2), curve-bootstrap (L2), fx-cross (L1), fx-cross-bidask
-  (L2), fx-quotes-messy (L4): every convention is stated in the task.
-- sofr-lookback (L3): the method (lookback without observation shift, or observation shift) and
+- sofr-compound, sofr-averages, curve-bootstrap, fx-cross, fx-cross-bidask, fx-quotes-messy:
+  every convention is stated in the task.
+- sofr-lookback: the method (lookback without observation shift, or observation shift) and
   the number of lookback days are stated; how each one works (which fixings, which day weights,
   which day count annualises the rate) is left to market standard (ARRC / ISDA 2021 definitions).
-- fx-spot-date (L3): the spot rule is implicit: T+2 (T+1 for USD/CAD); for a USD pair the
+- fx-spot-date: the spot rule is implicit: T+2 (T+1 for USD/CAD); for a USD pair the
   intermediate day only needs to be a business day of the non-USD currency (a USD holiday on
   T+1 does not delay spot); a cross counts two business days in each of its currencies; the value
   date must be a business day in both currencies and in USD (rolled forward until it is). For
   USD/CAD the single day is counted on the joint USD+CAD calendar.
-- fx-forward (L3): money-market day bases are implicit: ACT/360 for USD, EUR, JPY, CHF;
+- fx-forward: money-market day bases are implicit: ACT/360 for USD, EUR, JPY, CHF;
   ACT/365 for GBP, AUD, NZD, CAD.
 """
 from __future__ import annotations
@@ -252,7 +252,7 @@ def _build_sofr_compound(rng: random.Random, iid: str) -> Instance:
         "daycount-act-365": var(sofr_compound(start, end, fix, hs, basis=365), 365),
     })
     return Instance(
-        iid, AREA, 2, "rates-fx.sofr-compound",
+        iid, AREA, "rates-fx.sofr-compound",
         instrument={
             "type": "floating-rate loan interest period",
             "index": "SOFR compounded in arrears (no lookback, no lockout, no observation shift)",
@@ -308,7 +308,7 @@ def _build_sofr_lookback(rng: random.Random, iid: str) -> Instance:
                                                  weighted=False)),
     })
     return Instance(
-        iid, AREA, 3, "rates-fx.sofr-lookback",
+        iid, AREA, "rates-fx.sofr-lookback",
         instrument={
             "type": "SOFR floating-rate loan interest period",
             "index": "SOFR compounded in arrears",
@@ -401,7 +401,7 @@ def _build_sofr_averages(rng: random.Random, iid: str) -> Instance:
         "unweighted-weekends": var(weighted=False),
     })
     return Instance(
-        iid, AREA, 2, "rates-fx.sofr-averages",
+        iid, AREA, "rates-fx.sofr-averages",
         instrument={
             "type": "SOFR Averages (Federal Reserve Bank of New York)",
             "publication_date": _iso(pub),
@@ -549,7 +549,7 @@ def _build_curve_bootstrap(rng: random.Random, iid: str) -> Instance:
         "forward-act-365": outs(pillars, fwd_basis=365),
     })
     return Instance(
-        iid, AREA, 2, "rates-fx.curve-bootstrap",
+        iid, AREA, "rates-fx.curve-bootstrap",
         instrument={
             "type": "USD discount curve",
             "curve_date": _iso(ref),
@@ -665,7 +665,7 @@ def _build_fx_cross(rng: random.Random, iid: str) -> Instance:
         "wrong-combination": {"cross_rate": wrong, "quote_amount": notional * wrong},
     })
     return Instance(
-        iid, AREA, 1, "rates-fx.fx-cross",
+        iid, AREA, "rates-fx.fx-cross",
         instrument={"type": "FX cross rate", "pair": f"{base}/{quote}",
                     "quote_convention": f"{base}/{quote} = units of {quote} per 1 {base}",
                     "notional": {"currency": base, "amount": notional}},
@@ -752,7 +752,7 @@ def _build_fx_cross_bidask(rng: random.Random, iid: str) -> Instance:
         "wrong-pip-size": {"spread_pips": (ask - bid) / pipw},
     })
     return Instance(
-        iid, AREA, 2, "rates-fx.fx-cross-bidask",
+        iid, AREA, "rates-fx.fx-cross-bidask",
         instrument={"type": "FX cross rate, two-way", "pair": f"{base}/{quote}",
                     "quote_convention": f"{base}/{quote} = units of {quote} per 1 {base}",
                     "pip_size": pip},
@@ -844,7 +844,7 @@ def _build_fx_spot_date(rng: random.Random, iid: str) -> Instance:
         variants["cad-t-plus-2"] = spot_date(base, quote, trade, hols, cad_t1=False)
     variants = _prune(outputs, answers, {k: {"spot_value_date": _iso(v)} for k, v in variants.items()})
     return Instance(
-        iid, AREA, 3, "rates-fx.fx-spot-date",
+        iid, AREA, "rates-fx.fx-spot-date",
         instrument={"type": "FX spot trade", "pair": f"{base}/{quote}", "trade_date": _iso(trade),
                     "trade_date_weekday": trade.strftime("%A"),
                     **({} if "USD" in (base, quote) else {
@@ -918,7 +918,7 @@ def _build_fx_forward(rng: random.Random, iid: str) -> Instance:
         "continuous-not-simple": var(cont),
     })
     return Instance(
-        iid, AREA, 3, "rates-fx.fx-forward",
+        iid, AREA, "rates-fx.fx-forward",
         instrument={"type": "FX outright forward", "pair": f"{base}/{quote}",
                     "spot_value_date": _iso(spot_d), "forward_value_date": _iso(fwd_d),
                     "tenor": f"{tenor_m}M"},
@@ -1052,7 +1052,7 @@ def _build_fx_quotes_messy(rng: random.Random, iid: str) -> Instance:
                                        if r["status"] == "FIRM" and asof - max_age <= r["t"] <= asof}),
     })
     return Instance(
-        iid, AREA, 4, "rates-fx.fx-quotes-messy",
+        iid, AREA, "rates-fx.fx-quotes-messy",
         instrument={"type": "FX cross conversion", "pair": f"{base}/{quote}",
                     "notional": {"currency": base, "amount": notional}},
         market={
@@ -1076,15 +1076,15 @@ def _build_fx_quotes_messy(rng: random.Random, iid: str) -> Instance:
     )
 
 
-for _name_, _lvl, _build, _desc in [
-    ("sofr-compound", 2, _build_sofr_compound, "SOFR compounded in arrears and interest"),
-    ("sofr-lookback", 3, _build_sofr_lookback, "SOFR with lookback or observation shift"),
-    ("sofr-averages", 2, _build_sofr_averages, "NY Fed 30- and 90-day SOFR Averages"),
-    ("curve-bootstrap", 2, _build_curve_bootstrap, "deposit + par swap bootstrap, DF/zero/fwd"),
-    ("fx-cross", 1, _build_fx_cross, "cross mid from two USD pairs"),
-    ("fx-cross-bidask", 2, _build_fx_cross_bidask, "two-way cross rates and spread in pips"),
-    ("fx-spot-date", 3, _build_fx_spot_date, "FX spot value date on holiday calendars"),
-    ("fx-forward", 3, _build_fx_forward, "FX forward outright and points by CIP"),
-    ("fx-quotes-messy", 4, _build_fx_quotes_messy, "cross mid from a messy quote log"),
+for _name_, _build, _desc in [
+    ("sofr-compound", _build_sofr_compound, "SOFR compounded in arrears and interest"),
+    ("sofr-lookback", _build_sofr_lookback, "SOFR with lookback or observation shift"),
+    ("sofr-averages", _build_sofr_averages, "NY Fed 30- and 90-day SOFR Averages"),
+    ("curve-bootstrap", _build_curve_bootstrap, "deposit + par swap bootstrap, DF/zero/fwd"),
+    ("fx-cross", _build_fx_cross, "cross mid from two USD pairs"),
+    ("fx-cross-bidask", _build_fx_cross_bidask, "two-way cross rates and spread in pips"),
+    ("fx-spot-date", _build_fx_spot_date, "FX spot value date on holiday calendars"),
+    ("fx-forward", _build_fx_forward, "FX forward outright and points by CIP"),
+    ("fx-quotes-messy", _build_fx_quotes_messy, "cross mid from a messy quote log"),
 ]:
-    register(Template(f"{AREA}.{_name_}", AREA, _lvl, _build, _desc))
+    register(Template(f"{AREA}.{_name_}", AREA, _build, _desc))

@@ -1,7 +1,6 @@
 {
   "id": "bonds-portfolio-risk-chained-2027-000",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.portfolio-risk-chained",
   "instrument": {
     "security_master": [

@@ -7,7 +7,6 @@
   "required": [
     "id",
     "area",
-    "level",
     "template",
     "instrument",
     "market",
@@ -31,7 +30,9 @@
     "level": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 4
+      "maximum": 4,
+      "deprecated": true,
+      "description": "Deprecated difficulty level. Old task files may still carry it; new files omit it."
     },
     "instrument": {
       "type": "object"

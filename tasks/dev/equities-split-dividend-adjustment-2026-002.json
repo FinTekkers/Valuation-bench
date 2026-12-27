@@ -1,7 +1,6 @@
 {
   "id": "equities-split-dividend-adjustment-2026-002",
   "area": "equities",
-  "level": 2,
   "template": "equities.split-dividend-adjustment",
   "instrument": {
     "type": "common stock",

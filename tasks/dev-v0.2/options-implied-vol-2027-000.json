@@ -1,7 +1,6 @@
 {
   "id": "options-implied-vol-2027-000",
   "area": "options",
-  "level": 2,
   "template": "options.implied-vol",
   "instrument": {
     "type": "European call option",

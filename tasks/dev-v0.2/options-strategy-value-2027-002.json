@@ -1,7 +1,6 @@
 {
   "id": "options-strategy-value-2027-002",
   "area": "options",
-  "level": 2,
   "template": "options.strategy-value",
   "instrument": {
     "type": "long straddle",

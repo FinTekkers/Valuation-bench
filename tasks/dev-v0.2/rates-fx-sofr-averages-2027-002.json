@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-sofr-averages-2027-002",
   "area": "rates-fx",
-  "level": 2,
   "template": "rates-fx.sofr-averages",
   "instrument": {
     "type": "SOFR Averages (Federal Reserve Bank of New York)",
