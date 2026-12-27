@@ -1,4 +1,4 @@
-"""Desk analyst templates (analyst track only, level 4): raw files in, a desk report out.
+"""Desk analyst templates (analyst track only): raw files in, a desk report out.
 
 - ``bonds.blotter-pnl-analyst``: an OMS trade-blotter export (synthetic trades, labelled so in
   the file) for a small Treasury book over about seven weeks, and the real FedInvest price file
@@ -549,7 +549,7 @@ def build_blotter(rng: random.Random, iid: str) -> Instance:
         "clean proceeds, and the adjusted basis of the open lot(s) of the partly sold security at the report "
         "date. Give: " + ", ".join(names) + ".")
     return Instance(
-        iid, AREA, 4, "bonds.blotter-pnl-analyst",
+        iid, AREA, "bonds.blotter-pnl-analyst",
         instrument={"portfolio": "Treasury trading account (US Treasury notes and bonds)",
                     "files": ["blotter.csv", f"fedinvest_{R}.csv"]},
         market={"report_date": iso(R), "pricing": f"FedInvest END OF DAY price on {R}",
@@ -747,7 +747,7 @@ def build_bad_day(rng: random.Random, iid: str) -> Instance:
         "report the change in each par yield in basis points (report day minus previous day). Give: "
         + ", ".join(names) + ".")
     return Instance(
-        iid, AREA, 4, "bonds.fedinvest-bad-day-analyst",
+        iid, AREA, "bonds.fedinvest-bad-day-analyst",
         instrument={"watch_list": desk_list},
         market={"report_date": iso(BAD_DAY), "previous_day": iso(PREV_DAY),
                 "files": [f.name for f in files]},
@@ -763,8 +763,8 @@ def build_bad_day(rng: random.Random, iid: str) -> Instance:
 
 
 TEMPLATES = [
-    register(Template("bonds.blotter-pnl-analyst", AREA, 4, retrying(build_blotter),
+    register(Template("bonds.blotter-pnl-analyst", AREA, retrying(build_blotter),
                       "trade blotter + FedInvest file -> positions, market value, P&L, tax P&L")),
-    register(Template("bonds.fedinvest-bad-day-analyst", AREA, 4, retrying(build_bad_day),
+    register(Template("bonds.fedinvest-bad-day-analyst", AREA, retrying(build_bad_day),
                       "FedInvest day without END OF DAY -> clean price set, yields, par yields")),
 ]

@@ -54,7 +54,7 @@ class OutputResult:
 @dataclass
 class TaskResult:
     id: str
-    score: float  # fraction of outputs correct
+    score: float  # 1.0 when every output is correct, else 0.0
     parsed: bool
     outputs: list[OutputResult] = field(default_factory=list)
 
@@ -97,5 +97,5 @@ def grade(answer_record: dict, reply: str) -> TaskResult:
         elif got is None:
             diag = "missing"
         results.append(OutputResult(name, ok, got, want, diag, matched))
-    score = sum(r.correct for r in results) / len(results)
+    score = 1.0 if results and all(r.correct for r in results) else 0.0
     return TaskResult(answer_record["id"], score, True, results)

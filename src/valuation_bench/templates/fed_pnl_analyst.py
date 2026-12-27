@@ -1,4 +1,4 @@
-"""Fed P&L analyst template (analyst track only, level 4): the profit and loss of the Federal Reserve's
+"""Fed P&L analyst template (analyst track only): the profit and loss of the Federal Reserve's
 Treasury portfolio over a window of months or years, from raw public files.
 
 ``bonds.fed-pnl-analyst``: the model gets SOMA's weekly Treasury holdings for the window, the NY Fed's
@@ -857,7 +857,7 @@ def build_window(w: Window, iid: str, limits: dict | None = None, src: Source | 
     d0, d1 = src.price_date(w.start), src.price_date(w.end)
     weeks = len([d for d in src.dates() if w.start <= d <= w.end])
     return Instance(
-        iid, AREA, 4, NAME,
+        iid, AREA, NAME,
         instrument={"portfolio": "Federal Reserve SOMA: Treasury bills, notes and bonds and TIPS (FRNs and "
                                  "mortgage-backed securities left out)",
                     "holdings_file": F_HOLDINGS, "weekly_files": weeks, "operations_file": F_OPS,
@@ -893,6 +893,6 @@ def build(rng: random.Random, iid: str) -> Instance:
     return build_window(w, iid, limits_for(w))
 
 
-register(Template(NAME, AREA, 4, retrying(build),
+register(Template(NAME, AREA, retrying(build),
                   "Fed SOMA Treasury P&L over a window: market values, total, interest, maturities, sales "
                   "and change in market value from the NY Fed, FiscalData, FedInvest and BLS files"))

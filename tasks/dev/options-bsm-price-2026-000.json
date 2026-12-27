@@ -1,7 +1,6 @@
 {
   "id": "options-bsm-price-2026-000",
   "area": "options",
-  "level": 1,
   "template": "options.bsm-price",
   "instrument": {
     "type": "European call option",

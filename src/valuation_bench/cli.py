@@ -59,26 +59,31 @@ def answers_for(tasks: dict, answers_dir: Path | None, tasks_dir: Path | None = 
     return out
 
 
+def passed(r: dict) -> bool:
+    """A task passes only when every answer is right."""
+    outs = r.get("outputs") or []
+    return bool(outs) and all(o["correct"] for o in outs)
+
+
 def summarise(results: list[dict], tasks: dict, meta: dict) -> dict:
     def mean(xs):
         return round(100 * sum(xs) / len(xs), 2) if xs else None
 
-    by_area, by_level, diag = defaultdict(list), defaultdict(list), defaultdict(int)
+    by_area, diag = defaultdict(list), defaultdict(int)
     diag_area = defaultdict(int)
     for r in results:
         t = tasks[r["id"]]
-        by_area[t["area"]].append(r["score"])
-        by_level[str(t["level"])].append(r["score"])
+        area = r.get("area") or t["area"]
+        by_area[area].append(1.0 if passed(r) else 0.0)
         for o in r["outputs"]:
             if not o["correct"]:
                 diag[o["diagnosis"] or "unexplained"] += 1
                 if o["diagnosis"]:
-                    diag_area[(t["area"], o["diagnosis"])] += 1
+                    diag_area[(area, o["diagnosis"])] += 1
     costs = [r.get("meta", {}).get("cost_usd") or 0 for r in results]
     return {**meta, "benchmark_version": __version__, "tasks": len(results),
-            "score": mean([r["score"] for r in results]),
+            "score": mean([1.0 if passed(r) else 0.0 for r in results]),
             "by_area": {k: mean(v) for k, v in sorted(by_area.items())},
-            "by_level": {k: mean(v) for k, v in sorted(by_level.items())},
             "unparsed": sum(not r["parsed"] for r in results),
             "misses_by_diagnosis": dict(sorted(diag.items(), key=lambda kv: -kv[1])),
             "convention_misses": [{"area": a, "diagnosis": d, "count": n}
@@ -92,8 +97,8 @@ def write_results(out: Path, rows: list[dict], tasks: dict, meta: dict,
     task_set = fingerprint.task_set(tasks_dir, [r["id"] for r in rows]) if tasks_dir else None
     out.mkdir(parents=True, exist_ok=True)
     with (out / "results.jsonl").open("w") as f:
-        for r in rows:
-            f.write(json.dumps(r) + "\n")
+        for r in rows:  # each row carries its task's area, so a later re-score needs no task files
+            f.write(json.dumps({**r, "area": r.get("area") or tasks[r["id"]]["area"]}) + "\n")
     summary = summarise(rows, tasks, meta)
     if task_set is not None:
         summary["task_set"] = task_set
@@ -264,15 +269,42 @@ def cmd_grade(a) -> None:
 
 
 def cmd_leaderboard(a) -> None:
-    rows = [json.loads(p.read_text()) for p in sorted(a.runs) if p.name == "summary.json"]
+    paths = [p for p in sorted(a.runs) if p.name == "summary.json"]
     names = json.loads(a.names.read_text()) if a.names else {}
-    for r in rows:  # display name and maker for the page, keyed by adapter (e.g. "claude-cli:opus")
+    area_by_id: dict[str, str] = {}
+    for tdir in a.tasks or []:  # areas for old result rows that carry none, by task id
+        for tid, t in load_dir(tdir).items():
+            area_by_id.setdefault(tid, t["area"])
+    scored: list[tuple[Path, dict]] = []
+    for p in paths:  # display name and maker for the page, keyed by adapter (e.g. "claude-cli:opus")
+        r = json.loads(p.read_text())
         # No setdefault("kit"): an old row stays as written and reads as plain (kits.kit_of).
         r.setdefault("reasoning", "default")
         r.pop("by_tier", None)  # an older summary may carry by_tier or tiers; a row carries neither
         r.pop("tiers", None)
+        r.pop("by_level", None)  # scores are recomputed below; a row carries no by_level
         r.update({k: v for k, v in names.get(r["model"], {}).items() if k in ("name", "maker")})
-    rows = [r for r in rows if r.get("set") == "test" or a.include_dev]
+        if r.get("set") == "test" or a.include_dev:
+            scored.append((p, r))
+    for p, r in scored:  # pass/fail scores from the saved per-task results, never the summary's own
+        res_path = p.parent / "results.jsonl"
+        if not res_path.is_file():
+            raise SystemExit(f"leaderboard: {p} has no results.jsonl beside it: pass/fail scores are "
+                             "recomputed from the run's per-task results")
+        results = [json.loads(line) for line in res_path.read_text().splitlines() if line.strip()]
+        by_area: dict[str, list[float]] = defaultdict(list)
+        marks = []
+        for res in results:
+            area = res.get("area") or area_by_id.get(res["id"])
+            if area is None:
+                raise SystemExit(f"leaderboard: {p}: no area for task {res['id']!r}: its result row "
+                                 "carries none, so pass --tasks DIR (repeatable) with its task files")
+            mark = 1.0 if passed(res) else 0.0
+            marks.append(mark)
+            by_area[area].append(mark)
+        r["score"] = round(100 * sum(marks) / len(marks), 2) if marks else None
+        r["by_area"] = {k: round(100 * sum(v) / len(v), 2) for k, v in sorted(by_area.items())}
+    rows = [r for _, r in scored]
     rows.sort(key=lambda r: -(r["score"] or 0))
     # The version a visitor sees is the test set's, not the package's (the page shows it as "Test set v...").
     for r in rows:
@@ -345,6 +377,9 @@ def main(argv=None) -> None:
     g.set_defaults(fn=cmd_grade)
     lb = sub.add_parser("leaderboard")
     lb.add_argument("runs", type=Path, nargs="+", help="summary.json files")
+    lb.add_argument("--tasks", type=Path, action="append", default=[],
+                    help="task directory used to find areas for old result rows without 'area' "
+                    "(repeatable)")
     lb.add_argument("--include-dev", action="store_true")
     lb.add_argument("--test-set", required=True, help='the test set these runs scored, e.g. "0.1"')
     lb.add_argument("--names", type=Path, help='JSON {"<adapter>": {"name": ..., "maker": ...}}')

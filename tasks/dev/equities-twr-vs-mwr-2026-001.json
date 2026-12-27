@@ -1,7 +1,6 @@
 {
   "id": "equities-twr-vs-mwr-2026-001",
   "area": "equities",
-  "level": 2,
   "template": "equities.twr-vs-mwr",
   "instrument": {
     "type": "equity portfolio",

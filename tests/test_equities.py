@@ -15,9 +15,8 @@ VALIDATOR = Draft202012Validator(json.loads((ROOT / "schema" / "task.schema.json
 TEMPLATES = sorted(n for n, t in core.REGISTRY.items() if t.area == "equities")
 
 
-def test_area_has_templates_at_every_level():
+def test_area_has_templates():
     assert 6 <= len(TEMPLATES) <= 9
-    assert {core.REGISTRY[n].level for n in TEMPLATES} == {1, 2, 3, 4}
 
 
 @pytest.mark.parametrize("name", TEMPLATES)
@@ -30,6 +29,7 @@ def test_generated_tasks_are_valid_agree_and_variants_differ(name):
             task = inst.task_json(with_answers=True)
             errors = list(VALIDATOR.iter_errors(task))
             assert not errors, errors[0].message
+            assert "level" not in task
             core.agree(inst)
             outs = {o.name: o for o in inst.outputs}
             assert set(inst.answers) == set(outs) == set(inst.check)

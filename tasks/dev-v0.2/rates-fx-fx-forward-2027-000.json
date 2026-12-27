@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-fx-forward-2027-000",
   "area": "rates-fx",
-  "level": 3,
   "template": "rates-fx.fx-forward",
   "instrument": {
     "type": "FX outright forward",

@@ -22,7 +22,7 @@ REPLY = "```json\n" + json.dumps({"answers": {"v": ANSWER}}) + "\n```"
 
 
 def _task(tid: str, **extra) -> dict:
-    return {"id": tid, "area": "bonds", "level": 1, "template": "bonds.x", "instrument": {},
+    return {"id": tid, "area": "bonds", "template": "bonds.x", "instrument": {},
             "market": {"window": WINDOW, "seed": SEED}, "question": "q",
             "outputs": [{"name": "v", "unit": "USD",
                          "tolerance": {"kind": "absolute", "value": 0.01}, "answer": ANSWER}], **extra}
@@ -171,16 +171,25 @@ def test_old_summary_without_task_set_publishes(tmp_path):
            "tasks": 2, "score": 50.0, "by_area": {"bonds": 50.0}, "by_level": {"1": 50.0},
            "unparsed": 0, "misses_by_diagnosis": {"unexplained": 1}, "convention_misses": [],
            "cost_usd": 0.0, "run_date": "2026-01-02"}
-    path = tmp_path / "old" / "summary.json"
-    path.parent.mkdir()
-    path.write_text(json.dumps(old))
+    rundir = tmp_path / "old"
+    rundir.mkdir()
+    (rundir / "summary.json").write_text(json.dumps(old))
+    (rundir / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [
+        {"id": "vb31-a", "score": 1.0, "parsed": True, "area": "bonds",
+         "outputs": [{"name": "v", "correct": True, "got": 1.0, "want": 1.0, "diagnosis": None}],
+         "meta": {}},
+        {"id": "vb31-b", "score": 0.0, "parsed": True, "area": "bonds",
+         "outputs": [{"name": "v", "correct": False, "got": 2.0, "want": 1.0, "diagnosis": None}],
+         "meta": {}}]))
     names = tmp_path / "names.json"
     names.write_text(json.dumps({"claude-cli:opus": {"name": "Claude Opus", "maker": "Anthropic"}}))
     board = tmp_path / "leaderboard.json"
-    cli.main(["leaderboard", str(path), "--test-set", "0.1", "--names", str(names), "--out", str(board)])
+    cli.main(["leaderboard", str(rundir / "summary.json"), "--test-set", "0.1", "--names", str(names),
+              "--out", str(board)])
     (row,) = json.loads(board.read_text())["rows"]
-    assert row == {**old, "reasoning": "default", "name": "Claude Opus", "maker": "Anthropic",
-                   "benchmark_version": "0.1", "track": "analyst"}
+    assert row == {**{k: v for k, v in old.items() if k != "by_level"}, "reasoning": "default",
+                   "name": "Claude Opus", "maker": "Anthropic", "benchmark_version": "0.1",
+                   "track": "analyst"}
     assert "task_set" not in row
 
 

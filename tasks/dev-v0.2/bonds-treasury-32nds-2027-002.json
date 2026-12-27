@@ -1,7 +1,6 @@
 {
   "id": "bonds-treasury-32nds-2027-002",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.treasury-32nds",
   "instrument": {
     "type": "US Treasury note",

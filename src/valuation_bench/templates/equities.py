@@ -8,7 +8,7 @@ Every answer is computed twice:
   backward recursion, counting-based quantiles, bisection XIRR, Cholesky/matrix algebra).
 
 Conventions are stated explicitly in ``instrument``/``market`` except in
-``equities.total-return-implied-ex-date`` (level 3), which deliberately leaves the US ex-date
+``equities.total-return-implied-ex-date``, which deliberately leaves the US ex-date
 rule implicit: dividends are given with record and pay dates only, and under US T+1 settlement
 (since 28 May 2024) the ex-date is the record date. All dates there are 2025 or later.
 
@@ -129,7 +129,7 @@ def _dividend_schedule(rng: random.Random, n: int, s0: float, count: int,
     return out
 
 
-# ---------------------------------------------------------------- price vs total return (L1)
+# ---------------------------------------------------------------- price vs total return
 
 def _build_total_return(rng: random.Random, iid: str) -> Instance:
     n = rng.randint(35, 50)
@@ -156,7 +156,7 @@ def _build_total_return(rng: random.Random, iid: str) -> Instance:
         "dividend-on-pay-date": {"total_return": 100 * _tr_shares(closes, pay_divs, start, end)},
     })
     return Instance(
-        iid, AREA, 1, "equities.price-vs-total-return",
+        iid, AREA, "equities.price-vs-total-return",
         instrument={"type": "common stock", "currency": "USD", "ticker": "XYZ"},
         market={
             "closes": [{"date": _iso(d), "close": closes[d]} for d in days],
@@ -173,7 +173,7 @@ def _build_total_return(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- implied ex-date (L3)
+# ---------------------------------------------------------------- implied ex-date
 
 def _build_total_return_implied(rng: random.Random, iid: str) -> Instance:
     n = rng.randint(35, 50)
@@ -197,7 +197,7 @@ def _build_total_return_implied(rng: random.Random, iid: str) -> Instance:
         "ex-date-t+2-rule": {"total_return": 100 * _tr_shares(closes, t2_divs, start, end)},
     })
     return Instance(
-        iid, AREA, 3, "equities.total-return-implied-ex-date",
+        iid, AREA, "equities.total-return-implied-ex-date",
         instrument={"type": "common stock", "listing": "NYSE (US regular-way settlement)",
                     "currency": "USD", "ticker": "XYZ"},
         market={
@@ -217,7 +217,7 @@ def _build_total_return_implied(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- messy table (L4)
+# ---------------------------------------------------------------- messy table
 
 def _build_messy_total_return(rng: random.Random, iid: str) -> Instance:
     n = rng.randint(22, 30)
@@ -265,7 +265,7 @@ def _build_messy_total_return(rng: random.Random, iid: str) -> Instance:
     if first_d < last_d:  # a model that took the first and last rows as the endpoints
         raw["unsorted-endpoints"] = {"total_return": 100 * _tr_shares(closes, divs, first_d, last_d)}
     return Instance(
-        iid, AREA, 4, "equities.messy-total-return",
+        iid, AREA, "equities.messy-total-return",
         instrument={"type": "common stock", "currency": "USD", "ticker": "XYZ"},
         market={
             "vendor_extract": {
@@ -286,7 +286,7 @@ def _build_messy_total_return(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- split/dividend adjustment (L2)
+# ---------------------------------------------------------------- split/dividend adjustment
 
 def crsp_factor(closes: list[float], events: list[tuple[str, int, float]], target_i: int,
                 prev_close: bool = True) -> float:
@@ -390,7 +390,7 @@ def _build_adjustment(rng: random.Random, iid: str) -> Instance:
                         "amount_per_share": spec_amt})
     actions.sort(key=lambda a: a["ex_date"])
     return Instance(
-        iid, AREA, 2, "equities.split-dividend-adjustment",
+        iid, AREA, "equities.split-dividend-adjustment",
         instrument={"type": "common stock", "currency": "USD", "ticker": "XYZ"},
         market={
             "raw_closes": [{"date": _iso(d), "close": c} for d, c in zip(days, closes)],
@@ -410,7 +410,7 @@ def _build_adjustment(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- TWR vs MWR (L2)
+# ---------------------------------------------------------------- TWR vs MWR
 
 def xirr_newton(flows: list[tuple[dt.date, float]]) -> float:
     """Annual IRR with ACT/365 exponents, by Newton's method."""
@@ -490,7 +490,7 @@ def _build_twr_mwr(rng: random.Random, iid: str) -> Instance:
         "modified-dietz-not-xirr": {"mwr": 100 * dietz},
     }
     return Instance(
-        iid, AREA, 2, "equities.twr-vs-mwr",
+        iid, AREA, "equities.twr-vs-mwr",
         instrument={"type": "equity portfolio", "currency": "USD"},
         market={
             "start": {"date": _iso(dates[0]), "value": v0},
@@ -513,7 +513,7 @@ def _build_twr_mwr(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- historical VaR / ES (L2)
+# ---------------------------------------------------------------- historical VaR / ES
 
 N_HIST = 200
 
@@ -567,7 +567,7 @@ def _build_hist_var(rng: random.Random, iid: str) -> Instance:
             raw.setdefault("es-excludes-var-observation", {}).update(
                 {f"es_{tag}": sum(s[:k - 1]) / (k - 1)})
     return Instance(
-        iid, AREA, 2, "equities.historical-var-es",
+        iid, AREA, "equities.historical-var-es",
         instrument={"type": "equity portfolio", "currency": "USD", "value": value},
         market={"daily_returns": rets, "count": N_HIST,
                 "note": "simple daily returns as decimals; P&L for a day = value × return"},
@@ -583,7 +583,7 @@ def _build_hist_var(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- parametric VaR (L2)
+# ---------------------------------------------------------------- parametric VaR
 
 Z = {0.95: 1.6448536269514722, 0.99: 2.3263478740408408}
 
@@ -628,7 +628,7 @@ def _build_param_var(rng: random.Random, iid: str) -> Instance:
         raw["no-sqrt-time-scaling"] = {"var": pvar / math.sqrt(h)}
         raw["linear-time-scaling"] = {"var": pvar * math.sqrt(h)}
     return Instance(
-        iid, AREA, 2, "equities.parametric-var",
+        iid, AREA, "equities.parametric-var",
         instrument={"type": "equity portfolio", "currency": "USD",
                     "positions": [{"name": nm, "value": p} for nm, p in zip(names, pos)]},
         market={"daily_volatility": dict(zip(names, vols)),
@@ -647,7 +647,7 @@ def _build_param_var(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ---------------------------------------------------------------- ETF look-through (L1)
+# ---------------------------------------------------------------- ETF look-through
 
 def _build_etf(rng: random.Random, iid: str) -> Instance:
     direct = round(rng.uniform(0, 3), 2) * 1_000_000
@@ -675,7 +675,7 @@ def _build_etf(rng: random.Random, iid: str) -> Instance:
     raw = {"direct-only": {"exposure_usd": direct, "exposure_pct": 100 * direct / total},
            "ignore-nested-etf": {"exposure_usd": no_nest, "exposure_pct": 100 * no_nest / total}}
     return Instance(
-        iid, AREA, 1, "equities.etf-look-through",
+        iid, AREA, "equities.etf-look-through",
         instrument={"type": "multi-asset portfolio", "currency": "USD",
                     "holdings": [{"name": "XYZ common stock", "market_value": direct},
                                  {"name": "ETF A", "market_value": etf_a},
@@ -693,14 +693,14 @@ def _build_etf(rng: random.Random, iid: str) -> Instance:
     )
 
 
-for _name, _lvl, _build, _desc in (
-    ("price-vs-total-return", 1, _build_total_return, "price vs total return, reinvest at ex-date"),
-    ("etf-look-through", 1, _build_etf, "look-through exposure with a nested ETF"),
-    ("split-dividend-adjustment", 2, _build_adjustment, "CRSP-style backward adjustment"),
-    ("twr-vs-mwr", 2, _build_twr_mwr, "time-weighted vs money-weighted return"),
-    ("historical-var-es", 2, _build_hist_var, "historical VaR and ES at 95/99"),
-    ("parametric-var", 2, _build_param_var, "variance-covariance VaR"),
-    ("total-return-implied-ex-date", 3, _build_total_return_implied, "ex-date implied by US rules"),
-    ("messy-total-return", 4, _build_messy_total_return, "clean a vendor table, then total return"),
+for _name, _build, _desc in (
+    ("price-vs-total-return", _build_total_return, "price vs total return, reinvest at ex-date"),
+    ("etf-look-through", _build_etf, "look-through exposure with a nested ETF"),
+    ("split-dividend-adjustment", _build_adjustment, "CRSP-style backward adjustment"),
+    ("twr-vs-mwr", _build_twr_mwr, "time-weighted vs money-weighted return"),
+    ("historical-var-es", _build_hist_var, "historical VaR and ES at 95/99"),
+    ("parametric-var", _build_param_var, "variance-covariance VaR"),
+    ("total-return-implied-ex-date", _build_total_return_implied, "ex-date implied by US rules"),
+    ("messy-total-return", _build_messy_total_return, "clean a vendor table, then total return"),
 ):
-    register(Template(f"{AREA}.{_name}", AREA, _lvl, _build, _desc))
+    register(Template(f"{AREA}.{_name}", AREA, _build, _desc))

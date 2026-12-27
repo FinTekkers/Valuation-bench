@@ -1,7 +1,6 @@
 {
   "id": "bonds-tbill-yields-2027-002",
   "area": "bonds",
-  "level": 1,
   "template": "bonds.tbill-yields",
   "instrument": {
     "type": "US Treasury bill",

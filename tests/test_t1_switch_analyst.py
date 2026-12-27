@@ -46,9 +46,9 @@ def insts():
     return _insts
 
 
-def test_registered_as_a_level_4_bonds_analyst_template():
+def test_registered_as_a_bonds_analyst_template():
     t = REGISTRY[T.NAME]
-    assert t.area == "bonds" and t.level == 4
+    assert t.area == "bonds"
 
 
 def test_instances_are_valid_analyst_only_and_checked():
@@ -59,9 +59,10 @@ def test_instances_are_valid_analyst_only_and_checked():
             task = inst.task_json(with_answers)
             errors = list(VALIDATOR.iter_errors(task))
             assert not errors, errors[0].message
+            assert "level" not in task
             assert task["tracks"] == ["analyst"]
             assert [f["name"] for f in task["files"]] == [f.name for f in inst.files]
-        assert inst.sources and inst.level == 4
+        assert inst.sources
         assert 8 <= len(inst.outputs) <= 25
         assert set(inst.answers) == {o.name for o in inst.outputs} == set(inst.check)
         assert all(o.name in inst.question for o in inst.outputs)

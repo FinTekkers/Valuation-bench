@@ -231,7 +231,7 @@ def test_grader_scores_moves(field, off):
     assert rec["tolerances"][field] == {"kind": "absolute", "value": 100.0}
     res = grade(rec, _reply({**rec["answers"], field: rec["answers"][field] + off}))
     assert [o.name for o in res.outputs if not o.correct] == [field]
-    assert res.score == pytest.approx(1 - 1 / len(rec["answers"]))
+    assert res.score == 0.0
     near = grade(rec, _reply({**rec["answers"], field: rec["answers"][field] + off * 99 / 101}))
     assert near.score == 1.0
 

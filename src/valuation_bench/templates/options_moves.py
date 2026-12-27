@@ -37,7 +37,7 @@ from valuation_bench.core import DataFile, Instance, Output, Tolerance, agree
 from valuation_bench.templates import options_portfolio as books
 
 NAME = "options.portfolio-moves"
-AREA, LEVEL = books.AREA, books.LEVEL
+AREA = books.AREA
 TASKS_FILE = Path(__file__).resolve().parents[1] / "data" / "options_moves" / "moves.json"
 START_FILE, END_FILE = books.BOOK_FILE, "book_end.json"
 ORDER = ("stock", "vol", "time", "rates")
@@ -453,7 +453,7 @@ def build_task(spec: Spec) -> Instance:
                   "expiry": p.option.expiry.isoformat(), "contracts": p.contracts,
                   "shares_per_contract": p.multiplier} for p in start.positions]
     inst = Instance(
-        f"options-portfolio-moves-practice-{spec.id}", AREA, LEVEL, NAME,
+        f"options-portfolio-moves-practice-{spec.id}", AREA, NAME,
         instrument={"type": "American equity option book", "fund": start.fund,
                     "book_file": START_FILE, "positions": positions},
         market=market, question=question(spec, start, b4.valuation_date), outputs=outs,

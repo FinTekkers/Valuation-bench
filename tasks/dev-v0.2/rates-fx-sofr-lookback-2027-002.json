@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-sofr-lookback-2027-002",
   "area": "rates-fx",
-  "level": 3,
   "template": "rates-fx.sofr-lookback",
   "instrument": {
     "type": "SOFR floating-rate loan interest period",

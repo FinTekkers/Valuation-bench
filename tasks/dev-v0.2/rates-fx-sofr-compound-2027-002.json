@@ -1,7 +1,6 @@
 {
   "id": "rates-fx-sofr-compound-2027-002",
   "area": "rates-fx",
-  "level": 2,
   "template": "rates-fx.sofr-compound",
   "instrument": {
     "type": "floating-rate loan interest period",

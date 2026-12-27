@@ -1,7 +1,6 @@
 {
   "id": "bonds-tips-deflation-hard-2027-002",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.tips-deflation-hard",
   "instrument": {
     "type": "US Treasury Inflation-Protected Security (5-year TIPS)",

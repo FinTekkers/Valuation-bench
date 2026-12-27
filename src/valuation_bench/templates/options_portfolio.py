@@ -48,7 +48,6 @@ from valuation_bench.core import DataFile, Instance, Output, Tolerance, agree
 
 NAME = "options.portfolio"
 AREA = "options"
-LEVEL = 3
 LIMITS = {"max_calls": 20, "timeout_s": 1200, "sandbox_s": 120}  # owner, option books
 BOOK_FILE = "book.json"
 MARKET_DIR = Path(__file__).resolve().parents[1] / "data" / "market"
@@ -306,7 +305,7 @@ def instance_for(path: Path, iid: str) -> Instance:
                   "contracts": p.contracts, "shares_per_contract": p.multiplier}
                  for p in book.positions]
     inst = Instance(
-        iid, AREA, LEVEL, NAME,
+        iid, AREA, NAME,
         instrument={"type": "American equity option book", "fund": book.fund,
                     "book_file": BOOK_FILE, "positions": positions},
         market={"valuation_date": book.valuation_date.isoformat(), "data_file": BOOK_FILE,

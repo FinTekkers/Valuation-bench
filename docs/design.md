@@ -28,13 +28,6 @@ be memorised.
 
 A task ships only when two independent computations agree on every answer.
 
-## Levels
-
-1. Single-step (e.g. accrued interest).
-2. Multi-step (e.g. yield from price, then duration).
-3. Convention-heavy (day counts, settlement, holidays, ex-coupon, lockouts).
-4. Raw data (work from messy files, e.g. vendor quotes in 32nds).
-
 ## Tracks
 
 - **Closed-book:** the model answers in text.
@@ -117,7 +110,7 @@ It is not a template, so no scored task comes from it.
 
 ## Scoring
 
-- Each output passes or fails within its tolerance; tasks get partial credit.
+- A task passes only when every answer is right; a score is the share of tasks passed.
 - **Convention diagnosis:** a wrong answer is recomputed under common
   alternative conventions (wrong day count, T+0 vs T+1, simple vs compounded,
   a missed holiday). The report says why the model missed, not only that it
@@ -132,5 +125,5 @@ It is not a template, so no scored task comes from it.
 
 ## Leaderboard
 
-`fintekkers.org/free/benchmark`: score per model, track, area and level,
+`fintekkers.org/free/benchmark`: score per model, track and area,
 convention-error breakdown, and cost per run.

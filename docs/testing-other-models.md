@@ -51,8 +51,8 @@ Examples of `OPENAI_BASE_URL`:
 | OpenRouter | `https://openrouter.ai/api/v1` |
 | Local vLLM / Ollama | `http://localhost:8000/v1` / `http://localhost:11434/v1` |
 
-`runs/<name>/summary.json` holds the score overall, by area and by level,
-and the misses grouped by diagnosis (e.g. which convention the model used
+`runs/<name>/summary.json` holds the score overall and by area, and
+the misses grouped by diagnosis (e.g. which convention the model used
 instead of the right one). `results.jsonl` has every output.
 
 When the task directory has a `set.key` (32 random bytes) and a `set.version`

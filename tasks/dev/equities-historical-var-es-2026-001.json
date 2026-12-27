@@ -1,7 +1,6 @@
 {
   "id": "equities-historical-var-es-2026-001",
   "area": "equities",
-  "level": 2,
   "template": "equities.historical-var-es",
   "instrument": {
     "type": "equity portfolio",

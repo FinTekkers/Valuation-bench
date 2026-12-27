@@ -1,7 +1,6 @@
 {
   "id": "bonds-price-from-yield-2026-000",
   "area": "bonds",
-  "level": 2,
   "template": "bonds.price-from-yield",
   "instrument": {
     "type": "US Treasury note",

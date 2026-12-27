@@ -9,14 +9,10 @@
   "submitted": true,
   "benchmark_version": "0.2.0",
   "tasks": 4,
-  "score": 91.54,
+  "score": 50.0,
   "by_area": {
-    "bonds": 85.71,
-    "options": 97.37
-  },
-  "by_level": {
-    "3": 97.37,
-    "4": 85.71
+    "bonds": 50.0,
+    "options": 50.0
   },
   "unparsed": 0,
   "misses_by_diagnosis": {

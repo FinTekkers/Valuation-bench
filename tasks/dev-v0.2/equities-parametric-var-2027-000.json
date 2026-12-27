@@ -1,7 +1,6 @@
 {
   "id": "equities-parametric-var-2027-000",
   "area": "equities",
-  "level": 2,
   "template": "equities.parametric-var",
   "instrument": {
     "type": "equity portfolio",

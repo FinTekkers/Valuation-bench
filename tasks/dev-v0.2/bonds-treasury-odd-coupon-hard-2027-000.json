@@ -1,7 +1,6 @@
 {
   "id": "bonds-treasury-odd-coupon-hard-2027-000",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.treasury-odd-coupon-hard",
   "instrument": {
     "type": "US Treasury note (original 2-year)",

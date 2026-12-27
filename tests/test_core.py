@@ -17,7 +17,7 @@ TOL = Tolerance("absolute", 0.01)
 
 
 def _inst(a, b, tol=TOL):
-    return Instance("t-1", "bonds", 1, "x", {}, {}, "q", [Output("v", "USD", tol)], {"v": a}, {"v": b},
+    return Instance("t-1", "bonds", "x", {}, {}, "q", [Output("v", "USD", tol)], {"v": a}, {"v": b},
                     variants={"wrong-daycount": {"v": a + 1.0}})
 
 
@@ -48,7 +48,7 @@ def test_generate_rejects_disagreeing_draws_then_succeeds():
         calls.append(iid)
         return _inst(1.0, 5.0 if len(calls) < 3 else 1.0)
 
-    inst = generate(Template("bonds.demo", "bonds", 1, build), seed=1, idx=0)
+    inst = generate(Template("bonds.demo", "bonds", build), seed=1, idx=0)
     assert inst.answers["v"] == 1.0 and len(calls) == 3
 
 
@@ -90,7 +90,7 @@ def test_cli_limit_and_errors_are_never_scored(monkeypatch, tmp_path):
     tdir.mkdir(parents=True)
     for i in range(3):
         (tdir / f"t{i}.json").write_text(_json.dumps({
-            "id": f"t{i}", "area": "bonds", "level": 1, "template": "bonds.x", "instrument": {}, "market": {},
+            "id": f"t{i}", "area": "bonds", "template": "bonds.x", "instrument": {}, "market": {},
             "question": "q", "outputs": [{"name": "v", "unit": "USD",
                                           "tolerance": {"kind": "absolute", "value": 0.01}, "answer": 1.0}]}))
 
@@ -114,7 +114,7 @@ def test_cli_scores_a_task_that_times_out_twice_as_no_answer(monkeypatch, tmp_pa
     tdir = tmp_path / "tasks" / "dev"
     tdir.mkdir(parents=True)
     (tdir / "t0.json").write_text(_json.dumps({
-        "id": "t0", "area": "bonds", "level": 1, "template": "bonds.x", "instrument": {}, "market": {},
+        "id": "t0", "area": "bonds", "template": "bonds.x", "instrument": {}, "market": {},
         "question": "q", "outputs": [{"name": "v", "unit": "USD",
                                       "tolerance": {"kind": "absolute", "value": 0.01}, "answer": 1.0}]}))
 
@@ -139,7 +139,7 @@ def test_cli_scores_output_cap_twice_as_no_answer(monkeypatch, tmp_path):
     tdir = tmp_path / "tasks" / "dev"
     tdir.mkdir(parents=True)
     (tdir / "t0.json").write_text(_json.dumps({
-        "id": "t0", "area": "rates-fx", "level": 2, "template": "rates-fx.x", "instrument": {}, "market": {},
+        "id": "t0", "area": "rates-fx", "template": "rates-fx.x", "instrument": {}, "market": {},
         "question": "q", "outputs": [{"name": "v", "unit": "%",
                                       "tolerance": {"kind": "bp", "value": 0.1}, "answer": 1.0}]}))
 
@@ -166,10 +166,10 @@ def test_data_tasks_run_only_on_the_analyst_track_with_their_files(monkeypatch, 
     (tdir / "files" / "d0" / "holdings.csv").write_text("cusip,par\nX,100\n")
     out = {"name": "v", "unit": "USD", "tolerance": {"kind": "absolute", "value": 0.01}, "answer": 100.0}
     (tdir / "d0.json").write_text(_json.dumps({
-        "id": "d0", "area": "bonds", "level": 4, "template": "bonds.x", "tracks": ["analyst"],
+        "id": "d0", "area": "bonds", "template": "bonds.x", "tracks": ["analyst"],
         "files": [{"name": "holdings.csv"}], "instrument": {}, "market": {}, "question": "q", "outputs": [out]}))
     (tdir / "t0.json").write_text(_json.dumps({
-        "id": "t0", "area": "bonds", "level": 1, "template": "bonds.x", "instrument": {}, "market": {},
+        "id": "t0", "area": "bonds", "template": "bonds.x", "instrument": {}, "market": {},
         "question": "q", "outputs": [out]}))
     seen = {}
 

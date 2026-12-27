@@ -41,8 +41,8 @@ def instances():
     return {n: [generate(REGISTRY[n], SEED, i) for i in range(PER_TEMPLATE)] for n in TEMPLATES}
 
 
-def test_two_level_4_analyst_templates():
-    assert all(REGISTRY[n].level == 4 and REGISTRY[n].area == "bonds" for n in TEMPLATES)
+def test_two_bonds_analyst_templates():
+    assert all(REGISTRY[n].area == "bonds" for n in TEMPLATES)
 
 
 @pytest.mark.parametrize("name", TEMPLATES)
@@ -54,6 +54,7 @@ def test_instances_are_valid_and_checked(name, instances):
             task = inst.task_json(with_answers)
             errors = list(VALIDATOR.iter_errors(task))
             assert not errors, errors[0].message
+            assert "level" not in task
             assert task["tracks"] == ["analyst"]
         assert 8 <= len(inst.outputs) <= 25
         assert set(inst.answers) == {o.name for o in inst.outputs} == set(inst.check)

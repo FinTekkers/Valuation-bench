@@ -1,7 +1,6 @@
 {
   "id": "bonds-soma-position-report-analyst-2027-002",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.soma-position-report-analyst",
   "instrument": {
     "portfolio": "Federal Reserve SOMA: Treasury bills, notes and bonds, TIPS and FRNs",

@@ -34,9 +34,9 @@ def _replay(monkeypatch):
         monkeypatch.setenv("VB_FINTEKKERS", "replay")
 
 
-def test_eight_templates_across_all_levels():
+def test_eight_templates_registered():
     assert len(TEMPLATES) == 8
-    assert {REGISTRY[n].level for n in TEMPLATES} == {1, 2, 3, 4}
+    assert all(REGISTRY[n].area == "bonds" for n in TEMPLATES)
 
 
 @pytest.mark.parametrize("name", TEMPLATES)
@@ -48,6 +48,7 @@ def test_instances_are_valid_and_checked(name):
         for with_answers in (True, False):
             errors = list(VALIDATOR.iter_errors(inst.task_json(with_answers)))
             assert not errors, errors[0].message
+            assert "level" not in inst.task_json(with_answers)
         assert inst.sources and inst.question
         assert set(inst.answers) == {o.name for o in inst.outputs} == set(inst.check)
         tol = {o.name: o for o in inst.outputs}

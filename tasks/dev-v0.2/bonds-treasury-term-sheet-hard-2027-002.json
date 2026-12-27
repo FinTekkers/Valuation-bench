@@ -1,7 +1,6 @@
 {
   "id": "bonds-treasury-term-sheet-hard-2027-002",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.treasury-term-sheet-hard",
   "instrument": {
     "term_sheet": "Issued by the U.S. Treasury on April 30, 2023, the 2 1/8% five-year notes (the \"Notes\") bear interest at the rate of two and one-eighth percent per annum, payable semiannually, and mature on April 30, 2028. The Notes are not subject to call for redemption prior to maturity."

@@ -47,10 +47,10 @@ def insts(name):
     return _insts[name]
 
 
-def test_two_analyst_templates_at_level_4():
+def test_two_bonds_analyst_templates():
     for n in TEMPLATES:
         t = REGISTRY[n]
-        assert t.area == "bonds" and t.level == 4
+        assert t.area == "bonds"
 
 
 @pytest.mark.parametrize("name", TEMPLATES)
@@ -62,9 +62,10 @@ def test_instances_are_valid_analyst_only_and_checked(name):
             task = inst.task_json(with_answers)
             errors = list(VALIDATOR.iter_errors(task))
             assert not errors, errors[0].message
+            assert "level" not in task
             assert task["tracks"] == ["analyst"]
             assert [f["name"] for f in task["files"]] == [f.name for f in inst.files]
-        assert inst.sources and inst.question and inst.level == 4
+        assert inst.sources and inst.question
         assert 8 <= len(inst.outputs) <= 25
         assert set(inst.answers) == {o.name for o in inst.outputs} == set(inst.check)
         assert all(o.name in inst.question for o in inst.outputs)

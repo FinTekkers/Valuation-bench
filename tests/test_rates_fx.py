@@ -15,9 +15,8 @@ NAMES = sorted(n for n, t in REGISTRY.items() if t.area == "rates-fx")
 D = date.fromisoformat
 
 
-def test_area_has_templates_on_every_level():
+def test_area_has_templates():
     assert len(NAMES) == 9
-    assert {REGISTRY[n].level for n in NAMES} == {1, 2, 3, 4}
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -30,6 +29,7 @@ def test_instances_are_valid_checked_and_distinct(name):
             task = inst.task_json(with_answers=True)
             errors = list(VALIDATOR.iter_errors(task))
             assert not errors, errors[0].message
+            assert "level" not in task
             assert inst.area == "rates-fx" and inst.template == name
             assert all(o.name in inst.question for o in inst.outputs)
             seen.add(json.dumps([task["instrument"], task["market"]], sort_keys=True))

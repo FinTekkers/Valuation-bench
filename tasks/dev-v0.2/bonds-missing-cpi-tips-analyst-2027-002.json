@@ -1,7 +1,6 @@
 {
   "id": "bonds-missing-cpi-tips-analyst-2027-002",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.missing-cpi-tips-analyst",
   "instrument": {
     "portfolio": "US Treasury Inflation-Protected Securities trading account",

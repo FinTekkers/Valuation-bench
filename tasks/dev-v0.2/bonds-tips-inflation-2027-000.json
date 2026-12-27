@@ -1,7 +1,6 @@
 {
   "id": "bonds-tips-inflation-2027-000",
   "area": "bonds",
-  "level": 3,
   "template": "bonds.tips-inflation",
   "instrument": {
     "type": "US Treasury Inflation-Protected Security (TIPS)",

@@ -1,4 +1,4 @@
-"""Stock-split analyst template (analyst track only, level 4): a rule changes at a date.
+"""Stock-split analyst template (analyst track only): a rule changes at a date.
 
 ``equities.stock-split-analyst``: an account's statement export (synthetic trades, labelled so in
 the file, each price inside that day's real traded range; the issuer's real cash dividends booked
@@ -41,7 +41,7 @@ The issuer documents (verified against the primary sources, quoted verbatim in
   18 Jun 2021, ex 25 Jun, record 28 Jun, payable 26 Jul; $0.08 declared 10 Sep, ex 24 Sep, record
   27 Sep, payable 25 Oct 2021.
 
-The conventions left implicit (level 4): a split applies to every share held at the ex-date, the
+The conventions left implicit: a split applies to every share held at the ex-date, the
 first split-adjusted trading day; for a forward split of 25% or more the ex-date follows the
 distribution date (FINRA Rule 11140(b)(1)), so shares bought after the record date but before the
 ex-date carry a due bill and receive the split shares (variant ``split-by-record-date``). A cash
@@ -702,7 +702,7 @@ def build(rng: random.Random, iid: str) -> Instance:
         "chaining daily close ratios"),
     ]
     return Instance(
-        id=iid, area=AREA, level=4, template=NAME,
+        id=iid, area=AREA, template=NAME,
         instrument={"type": "equity account position, P&L and return report", "symbol": sp.symbol,
                     "account": account, "currency": "USD"},
         market={"report_date": R.isoformat(), "return_window": [start.isoformat(), R.isoformat()],
@@ -713,6 +713,6 @@ def build(rng: random.Random, iid: str) -> Instance:
     )
 
 
-register(Template(NAME, AREA, 4, retrying(build),
+register(Template(NAME, AREA, retrying(build),
                   "stock split (NVDA 10:1, AAPL 4:1, GE 1:8 with cash in lieu) and dividends: post-split "
                   "shares, lot basis, MV, FIFO P&L, dividend income, price and total return from raw files"))

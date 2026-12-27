@@ -1,7 +1,6 @@
 {
   "id": "bonds-yield-and-risk-2027-000",
   "area": "bonds",
-  "level": 2,
   "template": "bonds.yield-and-risk",
   "instrument": {
     "type": "US corporate bond",

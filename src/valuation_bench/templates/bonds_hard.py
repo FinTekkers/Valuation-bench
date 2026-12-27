@@ -135,7 +135,7 @@ def vs_value(req: dict) -> dict:
     return reply
 
 
-# ================================================================== 1. T-bill investment rate (L3)
+# ================================================================== 1. T-bill investment rate
 
 def year_days(issue: date) -> int:
     """366 when the year after the issue date contains 29 February (31 CFR 356 App. B VI.D)."""
@@ -244,7 +244,7 @@ def build_tbill_hard(rng: random.Random, iid: str) -> Instance:
              "face as Treasury announces it (price) and the investment rate Treasury announces "
              "(investment_rate), for settlement on the issue date.")
     return Instance(
-        iid, AREA, 3, "bonds.tbill-investment-rate-hard", instrument=instrument, market=market,
+        iid, AREA, "bonds.tbill-investment-rate-hard", instrument=instrument, market=market,
         question=q, outputs=outputs, answers=answers, check=check,
         variants=keep_distinct(outputs, answers, variants),
         sources=[(f"answers: {VS} BOND_EQUIVALENT_YIELD (31 CFR 356 App. B VI.D investment rate, 366-day "
@@ -254,7 +254,7 @@ def build_tbill_hard(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 2. Treasury FRN payment (L3)
+# ================================================================== 2. Treasury FRN payment
 
 def mmy(d_pct: float, t: int) -> float:
     d = d_pct / 100
@@ -378,7 +378,7 @@ def build_frn_hard(rng: random.Random, iid: str) -> Instance:
                     "interest_payment_amount": pay * 360 / 365 * face / 100},
     }
     return Instance(
-        iid, AREA, 3, "bonds.frn-payment-hard",
+        iid, AREA, "bonds.frn-payment-hard",
         instrument={"type": "US Treasury floating rate note (2-year)", "dated_date": iso(issue_frn),
                     "maturity_date": iso(add_months(issue_frn, 24, eom=True)), "spread_pct": spread,
                     "current_interest_period": {"from": iso(start), "interest_payment_date": iso(end)}},
@@ -400,7 +400,7 @@ def build_frn_hard(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 3. TIPS under deflation (L3)
+# ================================================================== 3. TIPS under deflation
 
 def tips_cpi_path(rng: random.Random, start: date, end: date, peak_month: date) -> dict:
     """CPI-U NSA: mild inflation up to `peak_month`, then a deflation spell."""
@@ -528,7 +528,7 @@ def build_tips_hard(rng: random.Random, iid: str) -> Instance:
     except KeyError:  # the month a 2-month lag needs is not in the table
         pass
     return Instance(
-        iid, AREA, 3, "bonds.tips-deflation-hard",
+        iid, AREA, "bonds.tips-deflation-hard",
         instrument={"type": f"US Treasury Inflation-Protected Security ({term}-year TIPS)",
                     "coupon_rate_pct": coupon, "dated_date": iso(dated), "maturity_date": iso(maturity)},
         market={"settlement_date": iso(settle), "face_amount_usd": face, "clean_price": clean,
@@ -553,7 +553,7 @@ def build_tips_hard(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 4. callable: deeply negative yield to worst (L3)
+# ================================================================== 4. callable: deeply negative yield to worst
 
 def build_callable_negative(rng: random.Random, iid: str) -> Instance:
     settle = rand_date(rng, date(2025, 1, 6), LAST_SETTLE - timedelta(400))
@@ -638,7 +638,7 @@ def build_callable_negative(rng: random.Random, iid: str) -> Instance:
                 Output("yield_to_worst", "%", bp(0.5), "yield to worst"),
                 Output("worst_date", "date", ab(0.5), "redemption date that gives the yield to worst")]
     return Instance(
-        iid, AREA, 3, "bonds.callable-negative-ytw-hard",
+        iid, AREA, "bonds.callable-negative-ytw-hard",
         instrument={"type": "US corporate bond, fixed coupon, callable", "coupon_rate_pct": coupon,
                     "issue_date": iso(issue), "maturity_date": iso(maturity),
                     "call_schedule": [{"call_date": iso(d), "call_price": p,
@@ -778,7 +778,7 @@ def trade_and_settle(rng: random.Random, lo: date, hi: date) -> tuple[date, date
     return trade, add_business_days(trade, 1, hs), hol
 
 
-# ================================================================== 5. odd first coupon, end of month (L3)
+# ================================================================== 5. odd first coupon, end of month
 
 def build_odd_coupon(rng: random.Random, iid: str) -> Instance:
     tenor = rng.choice([2, 3, 5, 7, 10])
@@ -849,7 +849,7 @@ def build_odd_coupon(rng: random.Random, iid: str) -> Instance:
             pass
     tenor_word = {2: "2-year", 3: "3-year", 5: "5-year", 7: "7-year", 10: "10-year"}[tenor]
     return Instance(
-        iid, AREA, 3, "bonds.treasury-odd-coupon-hard",
+        iid, AREA, "bonds.treasury-odd-coupon-hard",
         instrument={"type": f"US Treasury note (original {tenor_word})", "coupon_rate_pct": coupon,
                     "dated_date": iso(dated), "first_interest_payment_date": iso(first),
                     "maturity_date": iso(maturity)},
@@ -869,7 +869,7 @@ def build_odd_coupon(rng: random.Random, iid: str) -> Instance:
     )
 
 
-# ================================================================== 6. prose term sheet (L4)
+# ================================================================== 6. prose term sheet
 
 NUM_WORDS = {1: "one", 2: "two", 3: "three", 5: "five", 7: "seven", 10: "ten"}
 FRAC_WORDS = {0: "", 0.125: "and one-eighth", 0.25: "and one-quarter", 0.375: "and three-eighths",
@@ -977,7 +977,7 @@ def build_term_sheet(rng: random.Random, iid: str) -> Instance:
     ticket = (f"{trade.strftime('%a %d-%b-%Y')}: {verb} {face_words(face)} face of the "
               f"{frac_str(coupon)}s of {maturity.strftime('%b-%y')} @ {quote}, regular settlement.")
     return Instance(
-        iid, AREA, 4, "bonds.treasury-term-sheet-hard",
+        iid, AREA, "bonds.treasury-term-sheet-hard",
         instrument={"term_sheet": sheet},
         market={"trade_ticket": ticket},
         question=("From the term sheet and the trade ticket (price in 32nds), compute the settlement date "
@@ -996,17 +996,17 @@ def build_term_sheet(rng: random.Random, iid: str) -> Instance:
 
 
 for _t in (
-    Template("bonds.tbill-investment-rate-hard", AREA, 3, build_tbill_hard,
+    Template("bonds.tbill-investment-rate-hard", AREA, build_tbill_hard,
              "52-week bill investment rate (CFR quadratic, 366-day years), conventions unstated"),
-    Template("bonds.frn-payment-hard", AREA, 3, build_frn_hard,
+    Template("bonds.frn-payment-hard", AREA, build_frn_hard,
              "Treasury FRN accrued and interest payment, reset/floor/lockout unstated"),
-    Template("bonds.tips-deflation-hard", AREA, 3, build_tips_hard,
+    Template("bonds.tips-deflation-hard", AREA, build_tips_hard,
              "TIPS under deflation: unfloored ratio before maturity, par floor at maturity"),
-    Template("bonds.callable-negative-ytw-hard", AREA, 3, build_callable_negative,
+    Template("bonds.callable-negative-ytw-hard", AREA, build_callable_negative,
              "callable far above its call price: deeply negative yield to worst"),
-    Template("bonds.treasury-odd-coupon-hard", AREA, 3, build_odd_coupon,
+    Template("bonds.treasury-odd-coupon-hard", AREA, build_odd_coupon,
              "Treasury odd first coupon on an end-of-month schedule, T+1, price from yield"),
-    Template("bonds.treasury-term-sheet-hard", AREA, 4, build_term_sheet,
+    Template("bonds.treasury-term-sheet-hard", AREA, build_term_sheet,
              "prose term sheet + 32nds ticket: infer schedule, day count, settlement; yield and invoice"),
 ):
-    register(Template(_t.name, _t.area, _t.level, retrying(_t.build), _t.description))
+    register(Template(_t.name, _t.area, retrying(_t.build), _t.description))

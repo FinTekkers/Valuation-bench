@@ -259,7 +259,7 @@ def test_practice_tasks_run_offline_and_see_only_their_files(tmp_path, monkeypat
 def test_task_files_carry_no_answers_formulas_or_fixtures():
     leaks = [str(round(v)) for v in SOMA_PNL["totals"].values()]
     for tid, t in TASK.items():
-        assert set(t) <= {"id", "area", "level", "template", "instrument", "market", "question", "outputs",
+        assert set(t) <= {"id", "area", "template", "instrument", "market", "question", "outputs",
                           "tracks", "files", "limits"}, tid
         assert all("answer" not in o for o in t["outputs"]), tid
         text = [t["question"], *(o.get("description", "") for o in t["outputs"]),
@@ -293,7 +293,7 @@ def test_scored_draw_refuses_practice_windows(monkeypatch):
 
 
 def _fake_instance(name):
-    return Instance(name.replace(".", "-"), "bonds", 1, name, {}, {}, "q",
+    return Instance(name.replace(".", "-"), "bonds", name, {}, {}, "q",
                     [Output("v", "USD", Tolerance("absolute", 1.0))], {"v": 1.0}, {"v": 1.0})
 
 

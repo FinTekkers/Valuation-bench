@@ -75,7 +75,6 @@ class Instance:
 
     id: str
     area: str
-    level: int
     template: str
     instrument: dict
     market: dict
@@ -101,7 +100,6 @@ class Instance:
         d = {
             "id": self.id,
             "area": self.area,
-            "level": self.level,
             "template": self.template,
             "instrument": self.instrument,
             "market": self.market,
@@ -149,7 +147,6 @@ def agree(inst: Instance) -> None:
 class Template:
     name: str  # e.g. "bonds.accrued-interest"
     area: str
-    level: int
     build: Callable[[random.Random, str], Instance]  # (rng, instance id) -> Instance
     description: str = ""
 

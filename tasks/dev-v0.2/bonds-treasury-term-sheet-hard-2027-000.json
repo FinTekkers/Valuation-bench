@@ -1,7 +1,6 @@
 {
   "id": "bonds-treasury-term-sheet-hard-2027-000",
   "area": "bonds",
-  "level": 4,
   "template": "bonds.treasury-term-sheet-hard",
   "instrument": {
     "term_sheet": "Issued by the U.S. Treasury on February 28, 2025, the 1 7/8% three-year notes (the \"Notes\") bear interest at the rate of one and seven-eighths percent per annum, payable semiannually, and mature on February 29, 2028. The Notes are not subject to call for redemption prior to maturity."

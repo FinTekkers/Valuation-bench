@@ -1,7 +1,6 @@
 {
   "id": "options-portfolio-moves-practice-camelot-2025-12-31-stock-down-10",
   "area": "options",
-  "level": 3,
   "template": "options.portfolio-moves",
   "instrument": {
     "type": "American equity option book",
