@@ -113,8 +113,13 @@ def test_dev_set_files_are_unchanged():
     dev = ROOT / "tasks" / "dev"
     got = {str(p.relative_to(dev)): hashlib.sha256(p.read_bytes()).hexdigest()
            for p in sorted(dev.rglob("*")) if p.is_file()}
-    assert got == want, ("tasks/dev changed; write this to tests/fixtures/pre_tier/"
-                         "tasks_dev.sha256.json:\n" + json.dumps(got, indent=1, sort_keys=True) + "\n")
+    if got != want:  # compact report (ten files a line) instead of pytest's long diff
+        items = sorted(got.items())
+        lines = ["tasks/dev changed; reformat these entries as indent-1 JSON in",
+                 "tests/fixtures/pre_tier/tasks_dev.sha256.json:"]
+        for i in range(0, len(items), 10):
+            lines.append(" ".join(f"{k}={v}" for k, v in items[i:i + 10]))
+        raise AssertionError("\n".join(lines))
 
 
 def test_committed_tasks_carry_no_level():
