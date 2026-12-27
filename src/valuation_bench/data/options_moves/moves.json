@@ -1,5 +1,5 @@
 {
-  "description": "Tier 2 practice tasks (templates/options_moves.py): one tier 1 practice book and one move each. A quarter_roll moves the book to its next quarter-end extract (real SEC closes, Treasury par yields and option prices), allowed only where that extract prices every option of the book; every other move is a labelled scenario on the start date. The hedge names the stock and the shares a lot.",
+  "description": "Option moves practice tasks (templates/options_moves.py): one option practice book and one move each. A quarter_roll moves the book to its next quarter-end extract (real SEC closes, Treasury par yields and option prices), allowed only where that extract prices every option of the book; every other move is a labelled scenario on the start date. The hedge names the stock and the shares a lot.",
   "tasks": [
     {"id": "camelot-2025-09-30-roll", "book": "camelot-2025-09-30",
      "move": {"kind": "quarter_roll", "to_extract": "camelot-2025-12-31"},

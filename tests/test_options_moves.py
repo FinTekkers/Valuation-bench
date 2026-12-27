@@ -1,13 +1,13 @@
-"""Tier 2 option portfolio ("prices move"): the attribution ladder in both truths (metric 1),
+"""Option moves ("prices move"): the attribution ladder in both truths (metric 1),
 scenario labels (metric 2), truth agreement on greeks and hedges (metric 3), the practice set in
-both kits with tier 1 unchanged (metric 4), the grader (metric 5) and the guardrails.
+both kits with option books unchanged (metric 4), the grader (metric 5) and the guardrails.
 
-The practice set is tasks/practice-options-tier2 (answers in answers/practice-options-tier2):
+The practice set is tasks/practice-options-moves (answers in answers/practice-options-moves):
 
-    python -m valuation_bench.generate practice --kind options-tier2 \\
-        --out tasks/practice-options-tier2 --answers answers/practice-options-tier2
+    python -m valuation_bench.generate practice --kind options-moves \\
+        --out tasks/practice-options-moves --answers answers/practice-options-moves
 
-Every tier 2 rung is a full revaluation by both VB-18 engines, a few minutes for the set;
+Every option moves rung is a full revaluation by both VB-18 engines, a few minutes for the set;
 `options_moves.evaluate` caches each (task, engine) for the session, so the regeneration test
 and the ladder tests share one build.
 """
@@ -28,15 +28,15 @@ from valuation_bench.american.inputs import Greeks
 from valuation_bench.core import Tolerance
 from valuation_bench.grade import grade
 from valuation_bench.templates import options_moves as M
-from valuation_bench.templates import options_portfolio as T1
+from valuation_bench.templates import options_portfolio as BOOKS
 
 ROOT = Path(__file__).resolve().parent.parent
-TASKS = ROOT / "tasks" / "practice-options-tier2"
-ANSWERS = ROOT / "answers" / "practice-options-tier2"
-TIER1_TASKS, TIER1_ANSWERS = ROOT / "tasks" / "practice-options", ROOT / "answers" / "practice-options"
-SPECS = {f"options-portfolio-tier2-practice-{s.id}": s for s in M.specs()}
-ROLL = "options-portfolio-tier2-practice-camelot-2025-09-30-roll"
-LOT1 = "options-portfolio-tier2-practice-camelot-2025-09-30-stock-up-10"  # AKAM, 1 share a lot
+TASKS = ROOT / "tasks" / "practice-options-moves"
+ANSWERS = ROOT / "answers" / "practice-options-moves"
+BOOK_TASKS, BOOK_ANSWERS = ROOT / "tasks" / "practice-options", ROOT / "answers" / "practice-options"
+SPECS = {f"options-portfolio-moves-practice-{s.id}": s for s in M.specs()}
+ROLL = "options-portfolio-moves-practice-camelot-2025-09-30-roll"
+LOT1 = "options-portfolio-moves-practice-camelot-2025-09-30-stock-up-10"  # AKAM, 1 share a lot
 ENGINES = (engine_ql, engine_crr)
 
 
@@ -90,8 +90,8 @@ def test_ex_dividend_leaves_the_schedule_in_the_stock_step(engine):
     it in the stock step and holds the curve by tenor in the time step gives the same parts."""
     spec = SPECS[ROLL]
     ev = M.evaluate(spec, engine)
-    start = inputs.load_book(T1.MARKET_DIR / f"{spec.book}.json")
-    end = inputs.load_book(T1.MARKET_DIR / f"{spec.move.to_extract}.json")
+    start = inputs.load_book(BOOKS.MARKET_DIR / f"{spec.book}.json")
+    end = inputs.load_book(BOOKS.MARKET_DIR / f"{spec.move.to_extract}.json")
     gone = M.went_ex(start, end.valuation_date)
     assert [(t, [d.ex_date.isoformat() for d in ds]) for t, ds in gone.items()] == [("CVX", ["2025-12-19"])]
     divs = {t: tuple(d for d in ds if d.ex_date.isoformat() != "2025-12-19")
@@ -108,7 +108,7 @@ def test_ex_dividend_leaves_the_schedule_in_the_stock_step(engine):
                                 book.option_dividends(p)) * p.multiplier * p.contracts
                    for p, v in zip(book.positions, vols)) + sum(s.shares * s.spot for s in book.stocks.values())
 
-    v0 = [iv for iv, _ in T1.solve(start, engine)]
+    v0 = [iv for iv, _ in BOOKS.solve(start, engine)]
     v4 = ev.rungs[-1].vols
     v1, v3 = value(by_hand1, v0), value(by_hand3, v4)
     assert ev.parts["pnl_stock"] == M.round_cent(v1 - ev.values[0])
@@ -138,7 +138,7 @@ def test_non_roll_tasks_are_labelled_scenario(tid):
         assert ("stock " + size if size.endswith("%") else "par yields " + size) == m["move"]["label"]
         assert "labelled scenario, not a real price" in q
     else:
-        start, end = (json.loads((T1.MARKET_DIR / f"{s}.json").read_text())
+        start, end = (json.loads((BOOKS.MARKET_DIR / f"{s}.json").read_text())
                       for s in (spec.book, spec.move.to_extract))
         assert M.roll_eligible(start, end)
         assert "real quarter-end move" in q and "scenario" not in q
@@ -164,11 +164,11 @@ def test_truths_agree_on_greeks_and_hedge(tid):
     assert rec["tolerances"]["hedge_units_after"] == {"kind": "absolute", "value": 0.5}
 
 
-# --- metric 4: both kits, offline, and tier 1 untouched ---------------------------------------
+# --- metric 4: both kits, offline, and option books untouched ---------------------------------
 
-def test_tier1_unchanged_and_tier2_regenerates(tmp_path, no_network):
-    for kind, tasks, answers in (("options", TIER1_TASKS, TIER1_ANSWERS),
-                                 ("options-tier2", TASKS, ANSWERS)):
+def test_option_books_unchanged_and_moves_regenerate(tmp_path, no_network):
+    for kind, tasks, answers in (("options", BOOK_TASKS, BOOK_ANSWERS),
+                                 ("options-moves", TASKS, ANSWERS)):
         out, ans = tmp_path / kind / "tasks", tmp_path / kind / "answers"
         generate.main(["practice", "--kind", kind, "--out", str(out), "--answers", str(ans)])
         for shipped, again in ((tasks, out), (answers, ans)):
@@ -181,7 +181,7 @@ def test_tier1_unchanged_and_tier2_regenerates(tmp_path, no_network):
 
 
 @pytest.mark.parametrize("kit", list(kits.KITS))
-def test_tier2_practice_runs_offline_in_both_kits(kit, tmp_path, monkeypatch, no_network):
+def test_moves_practice_runs_offline_in_both_kits(kit, tmp_path, monkeypatch, no_network):
     by_question = {t["question"]: tid for tid, t in TASK.items()}
     seen = {}
 
@@ -209,7 +209,7 @@ def test_tier2_practice_runs_offline_in_both_kits(kit, tmp_path, monkeypatch, no
               "--kit", kit, "--out", str(tmp_path / "run")])
     summary = json.loads((tmp_path / "run" / "summary.json").read_text())
     assert summary["tasks"] == len(TASK) and summary["score"] == 100.0
-    assert summary["by_tier"] == {"2": 100.0}
+    assert "by_tier" not in summary
     assert set(seen) == set(TASK) and all(kw["kit"] == kit for kw in seen.values())
 
 
@@ -224,7 +224,7 @@ def test_truth_answers_score_full_marks(tid):
 
 @pytest.mark.parametrize("off", [101.0, -101.0])
 @pytest.mark.parametrize("field", M.PARTS)
-def test_grader_scores_tier2(field, off):
+def test_grader_scores_moves(field, off):
     """A part off by $101 fails that field only; off by $99 it passes (owner, 25 Dec: an
     absolute $100)."""
     rec = ANSWER[ROLL]
@@ -295,8 +295,8 @@ def _plain_parts(books):
 
 def _roll_books():
     spec = SPECS[ROLL]
-    start = inputs.load_book(T1.MARKET_DIR / f"{spec.book}.json")
-    end = inputs.load_book(T1.MARKET_DIR / f"{spec.move.to_extract}.json")
+    start = inputs.load_book(BOOKS.MARKET_DIR / f"{spec.book}.json")
+    end = inputs.load_book(BOOKS.MARKET_DIR / f"{spec.move.to_extract}.json")
     return (start, *M.end_books(start, spec.move, end))
 
 
@@ -335,7 +335,7 @@ def test_one_hedge_unit_off_fails(field):
 
 def test_roll_uses_real_quarter_end_inputs():
     spec = SPECS[ROLL]
-    raw = json.loads((T1.MARKET_DIR / f"{spec.move.to_extract}.json").read_text())
+    raw = json.loads((BOOKS.MARKET_DIR / f"{spec.move.to_extract}.json").read_text())
     closes = {r["ticker"]: float(r["price"]) for r in raw["rows"] if r["kind"] == "stock"}
     par = {r["tenor"]: float(r["par_yield_pct"]) for r in raw["rows"] if r["kind"] == "rate"}
     assert all("sec.gov" in r["source_url"] for r in raw["rows"] if r["kind"] == "stock")
@@ -405,7 +405,7 @@ def test_moves_never_price(monkeypatch):
         for fn in ("price", "greeks", "implied_vol"):
             monkeypatch.setattr(mod, fn, refuse)
     for fn in ("price", "greeks", "implied_vol"):
-        monkeypatch.setattr(T1.European, fn, refuse)
+        monkeypatch.setattr(BOOKS.European, fn, refuse)
     for tid in (ROLL, LOT1):
         fake = FakeTruth()
         ev = M.evaluate(SPECS[tid], fake)
@@ -419,17 +419,17 @@ def test_moves_never_price(monkeypatch):
 
 # --- guardrail: practice only -----------------------------------------------------------------
 
-def test_tier2_is_practice_only():
+def test_moves_are_practice_only():
     generate.v02_templates()  # loads every registered template
     assert M.NAME not in core.REGISTRY and M.NAME not in generate.v02_templates()
-    shipped = {p.read_bytes() for p in T1.MARKET_DIR.glob("*-*-*.json")}
+    shipped = {p.read_bytes() for p in BOOKS.MARKET_DIR.glob("*-*-*.json")}
     found = 0
     for path in sorted((ROOT / "tasks").glob("*/*.json")):
         task = json.loads(path.read_text())
         if task.get("template") != M.NAME:
             continue
         found += 1
-        assert path.parent == TASKS and task["tier"] == 2
+        assert path.parent == TASKS and "tier" not in task
         for f in task["files"]:
             assert (path.parent / "files" / task["id"] / f["name"]).read_bytes() in shipped
     assert found == len(SPECS)

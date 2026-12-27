@@ -1,0 +1,42 @@
+{
+  "model": "fixture:model",
+  "track": "analyst",
+  "set": "test",
+  "reasoning": "default",
+  "run_date": "2026-12-25",
+  "kit": "plain",
+  "ledger_models_version": null,
+  "submitted": true,
+  "benchmark_version": "0.2.0",
+  "tasks": 4,
+  "score": 91.54,
+  "by_area": {
+    "bonds": 85.71,
+    "options": 97.37
+  },
+  "by_level": {
+    "3": 97.37,
+    "4": 85.71
+  },
+  "by_tier": {
+    "1": 97.37
+  },
+  "unparsed": 0,
+  "misses_by_diagnosis": {
+    "par-as-cost": 2,
+    "short_sign_lost": 1
+  },
+  "convention_misses": [
+    {
+      "area": "bonds",
+      "diagnosis": "par-as-cost",
+      "count": 2
+    },
+    {
+      "area": "options",
+      "diagnosis": "short_sign_lost",
+      "count": 1
+    }
+  ],
+  "cost_usd": 5.75
+}

@@ -246,6 +246,5 @@
     "max_calls": 20,
     "timeout_s": 1200,
     "sandbox_s": 120
-  },
-  "tier": 1
+  }
 }

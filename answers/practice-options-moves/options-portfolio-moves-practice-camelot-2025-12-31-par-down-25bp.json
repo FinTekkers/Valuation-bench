@@ -1,5 +1,5 @@
 {
-  "id": "options-portfolio-tier2-practice-camelot-2025-12-31-par-down-25bp",
+  "id": "options-portfolio-moves-practice-camelot-2025-12-31-par-down-25bp",
   "answers": {
     "akam_call_75_20270115.delta_before": -5221.887742452031,
     "akam_call_75_20270115.delta_after": -5207.83720797748,
@@ -54,7 +54,7 @@
   "sources": [
     "answers: QuantLib FdBlackScholesVanillaEngine, Douglas, Escrowed cash dividends; Richardson in time over M and 2M steps (M whole steps a day, at least 400), 2 damping steps, 2000 space points; QuantLib 1.44.1",
     "check: numpy CRR tree, Black-Scholes last step, Richardson 2 P(2N) - P(N); N = whole steps a day, at least 1000; smoothed max on ex-date layers",
-    "every rung priced in full by the tier 1 template's engines (options_portfolio.solve and values); the move layer changes inputs only"
+    "every rung priced in full by the option book template's engines (options_portfolio.solve and values); the move layer changes inputs only"
   ],
   "tolerances": {
     "akam_call_75_20270115.delta_before": {
