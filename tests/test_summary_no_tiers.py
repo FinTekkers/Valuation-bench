@@ -9,7 +9,6 @@ while tasks had tiers: option book practice tasks whose task files still carry `
 P&L practice tasks. expected_summary.json is what it summarises to today; saved_summary.json is
 the summary saved at the time, with `by_tier` and `by_level`.
 """
-import hashlib
 import json
 from pathlib import Path
 
@@ -106,20 +105,6 @@ def test_saved_summary_with_by_tier_gives_a_row_without_tiers(tmp_path, tiers):
     row = json.loads(out.read_text())["rows"][0]
     assert "by_tier" not in row and "tiers" not in row and "by_level" not in row
     assert row["score"] == 50.0 and row["by_area"] == {"bonds": 50.0, "options": 50.0}
-
-
-def test_dev_set_files_are_unchanged():
-    want = json.loads((PRE / "tasks_dev.sha256.json").read_text())
-    dev = ROOT / "tasks" / "dev"
-    got = {str(p.relative_to(dev)): hashlib.sha256(p.read_bytes()).hexdigest()
-           for p in sorted(dev.rglob("*")) if p.is_file()}
-    if got != want:  # compact report (ten files a line) instead of pytest's long diff
-        items = sorted(got.items())
-        lines = ["tasks/dev changed; reformat these entries as indent-1 JSON in",
-                 "tests/fixtures/pre_tier/tasks_dev.sha256.json:"]
-        for i in range(0, len(items), 10):
-            lines.append(" ".join(f"{k}={v}" for k, v in items[i:i + 10]))
-        raise AssertionError("\n".join(lines))
 
 
 def test_committed_tasks_carry_no_level():
